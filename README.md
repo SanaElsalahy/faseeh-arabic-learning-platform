@@ -1,29 +1,64 @@
 # AI Platform for Teaching Arabic to Non-Arabic Speakers
 
-Capstone prototype for adult learners of Modern Standard Arabic (MSA), with English as the instruction language. This repository starts with a small, runnable API and a modular design that the team can extend together in VS Code.
+A beginner-friendly Python/FastAPI prototype following the team's **hierarchical multi-agent architecture** for Modern Standard Arabic. English is used for instructions; Arabic is the target language. The demo supports Beginner (A1–A2), Intermediate (B1–B2), and Advanced (C1–C2) activity levels across Reading, Listening, Speaking, and Writing.
 
-## Current scope
+## What works in this version
 
-The proposal defines this phase: placement, vocabulary and grammar practice, adaptive exercise selection, written-answer evaluation and feedback, tutor explanations grounded in curated learning material, and progress tracking. Speech and pronunciation assessment are out of scope. The slide's speaking agent is therefore deferred; listening/speaking work should only be added if the team formally changes the proposal.
+- One shared learner state with separate BKT mastery per skill, activity history, mistakes, vocabulary status, and spaced review dates.
+- One central Supervisor for routing, adaptive selection, critic invocation, policy guard, and state updates.
+- Four consistent skill agents and a synthetic catalog with word, sentence, and passage examples for every skill and level.
+- A centralized deterministic Critic with approved/rejected/requires-review decisions and safe fallback feedback.
+- FastAPI profile, progress, activity selection, and submission endpoints.
+- No paid APIs, keys, external models, or downloaded datasets.
 
-The current prototype implements an initial BKT learner state, a supervisor policy, a small exercise catalog, answer submission, and a deterministic critic check. It does not yet call an LLM or provide retrieval-augmented generation (RAG). No dataset has been copied into the repository: licenses need to be checked and attribution recorded first.
+This is a deterministic prototype, not an LLM-based system or validated Arabic curriculum. Reading/writing use exact synthetic answer-key checks. Listening accepts an audio reference but no audio player/provider is included. Speaking can compare submitted transcript text, but recorded audio is held for review; speech recognition and pronunciation assessment are not implemented. The current catalog is demonstration content only.
 
-## Run locally
+## Setup and run
+
+Python 3.11 or newer is required.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/docs` for the interactive API. Use the example learner `demo-learner` and skill IDs `vocab_a1` or `grammar_a1`. The in-memory learner state resets when the server restarts.
+Open <http://127.0.0.1:8000/docs> for interactive API documentation. State is in memory and resets when the server stops.
 
-## Team workflow
+## Run tests
 
-1. Clone the shared GitHub repository and open its folder in VS Code.
-2. Create a branch for each task, such as `feature/placement-endpoint`.
-3. Keep changes focused and open a pull request for teammate review before merging.
-4. Never commit API keys, private learner data, or restricted datasets. Store secrets in `.env` locally and commit only `.env.example` if needed.
+```bash
+source .venv/bin/activate
+python -m pytest -q
+```
 
-See [docs/architecture.md](docs/architecture.md), [docs/team-workflow.md](docs/team-workflow.md), and [docs/data-sources.md](docs/data-sources.md).
+## Example API calls
+
+Get a recommended activity:
+
+```bash
+curl http://127.0.0.1:8000/learners/demo/next-task
+```
+
+Request a specific skill, level, and activity type:
+
+```bash
+curl -X POST http://127.0.0.1:8000/learners/demo/activities \\
+  -H 'Content-Type: application/json' \\
+  -d '{"skill":"writing","level":"A1","activity_type":"word"}'
+```
+
+Submit an answer using the returned `activity_id`:
+
+```bash
+curl -X POST http://127.0.0.1:8000/learners/demo/submit \\
+  -H 'Content-Type: application/json' \\
+  -d '{"activity_id":"writing_a1_word","answer":"كتاب"}'
+```
+
+Listening submissions may include `audio_reference`; speaking submissions may include `audio_reference` and/or `transcript`. Audio and transcript values are accepted as integration inputs; the prototype does not process audio.
+
+## Repository map
+
+See [docs/architecture.md](docs/architecture.md) for the architecture and request workflow, [docs/team-workflow.md](docs/team-workflow.md) for GitHub collaboration, and [docs/data-sources.md](docs/data-sources.md) for licensing notes.

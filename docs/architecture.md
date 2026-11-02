@@ -1,24 +1,54 @@
-# Architecture and implementation plan
+# Selected hierarchical multi-agent architecture
 
-## Agreed system shape
+The implementation follows the team's selected flow exactly. The Supervisor is the only controller; the four specialists share one learner state, and one centralized Critic checks every specialist result before it can reach the learner.
 
-A hierarchical flow coordinates specialist capabilities around one learner state:
+```mermaid
+flowchart LR
+    LS[Shared Learner State] --> SUP[Supervisor]
+    SUP --> READ[Reading Agent]
+    SUP --> LISTEN[Listening Agent]
+    SUP --> SPEAK[Speaking Agent]
+    SUP --> WRITE[Writing Agent]
+    READ --> CRITIC[Critic Check]
+    LISTEN --> CRITIC
+    SPEAK --> CRITIC
+    WRITE --> CRITIC
+```
 
-1. **Learner state:** BKT mastery estimates per skill.
-2. **Supervisor:** selects the next task from mastery and applies a confidence/policy guard.
-3. **Skill capabilities:** task and answer logic organized by skill. The first slice covers vocabulary and grammar; other capabilities can be added behind the same interfaces.
-4. **Critic:** checks feedback before returning it. Current checks are deterministic and intentionally modest.
-5. **Tutor (planned):** retrieve approved passages from a curated MSA knowledge base, draft an explanation, and verify that it is supported before display.
+## Layer 1: shared learner state
 
-## Request flow in this prototype
+`SharedMemory` stores one `LearnerState` per learner, not separate profiles per skill. It holds level, BKT mastery for Reading, Listening, Speaking, and Writing, attempt history, mistakes, recurring weaknesses, vocabulary status, and next review dates. The same state object is passed to each agent by the Supervisor. Vocabulary review uses a small deterministic interval rule that lengthens after a correct review and resets after a miss.
 
-`GET /learners/{id}/next-task` selects the weakest known A1 skill (or a default placement task). `POST /learners/{id}/submit` grades the answer against the demo catalog, updates BKT, asks the critic to validate feedback, and returns the result. `GET /learners/{id}/progress` returns the current mastery estimates.
+BKT updates are skill-specific. A correct or incorrect answer changes only that skill's probability. The starting guess, slip, and learning parameters are transparent demonstration values and must be calibrated with project data before research claims are made. The estimated level maps the average mastery into A1–C2; the activity endpoint can also accept an explicit level.
 
-## Boundaries and next milestones
+## Layer 2: Supervisor
 
-- **Now:** API contracts, deterministic baseline, replaceable modules, and demo content.
-- **Next:** placement workflow, persistent storage, human-labeled answer schema, error taxonomy, and content authoring format.
-- **Then:** retrieval over approved learning passages and an LLM adapter behind a provider-neutral interface; retain a no-RAG baseline for evaluation.
-- **Evaluation:** hold out a fixed test set; report learner model AUC/accuracy, evaluator accuracy/macro-F1, tutor human ratings and Recall@k, and adaptive versus fixed/random simulation outcomes as described in the proposal.
+`app/agents/supervisor.py` is the sole central coordinator. It reads shared state, derives the learner level, routes by requested skill or chooses a least-mastered/recurring-weakness skill, selects an activity, invokes the matching specialist, requests Critic review, applies the policy guard, and updates state only after approval. No other module independently coordinates agents.
 
-This repository must not imply that a model or data source is validated until the team runs and documents the planned evaluation.
+Cross-skill recovery is enabled through shared vocabulary and mistake memory. A vocabulary item due for review can guide activity selection in another requested skill when the catalog contains a matching item. Recurring weaknesses influence the next recommended skill. The demo catalog is small, so these choices are deterministic and limited by available content.
+
+## Layer 3: four specialist agents
+
+All agents implement the same `SkillAgent` interface and return the common `AgentResult` schema.
+
+- **Reading:** synthetic word, sentence, and passage comprehension.
+- **Listening:** answer-key assessment when an audio reference is supplied. No audio playback or generation is shipped yet.
+- **Speaking:** compares a supplied transcript to a target as a text-only demonstration. Audio submissions are routed to review; speech recognition and pronunciation scoring are not implemented.
+- **Writing:** synthetic word, sentence, and passage production checked against a deterministic answer key.
+
+Every skill has a word, sentence, and passage activity at each CEFR level A1, A2, B1, B2, C1, and C2. They are synthetic examples, not validated curriculum content.
+
+## Layer 4: Critic and policy guard
+
+The centralized deterministic Critic checks the Pydantic result schema, activity and skill match, required feedback/evidence, allowed feedback, correction and explanation against approved activity content, and confidence. It returns `approved`, `rejected`, or `requires_review`. The policy guard only presents feedback for an approved result. Rejected or uncertain results receive a fixed safe fallback; the attempt is recorded, while BKT and mistake/vocabulary updates wait for approval.
+
+This is a baseline rule checker, not an AI critic or a guarantee of educational correctness. In a later phase, curated and licensed learning passages can support stronger explanation checks and retrieval. No external AI service or API key is required by this version.
+
+## Request workflow
+
+1. The learner requests a task or names a skill.
+2. The Supervisor reads the learner's shared state and chooses skill, level, and activity.
+3. The selected specialist processes the submission using the same shared state.
+4. The Critic reviews the structured result before presentation.
+5. The policy guard returns verified demo feedback only when approved; otherwise it returns the safe fallback.
+6. The shared history records the attempt. Approved results update the relevant BKT value, mistakes, vocabulary schedule, and level for the next Supervisor decision.

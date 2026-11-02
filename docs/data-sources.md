@@ -1,14 +1,14 @@
 # Data sources and licensing log
 
-The presentation lists candidate data; these are leads, not approval to redistribute or use. Verify each original source and its current terms before downloading or committing anything. Keep large or restricted data out of Git; document access instructions and checksums instead.
+The current activity catalog is synthetic demonstration content. No external dataset or learning passage is included. The candidates below came from the team's research presentation; verify the original source, license, attribution, intended use, and dialect/level fit before acquiring or using data. Do not commit restricted or personally identifiable data.
 
-| Candidate from slides | Proposed use | Current action |
+| Candidate | Possible use | Status |
 |---|---|---|
-| Arabic Vocabulary Profile | Beginner vocabulary | License unclear in slides; contact author / verify source before use.
-| ArabicText-Large | Reading passage mining | Verify attribution and exact license/version.
-| Arabic MSA 25K (Saudi male) | Potential MSA audio material | Speech assessment is outside current proposal; defer. Verify terms if scope changes.
-| Common Voice Arabic 17 | Potential audio material | Speech assessment is outside current proposal; defer. Check original terms if scope changes.
-| Arabic Natural Questions | Tutor question material | Verify source and license; do not assume Q&A content is suitable as trusted grammar evidence.
-| FLEURS Arabic-Egyptian | Potential audio material | Dialect and speech scope do not match current MSA written prototype; defer.
+| Arabic Vocabulary Profile | Beginner vocabulary | License unclear in slides; contact author and verify before use. |
+| ArabicText-Large | Reading passage mining | Verify exact source, license/version, attribution, and suitability. |
+| Arabic MSA 25K (Saudi male) | Potential listening/speaking audio | Verify terms and audio consent; no audio processing exists yet. |
+| Common Voice Arabic 17 | Potential listening/speaking audio | Check original Common Voice terms, dialect, quality, and consent requirements. |
+| Arabic Natural Questions | Question material | Verify source/license; not automatically a trusted grammar knowledge base. |
+| FLEURS Arabic–Egyptian | Potential audio experiments | Egyptian dialect may not fit the MSA target; verify source terms. |
 
-Record URL, publisher, license text/date checked, attribution, modifications, and the team's intended use for every approved source. Curated tutor passages need their own provenance and review.
+For each approved source, record its canonical URL, publisher, license/version/date checked, attribution text, modifications, intended use, and storage location. The future tutor's trusted learning content requires separate provenance and review.

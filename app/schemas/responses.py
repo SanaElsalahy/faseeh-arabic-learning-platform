@@ -93,6 +93,7 @@ class ProgressResponse(BaseModel):
     level: ProficiencyLevel
     mastery: dict[Skill, float]
     activities_completed: int
+    activities_completed_by_skill: dict[Skill, int] = Field(default_factory=dict)
     recent_history: list[dict[str, Any]]
     due_vocabulary_reviews: list[str]
     recurring_weaknesses: list[str]

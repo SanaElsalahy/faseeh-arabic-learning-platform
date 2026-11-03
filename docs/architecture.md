@@ -52,3 +52,10 @@ This is a baseline rule checker, not an AI critic or a guarantee of educational 
 4. The Critic reviews the structured result before presentation.
 5. The policy guard returns verified demo feedback only when approved; otherwise it returns the safe fallback.
 6. The shared history records the attempt. Approved results update the relevant BKT value, mistakes, vocabulary schedule, and level for the next Supervisor decision.
+
+
+## Activity and level progress as exposed to the UI
+
+The Supervisor filters the synthetic catalog by the shared estimated level and selected skill, then prioritizes due vocabulary. Within that set it selects an unattempted activity first; after the small set is exhausted, it selects the least recently attempted item. This is deterministic rotation, not random exercise generation. Attempts are recorded even when the Critic requires review, so requesting the next activity can move forward without repeating the same pending item.
+
+The shared CEFR estimate is recomputed from the arithmetic mean of all four skill BKT probabilities. The deterministic mapping in learner_model.py assigns bands at 0.35, 0.50, 0.65, 0.78, and 0.90. These are prototype estimate ranges only. The backend does not track a learner's completed CEFR curriculum, promotion requirements, or historical level transitions. Per-skill approved activity counts are derived from the shared attempt history; recent history is a separate, last-20 view.

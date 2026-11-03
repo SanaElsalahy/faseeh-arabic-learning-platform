@@ -33,14 +33,22 @@ class Supervisor:
         selected_skill = skill or self._next_skill(state)
         selected_level = level or state.level
         agent = self.agents[selected_skill]
-        candidates = ACTIVITY_CATALOG
-        # Cross-skill recovery: overdue or difficult vocabulary guides the selected skill's activity.
+        candidates = [activity for activity in ACTIVITY_CATALOG
+                      if activity.skill == selected_skill and activity.level == selected_level
+                      and (activity_type is None or activity.activity_type == activity_type)]
+
+        # Cross-skill recovery can prioritize an overdue vocabulary item in the requested skill.
         due = set(state.due_vocabulary())
-        if due:
-            matching = [a for a in candidates if a.skill == selected_skill and a.level == selected_level
-                        and due.intersection(a.vocabulary)]
-            if matching and activity_type is None:
-                return matching[0]
+        due_candidates = [activity for activity in candidates if due.intersection(activity.vocabulary)]
+        if due_candidates:
+            candidates = due_candidates
+
+        # Rotate through unseen activities, then repeat the least recently attempted one.
+        # Selection remains deterministic and centralized in the Supervisor.
+        last_attempt: dict[str, int] = {}
+        for index, attempt in enumerate(state.history):
+            last_attempt[attempt["activity_id"]] = index
+        candidates.sort(key=lambda activity: last_attempt.get(activity.activity_id, -1))
         return agent.generate_activity(selected_level, activity_type, candidates)
 
     def _next_skill(self, state: LearnerState) -> Skill:

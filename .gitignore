@@ -7,3 +7,9 @@ __pycache__/
 .coverage
 htmlcov/
 .vscode/
+# Frontend build artifacts and local configuration
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*.local
+frontend/*.tsbuildinfo

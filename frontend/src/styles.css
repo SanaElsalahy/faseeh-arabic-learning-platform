@@ -1736,3 +1736,153 @@ button:disabled {
   width:118px
 }
 }
+
+/* Faseeh brand treatment */
+.brand__mark {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  background:#667e69;
+  color:#fff;
+  font:700 26px 'Geeza Pro','Noto Naskh Arabic',serif;
+  line-height:1;
+}
+.brand__word {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  font:800 18px 'Avenir Next','Segoe UI',sans-serif;
+  letter-spacing:-.35px;
+}
+.brand__word .brand__arabic {
+  color:#526d56;
+  font:700 20px 'Geeza Pro','Noto Naskh Arabic',serif;
+}
+.brand__word .brand__divider {
+  color:#c7c0b2;
+  font:400 15px 'Avenir Next','Segoe UI',sans-serif;
+}
+.brand__word .brand__english {
+  color:#393731;
+  font:700 16px 'Avenir Next','Segoe UI',sans-serif;
+  letter-spacing:-.5px;
+}
+
+/* CEFR estimate journey: visualizes the backend's current band without claiming completion. */
+.cefr-card {
+  padding:20px 22px 16px;
+  margin:0 0 26px;
+  border:1px solid #e9e7de;
+  border-radius:17px;
+  background:#fffefa;
+  box-shadow:0 3px 14px rgba(49,47,41,.025);
+}
+.cefr-card--compact { margin-bottom:30px; }
+.cefr-card__heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+}
+.cefr-card__heading .eyebrow { margin:0 0 5px; }
+.cefr-card__heading h2 {
+  margin:0;
+  color:#393731;
+  font:700 16px 'Avenir Next','Segoe UI',sans-serif;
+}
+.cefr-card__average { display:grid; text-align:right; gap:2px; }
+.cefr-card__average strong { color:#58735b; font:800 20px 'Avenir Next','Segoe UI',sans-serif; }
+.cefr-card__average span { color:#969187; font-size:9px; }
+.cefr-rail {
+  list-style:none;
+  margin:22px 2px 13px;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.cefr-rail__step {
+  position:relative;
+  min-width:0;
+  display:grid;
+  justify-items:center;
+  gap:7px;
+  text-align:center;
+}
+.cefr-rail__step::before {
+  content:'';
+  position:absolute;
+  z-index:0;
+  left:0;
+  right:0;
+  top:16px;
+  height:2px;
+  background:#e8e6de;
+}
+.cefr-rail__step:first-child::before { left:50%; }
+.cefr-rail__step:last-child::before { right:50%; }
+.cefr-rail__node {
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  min-width:34px;
+  height:34px;
+  border:1px solid #dedbd1;
+  border-radius:50%;
+  background:#f8f7f2;
+  color:#8c887e;
+  font:700 10px 'Avenir Next','Segoe UI',sans-serif;
+}
+.cefr-rail__label { color:#a09c92; font-size:8px; line-height:1.3; }
+.cefr-rail__step--earlier .cefr-rail__node { background:#eeeee7; border-color:#e1dfd6; color:#858176; }
+.cefr-rail__step--current .cefr-rail__node { border:2px solid #617d62; background:#617d62; color:white; box-shadow:0 0 0 4px #eaf0e7; }
+.cefr-rail__step--current .cefr-rail__label { color:#526d56; font-weight:700; }
+.cefr-rail__step--target .cefr-rail__node { border-color:#bd8b6e; background:#fffaf5; color:#a96f53; }
+.cefr-rail__step--target .cefr-rail__label { color:#a8775e; font-weight:700; }
+.cefr-card__note {
+  padding-top:11px;
+  border-top:1px solid #f0eee7;
+  color:#79766d;
+  font-size:9px;
+  line-height:1.5;
+}
+.cefr-card__note strong { color:#5b765e; }
+.cefr-card__note p { margin:4px 0 0; color:#9a968c; }
+.learning-summary {
+  display:grid;
+  grid-template-columns:1.1fr repeat(3,1fr);
+  gap:10px;
+  padding:13px;
+  margin:0 0 15px;
+  border:1px solid #e7e8de;
+  border-radius:15px;
+  background:#eef0e9;
+}
+.learning-summary__level,.learning-summary__stat { display:grid; align-content:center; gap:4px; padding:4px 9px; }
+.learning-summary__level { border-right:1px solid #dfe2d8; }
+.learning-summary__level .eyebrow { margin:0; font-size:8px; }
+.learning-summary__level strong,.learning-summary__stat strong { color:#577259; font:800 20px 'Avenir Next','Segoe UI',sans-serif; }
+.learning-summary__level small,.learning-summary__stat span { color:#8d8c82; font-size:8px; line-height:1.4; }
+.learning-summary__stat strong { font-size:16px; color:#484940; }
+.inline-note,.level-change-note { margin:0 0 13px; border-radius:10px; padding:9px 12px; color:#817a68; background:#f4f0e4; font-size:10px; }
+.level-change-note { display:flex; align-items:center; gap:9px; background:#edf2e9; color:#526d56; }
+.level-change-note svg { flex-shrink:0; }
+.dashboard-focus { display:grid; gap:7px; border-top:1px solid #efede7; margin-top:11px; padding-top:10px; }
+.dashboard-focus>span { color:#969187; font-size:9px; font-weight:700; }
+.next-exercise-button { margin-top:12px; min-width:160px; }
+
+@media(max-width:620px) {
+  .cefr-card { padding:16px 13px 13px; }
+  .cefr-card__heading h2 { font-size:14px; }
+  .cefr-rail { margin:19px -1px 11px; }
+  .cefr-rail__node { min-width:30px; height:30px; font-size:9px; }
+  .cefr-rail__step::before { top:14px; }
+  .cefr-rail__label { font-size:7px; }
+  .cefr-card__note { font-size:8px; }
+  .learning-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+  .learning-summary__level { border-right:0; border-bottom:1px solid #dfe2d8; }
+  .learning-summary__level,.learning-summary__stat { padding:8px; }
+  .dashboard-focus .word-chip-list { gap:5px; }
+}

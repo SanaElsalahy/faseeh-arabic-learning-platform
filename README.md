@@ -9,8 +9,10 @@ A beginner-friendly Python/FastAPI prototype following the team's **hierarchical
 - Four consistent skill agents and a synthetic catalog with word, sentence, and passage examples for every skill and level.
 - A centralized deterministic Critic with approved/rejected/requires-review decisions and safe fallback feedback.
 - FastAPI profile, progress, activity selection, and submission endpoints.
-- A separate React + TypeScript frontend for the learner dashboard, activity practice, progress, and profile.
+- A separate React + TypeScript Faseeh (فصيح) frontend for the learner dashboard, activity practice, CEFR estimate journey, progress, and profile.
 - No paid APIs, keys, external models, or downloaded datasets.
+
+The backend estimates one CEFR band from average BKT mastery across all four skills using fixed deterministic ranges. This is not a recorded curriculum completion milestone: no formal promotion requirements or level-transition history are stored. Approved activity counts are exposed by skill; the Supervisor rotates through unattempted current-level activities for the selected skill and cycles back to the least recently attempted activity after exhausting the small catalog.
 
 This is a deterministic prototype, not an LLM-based system or validated Arabic curriculum. Reading/writing use exact synthetic answer-key checks. Listening activities cannot be completed until a playable audio provider is added. Speaking supports typed transcript comparison only; recorded speech and pronunciation are not evaluated. The current catalog is demonstration content only.
 

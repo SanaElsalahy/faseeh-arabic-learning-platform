@@ -58,3 +58,41 @@ def test_vite_local_origins_are_allowed_by_cors(client):
     })
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"
+
+
+def test_progress_includes_backend_counts_per_skill(client):
+    activity = next(a for a in ACTIVITY_CATALOG if a.skill.value == "writing" and a.level.value == "A1" and a.activity_type.value == "word")
+    response = client.post("/learners/counts/submit", json={"activity_id": activity.activity_id, "answer": "wrong"})
+    assert response.json()["critic"]["decision"] == "approved"
+    progress = client.get("/learners/counts/progress").json()
+    assert progress["activities_completed"] == 1
+    assert progress["activities_completed_by_skill"]["writing"] == 1
+    assert progress["activities_completed_by_skill"]["reading"] == 0
+
+
+def test_api_returns_new_activity_after_correct_and_incorrect_submissions(client):
+    first = client.get("/learners/sequence/next-task?skill=reading").json()["activity"]
+    expected = next(a.expected_answer for a in ACTIVITY_CATALOG if a.activity_id == first["activity_id"])
+    correct = client.post("/learners/sequence/submit", json={"activity_id": first["activity_id"], "answer": expected}).json()
+    assert correct["result"]["correct"] is True
+
+    second = client.get("/learners/sequence/next-task?skill=reading").json()["activity"]
+    assert second["activity_id"] != first["activity_id"]
+    incorrect = client.post("/learners/sequence/submit", json={"activity_id": second["activity_id"], "answer": "not the expected response"}).json()
+    assert incorrect["result"]["correct"] is False
+    assert incorrect["result"]["correction"]
+
+    third = client.get("/learners/sequence/next-task?skill=reading").json()["activity"]
+    assert third["activity_id"] not in {first["activity_id"], second["activity_id"]}
+    progress = client.get("/learners/sequence/progress").json()
+    assert progress["activities_completed_by_skill"]["reading"] == 2
+    assert progress["mastery"]["reading"] > 0.2
+
+
+def test_backend_state_is_available_after_frontend_style_refresh(client):
+    activity = next(a for a in ACTIVITY_CATALOG if a.skill.value == "writing" and a.level.value == "A1" and a.activity_type.value == "word")
+    client.post("/learners/reload/submit", json={"activity_id": activity.activity_id, "answer": activity.expected_answer})
+    profile_after_refresh = client.get("/learners/reload/profile").json()
+    progress_after_refresh = client.get("/learners/reload/progress").json()
+    assert profile_after_refresh["mastery"]["writing"] > 0.2
+    assert progress_after_refresh["activities_completed"] == 1

@@ -32,6 +32,7 @@ export interface LearnerProgress {
   level: ProficiencyLevel;
   mastery: MasteryBySkill;
   activities_completed: number;
+  activities_completed_by_skill: Record<Skill, number>;
   recent_history: ActivityHistoryItem[];
   due_vocabulary_reviews: string[];
   recurring_weaknesses: string[];

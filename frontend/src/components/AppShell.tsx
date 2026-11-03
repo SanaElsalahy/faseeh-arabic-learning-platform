@@ -41,8 +41,8 @@ export function AppShell({ page, learnerId, apiOnline, onNavigate, onLearnerChan
   return (
     <div className="app-frame">
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar--open' : ''}`}>
-        <button className="brand" onClick={() => navigate('dashboard')} aria-label="Bayān home">
-          <span className="brand__mark">ب</span><span className="brand__word">bayān<span>.</span></span>
+        <button className="brand" onClick={() => navigate('dashboard')} aria-label="Faseeh home">
+          <span className="brand__mark" lang="ar" dir="rtl">ف</span><span className="brand__word"><span className="brand__arabic" lang="ar" dir="rtl">فصيح</span><span className="brand__divider">|</span><span className="brand__english">Faseeh</span></span>
         </button>
         <div className="sidebar__section-label">YOUR SPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
@@ -60,13 +60,13 @@ export function AppShell({ page, learnerId, apiOnline, onNavigate, onLearnerChan
       <main className="main-area">
         <header className="topbar">
           <button className="mobile-menu" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}><Icon name="menu" /></button>
-          <div className="topbar__breadcrumb"><span>Bayān</span><span className="breadcrumb-divider">/</span><strong>{pageTitles[page]}</strong></div>
+          <div className="topbar__breadcrumb"><span>Faseeh · فصيح</span><span className="breadcrumb-divider">/</span><strong>{pageTitles[page]}</strong></div>
           <div className="topbar__right">
             {editingId ? <form className="learner-edit" onSubmit={saveLearner}><input aria-label="Learner ID" autoFocus value={draftId} onChange={e => setDraftId(e.target.value)} /><button type="submit">Use ID</button></form> : <button className="learner-chip" onClick={() => { setDraftId(learnerId); setEditingId(true); }} title="Change demo learner"><span className="avatar">{learnerId.slice(0, 1).toUpperCase()}</span><span className="learner-chip__text"><small>LEARNER</small><strong>{learnerId}</strong></span><span className="chevron">⌄</span></button>}
           </div>
         </header>
         <div className="page-content">{children}</div>
-        <footer className="app-footer"><span>bayān · Learn Arabic with intention</span><span>Modern Standard Arabic · English guidance</span></footer>
+        <footer className="app-footer"><span>Faseeh · Learn Arabic with intention</span><span>Modern Standard Arabic · English guidance</span></footer>
       </main>
     </div>
   );

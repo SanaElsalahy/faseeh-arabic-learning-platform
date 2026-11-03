@@ -128,3 +128,44 @@ def test_critic_rejects_unsupported_correction():
         activity, "wrong", None, None, supervisor.get_state("critic"))
     bad_result = result.model_copy(update={"correction": "incorrect and unsupported"})
     assert Critic().review(bad_result, activity).decision == CriticDecision.rejected
+
+
+def test_supervisor_rotates_to_next_activity_after_submission():
+    supervisor = Supervisor()
+    first = supervisor.select_activity("progressing", Skill.reading, ProficiencyLevel.a1)
+    assert first.activity_type == ActivityType.word
+    supervisor.submit("progressing", first.activity_id, first.expected_answer)
+    second = supervisor.select_activity("progressing", Skill.reading, ProficiencyLevel.a1)
+    assert second.activity_id != first.activity_id
+    assert second.activity_type == ActivityType.sentence
+
+
+def test_supervisor_cycles_to_least_recent_activity_after_catalog_exhausted():
+    supervisor = Supervisor()
+    activities = []
+    for _ in range(4):
+        activity = supervisor.select_activity("cycling", Skill.reading, ProficiencyLevel.a1)
+        activities.append(activity.activity_id)
+        supervisor.submit("cycling", activity.activity_id, "wrong")
+    assert activities[:3] == ["reading_a1_word", "reading_a1_sentence", "reading_a1_passage"]
+    assert activities[3] == activities[0]
+
+
+def test_cefr_estimate_uses_the_shared_average_mastery_mapping():
+    from app.services.learner_model import level_for_mastery
+
+    assert level_for_mastery({skill: 0.2 for skill in Skill}) == ProficiencyLevel.a1
+    assert level_for_mastery({skill: 0.4 for skill in Skill}) == ProficiencyLevel.a2
+    assert level_for_mastery({skill: 0.95 for skill in Skill}) == ProficiencyLevel.c2
+
+
+def test_backend_level_estimate_recalculates_after_all_skills_update():
+    supervisor = Supervisor()
+    audio = "recording://sample"
+    for skill in Skill:
+        activity = supervisor.select_activity("cefr-change", skill, ProficiencyLevel.a1, ActivityType.word)
+        transcript = activity.expected_answer if skill == Skill.speaking else None
+        response = supervisor.submit("cefr-change", activity.activity_id, activity.expected_answer,
+                                     audio if skill == Skill.listening else None, transcript)
+        assert response["state_updated"]
+    assert supervisor.get_state("cefr-change").level == ProficiencyLevel.b1

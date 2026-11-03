@@ -10,7 +10,7 @@ export type PageName = 'dashboard' | 'learn' | 'progress' | 'profile';
 const configuredDemoId = import.meta.env.VITE_DEMO_LEARNER_ID || 'demo_student';
 
 function initialLearnerId() {
-  try { return window.localStorage.getItem('bayan.learnerId') || configuredDemoId; }
+  try { return window.localStorage.getItem('faseeh.learnerId') || window.localStorage.getItem('bayan.learnerId') || configuredDemoId; }
   catch { return configuredDemoId; }
 }
 
@@ -22,7 +22,7 @@ export default function App() {
   useEffect(() => { void api.health().then(() => setApiOnline(true)).catch(() => setApiOnline(false)); }, []);
   const changeLearner = useCallback((id: string) => {
     setLearnerId(id);
-    try { window.localStorage.setItem('bayan.learnerId', id); } catch { /* storage can be unavailable */ }
+    try { window.localStorage.setItem('faseeh.learnerId', id); } catch { /* storage can be unavailable */ }
   }, []);
   const refreshProgress = useCallback(() => setRefreshKey(value => value + 1), []);
 

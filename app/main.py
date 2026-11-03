@@ -1,10 +1,18 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.agents.supervisor import Supervisor
 from app.schemas.requests import ActivityRequest, SubmissionRequest
 from app.schemas.responses import Activity, LearnerProfile, ProgressResponse, Skill
 
 app = FastAPI(title="Arabic Learning Platform API", version="0.2.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 supervisor = Supervisor()
 
 

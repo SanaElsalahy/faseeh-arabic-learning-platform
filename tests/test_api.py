@@ -49,3 +49,12 @@ def test_audio_related_submission_fields_are_accepted(client):
                            "audio_reference": "recording://learner"}).json()
     assert pending["critic"]["decision"] == "requires_review"
     assert pending["fallback"] is True
+
+
+def test_vite_local_origins_are_allowed_by_cors(client):
+    response = client.options("/health", headers={
+        "Origin": "http://127.0.0.1:5173",
+        "Access-Control-Request-Method": "GET",
+    })
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"

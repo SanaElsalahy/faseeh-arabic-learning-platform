@@ -1,6 +1,15 @@
-"""Common skill-agent contract. Agents are deterministic specialists, not LLMs."""
+"""Common skill-agent contract.
+
+Every specialist agent (Reading, Writing, Listening, Speaking, Vocabulary, Grammar) exposes the
+same small interface to the Supervisor graph: produce an activity for a level, and assess a
+learner response. Assessment is deterministic whenever an answer key exists; an LLM is used only
+for free production and its output is always reviewed by the Critic.
+"""
+
+from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import Any, Optional
 
 from app.schemas.responses import Activity, ActivityType, AgentResult, ProficiencyLevel, Skill
 from app.services.shared_memory import LearnerState
@@ -16,16 +25,28 @@ class SkillAgent(ABC):
 
     @abstractmethod
     def assess(self, activity: Activity, answer: str | None, audio_reference: str | None,
-               transcript: str | None, learner_state: LearnerState) -> AgentResult:
+               transcript: str | None, learner_state: LearnerState,
+               context: Optional[dict[str, Any]] = None) -> AgentResult:
+        """Assess one response.
+
+        ``context`` carries optional run information from the Supervisor graph: ``asr``
+        (speech-recognition metadata when the transcript came from uploaded audio) and
+        ``revision_note`` (the Critic's instructions when it asked for a revision).
+        """
         raise NotImplementedError
 
     def generate_for_learner(self, level: ProficiencyLevel, activity_type: ActivityType | None,
-                             catalog: list[Activity], learner_state: LearnerState) -> Activity:
+                             catalog: list[Activity], learner_state: LearnerState,
+                             task: Optional[str] = None) -> Activity:
         """Learner-aware selection hook; agents may override it to avoid repeats."""
         return self.generate_activity(level, activity_type, catalog)
 
     def find_activity(self, activity_id: str) -> Activity | None:
         """Resolve an activity this agent created outside the shared catalog (e.g. from a dataset)."""
+        return None
+
+    def lesson(self, activity: Activity, *, use_llm: bool = False) -> Optional[dict[str, Any]]:
+        """Optional teaching material shown before the learner answers (never contains keys)."""
         return None
 
     def _result(self, activity: Activity, correct: bool | None, answer: str | None,

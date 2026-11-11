@@ -1,31 +1,111 @@
-from fastapi import FastAPI, HTTPException
+"""Faseeh FastAPI backend: learner endpoints, content, speech and system status."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+from typing import Any, Optional
+
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
-from app.agents.supervisor import Supervisor
-from app.schemas.requests import ActivityRequest, SubmissionRequest
-from app.schemas.responses import Activity, LearnerProfile, ProgressResponse, Skill
+from app.agents.graph import graph_definition
+from app.agents.supervisor import Supervisor, SupervisorError
+from app.config import get_settings, public_status
+from app.content.store import get_content_store
+from app.database.repository import SqliteLearnerRepository
+from app.schemas.requests import ActivityRequest, LearningRequest, LevelRequest, SubmissionRequest
+from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, Activity, LearnerProfile, ProgressResponse,
+                                   Skill)
+from app.speech.stt import STTError, STTUnavailable, get_stt, stt_status
+from app.speech.tts import TTSError, get_tts, tts_status
 
-app = FastAPI(title="Arabic Learning Platform API", version="0.2.0")
+logger = logging.getLogger(__name__)
+
+app = FastAPI(title="Faseeh Arabic Learning Platform API", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173",
+                   "http://127.0.0.1:4173", "http://localhost:4173"],
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT"],
     allow_headers=["Content-Type"],
 )
-supervisor = Supervisor()
 
+
+def build_supervisor() -> Supervisor:
+    settings = get_settings()
+    try:
+        repository = SqliteLearnerRepository(settings.database_path)
+    except Exception as exc:  # noqa: BLE001 - fall back to memory rather than refuse to start
+        logger.warning("Learner database unavailable (%s); using in-memory state.", type(exc).__name__)
+        repository = None
+    return Supervisor(repository=repository)
+
+
+supervisor = build_supervisor()
+
+
+def public_activity(activity: Activity) -> dict:
+    return activity.model_dump(exclude=HIDDEN_ACTIVITY_FIELDS)
+
+
+def _run(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Unknown activity") from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except STTUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except STTError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except SupervisorError as exc:
+        status = {"not_found": 404, "invalid_input": 400, "unavailable": 503}.get(exc.kind, 500)
+        raise HTTPException(status_code=status, detail=str(exc)) from exc
+
+
+# ---------------------------------------------------------------------- system
 
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/system/status")
+def system_status() -> dict[str, Any]:
+    store = get_content_store()
+    stats = store.stats()
+    repo = supervisor.memory.repository
+    return {
+        "config": public_status(),
+        "agents": {skill.value: type(agent).__name__ for skill, agent in supervisor.agents.items()},
+        "graph": graph_definition(),
+        "content": {"total_records": stats["total_records"], "per_skill": stats["per_skill"],
+                    "coverage": stats["coverage"], "coverage_gaps": stats["coverage_gaps"],
+                    "load_issues": stats["load_issues"][:10]},
+        "database": repo.summary() if repo is not None else {"backend": "memory"},
+        "speech": {"stt": stt_status(), "tts": tts_status()},
+    }
+
+
+# ---------------------------------------------------------------------- learners
+
 @app.get("/learners/{learner_id}/profile", response_model=LearnerProfile)
 def profile(learner_id: str) -> dict:
     state = supervisor.get_state(learner_id)
     return {"learner_id": learner_id, "level": state.level, "mastery": state.mastery,
-            "vocabulary": state.vocabulary, "recurring_weaknesses": state.recurring_weaknesses()}
+            "vocabulary": state.vocabulary, "recurring_weaknesses": state.recurring_weaknesses(),
+            "level_source": state.level_source, "grammar": state.grammar}
+
+
+@app.put("/learners/{learner_id}/level")
+def set_level(learner_id: str, request: LevelRequest) -> dict:
+    state = supervisor.set_level(learner_id, request.level)
+    return {"learner_id": learner_id, "level": state.level, "level_source": state.level_source,
+            "mastery": state.mastery}
 
 
 @app.get("/learners/{learner_id}/progress", response_model=ProgressResponse)
@@ -34,41 +114,122 @@ def progress(learner_id: str) -> dict:
     approved_attempts = [entry for entry in state.history if entry.get("approved")]
     completed_by_skill = {skill: sum(1 for entry in approved_attempts if entry.get("skill") == skill.value)
                           for skill in Skill}
+    summary = supervisor.summary(learner_id)
     return {"learner_id": learner_id, "level": state.level, "mastery": state.mastery,
             "activities_completed": len(approved_attempts),
             "activities_completed_by_skill": completed_by_skill,
             "recent_history": state.history[-20:], "due_vocabulary_reviews": state.due_vocabulary(),
-            "recurring_weaknesses": state.recurring_weaknesses()}
+            "recurring_weaknesses": state.recurring_weaknesses(),
+            "skill_levels": summary["skill_levels"], "accuracy_by_skill": summary["accuracy_by_skill"],
+            "grammar_weaknesses": summary["grammar_weaknesses"], "pending_review": summary["pending_review"],
+            "vocabulary_summary": summary["vocabulary"], "level_source": state.level_source}
 
 
-def public_activity(activity: Activity) -> dict:
-    return activity.model_dump(exclude={"expected_answer", "approved_feedback_correct", "approved_feedback_incorrect"})
+@app.get("/learners/{learner_id}/recommendations")
+def recommendations(learner_id: str) -> dict:
+    return {"learner_id": learner_id, "recommendations": supervisor.recommendations(learner_id)}
+
+
+@app.get("/learners/{learner_id}/vocabulary")
+def learner_vocabulary(learner_id: str) -> dict:
+    state = supervisor.get_state(learner_id)
+    agent = supervisor.agents[Skill.vocabulary]
+    report = agent.mastery_report(state) if hasattr(agent, "mastery_report") else {}
+    return {"learner_id": learner_id, "items": state.vocabulary, **report}
 
 
 @app.get("/learners/{learner_id}/next-task")
-def next_task(learner_id: str, skill: Skill | None = None) -> dict:
-    try:
-        activity = supervisor.select_activity(learner_id, skill=skill)
-    except LookupError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    return {"learner_id": learner_id, "activity": public_activity(activity)}
+def next_task(learner_id: str, skill: Skill | None = None, session_id: Optional[str] = None) -> dict:
+    output = _run(supervisor.run_select, learner_id, skill=skill, session_id=session_id)
+    return {"learner_id": learner_id, "activity": public_activity(output["activity"]),
+            "trace": output.get("trace", []), "recommendations": output.get("recommendations", [])}
 
 
 @app.post("/learners/{learner_id}/activities")
-def create_activity(learner_id: str, request: ActivityRequest) -> dict:
-    try:
-        activity = supervisor.select_activity(learner_id, request.skill, request.level,
-                                              request.activity_type)
-    except LookupError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    return {"learner_id": learner_id, "activity": public_activity(activity)}
+def create_activity(learner_id: str, request: ActivityRequest, session_id: Optional[str] = None) -> dict:
+    output = _run(supervisor.run_select, learner_id, skill=request.skill, level=request.level,
+                  activity_type=request.activity_type, task=request.task, session_id=session_id)
+    return {"learner_id": learner_id, "activity": public_activity(output["activity"]),
+            "trace": output.get("trace", [])}
+
+
+@app.post("/learners/{learner_id}/request")
+def learning_request(learner_id: str, request: LearningRequest) -> dict:
+    output = _run(supervisor.handle_request, learner_id, request.message, request.session_id)
+    activity = output.get("activity")
+    return {**output, "activity": public_activity(activity) if activity else None}
 
 
 @app.post("/learners/{learner_id}/submit")
 def submit(learner_id: str, request: SubmissionRequest) -> dict:
+    return _run(supervisor.submit, learner_id, request.activity_id, request.answer,
+                request.audio_reference, request.transcript, session_id=request.session_id,
+                submission_id=request.submission_id)
+
+
+@app.post("/learners/{learner_id}/submit-audio")
+async def submit_audio(learner_id: str, activity_id: str = Form(...), file: UploadFile = File(...),
+                       session_id: Optional[str] = Form(None),
+                       submission_id: Optional[str] = Form(None)) -> dict:
+    data = await file.read()
+    return _run(supervisor.submit, learner_id, activity_id, None, None, None, audio_bytes=data,
+                audio_filename=file.filename, session_id=session_id, submission_id=submission_id)
+
+
+# ---------------------------------------------------------------------- content
+
+@app.get("/activities/{activity_id}/lesson")
+def lesson(activity_id: str, use_llm: bool = False) -> dict:
+    content = _run(supervisor.lesson, activity_id, use_llm=use_llm)
+    return {"activity_id": activity_id, "lesson": content}
+
+
+@app.get("/content/stats")
+def content_stats() -> dict:
+    return get_content_store().stats()
+
+
+@app.get("/vocabulary/search")
+def vocabulary_search(q: str = Query(min_length=1, max_length=80), limit: int = 20) -> dict:
+    agent = supervisor.agents[Skill.vocabulary]
+    return {"query": q, "results": agent.search(q, limit=min(max(limit, 1), 50))}
+
+
+@app.get("/grammar/topics")
+def grammar_topics(level: Optional[str] = None) -> dict:
+    agent = supervisor.agents[Skill.grammar]
+    return {"topics": agent.topics(level)}
+
+
+@app.get("/audio/{path:path}")
+def audio(path: str) -> FileResponse:
+    root = get_settings().audio_dir.resolve()
+    target = (root / path).resolve()
+    if root not in target.parents or not target.is_file():
+        raise HTTPException(status_code=404, detail="Audio not found")
+    return FileResponse(target)
+
+
+# ---------------------------------------------------------------------- speech
+
+@app.post("/speech/transcribe")
+async def transcribe(file: UploadFile = File(...)) -> dict:
+    data = await file.read()
+    stt = get_stt()
+    usable, reason = stt.available()
+    if not usable:
+        raise HTTPException(status_code=503, detail=f"Speech recognition is not available: {reason}")
     try:
-        result = supervisor.submit(learner_id, request.activity_id, request.answer,
-                                  request.audio_reference, request.transcript)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail="Unknown activity") from exc
-    return result
+        return stt.transcribe(data, file.filename).as_dict()
+    except STTUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except STTError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/speech/tts")
+def tts(text: str = Query(min_length=1, max_length=1500), rate: float = 0.9) -> dict:
+    try:
+        return get_tts().synthesize(text, rate=rate).as_dict()
+    except TTSError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

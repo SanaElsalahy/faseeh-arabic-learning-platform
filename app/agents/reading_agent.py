@@ -8,7 +8,7 @@ Responsibilities are kept separate:
   Gemini grading only adds evidence for human review and never approves an answer by itself, so
   learner mastery still changes only through the Supervisor after Critic approval.
 
-Run ``python -m app.agents.reading_agent --help`` for the manual dataset / Gemini check.
+Run ``python -m app.agents.reading_agent --help`` for the manual pipeline-dataset / Gemini check.
 """
 
 from __future__ import annotations
@@ -25,13 +25,16 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
-from app.agents.base import SkillAgent
+from app.agents.content_agent import ContentSkillAgent
+from app.content.models import ContentRecord, Question
+from app.content.models import ReadingRecord as ContentReadingRecord
 from app.data.reading_dataset import (
     CEFR_LEVELS,
     READING_TASKS,
     NoMatchingRecordsError,
     ReadingDatasetError,
     ReadingRecord,
+    default_dataset_path,
     get_reading_dataset,
     get_reading_exercise,
     load_reading_records,
@@ -106,7 +109,7 @@ ACTIVITY_TYPE_TO_TASKS: dict[ActivityType, tuple[str, ...]] = {
     ActivityType.sentence: ("read_sentence",),
     ActivityType.passage: ("read_passage", "comprehension"),
 }
-# Preferred task order when the caller does not request an activity type.
+# Preferred task order when the caller does not request an activity type (pipeline mode).
 LEVEL_TASK_PREFERENCE: dict[str, tuple[str, ...]] = {
     "A1": ("word_meaning", "read_sentence", "read_passage", "comprehension"),
     "A2": ("read_sentence", "word_meaning", "read_passage", "comprehension"),
@@ -223,51 +226,116 @@ class LLMVerdict(BaseModel):
 
 # --------------------------------------------------------------------------- agent
 
-class ReadingAgent(SkillAgent):
-    """Dataset-backed reading specialist used by the Supervisor."""
+class ReadingAgent(ContentSkillAgent):
+    """Reading specialist used by the Supervisor.
+
+    Two content modes:
+
+    * **content mode** (default): serves the approved, licence-checked records in
+      ``app/data/learning_content/processed/reading.jsonl`` through the shared content store;
+    * **pipeline mode** (``dataset_path`` given): serves a raw ``reading.jsonl`` produced by the
+      team pipeline (``docs/faseeh_pipeline``), kept for local experiments and the manual CLI.
+
+    Lessons, answer evaluation and the Critic contract are identical in both modes.
+    """
 
     skill = Skill.reading
+    content_skill = "reading"
+    TYPE_TASKS = {ActivityType.word: ("word_meaning",), ActivityType.sentence: ("read_sentence",),
+                  ActivityType.passage: ("read_passage", "comprehension")}
 
     def __init__(self, *, client: Any = None, dataset_path: Optional[Path | str] = None,
                  randomize: bool = False, seed: Optional[int] = None,
-                 allow_synthetic_fallback: bool = True, llm_assessment: bool = False) -> None:
+                 allow_synthetic_fallback: bool = True, llm_assessment: bool = False,
+                 store: Any = None, llm: Any = None) -> None:
         """
         Args:
             client: Optional pre-built ``genai.Client`` (tests inject mocks); otherwise the shared
                 lazily created client is used when a lesson is generated.
-            dataset_path: Override for ``reading.jsonl`` (defaults to READING_DATASET_PATH/SKILLS_DIR).
-            randomize/seed: Random rather than first-unseen record selection.
-            allow_synthetic_fallback: When the dataset has no record for a requested level/type,
-                return the legacy synthetic catalog item (labelled via ``Activity.source``) instead
-                of raising. Kept on so existing catalog-based flows keep working.
+            dataset_path: Path to a pipeline ``reading.jsonl``; switches the agent to pipeline mode.
+            randomize/seed: Random rather than first-unseen record selection (pipeline mode).
+            allow_synthetic_fallback: When no record exists for a requested level/type, return
+                the legacy synthetic catalog item (labelled via ``Activity.source``).
             llm_assessment: Ask Gemini for a grounded verdict on non-matching answers. The verdict
                 is evidence for review only; it never approves an answer.
+            store/llm: Content store and LLM service overrides (content mode; tests).
         """
+        super().__init__(store=store, llm=llm, allow_synthetic_fallback=allow_synthetic_fallback)
         self._client = client
         self.dataset_path = dataset_path
         self.randomize = randomize
         self.seed = seed
-        self.allow_synthetic_fallback = allow_synthetic_fallback
         self.llm_assessment = llm_assessment
         # Records handed out that are not in the dataset index (e.g. injected); dataset records
         # are resolved through the index so this does not grow with normal use.
         self._issued: dict[str, ReadingRecord] = {}
+        # Content mode: activity id -> legacy-shaped record used by lessons and evaluation.
+        self._legacy: dict[str, ReadingRecord] = {}
+
+    @property
+    def pipeline_mode(self) -> bool:
+        return self.dataset_path is not None
+
+    # ----------------------------------------------------------------- content mode
+
+    def build_activities(self, record: ContentRecord) -> list[Activity]:
+        assert isinstance(record, ContentReadingRecord)
+        questions: list[Optional[Question]] = list(record.questions) or [None]
+        activities = []
+        for number, question in enumerate(questions, start=1):
+            suffix = f"#q{number}" if len(questions) > 1 else ""
+            activity_id = f"{record.id}{suffix}"
+            legacy = legacy_record_from_content(record, question, activity_id)
+            self._legacy[activity_id] = legacy
+            keys = answer_keys_for(legacy)
+            choices = list(question.choices) if question else []
+            if record.task == "word_meaning":
+                prompt = "What does this Arabic word mean in English?"
+            elif record.task == "read_sentence":
+                prompt = (question.question if question and choices else
+                          "Translate the Arabic sentence into English." if keys else
+                          "Read the sentence aloud, then explain its meaning in English.")
+            else:
+                prompt = (question.question if question else
+                          "Read the passage and summarize its main idea in English.")
+            activities.append(Activity(
+                **{**self.common_fields(record),
+                   "approved_feedback_correct": FEEDBACK_CORRECT,
+                   "approved_feedback_incorrect": FEEDBACK_INCORRECT},
+                activity_id=activity_id, activity_type=TASK_TO_ACTIVITY_TYPE[record.task],
+                prompt=prompt,
+                instructions=f"{TASK_INSTRUCTIONS[record.task]} Level focus: {LEVEL_GUIDANCE[record.level]}",
+                content=record.content, choices=choices,
+                expected_answer=keys[0] if keys else "", accepted_answers=keys[1:],
+                english=record.english_translation,
+                assessment_criteria=[CRITERION_KEYED if keys else CRITERION_UNKEYED],
+                vocabulary=[record.content] if record.task == "word_meaning" else [],
+                details={"title": record.title, "topic": record.topic,
+                         "text_type": record.text_type, "question_number": number,
+                         "question_count": len(questions),
+                         "english_available": bool(record.english_translation)}))
+        return activities
 
     # ----------------------------------------------------------------- activity selection
 
     def generate_activity(self, level: ProficiencyLevel, activity_type: ActivityType | None,
                           catalog: list[Activity]) -> Activity:
-        return self._select(level, activity_type, catalog, exclude_ids=())
+        if self.pipeline_mode:
+            return self._select_pipeline(level, activity_type, catalog, exclude_ids=())
+        return super().generate_activity(level, activity_type, catalog)
 
     def generate_for_learner(self, level: ProficiencyLevel, activity_type: ActivityType | None,
-                             catalog: list[Activity], learner_state: LearnerState) -> Activity:
-        seen = {entry.get("activity_id") for entry in learner_state.history}
-        seen_records = {aid[len(ACTIVITY_ID_PREFIX):].split("@L", 1)[0]
-                        for aid in seen if isinstance(aid, str) and aid.startswith(ACTIVITY_ID_PREFIX)}
-        return self._select(level, activity_type, catalog, exclude_ids=seen_records)
+                             catalog: list[Activity], learner_state: LearnerState,
+                             task: Optional[str] = None) -> Activity:
+        if self.pipeline_mode:
+            seen = {entry.get("activity_id") for entry in learner_state.history}
+            seen_records = {aid[len(ACTIVITY_ID_PREFIX):].split("@L", 1)[0]
+                            for aid in seen if isinstance(aid, str) and aid.startswith(ACTIVITY_ID_PREFIX)}
+            return self._select_pipeline(level, activity_type, catalog, exclude_ids=seen_records)
+        return super().generate_for_learner(level, activity_type, catalog, learner_state, task)
 
-    def _select(self, level: ProficiencyLevel, activity_type: ActivityType | None,
-                catalog: list[Activity], exclude_ids: set[str] | tuple) -> Activity:
+    def _select_pipeline(self, level: ProficiencyLevel, activity_type: ActivityType | None,
+                         catalog: list[Activity], exclude_ids: set[str] | tuple) -> Activity:
         lvl = ProficiencyLevel(level).value
         dataset = get_reading_dataset(self.dataset_path)
         wanted = (ACTIVITY_TYPE_TO_TASKS[activity_type] if activity_type is not None
@@ -296,18 +364,28 @@ class ReadingAgent(SkillAgent):
 
     def activity_id_for(self, record: ReadingRecord) -> str:
         """``reading:<source id>``; duplicated source ids get ``@L<line>`` to stay unique."""
-        try:
-            duplicate = get_reading_dataset(self.dataset_path).is_duplicate(record.id)
-        except ReadingDatasetError:
+        if self.pipeline_mode:
+            try:
+                duplicate = get_reading_dataset(self.dataset_path).is_duplicate(record.id)
+            except ReadingDatasetError:
+                duplicate = False
+        else:
             duplicate = False
         suffix = f"@L{record.line_number}" if duplicate and record.line_number else ""
         return f"{ACTIVITY_ID_PREFIX}{record.id}{suffix}"
 
     def record_for_activity(self, activity_id: str) -> Optional[ReadingRecord]:
+        """Legacy-shaped record behind an activity id (lessons and evaluation use this shape)."""
         if activity_id in self._issued:
             return self._issued[activity_id]
         if not activity_id.startswith(ACTIVITY_ID_PREFIX):
             return None
+        if not self.pipeline_mode:
+            if activity_id not in self._legacy:
+                content = self.content_record_for(activity_id)
+                if content is not None and content.skill == "reading":
+                    self.activities_for(content)  # fills self._legacy
+            return self._legacy.get(activity_id)
         record_id, _, line = activity_id[len(ACTIVITY_ID_PREFIX):].partition("@L")
         try:
             dataset = get_reading_dataset(self.dataset_path)
@@ -316,14 +394,18 @@ class ReadingAgent(SkillAgent):
         return dataset.get(record_id, int(line) if line.isdigit() else None)
 
     def find_activity(self, activity_id: str) -> Activity | None:
+        if not self.pipeline_mode and activity_id not in self._issued:
+            found = super().find_activity(activity_id)
+            if found is not None:
+                return found
         record = self.record_for_activity(activity_id)
         return self.record_to_activity(record) if record else None
 
     def record_to_activity(self, record: ReadingRecord) -> Activity:
-        """Convert a dataset record to the shared Activity schema (answer kept server-side)."""
+        """Convert a pipeline record to the shared Activity schema (answer kept server-side)."""
         keys = answer_keys_for(record)
         activity_id = self.activity_id_for(record)
-        if self.record_for_activity(activity_id) != record:  # not resolvable from the dataset index
+        if self.record_for_activity(activity_id) != record:  # not resolvable from an index
             self._issued[activity_id] = record
         if record.task == "word_meaning":
             prompt = "What does this Arabic word mean in English?"
@@ -343,32 +425,60 @@ class ReadingAgent(SkillAgent):
             content=record.arabic,
             choices=[],
             expected_answer=keys[0] if keys else "",
+            accepted_answers=keys[1:],
+            english=record.english,
             assessment_criteria=[CRITERION_KEYED if keys else CRITERION_UNKEYED],
             vocabulary=[record.arabic] if record.task == "word_meaning" else [],
             approved_feedback_correct=FEEDBACK_CORRECT,
             approved_feedback_incorrect=FEEDBACK_INCORRECT,
             task=record.task,
             source=record.source,
+            level_basis="estimated" if record.source else None,
         )
+
+    # ----------------------------------------------------------------- teaching
+
+    def lesson(self, activity: Activity, *, use_llm: bool = False) -> Optional[dict[str, Any]]:
+        record = self.record_for_activity(activity.activity_id)
+        if record is None:
+            return None
+        lesson = self.generate_lesson(record, use_llm=use_llm)
+        return {**lesson.model_dump(), "review_status": activity.review_status}
 
     # ----------------------------------------------------------------- assessment
 
     def assess(self, activity: Activity, answer: str | None, audio_reference: str | None,
-               transcript: str | None, learner_state: LearnerState) -> AgentResult:
+               transcript: str | None, learner_state: LearnerState,
+               context: Optional[dict[str, Any]] = None) -> AgentResult:
         record = self.record_for_activity(activity.activity_id)
         if record is None:  # legacy synthetic catalog item
             correct = bool(answer and answer.strip().casefold() == activity.expected_answer.casefold())
             return self._result(activity, correct, answer,
                                 "Exact match against the synthetic activity answer key.")
         response = answer if answer and answer.strip() else transcript
+        reveal = {"reference_answer": activity.expected_answer}
+        if record.english and record.english != activity.expected_answer:
+            reveal["english_translation"] = record.english
+        if activity.choices:  # multiple choice: a wrong choice is simply incorrect
+            result = self.keyed_result(activity, response,
+                                       source_note=f"Record {record.id} ({record.source}).",
+                                       reveal=reveal, tags_when_wrong=["reading_comprehension"])
+            return result
         outcome = evaluate_answer(record, response)
         if outcome.status == "correct":
             confidence = 0.95 if outcome.match == "exact" else 0.9
-            return self._result(activity, True, response,
-                                f"{outcome.detail} Record {record.id} ({record.source}).", confidence)
+            result = self._result(activity, True, response,
+                                  f"{outcome.detail} Record {record.id} ({record.source}).", confidence)
+            result.score, result.reveal = 1.0, reveal
+            result.measured = ["answer-key match"]
+            return result
         if outcome.status == "incorrect":
-            return self._result(activity, False, response,
-                                f"{outcome.detail} Record {record.id} ({record.source}).", 0.95)
+            result = self._result(activity, False, response,
+                                  f"{outcome.detail} Record {record.id} ({record.source}).", 0.95)
+            result.score, result.reveal = 0.0, reveal
+            result.error_tags = ["no_answer"] if not response else ["reading_comprehension"]
+            result.measured = ["answer-key match"]
+            return result
         tags = {"no_answer_key": ["no_answer_key"], "partial": ["partial_answer"],
                 "review": ["review_needed"]}[outcome.status]
         evidence = f"{outcome.detail} Record {record.id} ({record.source})."
@@ -381,7 +491,9 @@ class ReadingAgent(SkillAgent):
             except GeminiError as exc:
                 evidence += f" Gemini review unavailable: {exc}"
         result = self._result(activity, None, response, evidence, 0.5, needs_review=True)
-        return result.model_copy(update={"error_tags": tags, "vocabulary_difficulties": []})
+        result = result.model_copy(update={"error_tags": tags, "vocabulary_difficulties": []})
+        result.not_measured = ["semantic equivalence of a free answer (held for teacher review)"]
+        return result
 
     def llm_verdict(self, record: ReadingRecord, answer: str) -> LLMVerdict:
         """Grounded semantic grading for review. Never used to approve answers automatically."""
@@ -529,6 +641,24 @@ class ReadingAgent(SkillAgent):
         )
 
 
+def legacy_record_from_content(record: "ContentReadingRecord", question: Optional[Question],
+                               activity_id: str) -> ReadingRecord:
+    """Shape an approved content record like a pipeline record (lessons/evaluation reuse it)."""
+    data: dict[str, Any] = {
+        "id": activity_id[len(ACTIVITY_ID_PREFIX):] if activity_id.startswith(ACTIVITY_ID_PREFIX)
+        else activity_id,
+        "level": record.level, "task": record.task, "arabic": record.content,
+        "english": record.english_translation, "source": record.source,
+        "type": record.text_type, "topic": record.topic,
+    }
+    if question is not None:
+        data["answer"] = question.answer
+        data["accepted_answers"] = list(question.accepted_answers)
+        if record.task in ("comprehension", "read_passage"):
+            data["question"] = question.question
+    return ReadingRecord.from_source(data)
+
+
 # --------------------------------------------------------------------------- helpers
 
 def display_question(record: ReadingRecord) -> str:
@@ -651,8 +781,8 @@ def interactive_session(*, level: str = "A1", task: str = "auto", use_llm: bool 
     from app.agents.supervisor import Supervisor  # local import: supervisor imports this module
 
     supervisor = Supervisor()
-    agent = ReadingAgent(dataset_path=dataset_path, randomize=randomize, seed=seed,
-                         allow_synthetic_fallback=False, llm_assessment=llm_grading)
+    agent = ReadingAgent(dataset_path=dataset_path or default_dataset_path(), randomize=randomize,
+                         seed=seed, allow_synthetic_fallback=False, llm_assessment=llm_grading)
     supervisor.agents[Skill.reading] = agent
     state = supervisor.get_state(learner_id)
     activity_type = TASK_TO_ACTIVITY_TYPE[task] if task in READING_TASKS else None
@@ -780,7 +910,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print("=" * 78 + "\nREADING DATASET STATISTICS\n" + "=" * 78)
     _print_stats(dataset.stats())
 
-    agent = ReadingAgent(dataset_path=args.dataset, randomize=args.random, seed=args.seed)
+    agent = ReadingAgent(dataset_path=args.dataset or default_dataset_path(), randomize=args.random,
+                         seed=args.seed)
     generated = failures = 0
     for lvl in levels:
         print("\n" + "=" * 78 + f"\nLEVEL {lvl}: {len(dataset.filter(level=lvl))} record(s)\n" + "=" * 78)

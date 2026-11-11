@@ -1,0 +1,332 @@
+{
+  "$defs": {
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic": {
+          "minLength": 1,
+          "title": "Arabic",
+          "type": "string"
+        },
+        "english": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "English"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "arabic"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "LevelBasis": {
+      "enum": [
+        "source_label",
+        "source_readability",
+        "estimated",
+        "curriculum_design"
+      ],
+      "title": "LevelBasis",
+      "type": "string"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "answer": {
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        },
+        "accepted_answers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted Answers",
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "approved",
+        "team_draft",
+        "quarantined"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "VocabularyNote": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic": {
+          "minLength": 1,
+          "title": "Arabic",
+          "type": "string"
+        },
+        "english": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "English"
+        }
+      },
+      "required": [
+        "arabic"
+      ],
+      "title": "VocabularyNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "skill": {
+      "const": "grammar",
+      "default": "grammar",
+      "title": "Skill",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "level_basis": {
+      "$ref": "#/$defs/LevelBasis"
+    },
+    "level_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Level Note"
+    },
+    "language": {
+      "const": "ar",
+      "default": "ar",
+      "title": "Language",
+      "type": "string"
+    },
+    "variety": {
+      "const": "MSA",
+      "default": "MSA",
+      "title": "Variety",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "task": {
+      "const": "grammar_topic",
+      "default": "grammar_topic",
+      "title": "Task",
+      "type": "string"
+    },
+    "content": {
+      "default": "",
+      "title": "Content",
+      "type": "string"
+    },
+    "english_translation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "English Translation"
+    },
+    "vocabulary": {
+      "items": {
+        "$ref": "#/$defs/VocabularyNote"
+      },
+      "title": "Vocabulary",
+      "type": "array"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "attribution": {
+      "minLength": 1,
+      "title": "Attribution",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "created_at": {
+      "minLength": 10,
+      "title": "Created At",
+      "type": "string"
+    },
+    "topic": {
+      "minLength": 1,
+      "title": "Topic",
+      "type": "string"
+    },
+    "explanation_en": {
+      "minLength": 20,
+      "title": "Explanation En",
+      "type": "string"
+    },
+    "explanation_ar": {
+      "minLength": 10,
+      "title": "Explanation Ar",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    },
+    "examples": {
+      "items": {
+        "$ref": "#/$defs/Example"
+      },
+      "minItems": 2,
+      "title": "Examples",
+      "type": "array"
+    },
+    "exceptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "minItems": 2,
+      "title": "Exercises",
+      "type": "array"
+    },
+    "cefr_justification": {
+      "minLength": 10,
+      "title": "Cefr Justification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "level",
+    "level_basis",
+    "title",
+    "source",
+    "license",
+    "attribution",
+    "review_status",
+    "created_at",
+    "topic",
+    "explanation_en",
+    "explanation_ar",
+    "rules",
+    "examples",
+    "exercises",
+    "cefr_justification"
+  ],
+  "title": "Faseeh grammar content record",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

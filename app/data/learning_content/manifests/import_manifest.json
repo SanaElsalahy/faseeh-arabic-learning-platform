@@ -1,0 +1,247 @@
+{
+  "generated_at": "2026-11-11T11:15:01+00:00",
+  "command": "python -m app.data.importers.cli import",
+  "seed": "fixed (app.data.importers.base.SEED)",
+  "total_records": 711,
+  "files": {
+    "reading.jsonl": {
+      "records": 217,
+      "sha256": "a5f412e1653406d772d0fe1b7aa2089614a8d5d863d134a43b02b14d19982773",
+      "per_level": {
+        "A1": 34,
+        "A2": 34,
+        "B1": 34,
+        "B2": 45,
+        "C1": 45,
+        "C2": 25
+      }
+    },
+    "writing.jsonl": {
+      "records": 94,
+      "sha256": "fe1a1382b6c38219db551aa042f271061df1ba4a7703a0261c33fa3491a05ed8",
+      "per_level": {
+        "A1": 19,
+        "A2": 23,
+        "B1": 23,
+        "B2": 13,
+        "C1": 13,
+        "C2": 3
+      }
+    },
+    "listening.jsonl": {
+      "records": 50,
+      "sha256": "3941c9ca754227c3e65da28a870efe2fe925750aa64c4090345913de7d39b5a3",
+      "per_level": {
+        "A1": 6,
+        "A2": 10,
+        "B1": 10,
+        "B2": 8,
+        "C1": 8,
+        "C2": 8
+      }
+    },
+    "speaking.jsonl": {
+      "records": 128,
+      "sha256": "0aa8bca892b05ccfda0f6409891ce911c854fd38ecd6525fdff462433ced36b2",
+      "per_level": {
+        "A1": 23,
+        "A2": 27,
+        "B1": 27,
+        "B2": 17,
+        "C1": 17,
+        "C2": 17
+      }
+    },
+    "vocabulary.jsonl": {
+      "records": 210,
+      "sha256": "263f45b2eb7b77d64f343a1502ee83e422edfb5e75adf055c54ca1d4a02817e3",
+      "per_level": {
+        "A1": 40,
+        "A2": 40,
+        "B1": 40,
+        "B2": 40,
+        "C1": 40,
+        "C2": 10
+      }
+    },
+    "grammar.jsonl": {
+      "records": 12,
+      "sha256": "e2f7de21b49f786a3edbfcd4495084552fe2580ff3458c3f402063299ca68fe0",
+      "per_level": {
+        "A1": 2,
+        "A2": 2,
+        "B1": 2,
+        "B2": 2,
+        "C1": 2,
+        "C2": 2
+      }
+    }
+  },
+  "lexicon": {
+    "file": "lexicon_bands.tsv",
+    "words": 27789,
+    "sha256": "e425f4ebbb62fdafd8f5e331518c0febe5f3e5c2c299fee3095486dba60cbc2a"
+  },
+  "audio_files": 26,
+  "unreferenced_audio_removed": 0,
+  "experimental_records": 30,
+  "importers": [
+    {
+      "importer": "barec",
+      "source": "barec",
+      "raw_available": true,
+      "raw_location": "Hugging Face cache: CAMeL-Lab/BAREC-Shared-Task-2025-sent (train split)",
+      "records_read": 54845,
+      "records_imported": 114,
+      "quarantined": {
+        "not_arabic_script": 1
+      },
+      "skipped": {
+        "length_or_format": 9650,
+        "source_not_selected": 14090
+      },
+      "per_skill": {
+        "speaking": 90,
+        "listening": 24
+      },
+      "notes": [
+        "lexicon_bands.tsv: 27789 words with >= 3 sentence occurrences"
+      ]
+    },
+    {
+      "importer": "tatoeba",
+      "source": "tatoeba",
+      "raw_available": true,
+      "raw_location": "Hugging Face cache: ymoslem/Tatoeba-EN-AR (train split)",
+      "records_read": 30852,
+      "records_imported": 150,
+      "quarantined": {
+        "dialect_marker": 1
+      },
+      "skipped": {
+        "length_format_or_repeated_names": 10523,
+        "low_lexicon_coverage": 2514
+      },
+      "per_skill": {
+        "reading": 100,
+        "writing": 50
+      },
+      "notes": []
+    },
+    {
+      "importer": "tydiqa",
+      "source": "tydiqa",
+      "raw_available": true,
+      "raw_location": "faseeh_pipeline\\faseeh\\data\\processed\\passages_artydiqa.jsonl",
+      "records_read": 9544,
+      "records_imported": 45,
+      "quarantined": {},
+      "skipped": {
+        "length_or_format": 5492
+      },
+      "per_skill": {
+        "reading": 45
+      },
+      "notes": []
+    },
+    {
+      "importer": "nahwai",
+      "source": "nahwai",
+      "raw_available": true,
+      "raw_location": "Hugging Face cache: NahwAI/arabic-tashkeel-speech (train split)",
+      "records_read": 1093,
+      "records_imported": 78,
+      "quarantined": {},
+      "skipped": {
+        "too_short_or_duplicate": 940
+      },
+      "per_skill": {
+        "listening": 26,
+        "writing": 26,
+        "speaking": 26
+      },
+      "notes": []
+    },
+    {
+      "importer": "kaikki",
+      "source": "kaikki",
+      "raw_available": true,
+      "raw_location": "kaikki.org-dictionary-Arabic.jsonl (local raw download)",
+      "records_read": 233417,
+      "records_imported": 270,
+      "quarantined": {},
+      "skipped": {
+        "gloss_not_supported_by_parallel_text": 864,
+        "ambiguous_homograph": 816
+      },
+      "per_skill": {
+        "vocabulary": 210,
+        "reading": 60
+      },
+      "notes": []
+    },
+    {
+      "importer": "team",
+      "source": "faseeh_team",
+      "raw_available": true,
+      "raw_location": "app/data/learning_content/raw/team/",
+      "records_read": 54,
+      "records_imported": 54,
+      "quarantined": {},
+      "skipped": {},
+      "per_skill": {
+        "grammar": 12,
+        "writing": 18,
+        "speaking": 12,
+        "reading": 12
+      },
+      "notes": []
+    },
+    {
+      "importer": "wikireading",
+      "source": "wikireading",
+      "raw_available": true,
+      "raw_location": "team pipeline output: passages_wikireading.jsonl",
+      "records_read": 42716,
+      "records_imported": 0,
+      "quarantined": {
+        "license_not_redistributable": 42716
+      },
+      "skipped": {},
+      "per_skill": {},
+      "notes": [
+        "all records rejected by the licence gate (UNVERIFIED); none written to processed/"
+      ]
+    },
+    {
+      "importer": "padt",
+      "source": "padt",
+      "raw_available": true,
+      "raw_location": "team pipeline output: sentences_padt.jsonl",
+      "records_read": 6075,
+      "records_imported": 0,
+      "quarantined": {
+        "license_not_redistributable": 6075
+      },
+      "skipped": {},
+      "per_skill": {},
+      "notes": [
+        "all records rejected by the licence gate (CC BY-NC-SA 3.0); none written to processed/"
+      ]
+    },
+    {
+      "importer": "fleurs",
+      "source": "fleurs",
+      "raw_available": true,
+      "raw_location": "team pipeline output: sentences_fleurs.jsonl",
+      "records_read": 500,
+      "records_imported": 30,
+      "quarantined": {},
+      "skipped": {},
+      "per_skill": {
+        "experimental": 30
+      },
+      "notes": []
+    }
+  ]
+}

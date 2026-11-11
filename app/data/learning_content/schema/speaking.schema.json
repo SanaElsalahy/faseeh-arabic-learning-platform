@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "LevelBasis": {
+      "enum": [
+        "source_label",
+        "source_readability",
+        "estimated",
+        "curriculum_design"
+      ],
+      "title": "LevelBasis",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "approved",
+        "team_draft",
+        "quarantined"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "VocabularyNote": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic": {
+          "minLength": 1,
+          "title": "Arabic",
+          "type": "string"
+        },
+        "english": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "English"
+        }
+      },
+      "required": [
+        "arabic"
+      ],
+      "title": "VocabularyNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "skill": {
+      "const": "speaking",
+      "default": "speaking",
+      "title": "Skill",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "level_basis": {
+      "$ref": "#/$defs/LevelBasis"
+    },
+    "level_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Level Note"
+    },
+    "language": {
+      "const": "ar",
+      "default": "ar",
+      "title": "Language",
+      "type": "string"
+    },
+    "variety": {
+      "const": "MSA",
+      "default": "MSA",
+      "title": "Variety",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "task": {
+      "enum": [
+        "read_aloud",
+        "repeat_after_audio",
+        "scenario"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "content": {
+      "default": "",
+      "title": "Content",
+      "type": "string"
+    },
+    "english_translation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "English Translation"
+    },
+    "vocabulary": {
+      "items": {
+        "$ref": "#/$defs/VocabularyNote"
+      },
+      "title": "Vocabulary",
+      "type": "array"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "attribution": {
+      "minLength": 1,
+      "title": "Attribution",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "created_at": {
+      "minLength": 10,
+      "title": "Created At",
+      "type": "string"
+    },
+    "prompt": {
+      "minLength": 1,
+      "title": "Prompt",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario"
+    },
+    "expected_elements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Elements",
+      "type": "array"
+    },
+    "rubric": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rubric",
+      "type": "array"
+    },
+    "language_objectives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Language Objectives",
+      "type": "array"
+    },
+    "reference_audio": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Audio"
+    }
+  },
+  "required": [
+    "id",
+    "level",
+    "level_basis",
+    "task",
+    "source",
+    "license",
+    "attribution",
+    "review_status",
+    "created_at",
+    "prompt"
+  ],
+  "title": "Faseeh speaking content record",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

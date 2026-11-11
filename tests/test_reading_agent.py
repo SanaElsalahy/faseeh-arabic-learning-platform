@@ -43,7 +43,8 @@ from app.integrations.gemini_client import (
     generate_text,
     get_gemini_client,
 )
-from app.schemas.responses import ActivityType, CriticDecision, ProficiencyLevel, Skill
+from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, ActivityType, CriticDecision,
+                                   ProficiencyLevel, Skill)
 from app.services.arabic_text import normalize_answer, same_base_text
 from app.services.critic import Critic
 
@@ -434,7 +435,7 @@ class TestGemini:
         agent.generate_lesson(rec)
         sent = client.calls[0]["contents"] + client.calls[0]["config"]["system_instruction"]
         assert SECRET not in sent
-        assert SECRET not in agent.record_to_activity(rec).model_dump_json(exclude={"expected_answer"})
+        assert SECRET not in agent.record_to_activity(rec).model_dump_json(exclude=HIDDEN_ACTIVITY_FIELDS)
 
     def test_generated_content_revealing_answer_is_removed(self):
         rec = record("read_sentence", "A1", **TASK_FIXTURES["read_sentence"])

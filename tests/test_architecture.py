@@ -8,6 +8,11 @@ from app.services.learner_model import update_mastery
 from app.services.policy_guard import SAFE_FALLBACK, fallback_feedback, may_present
 from app.services.shared_memory import SharedMemory
 
+# Activity type that exists for every skill at every level (vocabulary has only words,
+# grammar only sentence exercises; the four legacy skills also have the synthetic catalog).
+WORD_TYPE = {skill: ActivityType.word for skill in Skill}
+WORD_TYPE[Skill.grammar] = ActivityType.sentence
+
 
 @pytest.mark.parametrize("skill", list(Skill))
 def test_supervisor_routes_to_all_agents(skill):
@@ -19,7 +24,7 @@ def test_supervisor_routes_to_all_agents(skill):
 @pytest.mark.parametrize("skill", list(Skill))
 def test_agents_generate_and_assess_all_levels(skill, level):
     supervisor = Supervisor()
-    activity = supervisor.select_activity("learner", skill=skill, level=level, activity_type=ActivityType.word)
+    activity = supervisor.select_activity("learner", skill=skill, level=level, activity_type=WORD_TYPE[skill])
     state = supervisor.get_state("learner")
     audio = "recording://sample" if skill in (Skill.listening, Skill.speaking) else None
     transcript = activity.expected_answer if skill == Skill.speaking else None
@@ -33,8 +38,8 @@ def test_agents_generate_and_assess_all_levels(skill, level):
 def test_all_agents_receive_same_shared_learner_state():
     supervisor = Supervisor()
     state = supervisor.get_state("same-person")
-    for agent in supervisor.agents.values():
-        activity = agent.generate_activity(ProficiencyLevel.a1, ActivityType.word, ACTIVITY_CATALOG)
+    for skill, agent in supervisor.agents.items():
+        activity = agent.generate_activity(ProficiencyLevel.a1, WORD_TYPE[skill], ACTIVITY_CATALOG)
         agent.assess(activity, activity.expected_answer, "audio://x", activity.expected_answer, state)
     assert supervisor.memory.get("same-person") is state
 
@@ -45,7 +50,7 @@ def test_bkt_updates_separately_for_each_skill(skill):
     state = supervisor.get_state("learner")
     prior = state.mastery[skill]
     activity = supervisor.select_activity("learner", skill=skill, level=ProficiencyLevel.a1,
-                                          activity_type=ActivityType.word)
+                                          activity_type=WORD_TYPE[skill])
     audio = "audio://sample" if skill in (Skill.listening, Skill.speaking) else None
     response = supervisor.submit("learner", activity.activity_id, activity.expected_answer, audio,
                                  activity.expected_answer if skill == Skill.speaking else None)
@@ -133,22 +138,25 @@ def test_critic_rejects_unsupported_correction():
 def test_supervisor_rotates_to_next_activity_after_submission():
     supervisor = Supervisor()
     first = supervisor.select_activity("progressing", Skill.reading, ProficiencyLevel.a1)
-    assert first.activity_type == ActivityType.word
     supervisor.submit("progressing", first.activity_id, first.expected_answer)
     second = supervisor.select_activity("progressing", Skill.reading, ProficiencyLevel.a1)
     assert second.activity_id != first.activity_id
-    assert second.activity_type == ActivityType.sentence
+    # Selection balances task types: after one task has been attempted, an untried task comes next.
+    assert second.task != first.task
 
 
-def test_supervisor_cycles_to_least_recent_activity_after_catalog_exhausted():
+def test_supervisor_cycles_to_least_recent_activity_after_pool_exhausted():
     supervisor = Supervisor()
-    activities = []
-    for _ in range(4):
-        activity = supervisor.select_activity("cycling", Skill.reading, ProficiencyLevel.a1)
-        activities.append(activity.activity_id)
+    pool = supervisor.agents[Skill.grammar].pool("A1")
+    assert len(pool) >= 2
+    served = []
+    for _ in range(len(pool)):
+        activity = supervisor.select_activity("cycling", Skill.grammar, ProficiencyLevel.a1)
+        served.append(activity.activity_id)
         supervisor.submit("cycling", activity.activity_id, "wrong")
-    assert activities[:3] == ["reading_a1_word", "reading_a1_sentence", "reading_a1_passage"]
-    assert activities[3] == activities[0]
+    assert len(set(served)) == len(pool)  # every item once before any repeat
+    again = supervisor.select_activity("cycling", Skill.grammar, ProficiencyLevel.a1)
+    assert again.activity_id == served[0]  # then the least recently attempted one
 
 
 def test_cefr_estimate_uses_the_shared_average_mastery_mapping():
@@ -163,7 +171,7 @@ def test_backend_level_estimate_recalculates_after_all_skills_update():
     supervisor = Supervisor()
     audio = "recording://sample"
     for skill in Skill:
-        activity = supervisor.select_activity("cefr-change", skill, ProficiencyLevel.a1, ActivityType.word)
+        activity = supervisor.select_activity("cefr-change", skill, ProficiencyLevel.a1, WORD_TYPE[skill])
         transcript = activity.expected_answer if skill == Skill.speaking else None
         response = supervisor.submit("cefr-change", activity.activity_id, activity.expected_answer,
                                      audio if skill == Skill.listening else None, transcript)

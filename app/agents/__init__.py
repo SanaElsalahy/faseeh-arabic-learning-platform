@@ -1,4 +1,4 @@
-"""Skill agents and the Supervisor.
+"""Skill agents, the Supervisor (LangGraph) and the Progress agent.
 
 Exports are resolved lazily so ``python -m app.agents.reading_agent`` does not import the module
 twice (once via the package, once as ``__main__``).
@@ -12,6 +12,9 @@ _EXPORTS = {
     "ListeningAgent": "app.agents.listening_agent",
     "SpeakingAgent": "app.agents.speaking_agent",
     "WritingAgent": "app.agents.writing_agent",
+    "VocabularyAgent": "app.agents.vocabulary_agent",
+    "GrammarAgent": "app.agents.grammar_agent",
+    "ProgressAgent": "app.agents.progress_agent",
 }
 
 __all__ = list(_EXPORTS)

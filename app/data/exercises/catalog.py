@@ -26,12 +26,14 @@ SKILL_CONTENT = {
     Skill.speaking: ("Say the Arabic target aloud. Submit an audio reference or transcript.", "انطق النص العربي وأرسل مرجع الصوت أو التفريغ."),
     Skill.writing: ("Write the requested Arabic word or response.", "اكتب الكلمة أو الإجابة العربية المطلوبة."),
 }
+# Vocabulary and grammar have no synthetic items: they are served only from approved content.
+CATALOG_SKILLS = [Skill.reading, Skill.listening, Skill.speaking, Skill.writing]
 FEEDBACK = ("Correct. Your answer matches the target.", "The expected answer is shown in the activity answer key. Review it and try again.")
 
 
 def build_catalog() -> list[Activity]:
     catalog = []
-    for skill in Skill:
+    for skill in CATALOG_SKILLS:
         for level in LEVELS:
             words = CONTENT[level]
             answers = ANSWERS[level]

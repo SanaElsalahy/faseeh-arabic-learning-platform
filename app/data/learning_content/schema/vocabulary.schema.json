@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic": {
+          "minLength": 1,
+          "title": "Arabic",
+          "type": "string"
+        },
+        "english": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "English"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "arabic"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "LevelBasis": {
+      "enum": [
+        "source_label",
+        "source_readability",
+        "estimated",
+        "curriculum_design"
+      ],
+      "title": "LevelBasis",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "approved",
+        "team_draft",
+        "quarantined"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "VocabularyNote": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic": {
+          "minLength": 1,
+          "title": "Arabic",
+          "type": "string"
+        },
+        "english": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "English"
+        }
+      },
+      "required": [
+        "arabic"
+      ],
+      "title": "VocabularyNote",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.:\\-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "skill": {
+      "const": "vocabulary",
+      "default": "vocabulary",
+      "title": "Skill",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "level_basis": {
+      "$ref": "#/$defs/LevelBasis"
+    },
+    "level_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Level Note"
+    },
+    "language": {
+      "const": "ar",
+      "default": "ar",
+      "title": "Language",
+      "type": "string"
+    },
+    "variety": {
+      "const": "MSA",
+      "default": "MSA",
+      "title": "Variety",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "task": {
+      "const": "vocabulary_entry",
+      "default": "vocabulary_entry",
+      "title": "Task",
+      "type": "string"
+    },
+    "content": {
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+    },
+    "english_translation": {
+      "minLength": 1,
+      "title": "English Translation",
+      "type": "string"
+    },
+    "vocabulary": {
+      "items": {
+        "$ref": "#/$defs/VocabularyNote"
+      },
+      "title": "Vocabulary",
+      "type": "array"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "attribution": {
+      "minLength": 1,
+      "title": "Attribution",
+      "type": "string"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus"
+    },
+    "created_at": {
+      "minLength": 10,
+      "title": "Created At",
+      "type": "string"
+    },
+    "lemma": {
+      "minLength": 1,
+      "title": "Lemma",
+      "type": "string"
+    },
+    "glosses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Glosses",
+      "type": "array"
+    },
+    "part_of_speech": {
+      "minLength": 1,
+      "title": "Part Of Speech",
+      "type": "string"
+    },
+    "romanization": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Romanization"
+    },
+    "example": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Example"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "frequency": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frequency"
+    }
+  },
+  "required": [
+    "id",
+    "level",
+    "level_basis",
+    "content",
+    "english_translation",
+    "source",
+    "license",
+    "attribution",
+    "review_status",
+    "created_at",
+    "lemma",
+    "part_of_speech"
+  ],
+  "title": "Faseeh vocabulary content record",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

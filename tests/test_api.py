@@ -6,7 +6,7 @@ from app.data.exercises import ACTIVITY_CATALOG
 def test_health_and_profile_progress(client):
     assert client.get("/health").json() == {"status": "ok"}
     profile = client.get("/learners/api-user/profile").json()
-    assert set(profile["mastery"]) == {"reading", "listening", "speaking", "writing"}
+    assert set(profile["mastery"]) == {"reading", "listening", "speaking", "writing", "vocabulary", "grammar"}
     assert client.get("/learners/api-user/progress").status_code == 200
 
 
@@ -71,8 +71,10 @@ def test_progress_includes_backend_counts_per_skill(client):
 
 
 def test_api_returns_new_activity_after_correct_and_incorrect_submissions(client):
+    import app.main as main_module
     first = client.get("/learners/sequence/next-task?skill=reading").json()["activity"]
-    expected = next(a.expected_answer for a in ACTIVITY_CATALOG if a.activity_id == first["activity_id"])
+    assert "expected_answer" not in first and "accepted_answers" not in first
+    expected = main_module.supervisor.find_activity(first["activity_id"]).expected_answer
     correct = client.post("/learners/sequence/submit", json={"activity_id": first["activity_id"], "answer": expected}).json()
     assert correct["result"]["correct"] is True
 

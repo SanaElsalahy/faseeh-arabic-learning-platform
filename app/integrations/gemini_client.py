@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 from threading import Lock
 from typing import Any, Optional
 
@@ -76,31 +77,71 @@ def reset_gemini_client() -> None:
         _client = None
 
 
+TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
+MAX_ATTEMPTS = 3
+BACKOFF_SECONDS = 1.5
+_sleep = time.sleep  # indirection so tests can run retries without waiting
+
+
+def is_transient(exc: Exception) -> bool:
+    """Rate limits, overloads, and network timeouts are worth retrying; other errors are not."""
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    if isinstance(code, int) and code in TRANSIENT_STATUS:
+        return True
+    name = type(exc).__name__.lower()
+    return any(marker in name for marker in ("timeout", "connect", "unavailable", "ratelimit",
+                                             "resourceexhausted"))
+
+
 def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
                   model: Optional[str] = None, temperature: float = 0.4,
-                  json_output: bool = True) -> str:
+                  json_output: bool = True, max_attempts: Optional[int] = None,
+                  usage: Optional[dict[str, Any]] = None) -> str:
     """Call ``models.generate_content`` and return non-empty response text.
 
-    Raises :class:`GeminiUnavailableError` without a key and :class:`GeminiResponseError` for API
-    errors, timeouts, or empty output.
+    Transient failures (HTTP 408/429/5xx, timeouts, connection errors) and empty responses are
+    retried with exponential backoff, at most ``max_attempts`` times (default
+    :data:`MAX_ATTEMPTS`). Raises :class:`GeminiUnavailableError` without a key and
+    :class:`GeminiResponseError` once the attempts are exhausted or on a permanent error.
+    ``usage`` (optional dict) is filled with ``attempts`` and token counts when the API reports
+    them.
     """
     client = client or get_gemini_client()
     model = model or configured_model()
     config: dict[str, Any] = {"system_instruction": system_instruction, "temperature": temperature}
     if json_output:
         config["response_mime_type"] = "application/json"
-    try:
-        response = client.models.generate_content(model=model, contents=prompt, config=config)
-    except GeminiError:
-        raise
-    except Exception as exc:  # SDK APIError, httpx timeouts, connection errors, ...
-        logger.warning("Gemini request failed: %s", type(exc).__name__)
-        raise GeminiResponseError(
-            f"Gemini request to {model} failed ({type(exc).__name__}): {_safe(exc)}") from exc
-    text: Optional[str] = getattr(response, "text", None)
-    if not text or not text.strip():
-        raise GeminiResponseError("Gemini returned an empty response.")
-    return text
+    attempts = max(1, max_attempts or MAX_ATTEMPTS)
+    last_error: Optional[GeminiResponseError] = None
+    for attempt in range(1, attempts + 1):
+        if usage is not None:
+            usage["attempts"] = attempt
+        try:
+            response = client.models.generate_content(model=model, contents=prompt, config=config)
+        except GeminiError:
+            raise
+        except Exception as exc:  # SDK APIError, httpx timeouts, connection errors, ...
+            logger.warning("Gemini request failed (attempt %d/%d): %s", attempt, attempts,
+                           type(exc).__name__)
+            last_error = GeminiResponseError(
+                f"Gemini request to {model} failed ({type(exc).__name__}): {_safe(exc)}")
+            last_error.__cause__ = exc
+            if not is_transient(exc) or attempt == attempts:
+                raise last_error from exc
+            _sleep(BACKOFF_SECONDS * (2 ** (attempt - 1)))
+            continue
+        text: Optional[str] = getattr(response, "text", None)
+        if text and text.strip():
+            metadata = getattr(response, "usage_metadata", None)
+            if usage is not None and metadata is not None:
+                usage["prompt_tokens"] = getattr(metadata, "prompt_token_count", None)
+                usage["output_tokens"] = getattr(metadata, "candidates_token_count", None)
+            return text
+        last_error = GeminiResponseError("Gemini returned an empty response.")
+        if attempt < attempts:
+            _sleep(BACKOFF_SECONDS * (2 ** (attempt - 1)))
+    assert last_error is not None
+    raise last_error
 
 
 def _safe(exc: Exception) -> str:

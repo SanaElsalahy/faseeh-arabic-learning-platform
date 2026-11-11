@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rd_a1_family", "level": "A1", "title": "أسرتي", "topic": "family",
+    "arabic": "اسمي سامي. أنا طالب. أسكن في بيت صغير مع أسرتي. أبي معلّم وأمّي طبيبة. عندي أخت واحدة، اسمها ليلى.",
+    "english": "My name is Sami. I am a student. I live in a small house with my family. My father is a teacher and my mother is a doctor. I have one sister; her name is Layla.",
+    "questions": [
+      {"question": "ما مهنة الأب؟", "answer": "معلّم", "choices": ["معلّم", "طبيب", "طالب"]},
+      {"question": "ما اسم أخت سامي؟", "answer": "ليلى", "choices": ["ليلى", "سلمى", "مريم"]}
+    ]
+  },
+  {
+    "id": "rd_a1_school", "level": "A1", "title": "مدرستي", "topic": "school",
+    "arabic": "هذه مدرستي. المدرسة كبيرة وجميلة. في الصفّ عشرون طالبًا. أحبّ درس اللغة العربية. المعلّمة لطيفة.",
+    "english": "This is my school. The school is big and beautiful. There are twenty students in the class. I like the Arabic lesson. The teacher is kind.",
+    "questions": [
+      {"question": "كم طالبًا في الصفّ؟", "answer": "عشرون", "choices": ["عشرون", "عشرة", "ثلاثون"]},
+      {"question": "أيّ درس يحبّ الكاتب؟", "answer": "درس اللغة العربية", "choices": ["درس اللغة العربية", "درس الرياضيات", "درس الرسم"]}
+    ]
+  },
+  {
+    "id": "rd_a2_friday", "level": "A2", "title": "يوم الجمعة", "topic": "daily life",
+    "arabic": "في يوم الجمعة أستيقظ في الساعة الثامنة. أتناول الفطور مع أسرتي ثمّ نذهب إلى الحديقة. نلعب كرة القدم ونأكل الغداء هناك. في المساء أزور جدّي وجدّتي.",
+    "english": "On Friday I wake up at eight o'clock. I have breakfast with my family, then we go to the park. We play football and eat lunch there. In the evening I visit my grandfather and grandmother.",
+    "questions": [
+      {"question": "متى يستيقظ الكاتب يوم الجمعة؟", "answer": "في الساعة الثامنة", "choices": ["في الساعة الثامنة", "في الساعة السادسة", "في الساعة العاشرة"]},
+      {"question": "من يزور الكاتب في المساء؟", "answer": "جدّه وجدّته", "choices": ["جدّه وجدّته", "صديقه", "معلّمه"]}
+    ]
+  },
+  {
+    "id": "rd_a2_market", "level": "A2", "title": "في السوق", "topic": "shopping",
+    "arabic": "ذهبت مريم إلى السوق صباحًا. اشترت خبزًا وحليبًا وبعض الفواكه. كان التفّاح رخيصًا لكنّ العنب كان غاليًا. دفعت مريم عشرين دينارًا ثمّ رجعت إلى البيت.",
+    "english": "Maryam went to the market in the morning. She bought bread, milk and some fruit. The apples were cheap but the grapes were expensive. Maryam paid twenty dinars and then went back home.",
+    "questions": [
+      {"question": "ماذا كان غاليًا؟", "answer": "العنب", "choices": ["العنب", "التفّاح", "الخبز"]},
+      {"question": "كم دفعت مريم؟", "answer": "عشرين دينارًا", "choices": ["عشرين دينارًا", "عشرة دنانير", "خمسين دينارًا"]}
+    ]
+  },
+  {
+    "id": "rd_b1_remote_work", "level": "B1", "title": "العمل عن بُعد", "topic": "work",
+    "arabic": "في السنوات الأخيرة صار كثير من الموظفين يعملون من بيوتهم. يقول بعضهم إنّ العمل عن بُعد يوفّر الوقت والمال لأنهم لا يحتاجون إلى المواصلات. لكنّ آخرين يشعرون بالوحدة ويفضّلون لقاء زملائهم في المكتب. لذلك اختارت بعض الشركات نظامًا يجمع بين الطريقتين.",
+    "english": "In recent years many employees have started working from home. Some of them say that remote work saves time and money because they do not need transport. Others, however, feel lonely and prefer meeting their colleagues in the office. For this reason some companies have chosen a system that combines the two ways.",
+    "questions": [
+      {"question": "لماذا يوفّر العمل عن بُعد الوقت والمال؟", "answer": "لأنّ الموظفين لا يحتاجون إلى المواصلات", "choices": ["لأنّ الموظفين لا يحتاجون إلى المواصلات", "لأنّ الرواتب أعلى", "لأنّ ساعات العمل أقلّ"]},
+      {"question": "ماذا اختارت بعض الشركات؟", "answer": "نظامًا يجمع بين الطريقتين", "choices": ["نظامًا يجمع بين الطريقتين", "العمل في المكتب فقط", "إغلاق المكاتب"]}
+    ]
+  },
+  {
+    "id": "rd_b1_reading_habit", "level": "B1", "title": "القراءة قبل النوم", "topic": "habits",
+    "arabic": "تعوّد خالد أن يقرأ نصف ساعة قبل النوم كلّ ليلة. بدأ بهذه العادة عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف. بعد شهر واحد شعر بأنّ نومه أصبح أفضل وأنّ مفرداته ازدادت. وهو الآن ينصح أصدقاءه بأن يجرّبوا الشيء نفسه.",
+    "english": "Khalid got used to reading for half an hour before sleeping every night. He started this habit when he noticed that he was spending a long time on his phone. After one month he felt that his sleep had improved and that his vocabulary had grown. He now advises his friends to try the same thing.",
+    "questions": [
+      {"question": "متى بدأ خالد هذه العادة؟", "answer": "عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف", "choices": ["عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف", "عندما اشترى كتابًا جديدًا", "عندما نصحه الطبيب"]},
+      {"question": "ما الذي تغيّر بعد شهر واحد؟", "answer": "أصبح نومه أفضل وازدادت مفرداته", "choices": ["أصبح نومه أفضل وازدادت مفرداته", "ترك القراءة", "اشترى هاتفًا جديدًا"]}
+    ]
+  }
+]

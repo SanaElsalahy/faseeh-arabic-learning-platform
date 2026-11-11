@@ -1,10 +1,18 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.agents.supervisor import Supervisor
 from app.schemas.requests import ActivityRequest, SubmissionRequest
 from app.schemas.responses import Activity, LearnerProfile, ProgressResponse, Skill
 
 app = FastAPI(title="Arabic Learning Platform API", version="0.2.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 supervisor = Supervisor()
 
 
@@ -23,8 +31,12 @@ def profile(learner_id: str) -> dict:
 @app.get("/learners/{learner_id}/progress", response_model=ProgressResponse)
 def progress(learner_id: str) -> dict:
     state = supervisor.get_state(learner_id)
+    approved_attempts = [entry for entry in state.history if entry.get("approved")]
+    completed_by_skill = {skill: sum(1 for entry in approved_attempts if entry.get("skill") == skill.value)
+                          for skill in Skill}
     return {"learner_id": learner_id, "level": state.level, "mastery": state.mastery,
-            "activities_completed": sum(1 for entry in state.history if entry.get("approved")),
+            "activities_completed": len(approved_attempts),
+            "activities_completed_by_skill": completed_by_skill,
             "recent_history": state.history[-20:], "due_vocabulary_reviews": state.due_vocabulary(),
             "recurring_weaknesses": state.recurring_weaknesses()}
 

@@ -17,3 +17,9 @@ docs/faseeh_pipeline/faseeh/data/
 *.db
 var/
 .streamlit/secrets.toml
+# Frontend build artifacts and local configuration
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*.local
+frontend/*.tsbuildinfo

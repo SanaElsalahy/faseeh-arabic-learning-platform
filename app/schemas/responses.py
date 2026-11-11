@@ -47,6 +47,8 @@ class Activity(BaseModel):
     vocabulary: list[str] = Field(default_factory=list)
     approved_feedback_correct: str
     approved_feedback_incorrect: str
+    task: str | None = None  # dataset task type, e.g. "read_sentence" or "comprehension"
+    source: str | None = None  # dataset/source provenance shown to the learner
 
 
 class AgentResult(BaseModel):

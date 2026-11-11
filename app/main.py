@@ -35,13 +35,20 @@ def public_activity(activity: Activity) -> dict:
 
 @app.get("/learners/{learner_id}/next-task")
 def next_task(learner_id: str, skill: Skill | None = None) -> dict:
-    activity = supervisor.select_activity(learner_id, skill=skill)
+    try:
+        activity = supervisor.select_activity(learner_id, skill=skill)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return {"learner_id": learner_id, "activity": public_activity(activity)}
 
 
 @app.post("/learners/{learner_id}/activities")
 def create_activity(learner_id: str, request: ActivityRequest) -> dict:
-    activity = supervisor.select_activity(learner_id, request.skill, request.level, request.activity_type)
+    try:
+        activity = supervisor.select_activity(learner_id, request.skill, request.level,
+                                              request.activity_type)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return {"learner_id": learner_id, "activity": public_activity(activity)}
 
 

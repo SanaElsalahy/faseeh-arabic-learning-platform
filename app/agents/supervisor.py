@@ -41,7 +41,7 @@ class Supervisor:
                         and due.intersection(a.vocabulary)]
             if matching and activity_type is None:
                 return matching[0]
-        return agent.generate_activity(selected_level, activity_type, candidates)
+        return agent.generate_for_learner(selected_level, activity_type, candidates, state)
 
     def _next_skill(self, state: LearnerState) -> Skill:
         # Recover recurring cross-skill weaknesses first, otherwise practice the least-mastered skill.
@@ -51,9 +51,16 @@ class Supervisor:
             return next(skill for skill in Skill if skill.value in weak_skills)
         return min(Skill, key=lambda skill: state.mastery[skill])
 
+    def _find_agent_activity(self, activity_id: str) -> Activity | None:
+        for agent in self.agents.values():
+            activity = agent.find_activity(activity_id)
+            if activity is not None:
+                return activity
+        return None
+
     def submit(self, learner_id: str, activity_id: str, answer: str | None,
                audio_reference: str | None = None, transcript: str | None = None) -> SubmissionResponse:
-        activity = ACTIVITIES_BY_ID.get(activity_id)
+        activity = ACTIVITIES_BY_ID.get(activity_id) or self._find_agent_activity(activity_id)
         if activity is None:
             raise KeyError(activity_id)
         state = self.get_state(learner_id)

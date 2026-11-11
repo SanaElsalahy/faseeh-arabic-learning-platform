@@ -19,6 +19,15 @@ class SkillAgent(ABC):
                transcript: str | None, learner_state: LearnerState) -> AgentResult:
         raise NotImplementedError
 
+    def generate_for_learner(self, level: ProficiencyLevel, activity_type: ActivityType | None,
+                             catalog: list[Activity], learner_state: LearnerState) -> Activity:
+        """Learner-aware selection hook; agents may override it to avoid repeats."""
+        return self.generate_activity(level, activity_type, catalog)
+
+    def find_activity(self, activity_id: str) -> Activity | None:
+        """Resolve an activity this agent created outside the shared catalog (e.g. from a dataset)."""
+        return None
+
     def _result(self, activity: Activity, correct: bool | None, answer: str | None,
                 evidence: str, confidence: float = 0.95, *, needs_review: bool = False) -> AgentResult:
         feedback = activity.approved_feedback_correct if correct else activity.approved_feedback_incorrect

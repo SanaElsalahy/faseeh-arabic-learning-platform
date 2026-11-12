@@ -231,3 +231,23 @@ Filled in after the push: see the bottom of this file ("GitHub delivery record")
 | Whisper | ✅ | faster-whisper small CPU int8, live transcription | first-use 480 MB download |
 | GitHub collaboration | ✅ access verified; ⚠️ no branch protection | collaborators API: 3 write + admin | protect `main` (owner) |
 | Deployment readiness | ⚠️ prepared, not built or deployed | Dockerfiles, `zbpack.json`, `docs/deployment.md` | Docker build + Zeabur account |
+
+## GitHub delivery record
+
+| Item | Value |
+|---|---|
+| Repository | https://github.com/arwakb/arabic-ai-learning-platform (private, owner `arwakb`) |
+| Branch | `feature/reading-agent` (new remote branch; `main` already merged in, nothing overwritten) |
+| Branch URL | https://github.com/arwakb/arabic-ai-learning-platform/tree/feature/reading-agent |
+| Open a pull request | https://github.com/arwakb/arabic-ai-learning-platform/pull/new/feature/reading-agent |
+| Delivered commits | `5076269` checkpoint of the in-progress reading-agent work · `51deb30` merge of `origin/main` (frontend) · `388bfe3` multi-agent core, content pipeline, DB, speech · `d0e5096` placement, frontend modules, Streamlit, evaluation, docs · `ee2237d` reports, live results, handover (this record is added in the next commit) |
+| Push status | succeeded; verified with `git ls-remote` that the remote branch points to `ee2237d` |
+| Collaborator access (verified via GitHub API, 2026-11-12) | `arwakb` admin; `etharbalubaid`, `remazsabbagh1394-code`, `SanaElsalahy` write |
+| Branch protection on `main` | none (API returned 404 "Branch not protected") — owner action recommended |
+| Not merged | nothing was merged into `main`; no pull request was created |
+
+Files deliberately not committed: `.env` (secrets), `.vscode/settings.json` (personal editor
+settings, left modified locally), `.venv/`, `var/` (learner database), `frontend/node_modules`,
+`frontend/dist`, `docs/faseeh_pipeline/faseeh/data/` (1.6 GB raw corpora, pipeline outputs and
+downloaded audio, including unlicensed WikiReading and non-commercial PADT data), root `data/`
+(local samples incl. WikiReading), Hugging Face and Whisper model caches.

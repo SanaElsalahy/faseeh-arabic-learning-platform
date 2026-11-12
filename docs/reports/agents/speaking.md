@@ -23,7 +23,7 @@ BAREC (90), Nahw.ai (26), team scenarios (12).
 - tests/test_api_v2.py::test_speech_transcribe_and_submit_audio
 
 ## Results and metrics
-Offline tests pass. Live Whisper (small, CPU int8) on 5 human clips: WER 0.00, 0.00, 0.00, 0.33, 0.50; 3.3–3.7 s per clip.
+Offline tests pass. Live Whisper (small, CPU int8) on 10 human Nahw.ai clips: mean WER 0.198, mean CER 0.055, real-time factor 1.74, 0 errors.
 
 ## Known failures
 None open in code. Whisper occasionally merges or alters a word (e.g. «الصباحي»), which can fail a correct read-aloud on very short sentences.

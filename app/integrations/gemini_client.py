@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 GEMINI_MODEL = "gemini-2.5-flash"
 # Tried in order when the configured model is retired for this key (HTTP 404 "no longer
 # available"). Override with GEMINI_FALLBACK_MODELS (comma-separated).
-DEFAULT_FALLBACK_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite")
+DEFAULT_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash")
 DEFAULT_TIMEOUT_SECONDS = 60.0
 _resolved_models: dict[str, str] = {}  # configured name -> model that actually answered
 

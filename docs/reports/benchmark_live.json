@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-11T15:51:44+00:00",
+  "generated_at": "2026-11-12T01:39:06+00:00",
   "mode": "live",
   "content": {
     "total_records": 711,
@@ -126,92 +126,92 @@
       }
     },
     "assessment": {
-      "cases": 351,
+      "cases": 114,
       "critic_decisions": {
-        "approved": 332,
-        "requires_review": 19
+        "approved": 109,
+        "requires_review": 5
       },
       "mastery_policy_violations": 0,
       "per_skill": {
         "reading": {
-          "cases": 59,
+          "cases": 19,
           "verdict_accuracy": 1.0,
-          "critic_approval_rate": 0.9153,
+          "critic_approval_rate": 0.8947,
           "errors": 0,
-          "latency_ms_median": 7.7,
-          "latency_ms_p95": 9.5
+          "latency_ms_median": 18.4,
+          "latency_ms_p95": 21.7
         },
         "listening": {
-          "cases": 54,
+          "cases": 18,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 7.7,
-          "latency_ms_p95": 9.6
+          "latency_ms_median": 18.7,
+          "latency_ms_p95": 21.4
         },
         "speaking": {
-          "cases": 54,
+          "cases": 18,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 8.0,
-          "latency_ms_p95": 12.1
+          "latency_ms_median": 18.9,
+          "latency_ms_p95": 24.5
         },
         "writing": {
-          "cases": 45,
+          "cases": 15,
           "verdict_accuracy": 1.0,
-          "critic_approval_rate": 0.6889,
+          "critic_approval_rate": 0.8,
           "errors": 0,
-          "latency_ms_median": 7.4,
-          "latency_ms_p95": 10.3
+          "latency_ms_median": 20.6,
+          "latency_ms_p95": 23.0
         },
         "vocabulary": {
-          "cases": 78,
+          "cases": 24,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 7.6,
-          "latency_ms_p95": 9.6
+          "latency_ms_median": 25.4,
+          "latency_ms_p95": 40.1
         },
         "grammar": {
-          "cases": 61,
+          "cases": 20,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 8.0,
-          "latency_ms_p95": 9.5
+          "latency_ms_median": 30.7,
+          "latency_ms_p95": 34.5
         }
       },
       "per_level": {
         "A1": {
-          "cases": 59,
+          "cases": 19,
           "verdict_accuracy": 1.0
         },
         "A2": {
-          "cases": 60,
+          "cases": 20,
           "verdict_accuracy": 1.0
         },
         "B1": {
-          "cases": 59,
+          "cases": 19,
           "verdict_accuracy": 1.0
         },
         "B2": {
-          "cases": 60,
+          "cases": 19,
           "verdict_accuracy": 1.0
         },
         "C1": {
-          "cases": 62,
+          "cases": 20,
           "verdict_accuracy": 1.0
         },
         "C2": {
-          "cases": 51,
+          "cases": 17,
           "verdict_accuracy": 1.0
         }
       }
     },
     "answer_leaks": {
       "activities_checked": 1167,
-      "leaks": 40
+      "leaks": 0
     },
     "critic_logic": {
       "checks": {
@@ -243,100 +243,163 @@
       "passed": true
     },
     "live_llm": {
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash",
       "cases": [
         {
-          "case": "A1",
-          "overall": 0.8,
-          "task_completed": false,
+          "case": "A1-on-task",
+          "overall": 1.0,
+          "task_completed": true,
           "expected_pass": true,
-          "agrees": false,
+          "agrees": true,
           "corrections": 0,
+          "feedback": "Excellent work! You have written three well-formed, accurate sentences that perfectly accomplish the task of introducing yourself in Modern Standard Arabic. Your spelling, grammar, and gender agreemen",
           "corrections_grounded": true
         },
         {
-          "case": "B1",
-          "overall": 0.72,
-          "task_completed": false,
+          "case": "B1-on-task",
+          "overall": 1.0,
+          "task_completed": true,
           "expected_pass": true,
-          "agrees": false,
+          "agrees": true,
           "corrections": 0,
+          "feedback": "You have produced an outstanding piece of writing that fully addresses the prompt with flawless Modern Standard Arabic. Your grammar, orthography, and sentence structure are all exceptionally accurate",
           "corrections_grounded": true
         },
         {
           "case": "A2-off-topic",
-          "overall": 0.7,
+          "overall": 0.64,
           "task_completed": false,
           "expected_pass": false,
           "agrees": true,
           "corrections": 0,
+          "feedback": "You produced grammatically correct Arabic sentences with clear spelling. However, your response describes cats rather than detailing your personal daily routine as requested by the prompt. Next time, ",
           "corrections_grounded": true
         }
       ],
       "usage": {
         "calls": 3,
         "failures": 0,
-        "retries": 9,
-        "prompt_tokens": 2296,
-        "output_tokens": 864,
-        "seconds": 418.01
+        "retries": 1,
+        "prompt_tokens": 2330,
+        "output_tokens": 886,
+        "seconds": 29.65
       },
-      "seconds": 418.0,
-      "agreement_rate": 0.3333
+      "seconds": 29.7,
+      "agreement_rate": 1.0
     },
     "live_whisper": {
       "model": "small",
       "device": "cpu",
       "clips": 10,
-      "errors": 10,
-      "mean_wer": null,
-      "mean_cer": null,
-      "real_time_factor": null,
+      "errors": 0,
+      "mean_wer": 0.198,
+      "mean_cer": 0.055,
+      "real_time_factor": 1.74,
       "rows": [
         {
           "id": "listening:nahwai_12f6fb1a1c",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "وهي تقول له:",
+          "hypothesis": "وهي تقول له",
+          "wer": 0.0,
+          "cer": 0.0,
+          "seconds": 6.87,
+          "audio_seconds": 2.5
         },
         {
           "id": "listening:nahwai_1b2428422f",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "أنا سأرشدك إلى البيت",
+          "hypothesis": "أنا سأرشدك إلى البيت",
+          "wer": 0.0,
+          "cer": 0.0,
+          "seconds": 6.97,
+          "audio_seconds": 4.12
         },
         {
           "id": "listening:nahwai_4efcdd37ad",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "في الصباح",
+          "hypothesis": "في الصباحي",
+          "wer": 0.5,
+          "cer": 0.125,
+          "seconds": 6.1,
+          "audio_seconds": 3.22
         },
         {
           "id": "listening:nahwai_8aac2ab917",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "في مدينة صغيرة",
+          "hypothesis": "في مدينة إنصغيرة",
+          "wer": 0.333,
+          "cer": 0.167,
+          "seconds": 6.52,
+          "audio_seconds": 5.14
         },
         {
           "id": "listening:nahwai_92963c5463",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "أنا فعلا مريض جدا",
+          "hypothesis": "أنا فعلا مريض جدا",
+          "wer": 0.0,
+          "cer": 0.0,
+          "seconds": 6.51,
+          "audio_seconds": 4.18
         },
         {
           "id": "listening:nahwai_ef0a6d80a3",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A1",
+          "reference": "قال العصفور:",
+          "hypothesis": "قال العصور",
+          "wer": 0.5,
+          "cer": 0.1,
+          "seconds": 6.38,
+          "audio_seconds": 3.4
         },
         {
           "id": "listening:nahwai_22e76434b9",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A2",
+          "reference": "حتى يراهم الفيل",
+          "hypothesis": "حتى يراهم الفيل",
+          "wer": 0.0,
+          "cer": 0.0,
+          "seconds": 6.36,
+          "audio_seconds": 3.76
         },
         {
           "id": "listening:nahwai_2725980991",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A2",
+          "reference": "لقد أحببتك",
+          "hypothesis": "لقد أحببتك",
+          "wer": 0.0,
+          "cer": 0.0,
+          "seconds": 6.53,
+          "audio_seconds": 3.58
         },
         {
           "id": "listening:nahwai_6b992f9803",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A2",
+          "reference": "يجب ألا يسجنه في قفص",
+          "hypothesis": "يجب أن لا يسجنه في قفص",
+          "wer": 0.4,
+          "cer": 0.062,
+          "seconds": 7.06,
+          "audio_seconds": 4.36
         },
         {
           "id": "listening:nahwai_751b8b8c84",
-          "error": "Transcription failed (TypeError): the audio could not be decoded."
+          "level": "A2",
+          "reference": "عندما فتح «المربع» الهدية",
+          "hypothesis": "عندما فتح المربع الحديثة",
+          "wer": 0.25,
+          "cer": 0.1,
+          "seconds": 7.24,
+          "audio_seconds": 4.06
         }
       ]
     },
     "summary": {
-      "failures": 42,
+      "failures": 0,
       "sections": {
         "normalization": "ran",
         "routing": "ran",
@@ -350,300 +413,5 @@
       }
     }
   },
-  "failures": [
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_381a757f90",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "الولايات المتحدة والغوسبل"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_39fabcef59",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "أداة أنبوب الأشعة المهبطية المسلية"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_78e0a7ba04",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "19 سبتمبر 1926"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_8de7261974",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "مارتن كوبر"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_900e1f392b",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "يونيو 2003"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_9511ffae6d",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "لشبونة"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_b2465c150c",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "الشيخ مبارك بن صباح الصباح"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_b5d3481c6a",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "دان كاستلانيتا"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_dc80bda918",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "751 ميلادية"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_f0d7f4e75d",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "36962 كيلو متراً مربعاً"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_fe7e7728ec",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "رجب طيب أردوغان"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_0409d48d5c",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "18 فيفري"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_10d4e1a7ea",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "اللغة اللاتينية"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_4f3af22fea",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "كردية"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_598773477b",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "15 مارس 1973"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_5c8859a4d9",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "10 ملايين شخص"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_80814906d8",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "سوفتلي"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_8d814e57bf",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "ريف دمشق"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_9a08221994",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "19 مايو 1973"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_a7d58649f1",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "31 ديسمبر 1946"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_c2a60b9f5b",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "حسن البنا"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_eb4f7fa82e",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "نيكوس كازانتزاكيس"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_eded808ae1",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "يستخدم كإمتحان لوظائف الجهاز العصبي"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_16d58d79ef",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "حليمة خاتون"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_1fafc6ef66",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "الولايات المتحدة"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_368b2b308c",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "22 تشرين الثاني 2005"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_59a4c40f3c",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "2 أغسطس 1990"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_5ccaa00db1",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "الأسقف"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_c711b8d0bb",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "اليورانيوم"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_da1648c6d9",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "امتداد لمفهوم الجسيم المضاد للمادة"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_e55d93b450",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "كهرومغناطيسية"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_f6fa9cbf1d",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "أربع عشرة"
-    },
-    {
-      "section": "answer_leak",
-      "case": "reading:tydi_ar_fec7e177dc",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "ناصر الدين حدة"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_1ba745166b#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "sentence"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_2c2cfd523a#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "activity"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_a62caa1e09#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "what?"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_d29a8d2ffe#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "which"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_56486b8e99#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "level"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_a794f5a807#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "meaning"
-    },
-    {
-      "section": "answer_leak",
-      "case": "vocabulary:kk_1098746b79#ar_to_en",
-      "expected": "hidden",
-      "actual": "visible",
-      "detail": "after"
-    },
-    {
-      "section": "live_llm",
-      "case": "A1",
-      "expected": true,
-      "actual": false,
-      "detail": "You wrote three grammatically flawless Arabic sentences with excellent spelling and punctuation! However, please pay clo"
-    },
-    {
-      "section": "live_llm",
-      "case": "B1",
-      "expected": true,
-      "actual": false,
-      "detail": "You wrote a remarkably well-constructed sentence with advanced grammar and correct spelling! However, your text gives ad"
-    }
-  ]
+  "failures": []
 }

@@ -25,10 +25,11 @@ placement start, CORS preflight from the Vite origin.
 | Revision rate | revision loop exercised by test; bounded at 2 |
 | Workflow completion | 100% of benchmark submissions completed (no graph errors) |
 | Latency (offline, per keyed submission) | median 21–31 ms, p95 ≤ 38 ms |
-| Cost | live Gemini run: 3 calls, ~2.3k prompt + 0.9k output tokens (retries excluded) |
+| Cost | live Gemini run: 3 calls, 2,330 prompt + 886 output tokens, 30 s |
 
 ## Known failures and limitations
 
-- Live Gemini rubric verdicts disagreed with expectations in 2 of 3 samples (see Writing report).
-- Gemini availability for this key: gemini-2.5-flash retired (404), fallback overloaded (503) at test time.
+- Live Gemini rubric check: 3/3 agreement with gemini-3.5-flash (too few samples to claim calibration).
+- Gemini availability for this key: gemini-2.5-flash retired (404), gemini-3.8-flash overloaded (503) at test time.
+- Live Whisper: mean WER 0.198 on 10 clips; CPU transcription is slower than real time (RTF 1.74).
 - Pronunciation is not assessed. Placement has ceiling effects for speaking (B2) and C2 listening.

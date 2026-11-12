@@ -22,10 +22,10 @@ Tatoeba (50 translations), Nahw.ai (26 dictations), team prompts (18).
 - tests/test_critic_graph.py::TestCriticRubric (ungrounded correction, dialect feedback, second-opinion disagreement, inconsistent scores)
 
 ## Results and metrics
-Offline tests pass. Live Gemini: 1 of 3 sample verdicts agreed with expectation — the model set `task_completed: false` for two on-task paragraphs (scores 0.80, 0.72).
+Offline tests pass. Live Gemini, gemini-3.5-flash (2026-11-12): 3 of 3 sample verdicts agreed with expectations (on-task A1 1.00, on-task B1 1.00, off-topic A2 0.64 not completed). An earlier run on gemini-3.8-flash agreed 1/3, partly because of a test-design flaw (all samples scored against the A1 prompt).
 
 ## Known failures
-**Live rubric calibration**: Gemini is stricter than the pass rule on `task_completed`; on-task A1/B1 samples would be shown as not passed. Gemini availability was poor during testing (404 on gemini-2.5-flash for this key, 503 on the fallback).
+No code failures open. Gemini availability varies: gemini-2.5-flash returns 404 for this key and gemini-3.8-flash was often overloaded (503); the client falls back automatically. Rubric scoring has not been compared with teacher scores.
 
 ## Limitations
 - C2 has only 3 items; B2/C1 13 each

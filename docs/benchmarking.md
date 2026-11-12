@@ -37,13 +37,19 @@ review* by design) and the leak check (boilerplate exclusion), the CI test
 `tests/test_streamlit_and_eval.py::test_offline_benchmark_runs_and_reports` requires verdict
 accuracy 1.0 per skill and 0 leaks, and passes.
 
-Live Whisper (`small`, CPU int8): 5 clips, WER 0.00 / 0.00 / 0.00 / 0.33 / 0.50, 3.3–3.7 s each.
+Live Whisper (`small`, CPU int8, 2026-11-12): 10 Nahw.ai clips, **mean WER 0.198, mean CER 0.055**,
+real-time factor 1.74 (transcription slower than the audio), 0 errors. Typical errors: a merged
+or extended word («الصباحي» for «الصباح»), «ألا» transcribed «أن لا».
 
-Live Gemini: the account's `gemini-2.5-flash` returned HTTP 404 ("no longer available to new
-users"); the client fell back to `gemini-3.8-flash`, which returned 503 (overloaded) on most
-attempts during the test window. One run completed 3/3 calls but agreed with the expected verdict
-in **1 of 3** cases: the model marked both on-task samples `task_completed: false` (overall 0.80
-and 0.72). This is reported as a real weakness — see the Writing agent report.
+Live Gemini, run 1 (2026-11-11): `gemini-2.5-flash` returned HTTP 404 ("no longer available to
+new users") for this key; the client fell back to `gemini-3.8-flash`, mostly 503 (overloaded),
+7 minutes in total. 1 of 3 verdicts agreed — but that run had a test-design flaw: all three
+samples were scored against the A1 "introduce yourself" prompt, so the B1 and off-topic texts
+were genuinely off-task; the A1 on-task text was still marked incomplete.
+Live Gemini, run 2 (2026-11-12, samples scored against their own level-matched prompts,
+`gemini-3.5-flash`): **3 of 3 verdicts agreed** (on-task A1 1.00, on-task B1 1.00, off-topic A2
+0.64 with `task_completed: false`), 30 s, 2,330 prompt + 886 output tokens. Three samples are far
+too few to call the rubric calibrated.
 
 ## Loop-engineering log (what the benchmark found and what was fixed)
 

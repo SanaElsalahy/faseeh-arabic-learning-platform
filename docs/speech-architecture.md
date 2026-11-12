@@ -23,12 +23,13 @@ a failed model download raises `STTUnavailable` (HTTP 503); undecodable audio ra
 removed. `requirements.txt` pins `av>=15,<19` (PyAV 18.1.0 verified). Browser recordings (WebM/Opus)
 are decoded by PyAV's bundled FFmpeg.
 
-### Measured (live, CPU, `small`, int8)
+### Measured (live, CPU, `small`, int8, 2026-11-12)
 
-Five Nahw.ai clips (human MSA speech, 3–5 s): processing 3.3–3.7 s per clip; WER 0.00, 0.00, 0.00,
-0.33, 0.50 against the undiacritized reference (errors: «الصباحي» for «الصباح», «إنصغيرة» for
-«صغيرة»). `python -m app.evaluation.run --live` repeats this on 10 clips and writes the numbers to
-`docs/reports/benchmark_live.md`.
+`python -m app.evaluation.run --live` on 10 Nahw.ai human recordings (A1–A2 sentences, 1–6 words):
+**mean WER 0.198, mean CER 0.055, real-time factor 1.74** (transcription takes ~1.7× the audio
+length on this CPU), 0 errors. Typical errors: «الصباحي» for «الصباح», «العصور» for «العصفور»,
+«أن لا» for «ألا». On short sentences one wrong word gives WER 0.33–0.50, so read-aloud targets
+of ≥ 5 words are fairer. Full rows: `docs/reports/benchmark_live.md`.
 
 ## Speaking assessment (`app/agents/speaking_agent.py`)
 

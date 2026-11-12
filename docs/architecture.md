@@ -1,61 +1,95 @@
-# Selected hierarchical multi-agent architecture
+# Architecture
 
-The implementation follows the team's selected flow exactly. The Supervisor is the only controller; the four specialists share one learner state, and one centralized Critic checks every specialist result before it can reach the learner.
-
-```mermaid
-flowchart LR
-    LS[Shared Learner State] --> SUP[Supervisor]
-    SUP --> READ[Reading Agent]
-    SUP --> LISTEN[Listening Agent]
-    SUP --> SPEAK[Speaking Agent]
-    SUP --> WRITE[Writing Agent]
-    READ --> CRITIC[Critic Check]
-    LISTEN --> CRITIC
-    SPEAK --> CRITIC
-    WRITE --> CRITIC
+```
+ Browser (React, frontend/)           Streamlit dev dashboard (app/demo/)
+        │  HTTP/JSON, multipart audio            │ direct Python calls
+        ▼                                        ▼
+ FastAPI (app/main.py) ───────────────► Supervisor facade (app/agents/supervisor.py)
+                                              │ invoke()
+                                              ▼
+                        LangGraph StateGraph (app/agents/graph.py)  ── InMemorySaver checkpoints / session
+   select:  load_learner → understand_request → choose_skill → select_activity → recommend
+   submit:  load_learner → resolve_activity → transcribe → assess → critic ─┐
+                                                      ▲                     │ revision requested
+                                                      └──── (≤ CRITIC_MAX_REVISIONS) ◄─┘
+                                       → finalize → update_progress → recommend
+                                              │
+        ┌──────────────┬──────────────┬───────┴──────┬──────────────┬──────────────┐
+   ReadingAgent   WritingAgent   ListeningAgent  SpeakingAgent  VocabularyAgent  GrammarAgent
+        └───────── ContentSkillAgent base: selection, answer keys, rubric ─────────┘
+              │                    │                   │                  │
+     ContentStore (approved   LLMService (Gemini /  SpeechToText       Arabic text &
+     JSONL, app/content/)     Mock / Null)          (faster-whisper)   NLP (CAMeL)
+                                    │
+                               Critic (app/services/critic.py) ── second opinion via LLM
+                                    │
+                               ProgressAgent ── SharedMemory ── SqliteLearnerRepository
+                                    │
+                               PlacementEngine (app/placement/) uses agents + Critic + repo
 ```
 
-## Layer 1: shared learner state
+## Components
 
-`SharedMemory` stores one `LearnerState` per learner, not separate profiles per skill. It holds level, BKT mastery for Reading, Listening, Speaking, and Writing, attempt history, mistakes, recurring weaknesses, vocabulary status, and next review dates. The same state object is passed to each agent by the Supervisor. Vocabulary review uses a small deterministic interval rule that lengthens after a correct review and resets after a miss.
+**Supervisor (LangGraph).** A typed `GraphState` (TypedDict) carries learner snapshot, request,
+activity, answer, transcript, ASR metadata, agent result, Critic report, revision count, progress
+update, recommendations, error and an append-only `trace`. Every node is wrapped: an exception
+becomes `state["error"]` with a kind (`not_found`, `invalid_input`, `unavailable`, `internal`) and
+the conditional edges route to `END`; the facade re-raises the original exception type. Agents
+never call each other: they communicate only through the graph state. Runs are checkpointed per
+`session_id` (thread id), so a session's last state can be inspected with `graph.get_state`.
 
-BKT updates are skill-specific. A correct or incorrect answer changes only that skill's probability. The starting guess, slip, and learning parameters are transparent demonstration values and must be calibrated with project data before research claims are made. The estimated level maps the average mastery into A1–C2; the activity endpoint can also accept an explicit level.
+**Request understanding.** `app/agents/intent.py` parses English/Arabic keywords for skill, CEFR
+level and task; only when no skill is found and an LLM is configured is Gemini asked, with a
+validated `Intent` schema.
 
-## Layer 2: Supervisor
+**Skill choice.** If the learner did not name a skill, the Progress agent picks one: recurring
+weaknesses first, then grammar weaknesses, then due vocabulary, then the least-mastered skill.
+The level is the **per-skill** level (from placement or practice), not the overall band.
 
-`app/agents/supervisor.py` is the sole central coordinator. It reads shared state, derives the learner level, routes by requested skill or chooses a least-mastered/recurring-weakness skill, selects an activity, invokes the matching specialist, requests Critic review, applies the policy guard, and updates state only after approval. No other module independently coordinates agents.
+**Agents.** All six extend `ContentSkillAgent`: learner-aware selection (due items first, then
+unseen items balanced across task types, then least recently attempted), answer-key assessment
+(exact, then normalized, explicit alternatives only — no fuzzy matching), and LLM rubric
+assessment for free production with a deterministic pre-check (enough Arabic text). Each result
+states what was `measured` and what was `not_measured`.
 
-Cross-skill recovery is enabled through shared vocabulary and mistake memory. A vocabulary item due for review can guide activity selection in another requested skill when the catalog contains a matching item. Recurring weaknesses influence the next recommended skill. The demo catalog is small, so these choices are deterministic and limited by available content.
+**Critic.** Deterministic checks on every result (relevance, completeness, approved feedback /
+correction / explanation, independent answer-key re-computation, confidence, verdict–feedback
+consistency, CEFR alignment). Rubric results add: criteria coverage, score consistency, verdict
+follows from scores, feedback present, MSA-only (dialect markers), grounded corrections (every
+quoted "original" must be in the learner's text) and an independent LLM second opinion. Outcomes:
+`approved`, `requires_review`, `rejected`; rubric failures may request a revision.
 
-## Layer 3: four specialist agents
+**Progress agent.** The only component that changes mastery, and only for approved results:
+BKT update per skill, mistakes, vocabulary spaced repetition (interval doubles to 30 days),
+grammar topic mastery and review schedule, level refresh, recommendations, placement initialisation.
 
-All agents implement the same `SkillAgent` interface and return the common `AgentResult` schema.
+**Persistence.** `SharedMemory` holds the working `LearnerState` and writes through to the
+`LearnerRepository` (SQLite). A restarted process hydrates state from the database.
 
-- **Reading:** synthetic word, sentence, and passage comprehension.
-- **Listening:** answer-key assessment when an audio reference is supplied. No audio playback or generation is shipped yet.
-- **Speaking:** compares a supplied transcript to a target as a text-only demonstration. Audio submissions are routed to review; speech recognition and pronunciation scoring are not implemented.
-- **Writing:** synthetic word, sentence, and passage production checked against a deterministic answer key.
+**Gemini.** `gemini_client.generate_text` retries transient errors (408/429/5xx, timeouts) with
+exponential backoff, retries empty responses, and falls back to the next model in
+`GEMINI_FALLBACK_MODELS` when the configured model is retired (HTTP 404) or still overloaded.
+`GeminiLLM.generate_json` appends the Pydantic JSON Schema and validates the response.
 
-Every skill has a word, sentence, and passage activity at each CEFR level A1, A2, B1, B2, C1, and C2. They are synthetic examples, not validated curriculum content.
+**Speech.** STT: `FasterWhisperSTT` (local, CPU, int8, model cached once per process), optional
+`OpenAISTT`, `MockSTT`. TTS: browser Web Speech API (server returns a synthesis request).
+Listening never uses Whisper. See [speech-architecture.md](speech-architecture.md).
 
-## Layer 4: Critic and policy guard
+## Request walkthrough: submitting a spoken answer
 
-The centralized deterministic Critic checks the Pydantic result schema, activity and skill match, required feedback/evidence, allowed feedback, correction and explanation against approved activity content, and confidence. It returns `approved`, `rejected`, or `requires_review`. The policy guard only presents feedback for an approved result. Rejected or uncertain results receive a fixed safe fallback; the attempt is recorded, while BKT and mistake/vocabulary updates wait for approval.
+1. `POST /learners/{id}/submit-audio` with the activity id and the recording.
+2. `load_learner` hydrates the learner; `resolve_activity` finds the activity in the content store.
+3. `transcribe` validates the audio (magic bytes, size) and runs Whisper (`language="ar"`).
+4. `assess`: the Speaking agent compares the transcript with the target (WER/CER, missing words).
+5. `critic`: deterministic checks; result approved.
+6. `finalize` builds the learner-facing feedback; `update_progress` updates speaking mastery and
+   stores the attempt (no audio stored); `recommend` refreshes next steps.
+7. The response includes the transcript, ASR metadata, Critic checks and the full trace.
 
-This is a baseline rule checker, not an AI critic or a guarantee of educational correctness. In a later phase, curated and licensed learning passages can support stronger explanation checks and retrieval. No external AI service or API key is required by this version.
+## Backward compatibility
 
-## Request workflow
-
-1. The learner requests a task or names a skill.
-2. The Supervisor reads the learner's shared state and chooses skill, level, and activity.
-3. The selected specialist processes the submission using the same shared state.
-4. The Critic reviews the structured result before presentation.
-5. The policy guard returns verified demo feedback only when approved; otherwise it returns the safe fallback.
-6. The shared history records the attempt. Approved results update the relevant BKT value, mistakes, vocabulary schedule, and level for the next Supervisor decision.
-
-
-## Activity and level progress as exposed to the UI
-
-The Supervisor filters the synthetic catalog by the shared estimated level and selected skill, then prioritizes due vocabulary. Within that set it selects an unattempted activity first; after the small set is exhausted, it selects the least recently attempted item. This is deterministic rotation, not random exercise generation. Attempts are recorded even when the Critic requires review, so requesting the next activity can move forward without repeating the same pending item.
-
-The shared CEFR estimate is recomputed from the arithmetic mean of all four skill BKT probabilities. The deterministic mapping in learner_model.py assigns bands at 0.35, 0.50, 0.65, 0.78, and 0.90. These are prototype estimate ranges only. The backend does not track a learner's completed CEFR curriculum, promotion requirements, or historical level transitions. Per-skill approved activity counts are derived from the shared attempt history; recent history is a separate, last-20 view.
+The original endpoints (`/profile`, `/progress`, `/next-task`, `/activities`, `/submit`) and the
+synthetic catalog remain; the catalog is used only if no approved content exists for a request
+(labelled "synthetic demonstration catalog"). The team pipeline (`docs/faseeh_pipeline/`) and the
+Reading agent's pipeline mode (`ReadingAgent(dataset_path=...)`, `python -m app.agents.reading_agent`)
+still work on a local pipeline `reading.jsonl`.

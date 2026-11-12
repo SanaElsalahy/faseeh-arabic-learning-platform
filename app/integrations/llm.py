@@ -93,7 +93,7 @@ class GeminiLLM(LLMService):
 
     @property
     def name(self) -> str:  # type: ignore[override]
-        return self._model or gemini_client.configured_model()
+        return gemini_client.effective_model(self._model)
 
     def available(self) -> bool:
         return self._client is not None or get_settings().gemini_key_present

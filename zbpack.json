@@ -1,0 +1,6 @@
+{
+  "_comment": "Zeabur build hints for the backend service (repository root). The Dockerfile is used when present; these keys apply when ignore_dockerfile is true.",
+  "ignore_dockerfile": false,
+  "python": { "version": "3.12", "entry": "app/main.py", "package_manager": "pip" },
+  "start_command": "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
+}

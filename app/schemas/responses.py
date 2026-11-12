@@ -66,9 +66,10 @@ class Activity(BaseModel):
     details: dict[str, Any] = Field(default_factory=dict)  # learner-visible extras per skill
 
 
-# Never sent to a learner before they answer.
+# Never sent to a learner before they answer. ``vocabulary`` is the progress-tracking word list
+# (for a word-recall item it is the answer itself).
 HIDDEN_ACTIVITY_FIELDS = {"expected_answer", "accepted_answers", "approved_feedback_correct",
-                          "approved_feedback_incorrect", "english", "transcript"}
+                          "approved_feedback_incorrect", "english", "transcript", "vocabulary"}
 
 
 class AgentResult(BaseModel):

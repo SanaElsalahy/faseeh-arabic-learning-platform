@@ -1886,3 +1886,120 @@ button:disabled {
   .learning-summary__level,.learning-summary__stat { padding:8px; }
   .dashboard-focus .word-chip-list { gap:5px; }
 }
+
+/* ===================================================================== Faseeh v0.3 additions */
+.skill-icon--vocabulary { background:#ece9f5; color:#5b4e8a }
+.skill-icon--grammar { background:#e8eef5; color:#3f5f7a }
+.progress-fill--vocabulary { background:#7f6fb3 }
+.progress-fill--grammar { background:#4f7392 }
+.heading-arabic { font-size:.72em; color:var(--terra); margin-inline-start:.5rem; font-weight:500 }
+.badge { display:inline-flex; align-items:center; padding:.15rem .55rem; border-radius:999px; font-size:.72rem; letter-spacing:.02em; border:1px solid var(--line) }
+.badge--approved { background:var(--sage-soft); color:var(--sage-dark) }
+.badge--draft { background:#fff3d6; color:#7a5a12 }
+.badge--demo { background:#f1f1f1; color:#555 }
+.badge--source { background:var(--paper); color:var(--muted) }
+.skill-tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin:0 0 1.2rem }
+.skill-tab { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem .9rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; font:inherit }
+.skill-tab--active { background:var(--sage-dark); color:#fff; border-color:var(--sage-dark) }
+.skill-launch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin-bottom:1.4rem }
+.skill-launch { display:flex; align-items:center; gap:.9rem; padding:1rem 1.1rem; border-radius:16px; border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow); cursor:pointer; text-align:left; font:inherit; color:var(--ink); transition:transform .15s }
+.skill-launch:hover { transform:translateY(-2px) }
+.skill-launch__text { flex:1; display:flex; flex-direction:column; gap:.2rem }
+.skill-launch__text strong { font-size:1.05rem }
+.skill-launch__text strong span { color:var(--terra); font-weight:500; margin-inline-start:.4rem }
+.skill-launch__text small { color:var(--muted) }
+.skill-grid--two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.skill-card-button { all:unset; cursor:pointer; display:block }
+.skill-card-button:focus-visible { outline:2px solid var(--sage) }
+.practice-controls { display:flex; gap:.8rem; flex-wrap:wrap }
+.practice-controls label, .practice-toolbar label { display:flex; flex-direction:column; gap:.2rem; font-size:.78rem; color:var(--muted); letter-spacing:.04em }
+.practice-controls select, .practice-toolbar select { font:inherit; padding:.45rem .6rem; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink) }
+.button--small { padding:.35rem .7rem; font-size:.85rem }
+.text-input { width:100%; font:inherit; padding:.6rem .8rem; border-radius:10px; border:1px solid var(--line); background:var(--paper); margin:.6rem 0 }
+.search-row { display:flex; gap:.6rem; margin:.4rem 0 1rem }
+.search-row input { flex:1; font:inherit; padding:.6rem .8rem; border-radius:10px; border:1px solid var(--line); background:var(--paper) }
+.audio-player { display:flex; flex-direction:column; gap:.3rem; margin:.8rem 0 }
+.audio-player__label { font-size:.8rem; color:var(--muted); display:inline-flex; align-items:center; gap:.35rem }
+.audio-player audio { width:100%; max-width:480px }
+.tts-control { display:flex; align-items:center; gap:.6rem; margin:.5rem 0; flex-wrap:wrap }
+.tts-control__notice { color:var(--muted) }
+.tts-item { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; margin:.6rem 0; padding:.7rem .9rem; border-radius:12px; background:var(--sage-soft); font-size:.9rem }
+.recorder { display:flex; flex-direction:column; gap:.3rem }
+.recorder-row { display:flex; align-items:center; gap:.8rem; margin-bottom:.6rem }
+.recorder-row__or { color:var(--muted); font-size:.85rem }
+.form-error { color:#9b3a2c; font-size:.85rem }
+.scenario-note { display:flex; gap:.4rem; align-items:flex-start; padding:.7rem .9rem; border-radius:12px; background:var(--terra-soft); color:var(--ink); margin:.5rem 0 }
+.activity-hint { color:var(--muted); font-size:.9rem }
+.rubric { margin:.6rem 0; font-size:.9rem }
+.rubric summary { cursor:pointer; color:var(--sage-dark) }
+.rubric-scores { display:flex; flex-direction:column; gap:.4rem; margin:.6rem 0 }
+.rubric-score { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 3.2rem; align-items:center; gap:.6rem; font-size:.85rem }
+.corrections { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.4rem }
+.corrections li { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap }
+.correction__original { text-decoration:line-through; color:#9b3a2c }
+.correction__fixed { color:var(--sage-dark); font-weight:600 }
+.corrections small { flex-basis:100%; color:var(--muted) }
+.critic-pill { margin-inline-start:auto; font-size:.72rem; padding:.2rem .6rem; border-radius:999px; border:1px solid var(--line); align-self:flex-start }
+.critic-pill--approved { background:var(--sage-soft); color:var(--sage-dark) }
+.critic-pill--requires_review { background:#fff3d6; color:#7a5a12 }
+.critic-pill--rejected { background:#f8dcd6; color:#8a2f1f }
+.result-card__actions { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-top:.8rem }
+.trace { margin-top:.8rem; padding:.8rem; border-radius:12px; background:var(--paper); border:1px dashed var(--line); font-size:.82rem }
+.trace ol, .trace-list { padding-left:1.2rem; margin:.4rem 0 }
+.trace li, .trace-list li { margin:.2rem 0 }
+.trace__kv { display:inline-block; margin-inline-start:.4rem; color:var(--muted) }
+.trace__evidence { color:var(--muted) }
+.critic-checks { list-style:none; padding:0; margin:.4rem 0 0; display:flex; flex-wrap:wrap; gap:.3rem .8rem }
+.critic-checks .ok { color:var(--sage-dark) } .critic-checks .fail { color:#8a2f1f }
+.lesson-card { margin:.6rem 0 1rem; padding:.9rem 1rem; border-radius:14px; background:var(--sage-soft) }
+.lesson-card__head { display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem }
+.lesson-card__head small { color:var(--muted); margin-inline-start:auto }
+.lesson-row { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:.6rem; padding:.3rem 0; border-top:1px solid rgba(0,0,0,.05); font-size:.92rem }
+.lesson-row > span { color:var(--muted); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase }
+.lesson-row ul { margin:0; padding-left:1.1rem }
+.vocab-results { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.4rem }
+.vocab-results li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.2rem .8rem; padding:.5rem .7rem; border-radius:10px; background:var(--paper); border:1px solid var(--line); align-items:center }
+.vocab-results__word { font-size:1.25rem; font-weight:600 }
+.vocab-results li small { color:var(--muted) }
+.vocab-results li em { grid-column:1 / -1; color:var(--muted); font-style:normal }
+.topic-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.35rem }
+.topic-list .text-link { display:inline-flex; align-items:center; gap:.4rem; text-align:left }
+.recommendation-list { list-style:none; padding:0; margin:.4rem 0; display:flex; flex-direction:column; gap:.35rem }
+.recommendation-list .text-link { text-align:left }
+.recommendation-cards { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.9rem }
+.recommendation-card { padding:1rem 1.1rem; border-radius:16px; background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.4rem }
+.recommendation-card--review { border-left:4px solid var(--terra) }
+.recommendation-card--weakness { border-left:4px solid #c2962d }
+.recommendation-card--practice { border-left:4px solid var(--sage) }
+.recommendation-card--stretch { border-left:4px solid #5b4e8a }
+.recommendation-card h3 { margin:0; text-transform:capitalize }
+.placement-intro p { max-width:60ch }
+.placement-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin-bottom:1rem }
+.placement-step { display:flex; flex-direction:column; gap:.2rem; padding:.8rem; border-radius:12px; background:var(--sage-soft); text-transform:capitalize }
+.placement-step span { width:1.6rem; height:1.6rem; border-radius:50%; background:var(--sage-dark); color:#fff; display:grid; place-items:center; font-size:.8rem }
+.placement-step small { color:var(--muted) }
+.placement-progress { margin:.4rem 0 1rem; display:flex; flex-direction:column; gap:.3rem }
+.placement-progress small { color:var(--muted) }
+.placement-report { margin-top:1.2rem }
+.placement-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin:.8rem 0 }
+.placement-skill { padding:.8rem; border-radius:12px; background:var(--sage-soft); display:flex; flex-direction:column; gap:.2rem }
+.placement-skill strong { font-size:1.6rem }
+.placement-skill small { color:var(--muted) }
+.placement-skill--none { background:#f3f1ec }
+.placement-explanation { font-size:.92rem; line-height:1.6 }
+.onboarding-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem }
+.onboarding-choice h2 { margin:.2rem 0 .4rem }
+.level-picker { display:flex; gap:.4rem; flex-wrap:wrap; margin:.6rem 0 }
+.level-chip { padding:.4rem .8rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); cursor:pointer; font:inherit }
+.level-chip--active { background:var(--terra); color:#fff; border-color:var(--terra) }
+.level-change-note .button { margin-inline-start:auto }
+.sidebar-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.25); border:0; z-index:30 }
+@media(max-width:850px) {
+  .skill-launch-grid, .placement-grid, .placement-steps, .skill-grid--two { grid-template-columns:1fr 1fr }
+  .lesson-row { grid-template-columns:1fr }
+}
+@media(max-width:620px) {
+  .skill-launch-grid, .placement-grid, .placement-steps, .skill-grid--two, .vocab-results li { grid-template-columns:1fr }
+  .rubric-score { grid-template-columns:1fr 3rem }
+  .practice-toolbar { flex-direction:column; align-items:stretch }
+}

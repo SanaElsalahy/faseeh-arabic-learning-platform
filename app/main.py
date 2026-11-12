@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Any, Optional
 
@@ -15,9 +16,11 @@ from app.agents.supervisor import Supervisor, SupervisorError
 from app.config import get_settings, public_status
 from app.content.store import get_content_store
 from app.database.repository import SqliteLearnerRepository
-from app.schemas.requests import ActivityRequest, LearningRequest, LevelRequest, SubmissionRequest
+from app.schemas.requests import (ActivityRequest, LearningRequest, LevelRequest, PlacementAnswer,
+                                  SubmissionRequest)
 from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, Activity, LearnerProfile, ProgressResponse,
                                    Skill)
+from app.services import arabic_nlp
 from app.speech.stt import STTError, STTUnavailable, get_stt, stt_status
 from app.speech.tts import TTSError, get_tts, tts_status
 
@@ -26,8 +29,11 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="Faseeh Arabic Learning Platform API", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
+    # Local Vite dev/preview origins plus any comma-separated origins in CORS_ORIGINS
+    # (e.g. the deployed frontend URL).
     allow_origins=["http://127.0.0.1:5173", "http://localhost:5173",
-                   "http://127.0.0.1:4173", "http://localhost:4173"],
+                   "http://127.0.0.1:4173", "http://localhost:4173",
+                   *[o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT"],
     allow_headers=["Content-Type"],
@@ -88,6 +94,7 @@ def system_status() -> dict[str, Any]:
                     "load_issues": stats["load_issues"][:10]},
         "database": repo.summary() if repo is not None else {"backend": "memory"},
         "speech": {"stt": stt_status(), "tts": tts_status()},
+        "nlp": arabic_nlp.status(),
     }
 
 
@@ -176,6 +183,63 @@ async def submit_audio(learner_id: str, activity_id: str = Form(...), file: Uplo
                 audio_filename=file.filename, session_id=session_id, submission_id=submission_id)
 
 
+# ---------------------------------------------------------------------- placement test
+
+@app.post("/learners/{learner_id}/placement/start")
+def placement_start(learner_id: str) -> dict:
+    return _run(supervisor.placement.start, learner_id)
+
+
+@app.get("/learners/{learner_id}/placement/latest")
+def placement_latest(learner_id: str) -> dict:
+    report = supervisor.placement.latest_report(learner_id)
+    return {"learner_id": learner_id, "report": report.model_dump(mode="json") if report else None}
+
+
+@app.get("/placement/{session_id}")
+def placement_status(session_id: str) -> dict:
+    try:
+        return supervisor.placement.status(session_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/placement/{session_id}/answer")
+def placement_answer(session_id: str, request: PlacementAnswer) -> dict:
+    try:
+        return supervisor.placement.answer(session_id, request.activity_id, request.answer,
+                                           request.transcript, skip=request.skip)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/placement/{session_id}/answer-audio")
+async def placement_answer_audio(session_id: str, activity_id: str = Form(...),
+                                 file: UploadFile = File(...)) -> dict:
+    data = await file.read()
+    try:
+        return supervisor.placement.answer(session_id, activity_id, None, None, audio_bytes=data,
+                                           audio_filename=file.filename)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except STTUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except STTError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/placement/{session_id}/finish")
+def placement_finish(session_id: str) -> dict:
+    try:
+        return supervisor.placement.finish(session_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 # ---------------------------------------------------------------------- content
 
 @app.get("/activities/{activity_id}/lesson")
@@ -187,6 +251,13 @@ def lesson(activity_id: str, use_llm: bool = False) -> dict:
 @app.get("/content/stats")
 def content_stats() -> dict:
     return get_content_store().stats()
+
+
+@app.get("/nlp/analyze")
+def nlp_analyze(text: str = Query(min_length=1, max_length=2000)) -> dict:
+    """Word-by-word lemma / part-of-speech analysis (CAMeL Tools when installed)."""
+    return {"backend": arabic_nlp.status()["backend"], "tokens": [a.as_dict() for a in arabic_nlp.analyze_text(text)],
+            "stats": arabic_nlp.lexical_stats(text)}
 
 
 @app.get("/vocabulary/search")

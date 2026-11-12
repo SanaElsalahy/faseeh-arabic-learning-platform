@@ -23,6 +23,7 @@ from app.agents.writing_agent import WritingAgent
 from app.config import get_settings
 from app.content.store import ContentStore
 from app.integrations.llm import LLMService, get_llm
+from app.placement.engine import PlacementEngine
 from app.schemas.responses import Activity, ActivityType, ProficiencyLevel, Skill
 from app.services.critic import Critic
 from app.services.shared_memory import LearnerState, SharedMemory
@@ -55,6 +56,7 @@ class Supervisor:
         }
         self.max_revisions = max_revisions if max_revisions is not None else get_settings().max_revisions
         self.graph = build_graph(self, checkpointer=checkpointer)
+        self.placement = PlacementEngine(self)
 
     # ------------------------------------------------------------------ services
 

@@ -28,3 +28,10 @@ class LearningRequest(BaseModel):
 
 class LevelRequest(BaseModel):
     level: ProficiencyLevel
+
+
+class PlacementAnswer(BaseModel):
+    activity_id: str
+    answer: str | None = Field(default=None, max_length=10_000)
+    transcript: str | None = Field(default=None, max_length=10_000)
+    skip: bool = False

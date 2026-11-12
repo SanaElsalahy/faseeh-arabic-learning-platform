@@ -30,7 +30,7 @@ class ProgressAgent:
     # ------------------------------------------------------------------ level
 
     def refresh_level(self, state: LearnerState) -> ProficiencyLevel:
-        if state.level_source != "self_selected" or state.history:
+        if state.level_source not in ("self_selected", "placement") or state.history:
             state.level = level_for_mastery(state.mastery)
         return state.level
 
@@ -45,6 +45,24 @@ class ProgressAgent:
             for skill in Skill:
                 state.repository.save_skill_mastery(state.learner_id, skill.value,
                                                     state.mastery[skill], None)
+
+    def apply_placement(self, state: LearnerState, report: Any) -> None:
+        """Initialise mastery from a placement report (assessed skills from their own level)."""
+        from app.placement.engine import placement_to_mastery
+        mastery = placement_to_mastery(report)
+        for skill in Skill:
+            state.mastery[skill] = mastery[skill.value]
+        state.level = ProficiencyLevel(report.overall_level or "A1")
+        state.level_source = "placement"
+        state.placement = report.model_dump(mode="json")
+        if state.repository is not None:
+            state.repository.set_level(state.learner_id, state.level.value, "placement")
+            for skill in Skill:
+                state.repository.save_skill_mastery(state.learner_id, skill.value, state.mastery[skill], None)
+
+    def skill_level(self, state: LearnerState, skill: Skill) -> ProficiencyLevel:
+        """Level used to select content for one skill (per-skill, not the overall band)."""
+        return level_for_value(state.mastery[skill])
 
     # ------------------------------------------------------------------ apply a result
 

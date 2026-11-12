@@ -32,7 +32,8 @@ class LearnerState:
     vocabulary: dict[str, dict] = field(default_factory=dict)
     grammar: dict[str, dict] = field(default_factory=dict)      # topic -> attempts/correct/mastery
     reviews: dict[str, dict] = field(default_factory=dict)      # "<type>:<id>" -> schedule entry
-    level_source: str = "estimated"                             # or "self_selected"
+    level_source: str = "estimated"                             # estimated | self_selected | placement
+    placement: Optional[dict] = None                            # latest placement report (snapshot)
     attempt_keys: dict[str, Any] = field(default_factory=dict)  # idempotency: key -> response
     repository: Any = field(default=None, repr=False, compare=False)
 
@@ -158,6 +159,8 @@ class SharedMemory:
         state.mistakes = [{"skill": m["skill"], "tag": m["tag"], "activity_id": m["activity_id"]}
                           for m in repo.mistakes(state.learner_id)]
         state.reviews = {f"{r['item_type']}:{r['item_id']}": r for r in repo.reviews(state.learner_id)}
+        placements = repo.placements(state.learner_id) if hasattr(repo, "placements") else []
+        state.placement = placements[0]["report"] if placements else None
         for row in reversed(repo.attempts(state.learner_id, limit=200)):
             state.history.append({"activity_id": row["activity_id"], "skill": row["skill"],
                                   "answer": row["answer"], "approved": row["critic_approved"],

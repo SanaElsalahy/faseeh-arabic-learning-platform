@@ -226,6 +226,15 @@ class ContentSkillAgent(SkillAgent):
                       extra_metrics: Optional[dict[str, Any]] = None) -> AgentResult:
         """LLM rubric assessment. Without an LLM the response is held for human review."""
         metrics = {"words": len(tokenize(text)), **(extra_metrics or {})}
+        try:  # lexical evidence (CAMeL Tools when installed); never a verdict by itself
+            from app.services import arabic_nlp
+            stats = arabic_nlp.lexical_stats(text)
+            metrics.update({"distinct_lemmas": stats["distinct_lemmas"],
+                            "lexical_diversity": stats["lexical_diversity"], "nlp_backend": stats["backend"]})
+            if targets:
+                metrics["targets_used"] = arabic_nlp.targets_used(text, targets)
+        except Exception:  # noqa: BLE001 - NLP is optional evidence
+            pass
         llm = self.llm
         if not llm.available():
             result = self._result(activity, None, text,

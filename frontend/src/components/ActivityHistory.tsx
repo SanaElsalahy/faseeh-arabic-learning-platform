@@ -2,7 +2,7 @@ import type { ActivityHistoryItem } from '../types/api';
 import { EmptyState } from './FeedbackStates';
 import { Icon } from './Icon';
 
-const skillNames: Record<string, string> = { reading: 'Reading', listening: 'Listening', speaking: 'Speaking', writing: 'Writing' };
+const skillNames: Record<string, string> = { reading: 'Reading', listening: 'Listening', speaking: 'Speaking', writing: 'Writing', vocabulary: 'Vocabulary', grammar: 'Grammar' };
 
 function timeLabel(value: string) {
   const date = new Date(value);
@@ -17,7 +17,7 @@ export function ActivityHistory({ items }: { items: ActivityHistoryItem[] }) {
       <span className={`activity-row__icon ${item.approved && item.correct ? 'activity-row__icon--success' : 'activity-row__icon--neutral'}`}>
         <Icon name={item.approved && item.correct ? 'check' : 'book'} size={16} />
       </span>
-      <div className="activity-row__main"><strong>{skillNames[item.skill] ?? item.skill} practice</strong><span>{item.activity_id.replaceAll('_', ' ')}{item.approved && item.correct === false ? ' · Review this skill' : ''}</span></div>
+      <div className="activity-row__main"><strong>{skillNames[item.skill] ?? item.skill} practice</strong><span>{item.activity_id.replace(/^[a-z]+:/, '').replace(/[_#]/g, ' ')}{item.approved ? (item.correct === false ? ' · not correct' : item.correct ? ' · correct' : '') : ' · awaiting review'}</span></div>
       <time>{timeLabel(item.timestamp)}</time>
     </div>
   ))}</div>;

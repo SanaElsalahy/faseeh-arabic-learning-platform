@@ -135,7 +135,7 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         started = time.perf_counter()
         learner = supervisor.get_state(state["learner_id"])
         skill = state.get("skill") or supervisor.progress.next_skill(learner).value
-        level = state.get("level") or learner.level.value
+        level = state.get("level") or supervisor.progress.skill_level(learner, Skill(skill)).value
         reason = "requested" if state.get("skill") else "least mastered / weakness recovery"
         return {"skill": skill, "level": level,
                 "trace": _step("choose_skill", started, skill=skill, level=level, reason=reason)}

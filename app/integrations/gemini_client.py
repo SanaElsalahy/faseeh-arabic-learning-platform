@@ -19,7 +19,11 @@ from dotenv import load_dotenv
 logger = logging.getLogger(__name__)
 
 GEMINI_MODEL = "gemini-2.5-flash"
+# Tried in order when the configured model is retired for this key (HTTP 404 "no longer
+# available"). Override with GEMINI_FALLBACK_MODELS (comma-separated).
+DEFAULT_FALLBACK_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite")
 DEFAULT_TIMEOUT_SECONDS = 60.0
+_resolved_models: dict[str, str] = {}  # configured name -> model that actually answered
 
 _client: Any = None
 _client_lock = Lock()
@@ -41,6 +45,25 @@ def configured_model() -> str:
     """Model name from GEMINI_MODEL / DEFAULT_MODEL, falling back to :data:`GEMINI_MODEL`."""
     load_dotenv()
     return (os.getenv("GEMINI_MODEL") or os.getenv("DEFAULT_MODEL") or GEMINI_MODEL).strip()
+
+
+def fallback_models() -> list[str]:
+    raw = os.getenv("GEMINI_FALLBACK_MODELS")
+    if raw is None or not raw.strip():
+        return list(DEFAULT_FALLBACK_MODELS)
+    return [m.strip() for m in raw.split(",") if m.strip()]
+
+
+def effective_model(model: Optional[str] = None) -> str:
+    """The model that will actually be called: the configured one, or its recorded fallback."""
+    name = model or configured_model()
+    return _resolved_models.get(name, name)
+
+
+def is_model_unavailable(exc: Exception) -> bool:
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    text = str(exc).lower()
+    return code == 404 or "not_found" in text or "no longer available" in text or "not found" in text
 
 
 def get_gemini_client(*, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> Any:
@@ -71,10 +94,11 @@ def get_gemini_client(*, timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS) -> An
 
 
 def reset_gemini_client() -> None:
-    """Forget the cached client (used by tests and after changing the key)."""
+    """Forget the cached client and model fallbacks (used by tests and after changing the key)."""
     global _client
     with _client_lock:
         _client = None
+        _resolved_models.clear()
 
 
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
@@ -107,13 +131,17 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
     them.
     """
     client = client or get_gemini_client()
-    model = model or configured_model()
+    requested = model or configured_model()
+    model = effective_model(requested)
+    candidates = [model] + [m for m in fallback_models() if m != model]
     config: dict[str, Any] = {"system_instruction": system_instruction, "temperature": temperature}
     if json_output:
         config["response_mime_type"] = "application/json"
     attempts = max(1, max_attempts or MAX_ATTEMPTS)
     last_error: Optional[GeminiResponseError] = None
-    for attempt in range(1, attempts + 1):
+    attempt = 0
+    while attempt < attempts:
+        attempt += 1
         if usage is not None:
             usage["attempts"] = attempt
         try:
@@ -126,16 +154,33 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
             last_error = GeminiResponseError(
                 f"Gemini request to {model} failed ({type(exc).__name__}): {_safe(exc)}")
             last_error.__cause__ = exc
-            if not is_transient(exc) or attempt == attempts:
+            if is_model_unavailable(exc) and model in candidates and candidates.index(model) + 1 < len(candidates):
+                # The model is retired for this key: switch to the next fallback (same attempt budget).
+                model = candidates[candidates.index(model) + 1]
+                logger.warning("Gemini model unavailable; falling back to %s", model)
+                _resolved_models[requested] = model
+                continue
+            if not is_transient(exc):
+                raise last_error from exc
+            if attempt == attempts:
+                position = candidates.index(model) if model in candidates else -1
+                if 0 <= position < len(candidates) - 1:
+                    # Still overloaded after every retry: try the next candidate model once more.
+                    model = candidates[position + 1]
+                    logger.warning("Gemini model still unavailable; trying %s", model)
+                    attempts = attempt + max(1, max_attempts or MAX_ATTEMPTS)
+                    continue
                 raise last_error from exc
             _sleep(BACKOFF_SECONDS * (2 ** (attempt - 1)))
             continue
         text: Optional[str] = getattr(response, "text", None)
         if text and text.strip():
             metadata = getattr(response, "usage_metadata", None)
-            if usage is not None and metadata is not None:
-                usage["prompt_tokens"] = getattr(metadata, "prompt_token_count", None)
-                usage["output_tokens"] = getattr(metadata, "candidates_token_count", None)
+            if usage is not None:
+                usage["model"] = model
+                if metadata is not None:
+                    usage["prompt_tokens"] = getattr(metadata, "prompt_token_count", None)
+                    usage["output_tokens"] = getattr(metadata, "candidates_token_count", None)
             return text
         last_error = GeminiResponseError("Gemini returned an empty response.")
         if attempt < attempts:

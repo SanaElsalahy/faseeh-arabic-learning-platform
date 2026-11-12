@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 MAX_ANSWER_CHARS = 2000
 
 MIGRATIONS: dict[int, list[str]] = {
@@ -106,6 +106,23 @@ MIGRATIONS: dict[int, list[str]] = {
                created_at TEXT NOT NULL,
                payload TEXT NOT NULL)""",
     ],
+    2: [
+        """CREATE TABLE IF NOT EXISTS placement_sessions (
+               session_id TEXT PRIMARY KEY,
+               learner_id TEXT NOT NULL REFERENCES learners(learner_id),
+               status TEXT NOT NULL,
+               payload TEXT NOT NULL,
+               updated_at TEXT NOT NULL)""",
+        """CREATE TABLE IF NOT EXISTS placements (
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               session_id TEXT NOT NULL,
+               learner_id TEXT NOT NULL REFERENCES learners(learner_id),
+               overall_level TEXT,
+               skill_levels TEXT NOT NULL,
+               report TEXT NOT NULL,
+               created_at TEXT NOT NULL)""",
+        "CREATE INDEX IF NOT EXISTS idx_placements_learner ON placements(learner_id, id)",
+    ],
 }
 
 
@@ -172,6 +189,20 @@ class LearnerRepository(ABC):
 
     @abstractmethod
     def sessions(self, learner_id: str) -> list[dict[str, Any]]: ...
+
+    @abstractmethod
+    def save_placement_session(self, session_id: str, learner_id: str, status: str,
+                               payload: dict[str, Any]) -> None: ...
+
+    @abstractmethod
+    def load_placement_session(self, session_id: str) -> Optional[dict[str, Any]]: ...
+
+    @abstractmethod
+    def save_placement_result(self, session_id: str, learner_id: str, report: dict[str, Any]) -> None: ...
+
+    @abstractmethod
+    def placements(self, learner_id: str) -> list[dict[str, Any]]:
+        """Placement reports, newest first."""
 
     @abstractmethod
     def summary(self) -> dict[str, Any]: ...
@@ -381,9 +412,40 @@ class SqliteLearnerRepository(LearnerRepository):
                           "ORDER BY id DESC LIMIT 1", (learner_id,))
         return json.loads(rows[0]["payload"]) if rows else []
 
+    # ------------------------------------------------------------------ placement
+
+    def save_placement_session(self, session_id: str, learner_id: str, status: str,
+                               payload: dict[str, Any]) -> None:
+        self.ensure_learner(learner_id)
+        self._run("""INSERT INTO placement_sessions (session_id, learner_id, status, payload, updated_at)
+                     VALUES (?, ?, ?, ?, ?)
+                     ON CONFLICT(session_id) DO UPDATE SET status = excluded.status,
+                         payload = excluded.payload, updated_at = excluded.updated_at""",
+                  (session_id, learner_id, status, json.dumps(payload, ensure_ascii=False, default=str), utcnow()))
+
+    def load_placement_session(self, session_id: str) -> Optional[dict[str, Any]]:
+        rows = self._rows("SELECT payload FROM placement_sessions WHERE session_id = ?", (session_id,))
+        return json.loads(rows[0]["payload"]) if rows else None
+
+    def save_placement_result(self, session_id: str, learner_id: str, report: dict[str, Any]) -> None:
+        self.ensure_learner(learner_id)
+        self._run("""INSERT INTO placements (session_id, learner_id, overall_level, skill_levels, report, created_at)
+                     VALUES (?, ?, ?, ?, ?, ?)""",
+                  (session_id, learner_id, report.get("overall_level"),
+                   json.dumps(report.get("skill_levels", {}), ensure_ascii=False),
+                   json.dumps(report, ensure_ascii=False, default=str), utcnow()))
+
+    def placements(self, learner_id: str) -> list[dict[str, Any]]:
+        rows = self._rows("SELECT * FROM placements WHERE learner_id = ? ORDER BY id DESC", (learner_id,))
+        for row in rows:
+            row["skill_levels"] = json.loads(row["skill_levels"])
+            row["report"] = json.loads(row["report"])
+        return rows
+
     def summary(self) -> dict[str, Any]:
         tables = ["learners", "sessions", "attempts", "skill_mastery", "vocabulary_mastery",
-                  "grammar_mastery", "review_schedule", "mistakes", "recommendations"]
+                  "grammar_mastery", "review_schedule", "mistakes", "recommendations",
+                  "placement_sessions", "placements"]
         counts = {t: self._rows(f"SELECT COUNT(*) AS n FROM {t}")[0]["n"] for t in tables}
         return {"backend": "sqlite", "path": self.path if self.path == ":memory:" else Path(self.path).name,
                 "schema_version": self.schema_version(), "rows": counts}

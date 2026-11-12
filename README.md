@@ -1,83 +1,103 @@
-# AI Platform for Teaching Arabic to Non-Arabic Speakers
+# Faseeh (فصيح) — multi-agent Arabic learning platform
 
-A beginner-friendly Python/FastAPI prototype following the team's **hierarchical multi-agent architecture** for Modern Standard Arabic. English is used for instructions; Arabic is the target language. The demo supports Beginner (A1–A2), Intermediate (B1–B2), and Advanced (C1–C2) activity levels across Reading, Listening, Speaking, and Writing.
+Faseeh teaches **Modern Standard Arabic** to English speakers through four skills — **Reading,
+Writing, Listening and Speaking** — with **Vocabulary** and **Grammar** as support skills, at CEFR
+levels **A1–C2**. A LangGraph **Supervisor** routes every request to a specialist agent; a
+**Critic** reviews every assessment before it is shown or allowed to change the learner's
+mastery; a **Progress agent** owns mastery, spaced repetition and recommendations. An adaptive
+**placement test** gives each learner a separate starting level per skill.
 
-## What works in this version
+> Status (2026-11-12): working prototype. See [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md)
+> for what works today, what does not, and the prioritised backlog.
 
-- One shared learner state with separate BKT mastery per skill, activity history, mistakes, vocabulary status, and spaced review dates.
-- One central Supervisor for routing, adaptive selection, Critic invocation, policy guard, and state updates.
-- Four consistent skill agents and a synthetic catalog with word, sentence, and passage examples for every skill and level.
-- A centralized deterministic Critic with approved/rejected/requires-review decisions and safe fallback feedback.
-- FastAPI profile, progress, activity selection, and submission endpoints.
-- A separate React + TypeScript Faseeh (فصيح) frontend for the learner dashboard, activity practice, CEFR estimate journey, progress, and profile.
-- No paid APIs, keys, external models, or downloaded datasets.
+## What is in the box
 
-The backend estimates one CEFR band from average BKT mastery across all four skills using fixed deterministic ranges. This is not a recorded curriculum completion milestone: no formal promotion requirements or level-transition history are stored. Approved activity counts are exposed by skill; the Supervisor rotates through unattempted current-level activities for the selected skill and cycles back to the least recently attempted activity after exhausting the small catalog.
+| Part | Where | Notes |
+|---|---|---|
+| FastAPI backend | `app/main.py` | learner, placement, content, speech, system endpoints |
+| LangGraph Supervisor | `app/agents/graph.py`, `app/agents/supervisor.py` | select / submit flows, bounded Critic revision loop, per-session checkpoints |
+| Six skill agents | `app/agents/*_agent.py` | Reading, Writing, Listening, Speaking, Vocabulary, Grammar |
+| Critic, Progress agent | `app/services/critic.py`, `app/agents/progress_agent.py` | |
+| Placement test | `app/placement/engine.py` | adaptive staircase, per-skill estimates with confidence |
+| Approved content (711 records) | `app/data/learning_content/` | unified schema, licence-gated importers, manifests, quarantine |
+| Learner database | `app/database/repository.py` | SQLite with migrations; PostgreSQL-ready contract |
+| Gemini | `app/integrations/gemini_client.py`, `app/integrations/llm.py` | retries, model fallback, schema-validated output, mock for tests |
+| Speech | `app/speech/` | local faster-whisper STT, browser TTS, WER/CER |
+| Arabic text & NLP | `app/services/arabic_text.py`, `app/services/arabic_nlp.py` | normalization profiles; CAMeL Tools morphology with fallback |
+| React frontend | `frontend/` | 14 screens + placement test, RTL/LTR, connected to the API |
+| Streamlit dev dashboard | `app/demo/streamlit_app.py` | test every agent, the graph, placement and benchmarks |
+| Evaluation | `app/evaluation/` | offline + live benchmarks, reports in `docs/reports/` |
 
-This is a deterministic prototype, not an LLM-based system or validated Arabic curriculum. Reading/writing use exact synthetic answer-key checks. Listening activities cannot be completed until a playable audio provider is added. Speaking supports typed transcript comparison only; recorded speech and pronunciation are not evaluated. The current catalog is demonstration content only.
+## Quick start (Windows PowerShell, Python 3.12, Node 20.19+ or 22.12+)
 
-## Backend setup and run
-
-Python 3.11 or newer is required.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+git clone https://github.com/arwakb/arabic-ai-learning-platform.git
+cd arabic-ai-learning-platform
+git checkout feature/reading-agent
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+camel_data -i morphology-db-msa-r13          # optional: CAMeL MSA morphology (~40 MB)
+Copy-Item .env.example .env                   # then put your GEMINI_API_KEY in .env
+```
+
+Terminal 1 — backend (creates `var\faseeh_learners.sqlite3` on first start):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000/docs> for interactive API documentation. State is in memory and resets when the server stops.
+Terminal 2 — frontend:
 
-## Run backend tests
-
-```bash
-source .venv/bin/activate
-python -m pytest -q
-```
-
-## Frontend setup and run
-
-The React app lives separately in [`frontend/`](frontend/). See [`frontend/README.md`](frontend/README.md) for prerequisites and setup. In short, start the backend above in Terminal 1, then in Terminal 2:
-
-```bash
-cp frontend/.env.example frontend/.env
+```powershell
 cd frontend
+Copy-Item .env.example .env
 npm install
-npm run dev
+npm run dev                                   # http://127.0.0.1:5173
 ```
 
-Open <http://127.0.0.1:5173>. The frontend calls the existing FastAPI API using `VITE_API_BASE_URL`; CORS is configured for the local Vite development origins. The learner ID defaults to `demo_student` and is saved in local browser storage when changed. There is no authentication.
+Terminal 3 — developer dashboard (optional):
 
-## Example API calls
-
-Get a recommended activity:
-
-```bash
-curl http://127.0.0.1:8000/learners/demo/next-task
+```powershell
+.\.venv\Scripts\Activate.ps1
+streamlit run app/demo/streamlit_app.py      # http://localhost:8501
 ```
 
-Request a specific skill, level, and activity type:
+API docs: <http://127.0.0.1:8000/docs>. Without a Gemini key everything runs except rubric
+scoring of free writing / speaking scenarios, which is then held for teacher review.
 
-```bash
-curl -X POST http://127.0.0.1:8000/learners/demo/activities \\
-  -H 'Content-Type: application/json' \\
-  -d '{"skill":"writing","level":"A1","activity_type":"word"}'
+## Tests and benchmarks
+
+```powershell
+python -m pytest -q                           # full offline suite (no keys, no network)
+python -m app.evaluation.run --offline        # deterministic benchmark -> docs/reports/
+python -m app.evaluation.run --live           # adds Gemini rubric + Whisper WER checks
+python -m app.data.importers.cli validate     # content schema / licence / audio integrity
+cd frontend; npm run build                    # TypeScript check + production build
 ```
 
-Submit an answer using the returned `activity_id`:
+## Documentation
 
-```bash
-curl -X POST http://127.0.0.1:8000/learners/demo/submit \\
-  -H 'Content-Type: application/json' \\
-  -d '{"activity_id":"writing_a1_word","answer":"كتاب"}'
-```
+| Topic | File |
+|---|---|
+| Handover: status, how to run/test, backlog | [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md) |
+| Final implementation report | [FASEEH_FINAL_IMPLEMENTATION_REPORT.md](FASEEH_FINAL_IMPLEMENTATION_REPORT.md) |
+| Team workflow, branches, commits | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Architecture | [docs/architecture.md](docs/architecture.md) |
+| Data architecture, sources, import guide | [docs/data-architecture.md](docs/data-architecture.md), [docs/data-sources.md](docs/data-sources.md), [docs/data-import-guide.md](docs/data-import-guide.md) |
+| Learner progress & placement | [docs/learner-progress.md](docs/learner-progress.md), [docs/placement-test.md](docs/placement-test.md) |
+| Speech | [docs/speech-architecture.md](docs/speech-architecture.md) |
+| Testing agents, benchmarks | [docs/agent-testing-guide.md](docs/agent-testing-guide.md), [docs/benchmarking.md](docs/benchmarking.md) |
+| Agent reports | [docs/reports/agents/](docs/reports/agents/) |
+| Deployment (Docker / Zeabur) | [docs/deployment.md](docs/deployment.md) |
+| Design artifacts (hi-fi wireframes, design system) | [docs/design/](docs/design/) |
 
-## Repository map
+## Licensing of content
 
-- `app/`: FastAPI API, shared learner state, Supervisor, skill agents, Critic, and synthetic content.
-- `frontend/`: Vite + React + TypeScript learner UI and API client.
-- `tests/`: backend unit and endpoint tests.
-- `docs/`: architecture, team workflow, and dataset/license notes.
-
-See [docs/architecture.md](docs/architecture.md) for the backend architecture, [docs/team-workflow.md](docs/team-workflow.md) for GitHub collaboration, and [docs/data-sources.md](docs/data-sources.md) for licensing notes.
+Learner-facing records come only from sources whose licence allows redistribution (Tatoeba
+CC BY 2.0 FR, BAREC CC BY-SA 4.0, Nahw.ai speech CC BY 4.0, TyDi QA Apache-2.0 / Wikipedia CC BY-SA,
+Wiktionary via Kaikki CC BY-SA 4.0) plus team-authored drafts. Every record carries its source,
+licence and attribution. Sources without a verifiable licence (ArabiaWikiReading) or with a
+non-commercial licence (UD Arabic-PADT) are quarantined and not committed. Details:
+[docs/data-sources.md](docs/data-sources.md).

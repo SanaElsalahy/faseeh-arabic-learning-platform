@@ -29,9 +29,9 @@ class VocabularyAgent(ContentSkillAgent):
         assert isinstance(record, VocabularyRecord)
         base = self.common_fields(record)
         accepted = list(dict.fromkeys([*record.glosses, *gloss_alternatives(record.english_translation)]))
-        details = {"lemma": record.lemma, "part_of_speech": record.part_of_speech,
-                   "romanization": record.romanization}
-        example = record.example.model_dump() if record.example else None
+        # Practice items never carry the example sentence or the lemma in learner-visible fields:
+        # both would reveal the answer. They are returned in ``reveal`` after answering.
+        details = {"part_of_speech": record.part_of_speech, "has_example": record.example is not None}
         activities = [
             Activity(**{**base, "task": "recognise"}, activity_id=f"{record.id}#recognise",
                      activity_type=ActivityType.word,
@@ -39,24 +39,22 @@ class VocabularyAgent(ContentSkillAgent):
                      content=record.lemma, choices=self._choices(record),
                      expected_answer=record.english_translation, accepted_answers=accepted,
                      assessment_criteria=[CRITERION_KEYED], vocabulary=[record.content],
-                     details=details),
+                     details={**details, "lemma": record.lemma, "romanization": record.romanization}),
             Activity(**{**base, "task": "ar_to_en"}, activity_id=f"{record.id}#ar_to_en",
                      activity_type=ActivityType.word,
                      prompt="What does this word mean in English?", instructions="Type the English meaning.",
                      content=record.lemma, expected_answer=record.english_translation,
                      accepted_answers=accepted, assessment_criteria=[CRITERION_KEYED],
-                     vocabulary=[record.content], details=details),
+                     vocabulary=[record.content],
+                     details={**details, "lemma": record.lemma, "romanization": record.romanization}),
             Activity(**{**base, "task": "en_to_ar"}, activity_id=f"{record.id}#en_to_ar",
                      activity_type=ActivityType.word,
                      prompt=f"Write the Arabic word for: {record.english_translation}",
                      instructions="Type the Arabic word (diacritics optional).",
                      content=record.english_translation, expected_answer=record.content,
                      accepted_answers=[record.lemma], assessment_criteria=[CRITERION_KEYED],
-                     vocabulary=[record.content],
-                     details={**details, "part_of_speech": record.part_of_speech}),
+                     vocabulary=[record.content], details=details),
         ]
-        for activity in activities:
-            activity.details = {**activity.details, "example": example}
         return activities
 
     def _choices(self, record: VocabularyRecord) -> list[str]:
@@ -84,9 +82,12 @@ class VocabularyAgent(ContentSkillAgent):
         if not isinstance(record, VocabularyRecord):
             return None
         return {"word": record.content, "lemma": record.lemma, "romanization": record.romanization,
-                "part_of_speech": record.part_of_speech,
+                "part_of_speech": record.part_of_speech, "meaning": record.english_translation,
+                "glosses": record.glosses,
                 "example": record.example.model_dump() if record.example else None,
-                "level": record.level, "level_note": record.level_note, "source": record.source}
+                "level": record.level, "level_note": record.level_note, "source": record.source,
+                "reveals_answer": True,
+                "notice": "Study card: shows the word, its meaning and an example (teaching mode)."}
 
     def search(self, query: str, limit: int = 20) -> list[dict[str, Any]]:
         key = search_text(query)
@@ -105,6 +106,35 @@ class VocabularyAgent(ContentSkillAgent):
             if len(hits) >= limit:
                 break
         return hits
+
+    def glossary(self, text: str, *, exclude: Optional[list[str]] = None, limit: int = 12) -> list[dict[str, Any]]:
+        """Vocabulary assistance for a text: approved glosses for its words, matched by lemma.
+
+        Uses the Arabic NLP service (CAMeL morphology when installed) to lemmatize, then looks
+        each lemma up in the approved vocabulary store. Words listed in ``exclude`` (answer keys)
+        are never glossed.
+        """
+        from app.services import arabic_nlp
+        banned = {search_text(x) for x in (exclude or []) if x}
+        by_key: dict[str, VocabularyRecord] = {}
+        for record in self.store.records.get("vocabulary", []):
+            assert isinstance(record, VocabularyRecord)
+            by_key.setdefault(search_text(record.content), record)
+            by_key.setdefault(search_text(record.lemma), record)
+        out, seen = [], set()
+        for analysis in arabic_nlp.analyze_text(text):
+            for key in (search_text(analysis.lemma), search_text(analysis.token)):
+                record = by_key.get(key)
+                if record and record.id not in seen and search_text(record.content) not in banned \
+                        and search_text(record.english_translation) not in banned:
+                    seen.add(record.id)
+                    out.append({"word": analysis.token, "lemma": record.lemma,
+                                "english": record.english_translation, "part_of_speech": record.part_of_speech,
+                                "analysis_source": analysis.source})
+                    break
+            if len(out) >= limit:
+                break
+        return out
 
     def mastery_report(self, learner_state: LearnerState) -> dict[str, Any]:
         items = learner_state.vocabulary

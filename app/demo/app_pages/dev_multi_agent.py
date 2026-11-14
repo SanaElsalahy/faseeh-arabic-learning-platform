@@ -2,7 +2,7 @@ import streamlit as st
 
 from app.agents.graph import graph_definition
 from app.demo.ui import SKILL_META, TASK_LABELS, answer_controls, get_supervisor, learner_id, page_header, \
-    public_activity, show_activity, show_result, submit_answer
+    needs_selection, public_activity, show_activity, show_result, submit_answer
 from app.content.models import CEFR_LEVELS
 from app.schemas.responses import ProficiencyLevel, Skill
 
@@ -78,9 +78,12 @@ else:
 with st.container(border=True):
     show_activity(activity)
     given = answer_controls(activity, f"dev_{activity.activity_id}")
-    if st.button("Submit through the graph", type="primary", icon=":material/send:", disabled=not given,
+    if st.button("Submit through the graph", type="primary", icon=":material/send:",
+                 disabled=needs_selection(activity) and not given,
                  key=f"dev_submit_{activity.activity_id}"):
-        outcome = submit_answer(activity, given)
+        outcome = submit_answer(activity, given) if given else None
+        if not given:
+            st.warning("Enter an answer first.", icon=":material/edit:")
         if outcome is not None:
             st.session_state.dev_request_result = outcome
 with st.expander("Activity as the learner receives it (no answer keys)", icon=":material/data_object:"):

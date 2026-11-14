@@ -25,12 +25,12 @@ The table below describes the earlier dashboard pages; the same checks map onto 
 
 | Page | Try | Expected |
 |---|---|---|
-| System overview | open | config with keys shown as configured/missing, 711 records coverage table, STT/TTS/NLP status, DB row counts |
+| System overview | open | config with keys shown as configured/missing, 812 records coverage table, STT/TTS/NLP status, DB row counts |
 | Placement test | Start → answer items → finish | progress bar per skill, levels move up/down, final report with per-skill levels, confidence, explanation |
 | Reading | Level A2, task comprehension → Get activity → choose an answer → Submit | badges (team draft / approved, source), Critic `approved`, translation revealed, trace table |
 | Writing | Level A2, task free_writing, write 2–3 Arabic sentences | with key: rubric table, corrections quoting your words, Critic `approved` or `requires_review`; without key: `requires_review`, mastery unchanged |
 | Writing | task dictation, play the clip, type it | missing/misspelled words listed |
-| Listening | Level A2 → play the recording → choose | transcript revealed after answering; at B2+ the browser voice button plays the sentence |
+| Listening | Level A2 → play the recording → choose | human recording (Nahw.ai or FLEURS) with the speaker named under the player; transcript revealed after answering |
 | Speaking | read_aloud → record with the microphone (or type a transcript) | “Recognised speech”, WER, “Not measured: pronunciation…” |
 | Vocabulary | search `مدرسة`; practise | search hits; due words come back first after an error |
 | Grammar | show topics; get an exercise; answer wrongly | explanation revealed, topic tracked as a weakness after 2 errors |

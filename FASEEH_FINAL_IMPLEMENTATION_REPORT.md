@@ -70,12 +70,12 @@ Full table with URLs, licences and evidence: `docs/data-sources.md`; manifest:
 | Dataset | Licence | Used for | Modifications | Records read | Imported |
 |---|---|---|---|---|---|
 | Tatoeba EN-AR | CC BY 2.0 FR | reading MC translation, writing translation, vocabulary examples | dialect/name/length filters; level estimated | 30,852 | 150 |
-| BAREC (CAMeL Lab) | CC BY-SA 4.0 | read-aloud, TTS listening, lexicon (27,789 words) | learner-suitable sources only; readability → band by convention | 54,845 | 114 |
+| BAREC (CAMeL Lab) | CC BY-SA 4.0 | read-aloud, lexicon (27,789 words) | learner-suitable sources only; readability → band by convention | 54,845 | 114 |
 | Nahw.ai Tashkeel Speech | CC BY 4.0 | listening, dictation, repeat-after-audio | 26 clips copied; duration checks | 1,093 | 78 |
 | TyDi QA (Arabic) | Apache-2.0 / Wikipedia CC BY-SA | comprehension B2–C2 | span-in-passage, length, Latin-ratio filters | 9,544 | 45 |
 | Kaikki / Wiktionary | CC BY-SA 4.0 / GFDL | vocabulary, word meaning | single-lemma words with BAREC evidence and a gloss verified in Tatoeba | 233,417 Arabic lines | 270 |
 | Faseeh team | CC BY-SA 4.0 | grammar, prompts, scenarios, passages | `team_draft` | 54 | 54 |
-| FLEURS ar_eg | CC BY 4.0 | experimental metadata only | not MSA curriculum, no audio | 500 | 30 (experimental) |
+| FLEURS ar_eg | CC BY 4.0 | listening (human recordings) | Egyptian accent; levels estimated | 500 | 56 |
 | ArabiaWikiReading | none stated | — | quarantined | 42,716 | 0 |
 | UD Arabic-PADT | CC BY-NC-SA 3.0 | — | quarantined | 6,075 | 0 |
 | KELLY, AVP, Common Voice, Arabic MSA 25K, ArabicText-Large/ANQ | unverified / not obtained | — | — | — | 0 |

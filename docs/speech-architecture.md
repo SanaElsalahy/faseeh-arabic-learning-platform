@@ -54,6 +54,7 @@ server-side provider returning `audio_url` later.
 
 ## Listening
 
-Listening plays approved audio: human recordings (`/audio/nahwai/*.wav`, served with path-traversal
-protection) or browser TTS of approved BAREC text (`audio_kind = tts`). Whisper is not used. The
+Listening plays human recordings only: Nahw.ai (`/audio/nahwai/*.wav`) and FLEURS
+(`/audio/fleurs/*.mp3`), served with path-traversal protection. Browser TTS is still available to
+the platform but no listening item uses it. Whisper is not used. The
 transcript and translation are hidden from the activity and returned only after the answer.

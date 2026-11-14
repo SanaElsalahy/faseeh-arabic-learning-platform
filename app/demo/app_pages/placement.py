@@ -1,6 +1,7 @@
 import streamlit as st
 
-from app.demo.ui import SKILL_META, get_supervisor, learner_id, page_header, show_activity, answer_controls
+from app.demo.ui import (SKILL_META, answer_controls, get_supervisor, learner_id, needs_selection,
+                        page_header, show_activity)
 from app.placement.engine import ITEMS_PER_SKILL, PLACEMENT_SKILLS
 from app.schemas.responses import Skill
 from app.speech.stt import STTError, STTUnavailable
@@ -103,6 +104,10 @@ if view.get("last"):
                                          else "skipped" if last["skipped"]
                                          else "correct" if last["correct"] else "not correct")
                + ". Previous answers cannot be changed, because each question is chosen from the one before.")
+    if last["skill"] in ("writing", "speaking") and last["correct"] is False and last.get("evidence"):
+        # Production answers: say why (too short, not Arabic...). Keyed items stay silent so the
+        # test does not reveal answers.
+        st.caption("Why: " + last["evidence"].split(". ")[0].rstrip(".") + ".")
 
 activity = sup.find_activity(view["activity"]["activity_id"])
 round_key = f"pl_{view['session_id']}_{progress['answered']}"
@@ -110,11 +115,13 @@ with st.container(border=True):
     show_activity(activity)
     given = answer_controls(activity, round_key)
     with st.container(horizontal=True):
-        submit = st.button("Submit answer", type="primary", icon=":material/send:", disabled=not given,
-                           key=f"{round_key}_submit")
+        submit = st.button("Submit answer", type="primary", icon=":material/send:",
+                           disabled=needs_selection(activity) and not given, key=f"{round_key}_submit")
         skip = st.button("Skip question", icon=":material/skip_next:", key=f"{round_key}_skip")
         finish = st.button("Finish early", icon=":material/stop_circle:", key=f"{round_key}_finish")
 
+if submit and not given:
+    st.warning("Write or record your answer first, or skip the question.", icon=":material/edit:")
 try:
     if submit and given:
         with st.spinner("Saving your answer..."):

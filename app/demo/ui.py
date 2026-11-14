@@ -22,6 +22,7 @@ from app.content.store import get_content_store
 from app.database.repository import SqliteLearnerRepository
 from app.integrations.llm import get_llm
 from app.schemas.responses import HIDDEN_ACTIVITY_FIELDS, Activity, ProficiencyLevel, Skill
+from app.agents.writing_agent import scoring_minimum
 from app.speech.stt import STTError, stt_status
 from app.speech.tts import TTSError, get_tts
 
@@ -210,6 +211,9 @@ def content_badges(activity: Activity) -> None:
 
 # ---------------------------------------------------------------------- media
 
+AUDIO_FORMATS = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg"}
+
+
 def audio_path(reference: Optional[str]) -> Optional[Path]:
     if not reference:
         return None
@@ -270,10 +274,11 @@ def show_activity(activity: Activity, *, hide_content: bool = False) -> None:
         st.markdown("**Include:** " + " · ".join(details["expected_elements"]))
     path = audio_path(activity.audio_reference)
     if path is not None:
-        st.audio(str(path), format="audio/wav",
+        st.audio(str(path), format=AUDIO_FORMATS.get(path.suffix.lower(), "audio/wav"),
                  alt="Recording of an Arabic sentence spoken by a native speaker")
-        st.caption("Human recording · replay as often as you like · use your browser's player "
-                   "menu to change speed")
+        speaker = details.get("speaker_note") or "Recorded by a native speaker"
+        st.caption(f":material/record_voice_over: {speaker} · replay as often as you like · "
+                   "use the player menu to change speed")
     elif activity.audio_reference:
         st.warning("The recording for this item is missing on this machine.")
     if activity.tts_text:
@@ -286,7 +291,8 @@ def show_activity(activity: Activity, *, hide_content: bool = False) -> None:
             for item in activity.rubric:
                 st.markdown(f"- {item}")
     if details.get("min_words"):
-        st.caption(f"Aim for at least {details['min_words']} words.")
+        st.caption(f"Aim for at least {details['min_words']} words. Answers shorter than "
+                   f"{scoring_minimum(details['min_words'])} words are not scored.")
 
 
 def answer_controls(activity: Activity, key: str) -> dict[str, Any]:
@@ -328,10 +334,57 @@ def _free_answer(activity: Activity, key: str) -> dict[str, Any]:
         "Your answer", key=f"{key}_text", height=220 if free else 90,
         placeholder="اكتب إجابتك هنا…" if expects_arabic else "Type your answer…")
     if free:
-        words = len(text.split())
-        target = (activity.details or {}).get("min_words")
-        st.caption(f"{words} word{'s' if words != 1 else ''}" + (f" · target {target}" if target else ""))
+        live_word_count(key, text, (activity.details or {}).get("min_words"))
     return {"answer": text} if text.strip() else {}
+
+
+def needs_selection(activity: Activity) -> bool:
+    """Multiple-choice items keep Submit disabled until a choice is made.
+
+    Typed answers never disable it: ``st.text_area`` only sends its text to the app when it loses
+    focus, so a disabled button would ignore the click that is meant to submit what was typed.
+    Clicking the button blurs the box first, so the typed text arrives with the click.
+    """
+    return bool(activity.choices)
+
+
+def live_word_count(key: str, text: str, target: Optional[int]) -> None:
+    """Word counter that updates while the learner types (Arabic or English).
+
+    The server-side count is the starting value, so the counter is right even without JavaScript;
+    the script then follows the text box on every keystroke.
+    """
+    safe = "".join(ch if ch.isalnum() else "_" for ch in key)
+    words = len(text.split())
+    goal = int(target) if target else 0
+    reached = goal and words >= goal
+    initial = f"{words} word{'s' if words != 1 else ''}" + (f" · target {goal}" if goal else "")
+    st.html(f"""
+<div id="wc_{safe}" class="fz-muted" style="font-family:Inter,sans-serif;font-size:.85rem;
+     {'color:var(--fz-right)' if reached else ''}" aria-live="polite">{initial}</div>
+<script>
+(function() {{
+  const goal = {goal};
+  const docs = [document];
+  try {{ if (window.parent && window.parent.document !== document) docs.push(window.parent.document); }} catch (e) {{}}
+  function find(sel) {{ for (const d of docs) {{ const el = d.querySelector(sel); if (el) return el; }} return null; }}
+  function label(n) {{ return n + (n === 1 ? " word" : " words") + (goal ? " · target " + goal : ""); }}
+  function attach() {{
+    const box = find('[class*="st-key-fz"][class*="_{safe}"] textarea');
+    if (!box) {{ setTimeout(attach, 150); return; }}
+    const update = () => {{
+      const out = find("#wc_{safe}");
+      if (!out) return;
+      const n = box.value.trim() ? box.value.trim().split(/\\s+/).length : 0;
+      out.textContent = label(n);
+      out.style.color = goal && n >= goal ? "var(--fz-right)" : "";
+    }};
+    if (!box.dataset.fzCount) {{ box.dataset.fzCount = "1"; box.addEventListener("input", update); }}
+    update();
+  }}
+  attach();
+}})();
+</script>""", unsafe_allow_javascript=True)
 
 
 def submit_answer(activity: Activity, given: dict[str, Any]) -> Optional[dict[str, Any]]:
@@ -468,11 +521,15 @@ def practice(skill: Skill, *, tasks: list[str]) -> None:
             if response is None:
                 given = answer_controls(activity, round_key)
                 if st.button("Check my answer", type="primary", icon=":material/send:",
-                             disabled=not given, key=f"{round_key}_submit", width="stretch"):
-                    outcome = submit_answer(activity, given)
-                    if outcome is not None:
-                        st.session_state[f"{prefix}_response"] = outcome
-                        st.rerun()
+                             disabled=needs_selection(activity) and not given,
+                             key=f"{round_key}_submit", width="stretch"):
+                    if not given:
+                        st.warning("Write or record your answer first.", icon=":material/edit:")
+                    else:
+                        outcome = submit_answer(activity, given)
+                        if outcome is not None:
+                            st.session_state[f"{prefix}_response"] = outcome
+                            st.rerun()
         if response is not None:
             show_result(response)
             if st.button("Next exercise", icon=":material/arrow_forward:", type="primary",

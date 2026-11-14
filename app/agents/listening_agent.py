@@ -1,4 +1,5 @@
-"""Listening agent: approved audio (human recordings or browser TTS of approved text).
+"""Listening agent: approved audio. The curriculum uses human recordings only (Nahw.ai, FLEURS);
+browser TTS of approved text is still supported for records that ask for it.
 
 The transcript is hidden until the learner has answered; Whisper is not involved in listening
 (audio is played, not recognised). Answers are compared with the answer key deterministically.
@@ -44,7 +45,7 @@ class ListeningAgent(ContentSkillAgent):
                 transcript=record.content, english=record.english_translation,
                 assessment_criteria=[CRITERION_KEYED],
                 details={"duration_seconds": record.duration_seconds, "speaker": record.speaker,
-                         "audio_kind": record.audio_kind,
+                         "speaker_note": record.speaker_note, "audio_kind": record.audio_kind,
                          "replayable": True}))
         return activities
 

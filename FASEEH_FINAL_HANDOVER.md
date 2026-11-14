@@ -8,7 +8,7 @@ Branch: `feature/reading-agent` on <https://github.com/arwakb/arabic-ai-learning
 Faseeh (فصيح) is a web platform for learning **Modern Standard Arabic** with English guidance.
 A learner takes an adaptive **placement test**, gets a separate CEFR estimate for Reading,
 Writing, Listening and Speaking, and practises those four skills (plus Vocabulary and Grammar)
-with activities drawn from **711 licensed, validated Arabic records**. A **LangGraph Supervisor**
+with activities drawn from **812 licensed, validated Arabic records**. A **LangGraph Supervisor**
 routes every request to one of six specialist agents; a **Critic** checks every assessment; only
 approved results change the learner's mastery, which is stored in **SQLite** and survives restarts.
 
@@ -35,7 +35,8 @@ approved results change the learner's mastery, which is stored in **SQLite** and
   for 10 minutes, so failover is automatic. Rubric scoring has still not been compared with teacher scores.
 - Placement is validated only with simulated learners (now placed exactly at every level A1–C2 in
   reading, listening and speaking); not yet piloted with real learners.
-- Content: 747 records; grammar 18 topics, C2 writing 6 prompts, A1 listening 14 items. Team-authored
+- Content: 812 records; grammar 18 topics, C2 writing 6 prompts. Listening is human recordings only
+  (Nahw.ai A1–B1, FLEURS B1–C2, Egyptian accent noted); A1 listening has only 6 items. Team-authored
   items are drafts awaiting teacher review; C2 vocabulary is still thin (10).
 - The Streamlit app is the main demo interface and was checked in a real (headless) browser in light
   and dark themes. The React frontend is kept but was not re-verified visually.
@@ -56,7 +57,7 @@ React app (frontend/) ─┐                         ┌─ Streamlit dev dashbo
      Reading · Writing · Listening · Speaking · Vocabulary · Grammar agents (ContentSkillAgent base)
           │              │                │                 │
    ContentStore     LLM service       Whisper STT      Arabic text + CAMeL NLP
-   (711 approved    (Gemini/mock)     (faster-whisper)
+   (812 approved    (Gemini/mock)     (faster-whisper)
     records)             │
                       Critic ── Progress agent ── SharedMemory ── SQLite repository
                                        │
@@ -138,7 +139,7 @@ cd frontend; npm run build                 # TypeScript + production build
 | Reading | Reading page → Get an exercise → answer | Critic `approved`, translation revealed | — |
 | Writing | Writing → task Free writing → write 3 sentences | rubric bars + corrections | Gemini; else "saved for review" |
 | Speaking | Speaking → Read aloud → Record | "We heard …", word accuracy, "pronunciation not measured" | microphone; Whisper model |
-| Listening | Listening → play → choose | transcript revealed after answering | Arabic browser voice for B2+ items |
+| Listening | Listening → play → choose | transcript revealed after answering | FLEURS clips have an Egyptian accent (labelled) |
 | Supervisor routing | Learning guide: "reading comprehension passage B2" | routed to reading at B2, trace shown | — |
 | Critic | `pytest tests/test_critic_graph.py` | rejects contradictions, ungrounded corrections; bounded revisions | — |
 | Learner progress | Practise, then Progress page | mastery changes only for approved results | — |
@@ -233,7 +234,7 @@ Filled in after the push: see the bottom of this file ("GitHub delivery record")
 | Supervisor | ✅ | routing 1.0 on 16 requests; revision loop bounded | keyword intent parser |
 | Critic | ✅ | 9 Critic tests; benchmark 5/5; 0 policy violations | second opinion uses same model family |
 | Learner database | ✅ | persistence across restart, duplicates, migrations tested | in-memory graph checkpoints |
-| Dataset integration | ✅ | 711 records validated; licence gate; quarantine | team drafts unreviewed; thin cells |
+| Dataset integration | ✅ | 812 records validated; licence gate; quarantine | team drafts unreviewed; thin cells |
 | CAMeL Tools | ✅ integrated (optional) | `calima-msa-r13` loaded; lemma/POS tested; fallback tested | not in the slim deploy image |
 | Gemini | ✅ integrated; ⚠️ availability varies by model | client tests (mocked); live: 404 on 2.5-flash, 503s on 3.8-flash, gemini-3.5-flash answered 3/3 | set `DEFAULT_MODEL` (P0) |
 | Whisper | ✅ | faster-whisper small CPU int8, live transcription | first-use 480 MB download |

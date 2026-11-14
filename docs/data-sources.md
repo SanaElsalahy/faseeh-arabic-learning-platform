@@ -12,7 +12,7 @@ Machine-readable version: [`app/data/learning_content/manifests/sources.json`](.
 | [TyDi QA (Arabic)](https://huggingface.co/datasets/google-research-datasets/tydiqa) | Google Research | QA over Wikipedia passages | MSA | no | none (estimated, floor B2) | Apache-2.0; passages Wikipedia CC BY-SA | allowed | **imported** | 45 reading comprehension |
 | [Kaikki Arabic](https://kaikki.org/dictionary/Arabic/) | Wiktextract / Wiktionary contributors | dictionary glosses | MSA/Classical lemmas | glosses | none (estimated from BAREC evidence) | CC BY-SA 4.0 / GFDL | allowed | **imported** | 270 (210 vocabulary, 60 word-meaning) |
 | Faseeh team content | project team | grammar, prompts, scenarios, beginner passages | MSA | yes | curriculum design (justified) | CC BY-SA 4.0 | allowed | **imported (team_draft)** | 54 |
-| [FLEURS ar_eg](https://huggingface.co/datasets/google/fleurs) | Google Research | speech benchmark | Egyptian-accented read speech | parallel | none | CC BY 4.0 | allowed | experimental only | 30 text rows in `processed/experimental/` (no audio, not in curriculum) |
+| [FLEURS ar_eg](https://huggingface.co/datasets/google/fleurs) | Google Research | speech benchmark | MSA sentences read by Egyptian speakers | parallel | none | CC BY 4.0 | allowed | listening (human recordings, B1–C2) | 30 text rows in `processed/experimental/` (no audio, not in curriculum) |
 | [ArabiaWikiReading](https://huggingface.co/datasets/ealbilali/ArabiaWikiReading) | HF user "ealbilali" | passage + property label | MSA | no | none | **none stated** | unverified | **quarantined** | 0 (42,716 rejected by the licence gate) |
 | [UD Arabic-PADT](https://universaldependencies.org/treebanks/ar_padt/index.html) | Charles University / UD | treebank | MSA newswire | no | none | CC BY-NC-SA 3.0 | non-commercial | **quarantined** | 0 (6,075 rejected) |
 | [KELLY Arabic](https://sourceforge.net/projects/kelly/) | KELLY project | CEFR word list | MSA | partial | yes | unverified (files page returned 404) | unverified | not available | 0 |
@@ -28,9 +28,12 @@ Machine-readable version: [`app/data/learning_content/manifests/sources.json`](.
   level mapped by convention 1–3 A1 … 16–19 C2), `estimated` (length + BAREC-derived lexical band,
   see `app/content/leveling.py`), or `curriculum_design` (team items with a written justification).
 - **Dialect screening.** Imported text with unambiguous dialect function words (مش، عايز، شو، وين…)
-  is quarantined; FLEURS Egyptian recordings never enter the MSA skill files.
-- **Listening audio.** Human recordings only where licensed (Nahw.ai). B2–C2 listening uses approved
-  BAREC sentences voiced by the browser's Arabic TTS and is labelled `audio_kind = tts`.
+  is quarantined.
+- **Listening audio: human recordings only.** Nahw.ai (native speakers, fully vowelled MSA) covers
+  A1–B1; FLEURS (MSA sentences read by native Egyptian speakers, re-encoded to MP3) covers B1–C2.
+  Each item says who is speaking (`speaker_note`). Browser text-to-speech is no longer used for
+  listening items (switched off 2026-11-14 at the team's request: it sounded synthetic).
+  FLEURS levels are estimated from the text and raised one band for recordings of 14 s or more.
 - **No restricted data committed.** Raw corpora, full pipeline outputs and audio downloads stay in
   git-ignored `docs/faseeh_pipeline/faseeh/data/` and `/data/`. Quarantine files for
   non-redistributable sources store ids and reasons only, never text.

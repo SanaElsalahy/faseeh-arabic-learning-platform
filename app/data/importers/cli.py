@@ -30,17 +30,19 @@ from app.data.importers.base import (BaseImporter, ImportContext, RawSourceUnava
                                      load_sources, read_jsonl)
 from app.data.importers.kaikki_importer import KaikkiImporter
 from app.data.importers.nahwai_importer import NahwaiImporter
-from app.data.importers.restricted_importers import (FleursImporter, PadtImporter,
-                                                     WikiReadingImporter)
+from app.data.importers.fleurs_importer import FleursImporter
+from app.data.importers.restricted_importers import PadtImporter, WikiReadingImporter
 from app.data.importers.tatoeba_importer import TatoebaImporter
 from app.data.importers.team_importer import TeamImporter
 from app.data.importers.tydiqa_importer import TydiqaImporter
 
 # Order matters: BAREC builds the lexicon that the estimator and the Kaikki importer need.
 IMPORTERS: list[type[BaseImporter]] = [BarecImporter, TatoebaImporter, TydiqaImporter,
-                                       NahwaiImporter, KaikkiImporter, TeamImporter,
-                                       WikiReadingImporter, PadtImporter, FleursImporter]
-EXPERIMENTAL_FILE = Path("experimental") / "fleurs_accent_exposure.jsonl"
+                                       NahwaiImporter, FleursImporter, KaikkiImporter, TeamImporter,
+                                       WikiReadingImporter, PadtImporter]
+# Earlier runs wrote FLEURS text here when it was kept out of the curriculum; removed on import.
+STALE_EXPERIMENTAL_FILE = Path("experimental") / "fleurs_accent_exposure.jsonl"
+AUDIO_SUFFIXES = (".wav", ".mp3")
 
 
 def _dump(record: ContentRecord) -> str:
@@ -81,7 +83,6 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
     reports: list[dict[str, Any]] = []
     records: list[ContentRecord] = []
     quarantine: dict[str, list[dict[str, Any]]] = {}
-    experimental: Optional[list[dict[str, Any]]] = None
 
     for importer_cls in IMPORTERS:
         importer = importer_cls(context)
@@ -92,10 +93,7 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
                 raise RawSourceUnavailable("not selected in this run (--only)")
             if isinstance(importer, BarecImporter):
                 importer.write_lexicon()
-            if isinstance(importer, FleursImporter):
-                experimental = importer.experimental_records()
-            else:
-                produced = importer.run()
+            produced = importer.run()
         except RawSourceUnavailable as exc:
             importer.report.raw_available = False
             produced = existing.get(importer.source, [])
@@ -128,11 +126,11 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
         path.write_text("".join(_dump(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
         files[path.name] = {"records": len(rows), "sha256": _sha256(path),
                             "per_level": dict(Counter(r.level for r in rows))}
-    if experimental is not None:
-        path = processed / EXPERIMENTAL_FILE
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in experimental),
-                        encoding="utf-8", newline="\n")
+    stale = processed / STALE_EXPERIMENTAL_FILE
+    if stale.is_file():
+        stale.unlink()
+        if not any(stale.parent.iterdir()):
+            stale.parent.rmdir()
 
     quarantine_dir = content_root / "quarantine"
     quarantine_dir.mkdir(parents=True, exist_ok=True)
@@ -149,7 +147,9 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
     audio_root = content_root / "audio"
     removed = 0
     if audio_root.is_dir():
-        for clip in audio_root.rglob("*.wav"):
+        for clip in audio_root.rglob("*"):
+            if clip.suffix not in AUDIO_SUFFIXES:
+                continue
             if clip.relative_to(audio_root).as_posix() not in referenced:
                 clip.unlink()
                 removed += 1
@@ -166,7 +166,6 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
                     "sha256": _sha256(lexicon_path) if lexicon_path.is_file() else None},
         "audio_files": len(referenced),
         "unreferenced_audio_removed": removed,
-        "experimental_records": len(experimental) if experimental is not None else "unchanged",
         "importers": reports,
     }
     (content_root / "manifests" / "import_manifest.json").write_text(

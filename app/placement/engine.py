@@ -214,8 +214,18 @@ class PlacementEngine:
         else:
             state = self.supervisor.get_state(session.learner_id)
             agent = self.supervisor.agents[Skill(skill)]
-            result = agent.assess(activity, answer, None, transcript, state, {"asr": asr})
-            report = self.supervisor.critic.review(result, activity, answer=answer or transcript)
+            # Same bounded Critic revision loop as the practice graph: when the Critic asks for a
+            # revision (e.g. the two AI opinions disagree), the agent reassesses with its notes.
+            revisions, note = 0, None
+            while True:
+                result = agent.assess(activity, answer, None, transcript, state,
+                                      {"asr": asr, "revision_note": note, "revision": revisions})
+                report = self.supervisor.critic.review(
+                    result, activity, answer=answer or transcript,
+                    revisions_left=self.supervisor.max_revisions - revisions)
+                if not report.revision_requested or revisions >= self.supervisor.max_revisions:
+                    break
+                revisions, note = revisions + 1, report.revision_instructions
             approved = report.decision.value == "approved"
             item.critic_decision = report.decision.value
             item.score = result.score

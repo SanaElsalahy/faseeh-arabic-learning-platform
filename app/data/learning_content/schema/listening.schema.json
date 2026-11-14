@@ -255,6 +255,18 @@
       "default": null,
       "title": "Speaker"
     },
+    "speaker_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Speaker Note"
+    },
     "audio_kind": {
       "default": "human_recording",
       "enum": [

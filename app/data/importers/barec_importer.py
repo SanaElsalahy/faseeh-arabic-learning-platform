@@ -27,7 +27,8 @@ LEXICON_EXCLUDED_SOURCES = {"Arabic Learner Corpus (ALC)", "chatGPT", "Subtitles
 MIN_WORD_OCCURRENCES = 3
 READ_ALOUD_PER_LEVEL = 15
 TTS_LISTENING_PER_LEVEL = 8
-TTS_LISTENING_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+# Listening uses human recordings only (Nahw.ai, FLEURS); synthetic-voice items are switched off.
+TTS_LISTENING_LEVELS: tuple[str, ...] = ()
 
 
 def build_lexicon(rows: Iterable[dict], out_path: Path) -> int:

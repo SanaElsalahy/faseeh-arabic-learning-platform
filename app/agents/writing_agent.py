@@ -26,6 +26,11 @@ INSTRUCTIONS = {
 }
 
 
+def scoring_minimum(min_words: Optional[int]) -> int:
+    """Shortest free-writing answer that is scored: half the target length, at least 3 words."""
+    return max(3, int((min_words or 6) * 0.5))
+
+
 class WritingAgent(ContentSkillAgent):
     skill = Skill.writing
     content_skill = "writing"
@@ -111,7 +116,7 @@ class WritingAgent(ContentSkillAgent):
 
     def _free_writing(self, activity: Activity, record: WritingRecord, answer: str | None,
                       note: str, context: Optional[dict[str, Any]]) -> AgentResult:
-        minimum = max(3, int((record.min_words or 6) * 0.5))
+        minimum = scoring_minimum(record.min_words)
         precheck = self.production_precheck(activity, answer, min_words=minimum, source_note=note)
         if precheck is not None:
             return precheck

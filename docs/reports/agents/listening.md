@@ -3,21 +3,23 @@
 **Purpose.** Approved Arabic audio, comprehension questions, answer evaluation, transcripts only after answering, multiple difficulty levels.
 
 ## Implemented functionality
-- Human recordings (Nahw.ai, CC BY 4.0, 26 WAV clips, 3–8 s) for A1–B2, served from `/audio/` with path-traversal protection
-- B2–C2: approved BAREC sentences voiced by the browser's Arabic TTS (`audio_kind = tts`), labelled as such
+- Human recordings only, served from `/audio/` with path-traversal protection:
+  Nahw.ai (CC BY 4.0, native speakers, fully vowelled MSA, WAV) for A1–B1 and FLEURS (CC BY 4.0,
+  MSA sentences read by native Egyptian speakers, 48 kbps MP3, 4–25 s) for B1–C2
+- Each item names its speaker type (`speaker_note`), shown under the player
 - listen_and_choose with three choices; transcript and translation hidden until answered; replay allowed
-- FLEURS Egyptian recordings excluded from the curriculum
+- Browser text-to-speech is no longer used for listening (it sounded synthetic)
 
 ## Data used
-Nahw.ai (26), BAREC via TTS (24).
+Nahw.ai (45), FLEURS (56).
 
 ## CEFR coverage (approved records)
 | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|
-| 6 | 10 | 10 | 8 | 8 | 8 |
+| 6 | 20 | 33 | 14 | 14 | 14 |
 
 ## Test cases
-- tests/test_agents.py::TestListening (transcript hidden, audio files exist, TTS items labelled)
+- tests/test_agents.py::TestListening (transcript hidden, every item a human recording on disk, FLEURS covers B1–C2 and names the accent)
 - tests/test_api_v2.py (audio served, traversal blocked, TTS request)
 
 ## Results and metrics

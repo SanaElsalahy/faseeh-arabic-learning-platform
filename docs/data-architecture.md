@@ -18,7 +18,6 @@ app/data/learning_content/
   processed/              APPROVED, learner-facing JSONL — one file per skill
     reading.jsonl writing.jsonl listening.jsonl speaking.jsonl vocabulary.jsonl grammar.jsonl
     lexicon_bands.tsv     27,789 words -> band (BAREC-derived evidence for level estimates)
-    experimental/         FLEURS accent-exposure metadata (outside the curriculum)
   audio/nahwai/           26 approved WAV clips referenced by records
   manifests/
     sources.json          dataset inventory + licence gate

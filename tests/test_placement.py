@@ -79,6 +79,30 @@ def test_writing_is_assessed_when_an_llm_is_available():
     assert report["estimates"]["writing"]["held_for_review"] == 0
 
 
+def test_placement_writing_uses_the_critic_revision_loop(monkeypatch):
+    """A Critic revision request (e.g. the AI second opinion disagrees) gets a reassessment,
+    as in practice, instead of holding the placement answer for review straight away."""
+    sup = Supervisor(llm=make_rubric_mock(score=0.85))
+    real_review = sup.critic.review
+    calls = []
+
+    def review(result, activity, **kwargs):
+        report = real_review(result, activity, **kwargs)
+        calls.append(kwargs.get("revisions_left"))
+        if len(calls) == 1 and kwargs.get("revisions_left", 0) > 0:
+            return report.model_copy(update={"revision_requested": True,
+                                             "revision_instructions": "Re-check task completion."})
+        return report
+
+    monkeypatch.setattr(sup.critic, "review", review)
+    view = sup.placement.start("rev")
+    while view["current_skill"] != "writing":
+        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
+    view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], LONG_TEXT)
+    assert calls[:2] == [sup.max_revisions, sup.max_revisions - 1]
+    assert view["last"]["held_for_review"] is False and view["last"]["correct"] is True
+
+
 def test_incomplete_assessment_gives_partial_report():
     sup = Supervisor()
     view = sup.placement.start("partial")

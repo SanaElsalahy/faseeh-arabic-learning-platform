@@ -143,14 +143,23 @@ class TestListening:
         result = sup.agents[Skill.listening].assess(activity, activity.expected_answer, None, None, sup.get_state("l"))
         assert result.reveal["transcript"]
 
-    def test_human_audio_files_exist_and_tts_items_are_labelled(self, sup):
+    def test_every_listening_item_is_a_human_recording_on_disk(self, sup):
         from app.config import get_settings
         for level in CEFR_LEVELS:
-            for activity in sup.agents[Skill.listening].pool(level):
-                if activity.audio_kind == "human_recording":
-                    assert (get_settings().audio_dir / activity.audio_reference.removeprefix("/audio/")).is_file()
-                else:
-                    assert activity.audio_kind == "tts" and activity.tts_text
+            pool = list(sup.agents[Skill.listening].pool(level))
+            assert pool, f"no listening items at {level}"
+            for activity in pool:
+                assert activity.audio_kind == "human_recording" and not activity.tts_text
+                assert (get_settings().audio_dir / activity.audio_reference.removeprefix("/audio/")).is_file()
+                assert activity.details["speaker_note"]
+
+    def test_fleurs_recordings_cover_the_upper_levels_and_name_the_accent(self, sup):
+        for level in ("B1", "B2", "C1", "C2"):
+            fleurs = [a for a in sup.agents[Skill.listening].pool(level) if a.source == "fleurs"]
+            assert fleurs, f"no FLEURS recordings at {level}"
+            for activity in fleurs:
+                assert activity.audio_reference.endswith(".mp3")
+                assert "Egyptian" in activity.details["speaker_note"]
 
 
 # ----------------------------------------------------------------------------- speaking

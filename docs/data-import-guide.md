@@ -19,14 +19,14 @@ without the corpora can still re-run the import (for example after editing team 
 
 | Importer | Input | Output |
 |---|---|---|
-| `barec` | HF `CAMeL-Lab/BAREC-Shared-Task-2025-sent` | `lexicon_bands.tsv`; speaking read-aloud; TTS listening (B2–C2) |
+| `barec` | HF `CAMeL-Lab/BAREC-Shared-Task-2025-sent` | `lexicon_bands.tsv`; speaking read-aloud |
 | `tatoeba` | HF `ymoslem/Tatoeba-EN-AR` | reading (translate MC), writing (translate to Arabic) |
 | `tydiqa` | pipeline `passages_artydiqa.jsonl` | reading comprehension (B2+) |
 | `nahwai` | HF `NahwAI/arabic-tashkeel-speech` | listening, dictation, repeat-after-audio + WAV clips |
 | `kaikki` | `docs/faseeh_pipeline/faseeh/data/raw/kaikki/kaikki.org-dictionary-Arabic.jsonl` + Tatoeba | vocabulary + word meaning |
 | `team` | `raw/team/*.json` | grammar, free writing, scenarios, A1–B1 passages (`team_draft`) |
 | `wikireading`, `padt` | pipeline outputs | nothing — licence gate quarantines every record |
-| `fleurs` | pipeline `sentences_fleurs.jsonl` | `processed/experimental/` only |
+| `fleurs` | pipeline `sentences_fleurs.jsonl` + `audio/fleurs/*.wav` | listening (14 per level B1–C2), clips re-encoded to `audio/fleurs/*.mp3` |
 
 ## What every importer does
 

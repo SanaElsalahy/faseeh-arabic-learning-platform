@@ -17,7 +17,7 @@ from app.data.importers.base import (BaseImporter, RawSourceUnavailable, load_hf
                                      stable_id, stable_shuffle)
 
 DATASET = "NahwAI/arabic-tashkeel-speech"
-PER_LEVEL = 10
+PER_LEVEL = 20
 MAX_CLIP_BYTES = 600_000
 
 
@@ -105,6 +105,7 @@ class NahwaiImporter(BaseImporter):
                 "task": "listen_and_choose", "content": item["diacritized"],
                 "audio": item["audio"], "duration_seconds": item["duration"],
                 "speaker": item["speaker"], "audio_kind": "human_recording",
+                "speaker_note": "Native speaker reading fully vowelled Modern Standard Arabic",
                 "questions": [{"question": "Which sentence did you hear?",
                                "answer": item["sentence"],
                                "choices": sorted([item["sentence"], *distractors])}]}

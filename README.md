@@ -19,7 +19,7 @@ mastery; a **Progress agent** owns mastery, spaced repetition and recommendation
 | Six skill agents | `app/agents/*_agent.py` | Reading, Writing, Listening, Speaking, Vocabulary, Grammar |
 | Critic, Progress agent | `app/services/critic.py`, `app/agents/progress_agent.py` | |
 | Placement test | `app/placement/engine.py` | adaptive staircase, per-skill estimates with confidence |
-| Approved content (711 records) | `app/data/learning_content/` | unified schema, licence-gated importers, manifests, quarantine |
+| Approved content (812 records) | `app/data/learning_content/` | unified schema, licence-gated importers, manifests, quarantine |
 | Learner database | `app/database/repository.py` | SQLite with migrations; PostgreSQL-ready contract |
 | Gemini | `app/integrations/gemini_client.py`, `app/integrations/llm.py` | retries, model fallback, schema-validated output, mock for tests |
 | Speech | `app/speech/` | local faster-whisper STT, browser TTS, WER/CER |

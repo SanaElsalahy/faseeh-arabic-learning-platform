@@ -12,16 +12,63 @@
       "Sun letters assimilate the ل in pronunciation only; the spelling does not change."
     ],
     "examples": [
-      {"arabic": "بيت ← البيت", "english": "a house → the house"},
-      {"arabic": "القمر جميل.", "english": "The moon is beautiful. (moon letter: the ل is pronounced)"},
-      {"arabic": "الشمس مشرقة.", "english": "The sun is shining. (sun letter: read ash-shams)"}
+      {
+        "arabic": "بيت ← البيت",
+        "english": "a house → the house"
+      },
+      {
+        "arabic": "القمر جميل.",
+        "english": "The moon is beautiful. (moon letter: the ل is pronounced)"
+      },
+      {
+        "arabic": "الشمس مشرقة.",
+        "english": "The sun is shining. (sun letter: read ash-shams)"
+      }
     ],
-    "exceptions": ["Proper names such as محمد or مصر are definite without ال."],
+    "exceptions": [
+      "Proper names such as محمد or مصر are definite without ال."
+    ],
     "exercises": [
-      {"question": "Choose the definite form of كتاب ('book').", "answer": "الكتاب", "choices": ["الكتاب", "كتابان", "كتب"], "explanation": "Definiteness is marked by attaching ال to the noun; كتابان is the dual and كتب is the plural."},
-      {"question": "Complete the sentence: ذهبتُ إلى ___ . (I went to the school.)", "answer": "المدرسة", "choices": ["المدرسة", "مدرسة", "مدارس"], "explanation": "'The school' is definite, so the noun needs ال."},
-      {"question": "How is the ل of ال pronounced in الشمس?", "answer": "It is silent and the ش is doubled", "choices": ["It is silent and the ش is doubled", "It is pronounced clearly", "It is replaced by a long vowel"], "explanation": "ش is a sun letter, so the ل assimilates: ash-shams."},
-      {"question": "How is the ل of ال pronounced in القمر?", "answer": "It is pronounced clearly", "choices": ["It is pronounced clearly", "It is silent and the ق is doubled", "It is not written"], "explanation": "ق is a moon letter, so the ل is pronounced: al-qamar."}
+      {
+        "question": "Choose the definite form of كتاب ('book').",
+        "answer": "الكتاب",
+        "choices": [
+          "الكتاب",
+          "كتابان",
+          "كتب"
+        ],
+        "explanation": "Definiteness is marked by attaching ال to the noun; كتابان is the dual and كتب is the plural."
+      },
+      {
+        "question": "Complete the sentence: ذهبتُ إلى ___ . (I went to the school.)",
+        "answer": "المدرسة",
+        "choices": [
+          "المدرسة",
+          "مدرسة",
+          "مدارس"
+        ],
+        "explanation": "'The school' is definite, so the noun needs ال."
+      },
+      {
+        "question": "How is the ل of ال pronounced in الشمس?",
+        "answer": "It is silent and the ش is doubled",
+        "choices": [
+          "It is silent and the ش is doubled",
+          "It is pronounced clearly",
+          "It is replaced by a long vowel"
+        ],
+        "explanation": "ش is a sun letter, so the ل assimilates: ash-shams."
+      },
+      {
+        "question": "How is the ل of ال pronounced in القمر?",
+        "answer": "It is pronounced clearly",
+        "choices": [
+          "It is pronounced clearly",
+          "It is silent and the ق is doubled",
+          "It is not written"
+        ],
+        "explanation": "ق is a moon letter, so the ل is pronounced: al-qamar."
+      }
     ],
     "cefr_justification": "The article is needed for the simplest noun phrases and is introduced in the first units of Arabic-as-a-foreign-language courses; placed at A1 by the Faseeh team."
   },
@@ -38,16 +85,59 @@
       "هذا points to a masculine noun, هذه to a feminine noun."
     ],
     "examples": [
-      {"arabic": "البيتُ كبيرٌ.", "english": "The house is big."},
-      {"arabic": "المدينةُ كبيرةٌ.", "english": "The city is big."},
-      {"arabic": "هذه سيارةٌ جديدةٌ.", "english": "This is a new car."}
+      {
+        "arabic": "البيتُ كبيرٌ.",
+        "english": "The house is big."
+      },
+      {
+        "arabic": "المدينةُ كبيرةٌ.",
+        "english": "The city is big."
+      },
+      {
+        "arabic": "هذه سيارةٌ جديدةٌ.",
+        "english": "This is a new car."
+      }
     ],
-    "exceptions": ["Some feminine nouns have no ة, e.g. شمس 'sun' and أرض 'earth'."],
+    "exceptions": [
+      "Some feminine nouns have no ة, e.g. شمس 'sun' and أرض 'earth'."
+    ],
     "exercises": [
-      {"question": "Complete: ___ طالبةٌ. (This is a [female] student.)", "answer": "هذه", "choices": ["هذه", "هذا"], "explanation": "طالبة is feminine (it ends in ة), so it takes هذه."},
-      {"question": "Complete: ___ بيتٌ كبيرٌ. (This is a big house.)", "answer": "هذا", "choices": ["هذا", "هذه"], "explanation": "بيت is masculine, so it takes هذا."},
-      {"question": "Complete: البنتُ ___ . (The girl is small.)", "answer": "صغيرة", "choices": ["صغيرة", "صغير"], "explanation": "The predicate agrees with the feminine subject البنت, so it takes ة."},
-      {"question": "Complete: الولدُ ___ . (The boy is tall.)", "answer": "طويل", "choices": ["طويل", "طويلة"], "explanation": "The subject الولد is masculine, so the predicate stays masculine."}
+      {
+        "question": "Complete: ___ طالبةٌ. (This is a [female] student.)",
+        "answer": "هذه",
+        "choices": [
+          "هذه",
+          "هذا"
+        ],
+        "explanation": "طالبة is feminine (it ends in ة), so it takes هذه."
+      },
+      {
+        "question": "Complete: ___ بيتٌ كبيرٌ. (This is a big house.)",
+        "answer": "هذا",
+        "choices": [
+          "هذا",
+          "هذه"
+        ],
+        "explanation": "بيت is masculine, so it takes هذا."
+      },
+      {
+        "question": "Complete: البنتُ ___ . (The girl is small.)",
+        "answer": "صغيرة",
+        "choices": [
+          "صغيرة",
+          "صغير"
+        ],
+        "explanation": "The predicate agrees with the feminine subject البنت, so it takes ة."
+      },
+      {
+        "question": "Complete: الولدُ ___ . (The boy is tall.)",
+        "answer": "طويل",
+        "choices": [
+          "طويل",
+          "طويلة"
+        ],
+        "explanation": "The subject الولد is masculine, so the predicate stays masculine."
+      }
     ],
     "cefr_justification": "Verbless 'X is Y' sentences and basic gender agreement are among the first structures a beginner needs to describe people and things; placed at A1 by the Faseeh team."
   },
@@ -64,16 +154,69 @@
       "Negate the past with ما + past verb, or with لم + jussive present (ما كتبتُ = لم أكتبْ)."
     ],
     "examples": [
-      {"arabic": "ذهبتُ إلى السوق أمس.", "english": "I went to the market yesterday."},
-      {"arabic": "شربتْ مريمُ الشاي.", "english": "Maryam drank the tea."},
-      {"arabic": "درسنا اللغة العربية.", "english": "We studied Arabic."}
+      {
+        "arabic": "ذهبتُ إلى السوق أمس.",
+        "english": "I went to the market yesterday."
+      },
+      {
+        "arabic": "شربتْ مريمُ الشاي.",
+        "english": "Maryam drank the tea."
+      },
+      {
+        "arabic": "درسنا اللغة العربية.",
+        "english": "We studied Arabic."
+      }
     ],
-    "exceptions": ["Verbs with a weak middle letter shorten before consonant suffixes: قال ← قلتُ, كان ← كنتُ."],
+    "exceptions": [
+      "Verbs with a weak middle letter shorten before consonant suffixes: قال ← قلتُ, كان ← كنتُ."
+    ],
     "exercises": [
-      {"question": "Complete: أنا ___ الدرسَ أمس. (I wrote the lesson yesterday.)", "answer": "كتبتُ", "accepted_answers": ["كتبت"], "choices": ["كتبتُ", "كتبوا", "كتبنا"], "explanation": "The suffix for 'I' is ـتُ."},
-      {"question": "Complete: هي ___ إلى المدرسة. (She went to school.)", "answer": "ذهبتْ", "accepted_answers": ["ذهبت"], "choices": ["ذهبتْ", "ذهبوا", "ذهبنا"], "explanation": "The suffix for 'she' is ـَتْ."},
-      {"question": "Complete: نحن ___ القهوة. (We drank the coffee.)", "answer": "شربنا", "choices": ["شربنا", "شربوا", "شربتم"], "explanation": "The suffix for 'we' is ـنا."},
-      {"question": "Complete: هم ___ في المكتبة. (They studied in the library.)", "answer": "درسوا", "choices": ["درسوا", "درسنا", "درستم"], "explanation": "The suffix for 'they' (masculine) is ـوا."}
+      {
+        "question": "Complete: أنا ___ الدرسَ أمس. (I wrote the lesson yesterday.)",
+        "answer": "كتبتُ",
+        "accepted_answers": [
+          "كتبت"
+        ],
+        "choices": [
+          "كتبتُ",
+          "كتبوا",
+          "كتبنا"
+        ],
+        "explanation": "The suffix for 'I' is ـتُ."
+      },
+      {
+        "question": "Complete: هي ___ إلى المدرسة. (She went to school.)",
+        "answer": "ذهبتْ",
+        "accepted_answers": [
+          "ذهبت"
+        ],
+        "choices": [
+          "ذهبتْ",
+          "ذهبوا",
+          "ذهبنا"
+        ],
+        "explanation": "The suffix for 'she' is ـَتْ."
+      },
+      {
+        "question": "Complete: نحن ___ القهوة. (We drank the coffee.)",
+        "answer": "شربنا",
+        "choices": [
+          "شربنا",
+          "شربوا",
+          "شربتم"
+        ],
+        "explanation": "The suffix for 'we' is ـنا."
+      },
+      {
+        "question": "Complete: هم ___ في المكتبة. (They studied in the library.)",
+        "answer": "درسوا",
+        "choices": [
+          "درسوا",
+          "درسنا",
+          "درستم"
+        ],
+        "explanation": "The suffix for 'they' (masculine) is ـوا."
+      }
     ],
     "cefr_justification": "Talking about completed past events with regular verbs is an A2 can-do in most Arabic-as-a-foreign-language syllabi; placed at A2 by the Faseeh team."
   },
@@ -90,16 +233,60 @@
       "The feminine ending ة of the first noun is pronounced 't': مدينةُ القاهرة (madīnatu l-qāhira)."
     ],
     "examples": [
-      {"arabic": "بابُ البيتِ", "english": "the door of the house"},
-      {"arabic": "مكتبةُ الجامعةِ", "english": "the university library"},
-      {"arabic": "سيارةُ المديرِ الجديدةُ", "english": "the director's new car (the adjective follows the whole phrase)"}
+      {
+        "arabic": "بابُ البيتِ",
+        "english": "the door of the house"
+      },
+      {
+        "arabic": "مكتبةُ الجامعةِ",
+        "english": "the university library"
+      },
+      {
+        "arabic": "سيارةُ المديرِ الجديدةُ",
+        "english": "the director's new car (the adjective follows the whole phrase)"
+      }
     ],
     "exceptions": [],
     "exercises": [
-      {"question": "Choose the correct phrase for 'the teacher's book'.", "answer": "كتاب المعلّم", "choices": ["كتاب المعلّم", "الكتاب المعلّم", "كتاب معلّمون"], "explanation": "The first noun of an idafa cannot take ال."},
-      {"question": "Choose the correct phrase for 'the door of the house'.", "answer": "باب البيت", "choices": ["باب البيت", "الباب البيت", "البيت باب"], "explanation": "Possessed noun first without ال, then the possessor."},
-      {"question": "In سيارةُ المديرِ, which word is the مضاف إليه (second term)?", "answer": "المدير", "choices": ["المدير", "سيارة"], "explanation": "The second noun is the مضاف إليه and is genitive."},
-      {"question": "Which statement about the first noun of an idafa is true?", "answer": "It takes neither ال nor tanween", "choices": ["It takes neither ال nor tanween", "It always takes ال", "It always takes tanween"], "explanation": "The first term is defined by the second, so it carries neither marker."}
+      {
+        "question": "Choose the correct phrase for 'the teacher's book'.",
+        "answer": "كتاب المعلّم",
+        "choices": [
+          "كتاب المعلّم",
+          "الكتاب المعلّم",
+          "كتاب معلّمون"
+        ],
+        "explanation": "The first noun of an idafa cannot take ال."
+      },
+      {
+        "question": "Choose the correct phrase for 'the door of the house'.",
+        "answer": "باب البيت",
+        "choices": [
+          "باب البيت",
+          "الباب البيت",
+          "البيت باب"
+        ],
+        "explanation": "Possessed noun first without ال, then the possessor."
+      },
+      {
+        "question": "In سيارةُ المديرِ, which word is the مضاف إليه (second term)?",
+        "answer": "المدير",
+        "choices": [
+          "المدير",
+          "سيارة"
+        ],
+        "explanation": "The second noun is the مضاف إليه and is genitive."
+      },
+      {
+        "question": "Which statement about the first noun of an idafa is true?",
+        "answer": "It takes neither ال nor tanween",
+        "choices": [
+          "It takes neither ال nor tanween",
+          "It always takes ال",
+          "It always takes tanween"
+        ],
+        "explanation": "The first term is defined by the second, so it carries neither marker."
+      }
     ],
     "cefr_justification": "Possession and noun-noun phrases are needed for everyday description once basic sentences are known; commonly taught late A1 / A2, placed at A2 by the Faseeh team."
   },
@@ -116,16 +303,63 @@
       "لن + مضارع منصوب = future negation; it is not combined with سـ or سوف."
     ],
     "examples": [
-      {"arabic": "لا أفهمُ هذه الكلمة.", "english": "I don't understand this word."},
-      {"arabic": "لم يكتبِ الطالبُ الواجب.", "english": "The student did not write the homework."},
-      {"arabic": "لن نسافرَ غدًا.", "english": "We will not travel tomorrow."}
+      {
+        "arabic": "لا أفهمُ هذه الكلمة.",
+        "english": "I don't understand this word."
+      },
+      {
+        "arabic": "لم يكتبِ الطالبُ الواجب.",
+        "english": "The student did not write the homework."
+      },
+      {
+        "arabic": "لن نسافرَ غدًا.",
+        "english": "We will not travel tomorrow."
+      }
     ],
-    "exceptions": ["Nominal sentences are negated with ليس, not with these particles: ليس الجوُّ حارًّا."],
+    "exceptions": [
+      "Nominal sentences are negated with ليس, not with these particles: ليس الجوُّ حارًّا."
+    ],
     "exercises": [
-      {"question": "Complete (past meaning): ___ يكتبْ رسالةً. (He did not write a letter.)", "answer": "لم", "choices": ["لم", "لن", "لا"], "explanation": "لم with the jussive negates the past."},
-      {"question": "Complete (future meaning): ___ أسافرَ غدًا. (I will not travel tomorrow.)", "answer": "لن", "choices": ["لن", "لم", "ما"], "explanation": "لن with the subjunctive negates the future."},
-      {"question": "Complete (habit): هي ___ تشربُ القهوة. (She does not drink coffee.)", "answer": "لا", "choices": ["لا", "لم", "لن"], "explanation": "لا with the indicative negates the present or a habit."},
-      {"question": "Which sentence means 'We did not understand the lesson'?", "answer": "لم نفهم الدرس", "choices": ["لم نفهم الدرس", "لن نفهم الدرس", "لا نفهم الدرس"], "explanation": "Past negation uses لم + jussive."}
+      {
+        "question": "Complete (past meaning): ___ يكتبْ رسالةً. (He did not write a letter.)",
+        "answer": "لم",
+        "choices": [
+          "لم",
+          "لن",
+          "لا"
+        ],
+        "explanation": "لم with the jussive negates the past."
+      },
+      {
+        "question": "Complete (future meaning): ___ أسافرَ غدًا. (I will not travel tomorrow.)",
+        "answer": "لن",
+        "choices": [
+          "لن",
+          "لم",
+          "ما"
+        ],
+        "explanation": "لن with the subjunctive negates the future."
+      },
+      {
+        "question": "Complete (habit): هي ___ تشربُ القهوة. (She does not drink coffee.)",
+        "answer": "لا",
+        "choices": [
+          "لا",
+          "لم",
+          "لن"
+        ],
+        "explanation": "لا with the indicative negates the present or a habit."
+      },
+      {
+        "question": "Which sentence means 'We did not understand the lesson'?",
+        "answer": "لم نفهم الدرس",
+        "choices": [
+          "لم نفهم الدرس",
+          "لن نفهم الدرس",
+          "لا نفهم الدرس"
+        ],
+        "explanation": "Past negation uses لم + jussive."
+      }
     ],
     "cefr_justification": "Choosing between three negators requires control of verb moods and time reference, which goes beyond elementary sentences; placed at B1 by the Faseeh team."
   },
@@ -142,16 +376,63 @@
       "Sound feminine plural: ـات in all cases (with ـٌ / ـٍ endings)."
     ],
     "examples": [
-      {"arabic": "في الصف طالبانِ.", "english": "There are two students in the class."},
-      {"arabic": "حضر المهندسونَ الاجتماع.", "english": "The engineers attended the meeting."},
-      {"arabic": "قابلتُ المعلّماتِ في المدرسة.", "english": "I met the (female) teachers at the school."}
+      {
+        "arabic": "في الصف طالبانِ.",
+        "english": "There are two students in the class."
+      },
+      {
+        "arabic": "حضر المهندسونَ الاجتماع.",
+        "english": "The engineers attended the meeting."
+      },
+      {
+        "arabic": "قابلتُ المعلّماتِ في المدرسة.",
+        "english": "I met the (female) teachers at the school."
+      }
     ],
-    "exceptions": ["The final ن of the dual and of the sound masculine plural is dropped in an idafa: معلّمو المدرسةِ 'the teachers of the school'."],
+    "exceptions": [
+      "The final ن of the dual and of the sound masculine plural is dropped in an idafa: معلّمو المدرسةِ 'the teachers of the school'."
+    ],
     "exercises": [
-      {"question": "What is the nominative dual of كتاب?", "answer": "كتابان", "choices": ["كتابان", "كتابون", "كتابات"], "explanation": "The nominative dual ending is ـانِ."},
-      {"question": "What is the nominative sound masculine plural of معلّم?", "answer": "معلّمون", "choices": ["معلّمون", "معلّمان", "معلّمات"], "explanation": "The nominative sound masculine plural ending is ـونَ."},
-      {"question": "What is the plural of طالبة?", "answer": "طالبات", "choices": ["طالبات", "طالبون", "طالبتان"], "explanation": "The sound feminine plural replaces ة with ـات."},
-      {"question": "Complete (object of the verb): رأيتُ ___ في المدرسة. (I saw the [male] teachers at school.)", "answer": "المعلّمين", "choices": ["المعلّمين", "المعلّمون", "المعلّمات"], "explanation": "As a direct object the sound masculine plural takes ـينَ."}
+      {
+        "question": "What is the nominative dual of كتاب?",
+        "answer": "كتابان",
+        "choices": [
+          "كتابان",
+          "كتابون",
+          "كتابات"
+        ],
+        "explanation": "The nominative dual ending is ـانِ."
+      },
+      {
+        "question": "What is the nominative sound masculine plural of معلّم?",
+        "answer": "معلّمون",
+        "choices": [
+          "معلّمون",
+          "معلّمان",
+          "معلّمات"
+        ],
+        "explanation": "The nominative sound masculine plural ending is ـونَ."
+      },
+      {
+        "question": "What is the plural of طالبة?",
+        "answer": "طالبات",
+        "choices": [
+          "طالبات",
+          "طالبون",
+          "طالبتان"
+        ],
+        "explanation": "The sound feminine plural replaces ة with ـات."
+      },
+      {
+        "question": "Complete (object of the verb): رأيتُ ___ في المدرسة. (I saw the [male] teachers at school.)",
+        "answer": "المعلّمين",
+        "choices": [
+          "المعلّمين",
+          "المعلّمون",
+          "المعلّمات"
+        ],
+        "explanation": "As a direct object the sound masculine plural takes ـينَ."
+      }
     ],
     "cefr_justification": "Case-sensitive number endings are needed to read and write connected text accurately; they follow basic singular agreement in typical syllabi, placed at B1 by the Faseeh team."
   },
@@ -168,16 +449,70 @@
       "The verb agrees with its subject like any other verb: كانتِ المدينةُ هادئةً."
     ],
     "examples": [
-      {"arabic": "كان الطالبُ مجتهدًا.", "english": "The student was hard-working."},
-      {"arabic": "أصبح الطقسُ باردًا.", "english": "The weather became cold."},
-      {"arabic": "ليس الامتحانُ صعبًا.", "english": "The exam is not difficult."}
+      {
+        "arabic": "كان الطالبُ مجتهدًا.",
+        "english": "The student was hard-working."
+      },
+      {
+        "arabic": "أصبح الطقسُ باردًا.",
+        "english": "The weather became cold."
+      },
+      {
+        "arabic": "ليس الامتحانُ صعبًا.",
+        "english": "The exam is not difficult."
+      }
     ],
-    "exceptions": ["When the predicate is a prepositional phrase or a verb, no accusative ending appears: كان الكتابُ على الطاولة."],
+    "exceptions": [
+      "When the predicate is a prepositional phrase or a verb, no accusative ending appears: كان الكتابُ على الطاولة."
+    ],
     "exercises": [
-      {"question": "Complete: كان الجوُّ ___ . (The weather was nice.)", "answer": "جميلًا", "accepted_answers": ["جميلا"], "choices": ["جميلًا", "جميلٌ"], "explanation": "The predicate of كان is accusative, so it takes ـًا."},
-      {"question": "Complete: ليس الطالبُ ___ . (The student is not absent.)", "answer": "غائبًا", "accepted_answers": ["غائبا"], "choices": ["غائبًا", "غائبٌ"], "explanation": "ليس is a sister of كان, so its predicate is accusative."},
-      {"question": "In كانتِ المدينةُ هادئةً, which word is خبر كان?", "answer": "هادئةً", "accepted_answers": ["هادئة"], "choices": ["هادئةً", "المدينةُ", "كانتِ"], "explanation": "The accusative predicate هادئةً is خبر كان; المدينةُ is اسم كان."},
-      {"question": "Choose the correct sentence.", "answer": "كان المعلّمون حاضرين", "choices": ["كان المعلّمون حاضرين", "كان المعلّمين حاضرون", "كان المعلّمين حاضرين"], "explanation": "The subject is nominative (ـون) and the predicate accusative (ـين)."}
+      {
+        "question": "Complete: كان الجوُّ ___ . (The weather was nice.)",
+        "answer": "جميلًا",
+        "accepted_answers": [
+          "جميلا"
+        ],
+        "choices": [
+          "جميلًا",
+          "جميلٌ"
+        ],
+        "explanation": "The predicate of كان is accusative, so it takes ـًا."
+      },
+      {
+        "question": "Complete: ليس الطالبُ ___ . (The student is not absent.)",
+        "answer": "غائبًا",
+        "accepted_answers": [
+          "غائبا"
+        ],
+        "choices": [
+          "غائبًا",
+          "غائبٌ"
+        ],
+        "explanation": "ليس is a sister of كان, so its predicate is accusative."
+      },
+      {
+        "question": "In كانتِ المدينةُ هادئةً, which word is خبر كان?",
+        "answer": "هادئةً",
+        "accepted_answers": [
+          "هادئة"
+        ],
+        "choices": [
+          "هادئةً",
+          "المدينةُ",
+          "كانتِ"
+        ],
+        "explanation": "The accusative predicate هادئةً is خبر كان; المدينةُ is اسم كان."
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "answer": "كان المعلّمون حاضرين",
+        "choices": [
+          "كان المعلّمون حاضرين",
+          "كان المعلّمين حاضرون",
+          "كان المعلّمين حاضرين"
+        ],
+        "explanation": "The subject is nominative (ـون) and the predicate accusative (ـين)."
+      }
     ],
     "cefr_justification": "Requires productive control of case endings on predicates and of sound-plural case forms; placed at B2 by the Faseeh team."
   },
@@ -194,16 +529,64 @@
       "Use إنّ at the start of a sentence and after قال; use أنّ in the middle of a sentence after other verbs."
     ],
     "examples": [
-      {"arabic": "إنّ الامتحانَ سهلٌ.", "english": "Indeed, the exam is easy."},
-      {"arabic": "الكتابُ قديمٌ لكنّ موضوعَه مهمٌّ.", "english": "The book is old, but its subject is important."},
-      {"arabic": "ليت الشبابَ يعودُ.", "english": "If only youth would return."}
+      {
+        "arabic": "إنّ الامتحانَ سهلٌ.",
+        "english": "Indeed, the exam is easy."
+      },
+      {
+        "arabic": "الكتابُ قديمٌ لكنّ موضوعَه مهمٌّ.",
+        "english": "The book is old, but its subject is important."
+      },
+      {
+        "arabic": "ليت الشبابَ يعودُ.",
+        "english": "If only youth would return."
+      }
     ],
-    "exceptions": ["When ما is attached (إنّما), the particle no longer changes the case: إنّما العلمُ نورٌ."],
+    "exceptions": [
+      "When ما is attached (إنّما), the particle no longer changes the case: إنّما العلمُ نورٌ."
+    ],
     "exercises": [
-      {"question": "Complete: إنّ ___ حاضرون. (Indeed, the teachers are present.)", "answer": "المعلّمين", "choices": ["المعلّمين", "المعلّمون"], "explanation": "اسم إنّ is accusative, so the sound masculine plural takes ـين."},
-      {"question": "Complete: إنّ العلمَ ___ . (Indeed, knowledge is useful.)", "answer": "نافعٌ", "accepted_answers": ["نافع"], "choices": ["نافعٌ", "نافعًا"], "explanation": "خبر إنّ stays nominative."},
-      {"question": "Which particle expresses a wish that is unlikely to come true?", "answer": "ليت", "choices": ["ليت", "لكنّ", "أنّ"], "explanation": "ليت expresses a wish (التمنّي)."},
-      {"question": "Choose the correct sentence.", "answer": "لعلّ المسافرين قادمون", "choices": ["لعلّ المسافرين قادمون", "لعلّ المسافرون قادمين", "لعلّ المسافرون قادمون"], "explanation": "The subject of لعلّ is accusative (ـين) and its predicate nominative (ـون)."}
+      {
+        "question": "Complete: إنّ ___ حاضرون. (Indeed, the teachers are present.)",
+        "answer": "المعلّمين",
+        "choices": [
+          "المعلّمين",
+          "المعلّمون"
+        ],
+        "explanation": "اسم إنّ is accusative, so the sound masculine plural takes ـين."
+      },
+      {
+        "question": "Complete: إنّ العلمَ ___ . (Indeed, knowledge is useful.)",
+        "answer": "نافعٌ",
+        "accepted_answers": [
+          "نافع"
+        ],
+        "choices": [
+          "نافعٌ",
+          "نافعًا"
+        ],
+        "explanation": "خبر إنّ stays nominative."
+      },
+      {
+        "question": "Which particle expresses a wish that is unlikely to come true?",
+        "answer": "ليت",
+        "choices": [
+          "ليت",
+          "لكنّ",
+          "أنّ"
+        ],
+        "explanation": "ليت expresses a wish (التمنّي)."
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "answer": "لعلّ المسافرين قادمون",
+        "choices": [
+          "لعلّ المسافرين قادمون",
+          "لعلّ المسافرون قادمين",
+          "لعلّ المسافرون قادمون"
+        ],
+        "explanation": "The subject of لعلّ is accusative (ـين) and its predicate nominative (ـون)."
+      }
     ],
     "cefr_justification": "Contrasts with كان and requires case control across the clause; typically taught after كان in intermediate courses, placed at B2 by the Faseeh team."
   },
@@ -220,16 +603,72 @@
       "The former object becomes نائب الفاعل (nominative) and the verb agrees with it."
     ],
     "examples": [
-      {"arabic": "كُتِبَتِ الرسالةُ أمس.", "english": "The letter was written yesterday."},
-      {"arabic": "يُدرَّسُ هذا الكتابُ في الجامعات.", "english": "This book is taught in universities."},
-      {"arabic": "قِيلَ إنّ الاجتماعَ تأجّل.", "english": "It was said that the meeting was postponed."}
+      {
+        "arabic": "كُتِبَتِ الرسالةُ أمس.",
+        "english": "The letter was written yesterday."
+      },
+      {
+        "arabic": "يُدرَّسُ هذا الكتابُ في الجامعات.",
+        "english": "This book is taught in universities."
+      },
+      {
+        "arabic": "قِيلَ إنّ الاجتماعَ تأجّل.",
+        "english": "It was said that the meeting was postponed."
+      }
     ],
-    "exceptions": ["Standard Arabic normally avoids naming the agent in a passive sentence; if the doer matters, the active voice is preferred."],
+    "exceptions": [
+      "Standard Arabic normally avoids naming the agent in a passive sentence; if the doer matters, the active voice is preferred."
+    ],
     "exercises": [
-      {"question": "In كُتِبَ الدرسُ, what is the grammatical role of الدرسُ?", "answer": "نائب فاعل", "choices": ["نائب فاعل", "فاعل", "مفعول به"], "explanation": "The former object takes the place of the doer and is called نائب الفاعل."},
-      {"question": "What is the past passive of قال ('he said')?", "answer": "قِيلَ", "accepted_answers": ["قيل"], "choices": ["قِيلَ", "قالوا", "يقول"], "explanation": "Hollow verbs take ī in the past passive: قِيلَ."},
-      {"question": "Rewrite in the passive: فتحَ الولدُ البابَ.", "answer": "فُتِحَ البابُ", "accepted_answers": ["فتح الباب"], "choices": ["فُتِحَ البابُ", "فُتِحَ الولدُ", "البابُ فتحَ الولدَ"], "explanation": "The doer الولد is dropped and the object الباب becomes the nominative نائب فاعل."},
-      {"question": "What is the present passive of يبيع ('he sells')?", "answer": "يُباعُ", "accepted_answers": ["يباع"], "choices": ["يُباعُ", "يبيعون", "باع"], "explanation": "Hollow verbs take ā in the present passive: يُباعُ."}
+      {
+        "question": "In كُتِبَ الدرسُ, what is the grammatical role of الدرسُ?",
+        "answer": "نائب فاعل",
+        "choices": [
+          "نائب فاعل",
+          "فاعل",
+          "مفعول به"
+        ],
+        "explanation": "The former object takes the place of the doer and is called نائب الفاعل."
+      },
+      {
+        "question": "What is the past passive of قال ('he said')?",
+        "answer": "قِيلَ",
+        "accepted_answers": [
+          "قيل"
+        ],
+        "choices": [
+          "قِيلَ",
+          "قالوا",
+          "يقول"
+        ],
+        "explanation": "Hollow verbs take ī in the past passive: قِيلَ."
+      },
+      {
+        "question": "Rewrite in the passive: فتحَ الولدُ البابَ.",
+        "answer": "فُتِحَ البابُ",
+        "accepted_answers": [
+          "فتح الباب"
+        ],
+        "choices": [
+          "فُتِحَ البابُ",
+          "فُتِحَ الولدُ",
+          "البابُ فتحَ الولدَ"
+        ],
+        "explanation": "The doer الولد is dropped and the object الباب becomes the nominative نائب فاعل."
+      },
+      {
+        "question": "What is the present passive of يبيع ('he sells')?",
+        "answer": "يُباعُ",
+        "accepted_answers": [
+          "يباع"
+        ],
+        "choices": [
+          "يُباعُ",
+          "يبيعون",
+          "باع"
+        ],
+        "explanation": "Hollow verbs take ā in the present passive: يُباعُ."
+      }
     ],
     "cefr_justification": "The internal passive is frequent in news and academic prose and is invisible in unvowelled text, so recognising and producing it is an advanced skill; placed at C1 by the Faseeh team."
   },
@@ -246,16 +685,66 @@
       "لو + past ... لَـ + past for unreal conditions."
     ],
     "examples": [
-      {"arabic": "إنْ تجتهدْ تنجحْ.", "english": "If you work hard, you will succeed."},
-      {"arabic": "إذا وصلتَ فاتّصلْ بي.", "english": "When you arrive, call me."},
-      {"arabic": "لو كان عندي وقتٌ لَزرتُك.", "english": "If I had time, I would visit you."}
+      {
+        "arabic": "إنْ تجتهدْ تنجحْ.",
+        "english": "If you work hard, you will succeed."
+      },
+      {
+        "arabic": "إذا وصلتَ فاتّصلْ بي.",
+        "english": "When you arrive, call me."
+      },
+      {
+        "arabic": "لو كان عندي وقتٌ لَزرتُك.",
+        "english": "If I had time, I would visit you."
+      }
     ],
-    "exceptions": ["The result clause takes فـ when it is not a plain verb the particle can govern, for example an imperative or a nominal sentence: إنْ تسألْ فالجوابُ عندي."],
+    "exceptions": [
+      "The result clause takes فـ when it is not a plain verb the particle can govern, for example an imperative or a nominal sentence: إنْ تسألْ فالجوابُ عندي."
+    ],
     "exercises": [
-      {"question": "Complete (contrary to fact): ___ درستَ لَنجحتَ. (If you had studied, you would have passed.)", "answer": "لو", "choices": ["لو", "إنْ", "إذا"], "explanation": "لو introduces an unreal condition; its result clause takes لَـ."},
-      {"question": "Complete (formal open condition): إنْ تدرسْ ___ .", "answer": "تنجحْ", "accepted_answers": ["تنجح"], "choices": ["تنجحْ", "ناجحٌ", "النجاحَ"], "explanation": "After إنْ the result verb is also jussive."},
-      {"question": "Which particle fits an expected future event: ___ جاء الصيفُ سافرنا?", "answer": "إذا", "choices": ["إذا", "لو", "لم"], "explanation": "إذا with a past verb refers to an expected future event."},
-      {"question": "In لو كان عندي وقتٌ لَزرتُك, what does لَـ introduce?", "answer": "The result clause (جواب الشرط)", "choices": ["The result clause (جواب الشرط)", "The condition", "A negation"], "explanation": "لَـ marks the result clause after لو."}
+      {
+        "question": "Complete (contrary to fact): ___ درستَ لَنجحتَ. (If you had studied, you would have passed.)",
+        "answer": "لو",
+        "choices": [
+          "لو",
+          "إنْ",
+          "إذا"
+        ],
+        "explanation": "لو introduces an unreal condition; its result clause takes لَـ."
+      },
+      {
+        "question": "Complete (formal open condition): إنْ تدرسْ ___ .",
+        "answer": "تنجحْ",
+        "accepted_answers": [
+          "تنجح"
+        ],
+        "choices": [
+          "تنجحْ",
+          "ناجحٌ",
+          "النجاحَ"
+        ],
+        "explanation": "After إنْ the result verb is also jussive."
+      },
+      {
+        "question": "Which particle fits an expected future event: ___ جاء الصيفُ سافرنا?",
+        "answer": "إذا",
+        "choices": [
+          "إذا",
+          "لو",
+          "لم"
+        ],
+        "explanation": "إذا with a past verb refers to an expected future event."
+      },
+      {
+        "question": "In لو كان عندي وقتٌ لَزرتُك, what does لَـ introduce?",
+        "answer": "The result clause (جواب الشرط)",
+        "choices": [
+          "The result clause (جواب الشرط)",
+          "The condition",
+          "A negation"
+        ],
+        "explanation": "لَـ marks the result clause after لو."
+      }
     ],
     "cefr_justification": "Distinguishing open, expected and unreal conditions with the right verb moods is needed for argumentation and nuanced reasoning; placed at C1 by the Faseeh team."
   },
@@ -272,16 +761,66 @@
       "The حال agrees with صاحب الحال in gender and number: عادتِ الطالباتُ مسروراتٍ."
     ],
     "examples": [
-      {"arabic": "شربتُ الشايَ ساخنًا.", "english": "I drank the tea hot."},
-      {"arabic": "عاد الجنودُ منتصرين.", "english": "The soldiers returned victorious."},
-      {"arabic": "خرج من البيت وهو يضحك.", "english": "He left the house laughing."}
+      {
+        "arabic": "شربتُ الشايَ ساخنًا.",
+        "english": "I drank the tea hot."
+      },
+      {
+        "arabic": "عاد الجنودُ منتصرين.",
+        "english": "The soldiers returned victorious."
+      },
+      {
+        "arabic": "خرج من البيت وهو يضحك.",
+        "english": "He left the house laughing."
+      }
     ],
-    "exceptions": ["An adjective that simply describes a noun (النعت) agrees with it in definiteness and case instead: شربتُ الشايَ الساخنَ 'I drank the hot tea'."],
+    "exceptions": [
+      "An adjective that simply describes a noun (النعت) agrees with it in definiteness and case instead: شربتُ الشايَ الساخنَ 'I drank the hot tea'."
+    ],
     "exercises": [
-      {"question": "Complete: جاء الطالبُ ___ . (The student came smiling.)", "answer": "مبتسمًا", "accepted_answers": ["مبتسما"], "choices": ["مبتسمًا", "المبتسمُ", "مبتسمٌ"], "explanation": "The حال is indefinite and accusative."},
-      {"question": "In عاد الجنودُ منتصرين, which word is the حال?", "answer": "منتصرين", "choices": ["منتصرين", "الجنودُ", "عاد"], "explanation": "منتصرين describes the state of the soldiers when they returned; it is accusative plural."},
-      {"question": "The حال is normally ___.", "answer": "indefinite and accusative", "choices": ["indefinite and accusative", "definite and nominative", "definite and genitive"], "explanation": "A حال is نكرة منصوبة."},
-      {"question": "Which sentence contains a حال?", "answer": "شربتُ الشايَ ساخنًا", "choices": ["شربتُ الشايَ ساخنًا", "الشايُ ساخنٌ", "هذا شايٌ ساخنٌ"], "explanation": "ساخنًا describes the state of the tea when it was drunk; in the other sentences ساخن is a predicate or an attributive adjective."}
+      {
+        "question": "Complete: جاء الطالبُ ___ . (The student came smiling.)",
+        "answer": "مبتسمًا",
+        "accepted_answers": [
+          "مبتسما"
+        ],
+        "choices": [
+          "مبتسمًا",
+          "المبتسمُ",
+          "مبتسمٌ"
+        ],
+        "explanation": "The حال is indefinite and accusative."
+      },
+      {
+        "question": "In عاد الجنودُ منتصرين, which word is the حال?",
+        "answer": "منتصرين",
+        "choices": [
+          "منتصرين",
+          "الجنودُ",
+          "عاد"
+        ],
+        "explanation": "منتصرين describes the state of the soldiers when they returned; it is accusative plural."
+      },
+      {
+        "question": "The حال is normally ___.",
+        "answer": "indefinite and accusative",
+        "choices": [
+          "indefinite and accusative",
+          "definite and nominative",
+          "definite and genitive"
+        ],
+        "explanation": "A حال is نكرة منصوبة."
+      },
+      {
+        "question": "Which sentence contains a حال?",
+        "answer": "شربتُ الشايَ ساخنًا",
+        "choices": [
+          "شربتُ الشايَ ساخنًا",
+          "الشايُ ساخنٌ",
+          "هذا شايٌ ساخنٌ"
+        ],
+        "explanation": "ساخنًا describes the state of the tea when it was drunk; in the other sentences ساخن is a predicate or an attributive adjective."
+      }
     ],
     "cefr_justification": "Distinguishing حال from attributive adjectives and predicates depends on fine control of definiteness and case in unvowelled text; placed at C2 by the Faseeh team."
   },
@@ -298,17 +837,515 @@
       "Empty (group not mentioned, negative): case according to the noun's role in the sentence."
     ],
     "examples": [
-      {"arabic": "قرأتُ الكتبَ إلّا كتابًا.", "english": "I read the books except one book."},
-      {"arabic": "ما نجح إلّا المجتهدون.", "english": "Only the hard-working succeeded."},
-      {"arabic": "ما رأيتُ إلّا خالدًا.", "english": "I saw no one but Khalid."}
+      {
+        "arabic": "قرأتُ الكتبَ إلّا كتابًا.",
+        "english": "I read the books except one book."
+      },
+      {
+        "arabic": "ما نجح إلّا المجتهدون.",
+        "english": "Only the hard-working succeeded."
+      },
+      {
+        "arabic": "ما رأيتُ إلّا خالدًا.",
+        "english": "I saw no one but Khalid."
+      }
     ],
-    "exceptions": ["With غير and سوى the excepted noun is genitive, and غير itself takes the case that the noun after إلّا would take."],
+    "exceptions": [
+      "With غير and سوى the excepted noun is genitive, and غير itself takes the case that the noun after إلّا would take."
+    ],
     "exercises": [
-      {"question": "Complete: حضر الضيوفُ إلّا ___ . (The guests came except one.)", "answer": "واحدًا", "accepted_answers": ["واحدا"], "choices": ["واحدًا", "واحدٌ"], "explanation": "A complete positive exception puts the excepted noun in the accusative."},
-      {"question": "Complete: ما نجح إلّا ___ . (Only the hard-working succeeded.)", "answer": "المجتهدون", "choices": ["المجتهدون", "المجتهدين"], "explanation": "The exception is empty, so the noun is the subject of نجح and is nominative."},
-      {"question": "In ما رأيتُ إلّا خالدًا, why is خالدًا accusative?", "answer": "It is the object of رأيتُ; the exception is empty", "choices": ["It is the object of رأيتُ; the exception is empty", "إلّا always makes the following noun accusative", "It is a حال"], "explanation": "In an empty exception the noun takes the case required by its role, here direct object."},
-      {"question": "Which sentence is a complete positive exception (تامّ موجب)?", "answer": "قرأتُ الكتبَ إلّا كتابًا", "choices": ["قرأتُ الكتبَ إلّا كتابًا", "ما قرأتُ إلّا كتابًا", "ما جاء إلّا عليٌّ"], "explanation": "The group (الكتب) is mentioned and the sentence is not negated."}
+      {
+        "question": "Complete: حضر الضيوفُ إلّا ___ . (The guests came except one.)",
+        "answer": "واحدًا",
+        "accepted_answers": [
+          "واحدا"
+        ],
+        "choices": [
+          "واحدًا",
+          "واحدٌ"
+        ],
+        "explanation": "A complete positive exception puts the excepted noun in the accusative."
+      },
+      {
+        "question": "Complete: ما نجح إلّا ___ . (Only the hard-working succeeded.)",
+        "answer": "المجتهدون",
+        "choices": [
+          "المجتهدون",
+          "المجتهدين"
+        ],
+        "explanation": "The exception is empty, so the noun is the subject of نجح and is nominative."
+      },
+      {
+        "question": "In ما رأيتُ إلّا خالدًا, why is خالدًا accusative?",
+        "answer": "It is the object of رأيتُ; the exception is empty",
+        "choices": [
+          "It is the object of رأيتُ; the exception is empty",
+          "إلّا always makes the following noun accusative",
+          "It is a حال"
+        ],
+        "explanation": "In an empty exception the noun takes the case required by its role, here direct object."
+      },
+      {
+        "question": "Which sentence is a complete positive exception (تامّ موجب)?",
+        "answer": "قرأتُ الكتبَ إلّا كتابًا",
+        "choices": [
+          "قرأتُ الكتبَ إلّا كتابًا",
+          "ما قرأتُ إلّا كتابًا",
+          "ما جاء إلّا عليٌّ"
+        ],
+        "explanation": "The group (الكتب) is mentioned and the sentence is not negated."
+      }
     ],
     "cefr_justification": "Requires analysing sentence type before choosing a case and is typical of formal and literary prose; placed at C2 by the Faseeh team."
+  },
+  {
+    "id": "grammar_a1_possessive_suffixes",
+    "level": "A1",
+    "topic": "possessive_suffixes",
+    "title": "Possessive suffixes (ضمائر الملكية)",
+    "explanation_en": "Possession ('my', 'your', 'his', 'her') is shown by a suffix attached to the noun, not by a separate word: كتاب 'a book' becomes كتابي 'my book', كتابكَ 'your book (m.)', كتابكِ 'your book (f.)', كتابه 'his book', كتابها 'her book', كتابنا 'our book'. A noun with a possessive suffix is already definite, so it never takes ال. A noun ending in ة pronounces it as ت before a suffix: مدرسة becomes مدرستي.",
+    "explanation_ar": "تدلّ الضمائر المتصلة على الملكية: كتابي، كتابك، كتابه، كتابها، كتابنا. الاسم المضاف إلى ضمير معرفة فلا تدخل عليه «ال»، وتُكتب التاء المربوطة تاءً مفتوحة قبل الضمير: مدرستي.",
+    "rules": [
+      "ـي my · ـكَ your (m.) · ـكِ your (f.) · ـه his · ـها her · ـنا our · ـكم your (pl.) · ـهم their (m.).",
+      "A noun with a possessive suffix never takes ال.",
+      "ة becomes ت before a suffix: سيارة → سيارتي."
+    ],
+    "examples": [
+      {
+        "arabic": "هذا بيتي.",
+        "english": "This is my house."
+      },
+      {
+        "arabic": "أين سيارتك؟",
+        "english": "Where is your car?"
+      },
+      {
+        "arabic": "اسمها مريم.",
+        "english": "Her name is Maryam."
+      }
+    ],
+    "exceptions": [
+      "أب and أخ take a long vowel before most suffixes: أبوه 'his father', أخوك 'your brother' (but أبي 'my father')."
+    ],
+    "exercises": [
+      {
+        "question": "Choose 'my book'.",
+        "answer": "كتابي",
+        "choices": [
+          "كتابي",
+          "الكتابي",
+          "كتابه"
+        ],
+        "explanation": "The suffix ـي means 'my'; a noun with a suffix never takes ال."
+      },
+      {
+        "question": "Choose 'her car'.",
+        "answer": "سيارتها",
+        "choices": [
+          "سيارتها",
+          "سيارةها",
+          "سيارته"
+        ],
+        "explanation": "ة becomes ت before a suffix, and ـها means 'her'."
+      },
+      {
+        "question": "Complete: هذا بيت___ . (This is our house.)",
+        "answer": "نا",
+        "choices": [
+          "نا",
+          "ي",
+          "هم"
+        ],
+        "explanation": "ـنا means 'our'."
+      },
+      {
+        "question": "Which word means 'his school'?",
+        "answer": "مدرسته",
+        "choices": [
+          "مدرسته",
+          "مدرستك",
+          "المدرسته"
+        ],
+        "explanation": "ـه means 'his'; ة becomes ت before it."
+      }
+    ],
+    "cefr_justification": "Talking about one's family, home and belongings needs possessive suffixes from the very first lessons; placed at A1 by the Faseeh team."
+  },
+  {
+    "id": "grammar_a2_present_tense",
+    "level": "A2",
+    "topic": "present_tense",
+    "title": "The present tense (الفعل المضارع)",
+    "explanation_en": "The present tense is formed with a prefix (and sometimes a suffix) on the present stem; the prefix shows the person. With the stem كتب: أنا أكتبُ, أنتَ تكتبُ, أنتِ تكتبين, هو يكتبُ, هي تكتبُ, نحن نكتبُ, أنتم تكتبون, هم يكتبون. It expresses actions happening now and habits. سـ or سوف before it makes the future: سأكتبُ 'I will write'.",
+    "explanation_ar": "يُصرَّف الفعل المضارع بسوابق تدلّ على الفاعل: أكتبُ، تكتبُ، تكتبين، يكتبُ، تكتبُ، نكتبُ، تكتبون، يكتبون. ويدلّ على الحاضر والعادة، وتسبقه السين أو «سوف» للمستقبل.",
+    "rules": [
+      "أـ I · تـ you (m.) / she · تـ...ين you (f.) · يـ he · نـ we · تـ...ون you (pl.) · يـ...ون they (m.).",
+      "The same form expresses 'I write' and 'I am writing'.",
+      "سـ / سوف + present = future: سنسافر 'we will travel'."
+    ],
+    "examples": [
+      {
+        "arabic": "أشربُ القهوة كل صباح.",
+        "english": "I drink coffee every morning."
+      },
+      {
+        "arabic": "هي تدرسُ في الجامعة.",
+        "english": "She studies at the university."
+      },
+      {
+        "arabic": "سوف نزور جدّتي.",
+        "english": "We will visit my grandmother."
+      }
+    ],
+    "exceptions": [
+      "Verbs with a weak letter change shape: قال → يقول, مشى → يمشي."
+    ],
+    "exercises": [
+      {
+        "question": "Complete: نحن ___ العربية. (We study Arabic.)",
+        "answer": "ندرس",
+        "choices": [
+          "ندرس",
+          "يدرسون",
+          "أدرس"
+        ],
+        "explanation": "The prefix for 'we' is نـ."
+      },
+      {
+        "question": "Complete: هم ___ كرة القدم. (They play football.)",
+        "answer": "يلعبون",
+        "choices": [
+          "يلعبون",
+          "يلعب",
+          "نلعب"
+        ],
+        "explanation": "'They' (m.) takes يـ...ون."
+      },
+      {
+        "question": "Complete: أنتِ ___ كثيرًا. (You [f.] read a lot.)",
+        "answer": "تقرئين",
+        "choices": [
+          "تقرئين",
+          "تقرأ",
+          "يقرأ"
+        ],
+        "explanation": "'You' (f. sg.) takes تـ...ين."
+      },
+      {
+        "question": "Which sentence is about the future?",
+        "answer": "سأكتب رسالة",
+        "choices": [
+          "سأكتب رسالة",
+          "أكتب رسالة",
+          "كتبت رسالة"
+        ],
+        "explanation": "سـ before the present verb marks the future."
+      }
+    ],
+    "cefr_justification": "Describing routines and plans with conjugated present-tense verbs is a core A2 can-do; placed at A2 by the Faseeh team."
+  },
+  {
+    "id": "grammar_b1_relative_pronouns",
+    "level": "B1",
+    "topic": "relative_pronouns",
+    "title": "Relative clauses (الاسم الموصول)",
+    "explanation_en": "Relative pronouns join a clause to a definite noun: الذي (m. sg.), التي (f. sg.), الذين (m. pl. persons). The pronoun agrees with the noun it describes: الكتابُ الذي قرأتُه 'the book that I read', الطالبة التي نجحت 'the student who passed'. After an indefinite noun no relative pronoun is used: كتابٌ قرأتُه 'a book I read'. When the noun is the object inside the clause, a returning pronoun (العائد) refers back to it: قرأتُه.",
+    "explanation_ar": "يربط الاسم الموصول جملة صلة باسم معرفة ويطابقه: الذي، التي، الذين. ولا يُستعمل بعد النكرة: كتابٌ قرأته. ويعود على الاسم ضمير في جملة الصلة عند الحاجة.",
+    "rules": [
+      "الذي m. sg. · التي f. sg. (also non-human plurals) · الذين m. pl. persons.",
+      "Use a relative pronoun only after a definite noun.",
+      "Add a returning pronoun when the noun is the object or follows a preposition in the clause: البيت الذي سكنتُ فيه."
+    ],
+    "examples": [
+      {
+        "arabic": "هذا هو المعلّم الذي ساعدني.",
+        "english": "This is the teacher who helped me."
+      },
+      {
+        "arabic": "قرأتُ المقالة التي كتبتَها.",
+        "english": "I read the article that you wrote."
+      },
+      {
+        "arabic": "شاهدتُ فيلمًا أعجبني.",
+        "english": "I watched a film that I liked. (indefinite: no relative pronoun)"
+      }
+    ],
+    "exceptions": [
+      "Non-human plurals are treated as feminine singular: الكتب التي اشتريتُها 'the books I bought'."
+    ],
+    "exercises": [
+      {
+        "question": "Complete: هذه هي الجامعة ___ درستُ فيها.",
+        "answer": "التي",
+        "choices": [
+          "التي",
+          "الذي",
+          "الذين"
+        ],
+        "explanation": "الجامعة is feminine singular, so it takes التي."
+      },
+      {
+        "question": "Complete: الطلاب ___ نجحوا سعداء.",
+        "answer": "الذين",
+        "choices": [
+          "الذين",
+          "الذي",
+          "التي"
+        ],
+        "explanation": "الطلاب are male persons in the plural: الذين."
+      },
+      {
+        "question": "Choose the correct sentence.",
+        "answer": "قرأتُ كتابًا مفيدًا",
+        "choices": [
+          "قرأتُ كتابًا مفيدًا",
+          "قرأتُ كتابًا الذي مفيد",
+          "قرأتُ الكتاب مفيدًا الذي"
+        ],
+        "explanation": "After an indefinite noun no relative pronoun is used."
+      },
+      {
+        "question": "Complete: السيارات ___ رأيتُها جديدة.",
+        "answer": "التي",
+        "choices": [
+          "التي",
+          "الذين",
+          "الذي"
+        ],
+        "explanation": "Non-human plurals take feminine singular agreement: التي."
+      }
+    ],
+    "cefr_justification": "Relative clauses are needed to connect ideas in descriptions and narratives, a B1 requirement; placed at B1 by the Faseeh team."
+  },
+  {
+    "id": "grammar_b2_comparative",
+    "level": "B2",
+    "topic": "comparative_superlative",
+    "title": "Comparative and superlative (اسم التفضيل)",
+    "explanation_en": "The pattern أفعل expresses 'more ...': كبير → أكبر, صغير → أصغر, جميل → أجمل. For comparison use أفعل + مِن: القاهرة أكبرُ من عمّان 'Cairo is bigger than Amman'. In this construction the form does not change for gender or number. For the superlative put أفعل before an indefinite noun in idafa (أكبرُ مدينةٍ 'the biggest city'). Adjectives that cannot take the pattern (colours, longer adjectives) use أكثر / أشدّ + an accusative noun: أكثرُ جمالًا 'more beautiful'.",
+    "explanation_ar": "يُصاغ اسم التفضيل على وزن «أفعل»: أكبر، أصغر. ويُستعمل مع «مِن» للمقارنة، ولا يتغيّر مع المؤنث والجمع في هذه الحالة. وللتفضيل المطلق يُضاف إلى نكرة: أكبرُ مدينةٍ. وإذا تعذّر الوزن استُعمل «أكثر» أو «أشدّ» مع تمييز منصوب.",
+    "rules": [
+      "أفعل + مِن = 'more ... than'; no agreement: هي أطولُ من أخيها.",
+      "أفعل + indefinite singular noun = superlative: أجملُ يومٍ 'the most beautiful day'.",
+      "Colours and forms that cannot fit أفعل: أكثر/أشدّ + accusative: أشدُّ بياضًا 'whiter'."
+    ],
+    "examples": [
+      {
+        "arabic": "الصيف أحرُّ من الربيع.",
+        "english": "Summer is hotter than spring."
+      },
+      {
+        "arabic": "هذا أفضلُ كتابٍ قرأتُه.",
+        "english": "This is the best book I have read."
+      },
+      {
+        "arabic": "كانت المحاضرة أكثرَ فائدةً مما توقّعتُ.",
+        "english": "The lecture was more useful than I expected."
+      }
+    ],
+    "exceptions": [
+      "خير and شرّ are used as comparatives without أ: هذا خيرٌ من ذلك 'this is better than that'."
+    ],
+    "exercises": [
+      {
+        "question": "Complete: الفيلُ ___ من الحصان. (The elephant is bigger than the horse.)",
+        "answer": "أكبر",
+        "choices": [
+          "أكبر",
+          "كبيرة",
+          "الأكبر"
+        ],
+        "explanation": "Comparison uses أفعل + مِن."
+      },
+      {
+        "question": "Complete: مريمُ ___ من أختها. (Maryam is taller than her sister.)",
+        "answer": "أطول",
+        "choices": [
+          "أطول",
+          "طولى",
+          "أطولة"
+        ],
+        "explanation": "With مِن the comparative does not change for the feminine."
+      },
+      {
+        "question": "Choose 'the most important lesson'.",
+        "answer": "أهمُّ درسٍ",
+        "choices": [
+          "أهمُّ درسٍ",
+          "درسٌ أهم",
+          "الأهمُّ درسٍ"
+        ],
+        "explanation": "Superlative: أفعل followed by an indefinite noun in idafa."
+      },
+      {
+        "question": "How do you say 'redder'?",
+        "answer": "أشدُّ حمرةً",
+        "choices": [
+          "أشدُّ حمرةً",
+          "أحمرُ من",
+          "أحمرة"
+        ],
+        "explanation": "Colours cannot form a comparative on أفعل, so use أشدّ + an accusative noun."
+      }
+    ],
+    "cefr_justification": "Comparing options and arguing for preferences is typical B2 work and needs both the أفعل pattern and the أكثر/أشدّ construction; placed at B2 by the Faseeh team."
+  },
+  {
+    "id": "grammar_c1_numbers",
+    "level": "C1",
+    "topic": "number_noun_agreement",
+    "title": "Numbers and counted nouns (العدد والمعدود)",
+    "explanation_en": "Numbers 3–10 take the opposite gender to the singular of the counted noun, and the noun follows in the genitive plural: ثلاثةُ كتبٍ (كتاب is masculine, so the number takes ة), ثلاثُ سيّاراتٍ (سيارة is feminine, so the number has no ة). Numbers 11–99 are followed by an accusative singular noun: خمسةَ عشرَ طالبًا, عشرون طالبةً. 100 and 1000 are followed by a genitive singular noun: مئةُ كتابٍ, ألفُ سنةٍ. 1 and 2 follow the noun as adjectives and agree with it: كتابٌ واحدٌ.",
+    "explanation_ar": "الأعداد من ثلاثة إلى عشرة تخالف المعدود في التذكير والتأنيث ويأتي بعدها المعدود جمعًا مجرورًا: ثلاثةُ كتبٍ، ثلاثُ سيّاراتٍ. ومن أحد عشر إلى تسعة وتسعين يكون المعدود مفردًا منصوبًا، وبعد المئة والألف مفردًا مجرورًا.",
+    "rules": [
+      "3–10: the number has the opposite gender of the singular noun; the noun is genitive plural.",
+      "11–99: the noun is accusative singular (تمييز).",
+      "100 and 1000: the noun is genitive singular; 1 and 2 agree with the noun and follow it."
+    ],
+    "examples": [
+      {
+        "arabic": "في الصف خمسةُ طلابٍ وسبعُ طالباتٍ.",
+        "english": "There are five male and seven female students in the class."
+      },
+      {
+        "arabic": "قرأتُ عشرين كتابًا هذا العام.",
+        "english": "I read twenty books this year."
+      },
+      {
+        "arabic": "بُني المسجد قبل ألفِ سنةٍ.",
+        "english": "The mosque was built a thousand years ago."
+      }
+    ],
+    "exceptions": [
+      "The teens 11 and 12 have special forms: أحدَ عشرَ / إحدى عشرةَ, اثنا عشرَ / اثنتا عشرةَ."
+    ],
+    "exercises": [
+      {
+        "question": "Choose 'three books' (كتاب is masculine).",
+        "answer": "ثلاثة كتب",
+        "choices": [
+          "ثلاثة كتب",
+          "ثلاث كتب",
+          "ثلاثة كتاب"
+        ],
+        "explanation": "3–10 take the opposite gender (ثلاثة with ة) and a plural noun."
+      },
+      {
+        "question": "Choose 'four cars' (سيارة is feminine).",
+        "answer": "أربع سيارات",
+        "choices": [
+          "أربع سيارات",
+          "أربعة سيارات",
+          "أربع سيارة"
+        ],
+        "explanation": "A feminine noun takes the number without ة, followed by the plural."
+      },
+      {
+        "question": "Complete: حضر عشرون ___ .",
+        "answer": "طالبًا",
+        "accepted_answers": [
+          "طالبا"
+        ],
+        "choices": [
+          "طالبًا",
+          "طلابٍ",
+          "طالبٍ"
+        ],
+        "explanation": "After 11–99 the counted noun is accusative singular."
+      },
+      {
+        "question": "Complete: عاش مئة ___ .",
+        "answer": "عامٍ",
+        "accepted_answers": [
+          "عام"
+        ],
+        "choices": [
+          "عامٍ",
+          "عامًا",
+          "أعوامٍ"
+        ],
+        "explanation": "After مئة the noun is genitive singular."
+      }
+    ],
+    "cefr_justification": "Reverse gender agreement and the shifting case of the counted noun are hard even for advanced learners and matter in formal writing; placed at C1 by the Faseeh team."
+  },
+  {
+    "id": "grammar_c2_absolute_object",
+    "level": "C2",
+    "topic": "absolute_object",
+    "title": "The absolute object (المفعول المطلق)",
+    "explanation_en": "المفعول المطلق is a verbal noun (مصدر) of the same verb, in the accusative, used to emphasise the action, to state its kind, or to state how many times it happened: فرحَ فرحًا 'he rejoiced greatly' (emphasis), سارَ سيرَ الواثقين 'he walked the way confident people walk' (kind, in idafa), طرقَ البابَ طرقتين 'he knocked on the door twice' (number). It is frequent in formal and literary prose and is often followed by an adjective: نجحَ نجاحًا باهرًا 'he succeeded brilliantly'.",
+    "explanation_ar": "المفعول المطلق مصدر منصوب من لفظ الفعل يُذكر لتوكيده أو لبيان نوعه أو عدده: فرحَ فرحًا، سارَ سيرَ الواثقين، طرقَ البابَ طرقتين. ويكثر في الأسلوب الأدبي، وقد يُوصف: نجحَ نجاحًا باهرًا.",
+    "rules": [
+      "It is the مصدر of the main verb, in the accusative.",
+      "Bare مصدر = emphasis; with an adjective or in idafa = kind; dual or numbered = number.",
+      "A substitute such as كلّ / بعض + مصدر can replace it: أحببتُه كلَّ الحبّ."
+    ],
+    "examples": [
+      {
+        "arabic": "اجتهد الطالب اجتهادًا كبيرًا.",
+        "english": "The student worked very hard."
+      },
+      {
+        "arabic": "ابتسمت ابتسامةً خفيفةً.",
+        "english": "She smiled a faint smile."
+      },
+      {
+        "arabic": "دار الطائر حول الشجرة دورتين.",
+        "english": "The bird circled the tree twice."
+      }
+    ],
+    "exceptions": [
+      "Some fixed expressions keep the مصدر without a stated verb: شكرًا, عفوًا, سمعًا وطاعةً."
+    ],
+    "exercises": [
+      {
+        "question": "Complete: فرح الأطفال ___ . (The children were overjoyed.)",
+        "answer": "فرحًا شديدًا",
+        "accepted_answers": [
+          "فرحا شديدا"
+        ],
+        "choices": [
+          "فرحًا شديدًا",
+          "فرحٌ شديدٌ",
+          "فرحين"
+        ],
+        "explanation": "The accusative مصدر of the same verb with an adjective expresses intensity."
+      },
+      {
+        "question": "In نجح نجاحًا باهرًا, what is نجاحًا?",
+        "answer": "مفعول مطلق",
+        "choices": [
+          "مفعول مطلق",
+          "مفعول به",
+          "حال"
+        ],
+        "explanation": "It is the مصدر of نجح, describing the kind of success."
+      },
+      {
+        "question": "Which sentence states the number of times?",
+        "answer": "طرق الباب طرقتين",
+        "choices": [
+          "طرق الباب طرقتين",
+          "طرق الباب طرقًا",
+          "طرق الباب طرقًا عنيفًا"
+        ],
+        "explanation": "The dual مصدر (طرقتين) states how many times."
+      },
+      {
+        "question": "What is the absolute object in احترمتُه كلَّ الاحترام?",
+        "answer": "كلَّ الاحترام",
+        "accepted_answers": [
+          "كل الاحترام"
+        ],
+        "choices": [
+          "كلَّ الاحترام",
+          "احترمتُه",
+          "الهاء في احترمته"
+        ],
+        "explanation": "كلّ + مصدر is a substitute for the absolute object."
+      }
+    ],
+    "cefr_justification": "Recognising and producing the absolute object for nuance is characteristic of literary and formal registers at the highest proficiency; placed at C2 by the Faseeh team."
   }
 ]

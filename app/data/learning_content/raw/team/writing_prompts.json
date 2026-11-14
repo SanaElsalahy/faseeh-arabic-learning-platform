@@ -1,23 +1,439 @@
 {
-  "rubric": ["Task completion: does what the prompt asks", "Grammar: correct sentence structure and agreement", "Vocabulary: suitable and varied for the level", "Spelling and orthography", "Organisation and coherence"],
+  "rubric": [
+    "Task completion: does what the prompt asks",
+    "Grammar: correct sentence structure and agreement",
+    "Vocabulary: suitable and varied for the level",
+    "Spelling and orthography",
+    "Organisation and coherence"
+  ],
   "prompts": [
-    {"id": "wr_a1_introduce", "level": "A1", "topic": "introductions", "prompt": "Write three simple sentences introducing yourself.", "objective": "Produce short isolated sentences with personal information.", "grammar_targets": ["nominal sentences", "أنا + noun/adjective"], "vocabulary_targets": ["اسم", "من", "أسكن"], "min_words": 8, "example": "اسمي سارة. أنا من كندا. أنا طالبة.", "pipeline_prompt": true},
-    {"id": "wr_a1_family", "level": "A1", "topic": "family", "prompt": "Write three short sentences about your family.", "objective": "Name family members and describe them with one adjective.", "grammar_targets": ["possessive suffix ـي", "gender agreement"], "vocabulary_targets": ["أب", "أمّ", "أخ", "أخت"], "min_words": 8, "example": "أبي معلّم. أمّي طبيبة. عندي أخ صغير."},
-    {"id": "wr_a1_room", "level": "A1", "topic": "home", "prompt": "Describe your room in three simple sentences.", "objective": "Describe objects and places with 'this is' and 'there is'.", "grammar_targets": ["هذا / هذه", "في + noun"], "vocabulary_targets": ["غرفة", "سرير", "نافذة"], "min_words": 8, "example": "هذه غرفتي. في الغرفة سرير ونافذة. الغرفة صغيرة وجميلة."},
-    {"id": "wr_a2_routine", "level": "A2", "topic": "daily life", "prompt": "Describe your daily routine in a short paragraph.", "objective": "Sequence everyday actions with present-tense verbs and time expressions.", "grammar_targets": ["present tense", "time expressions (في الصباح، ثمّ، بعد ذلك)"], "vocabulary_targets": ["أستيقظ", "أذهب", "أتناول"], "min_words": 25, "example": "أستيقظ في الساعة السابعة صباحًا. أتناول الفطور ثمّ أذهب إلى العمل. في المساء أقرأ كتابًا أو أزور أصدقائي.", "pipeline_prompt": true},
-    {"id": "wr_a2_weekend", "level": "A2", "topic": "past events", "prompt": "Write a short paragraph about what you did last weekend.", "objective": "Narrate simple past events in order.", "grammar_targets": ["past tense", "connectors (و، ثمّ، لكنّ)"], "vocabulary_targets": ["ذهبتُ", "زرتُ", "شاهدتُ"], "min_words": 25, "example": "في عطلة نهاية الأسبوع زرتُ جدّي. تناولنا الغداء معًا ثمّ ذهبنا إلى الحديقة. في المساء شاهدتُ فيلمًا مع أختي."},
-    {"id": "wr_a2_city", "level": "A2", "topic": "places", "prompt": "Write a short message to a friend describing your city.", "objective": "Describe a place with adjectives and simple comparisons.", "grammar_targets": ["idafa", "adjective agreement"], "vocabulary_targets": ["مدينة", "شارع", "سوق", "قريب من"], "min_words": 25, "example": "مدينتي صغيرة وهادئة. فيها سوق قديم وحديقة كبيرة. بيتي قريب من مركز المدينة."},
-    {"id": "wr_b1_problem_email", "level": "B1", "topic": "problems", "prompt": "Write an email explaining a problem and requesting help.", "objective": "Explain a situation, give a reason and make a polite request in connected text.", "grammar_targets": ["لأنّ / بسبب", "polite requests (أرجو أن، هل يمكن أن)"], "vocabulary_targets": ["مشكلة", "أرجو", "شكرًا جزيلًا"], "min_words": 50, "example": "السيد المدير المحترم، تحية طيبة وبعد، أكتب إليكم لأنّ جهاز الحاسوب في مكتبي لا يعمل منذ يومين. أرجو أن ترسلوا فنيًّا لإصلاحه في أقرب وقت. وتفضّلوا بقبول فائق الاحترام.", "pipeline_prompt": true},
-    {"id": "wr_b1_trip", "level": "B1", "topic": "travel", "prompt": "Describe a trip you took: where you went, what you did and how you felt.", "objective": "Narrate a personal experience with details and feelings.", "grammar_targets": ["past tense with كان", "relative clauses (الذي / التي)"], "vocabulary_targets": ["رحلة", "سافرتُ", "استمتعتُ"], "min_words": 50, "example": "في الصيف الماضي سافرتُ مع أسرتي إلى مدينة ساحلية. زرنا المتحف الذي يقع قرب الميناء وأكلنا السمك الطازج. كانت الرحلة ممتعة وشعرتُ بالراحة بعد عام طويل من العمل."},
-    {"id": "wr_b1_advice", "level": "B1", "topic": "study", "prompt": "Give advice to a new student who wants to learn Arabic.", "objective": "Give recommendations and justify them.", "grammar_targets": ["أنصحك بأن + subjunctive", "يجب أن / من المهمّ أن"], "vocabulary_targets": ["أنصحك", "تدرّب", "يوميًّا"], "min_words": 50, "example": "أنصحك بأن تقرأ نصًّا قصيرًا كلّ يوم وأن تكتب الكلمات الجديدة في دفتر. من المهمّ أن تستمع إلى الأخبار وأن تتكلّم مع زملائك بالعربية، لأنّ الممارسة اليومية تجعل التعلّم أسهل."},
-    {"id": "wr_b2_argument", "level": "B2", "topic": "opinions", "prompt": "Write an organized argumentative paragraph with reasons and examples.", "objective": "State a position and support it with reasons and examples in a structured paragraph.", "grammar_targets": ["إنّ وأخواتها", "connectors of contrast and result (مع أنّ، لذلك، بالإضافة إلى)"], "vocabulary_targets": ["أرى أنّ", "من ناحية أخرى", "على سبيل المثال"], "min_words": 90, "pipeline_prompt": true},
-    {"id": "wr_b2_technology", "level": "B2", "topic": "technology", "prompt": "Discuss the advantages and disadvantages of using smartphones in the classroom.", "objective": "Present two sides of an issue and reach a justified conclusion.", "grammar_targets": ["contrast (في حين، بينما)", "conditional with إذا"], "vocabulary_targets": ["إيجابيات", "سلبيات", "التركيز"], "min_words": 90},
-    {"id": "wr_b2_complaint", "level": "B2", "topic": "formal correspondence", "prompt": "Write a formal letter of complaint about a service you received.", "objective": "Use formal register to describe a problem and request a specific remedy.", "grammar_targets": ["passive voice", "formal openings and closings"], "vocabulary_targets": ["شكوى", "تعويض", "أتقدّم إليكم"], "min_words": 90},
-    {"id": "wr_c1_compare", "level": "C1", "topic": "perspectives", "prompt": "Write a structured essay comparing perspectives on a topic.", "objective": "Compare viewpoints in a well-organised essay with introduction, body and conclusion.", "grammar_targets": ["complex subordination", "nominalisation (المصدر)"], "vocabulary_targets": ["وجهة نظر", "في المقابل", "خلاصة القول"], "min_words": 150, "pipeline_prompt": true},
-    {"id": "wr_c1_summary", "level": "C1", "topic": "academic skills", "prompt": "Summarise the main arguments of an article you have read recently and evaluate them.", "objective": "Summarise and critically evaluate a text using reporting language.", "grammar_targets": ["reported speech (يرى الكاتب أنّ)", "hedging (قد، ربّما، من المحتمل)"], "vocabulary_targets": ["يشير إلى", "يستند إلى", "مأخذ"], "min_words": 150},
-    {"id": "wr_c1_proposal", "level": "C1", "topic": "professional writing", "prompt": "Write a proposal to your organisation recommending a change and anticipating objections.", "objective": "Persuade a professional audience and address counter-arguments.", "grammar_targets": ["conditional sentences", "concession (على الرغم من، وإنْ)"], "vocabulary_targets": ["مقترح", "جدوى", "تحفّظات"], "min_words": 150},
-    {"id": "wr_c2_analytical", "level": "C2", "topic": "academic", "prompt": "Produce a nuanced academic or analytical text for a specified audience.", "objective": "Write a precise, stylistically appropriate analytical text for expert readers.", "grammar_targets": ["full control of case and mood", "rhetorical connectors"], "vocabulary_targets": ["إشكالية", "مقاربة", "استنتاج"], "min_words": 220, "pipeline_prompt": true},
-    {"id": "wr_c2_literary", "level": "C2", "topic": "literature", "prompt": "Write a critical commentary on a literary text of your choice, discussing style as well as content.", "objective": "Analyse stylistic and rhetorical features with appropriate critical terminology.", "grammar_targets": ["الحال والتمييز", "rhetorical devices (التشبيه، الاستعارة)"], "vocabulary_targets": ["أسلوب", "بلاغة", "دلالة"], "min_words": 220},
-    {"id": "wr_c2_editorial", "level": "C2", "topic": "media", "prompt": "Write an editorial for a national newspaper on a current social issue, aiming to change readers' minds.", "objective": "Combine argument, register and rhetorical effect for a general educated readership.", "grammar_targets": ["exception and restriction (ما ... إلّا، إنّما)", "emphatic structures"], "vocabulary_targets": ["الرأي العامّ", "تداعيات", "مسؤولية"], "min_words": 220}
+    {
+      "id": "wr_a1_introduce",
+      "level": "A1",
+      "topic": "introductions",
+      "prompt": "Write three simple sentences introducing yourself.",
+      "objective": "Produce short isolated sentences with personal information.",
+      "grammar_targets": [
+        "nominal sentences",
+        "أنا + noun/adjective"
+      ],
+      "vocabulary_targets": [
+        "اسم",
+        "من",
+        "أسكن"
+      ],
+      "min_words": 8,
+      "example": "اسمي سارة. أنا من كندا. أنا طالبة.",
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_a1_family",
+      "level": "A1",
+      "topic": "family",
+      "prompt": "Write three short sentences about your family.",
+      "objective": "Name family members and describe them with one adjective.",
+      "grammar_targets": [
+        "possessive suffix ـي",
+        "gender agreement"
+      ],
+      "vocabulary_targets": [
+        "أب",
+        "أمّ",
+        "أخ",
+        "أخت"
+      ],
+      "min_words": 8,
+      "example": "أبي معلّم. أمّي طبيبة. عندي أخ صغير."
+    },
+    {
+      "id": "wr_a1_room",
+      "level": "A1",
+      "topic": "home",
+      "prompt": "Describe your room in three simple sentences.",
+      "objective": "Describe objects and places with 'this is' and 'there is'.",
+      "grammar_targets": [
+        "هذا / هذه",
+        "في + noun"
+      ],
+      "vocabulary_targets": [
+        "غرفة",
+        "سرير",
+        "نافذة"
+      ],
+      "min_words": 8,
+      "example": "هذه غرفتي. في الغرفة سرير ونافذة. الغرفة صغيرة وجميلة."
+    },
+    {
+      "id": "wr_a2_routine",
+      "level": "A2",
+      "topic": "daily life",
+      "prompt": "Describe your daily routine in a short paragraph.",
+      "objective": "Sequence everyday actions with present-tense verbs and time expressions.",
+      "grammar_targets": [
+        "present tense",
+        "time expressions (في الصباح، ثمّ، بعد ذلك)"
+      ],
+      "vocabulary_targets": [
+        "أستيقظ",
+        "أذهب",
+        "أتناول"
+      ],
+      "min_words": 25,
+      "example": "أستيقظ في الساعة السابعة صباحًا. أتناول الفطور ثمّ أذهب إلى العمل. في المساء أقرأ كتابًا أو أزور أصدقائي.",
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_a2_weekend",
+      "level": "A2",
+      "topic": "past events",
+      "prompt": "Write a short paragraph about what you did last weekend.",
+      "objective": "Narrate simple past events in order.",
+      "grammar_targets": [
+        "past tense",
+        "connectors (و، ثمّ، لكنّ)"
+      ],
+      "vocabulary_targets": [
+        "ذهبتُ",
+        "زرتُ",
+        "شاهدتُ"
+      ],
+      "min_words": 25,
+      "example": "في عطلة نهاية الأسبوع زرتُ جدّي. تناولنا الغداء معًا ثمّ ذهبنا إلى الحديقة. في المساء شاهدتُ فيلمًا مع أختي."
+    },
+    {
+      "id": "wr_a2_city",
+      "level": "A2",
+      "topic": "places",
+      "prompt": "Write a short message to a friend describing your city.",
+      "objective": "Describe a place with adjectives and simple comparisons.",
+      "grammar_targets": [
+        "idafa",
+        "adjective agreement"
+      ],
+      "vocabulary_targets": [
+        "مدينة",
+        "شارع",
+        "سوق",
+        "قريب من"
+      ],
+      "min_words": 25,
+      "example": "مدينتي صغيرة وهادئة. فيها سوق قديم وحديقة كبيرة. بيتي قريب من مركز المدينة."
+    },
+    {
+      "id": "wr_b1_problem_email",
+      "level": "B1",
+      "topic": "problems",
+      "prompt": "Write an email explaining a problem and requesting help.",
+      "objective": "Explain a situation, give a reason and make a polite request in connected text.",
+      "grammar_targets": [
+        "لأنّ / بسبب",
+        "polite requests (أرجو أن، هل يمكن أن)"
+      ],
+      "vocabulary_targets": [
+        "مشكلة",
+        "أرجو",
+        "شكرًا جزيلًا"
+      ],
+      "min_words": 50,
+      "example": "السيد المدير المحترم، تحية طيبة وبعد، أكتب إليكم لأنّ جهاز الحاسوب في مكتبي لا يعمل منذ يومين. أرجو أن ترسلوا فنيًّا لإصلاحه في أقرب وقت. وتفضّلوا بقبول فائق الاحترام.",
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_b1_trip",
+      "level": "B1",
+      "topic": "travel",
+      "prompt": "Describe a trip you took: where you went, what you did and how you felt.",
+      "objective": "Narrate a personal experience with details and feelings.",
+      "grammar_targets": [
+        "past tense with كان",
+        "relative clauses (الذي / التي)"
+      ],
+      "vocabulary_targets": [
+        "رحلة",
+        "سافرتُ",
+        "استمتعتُ"
+      ],
+      "min_words": 50,
+      "example": "في الصيف الماضي سافرتُ مع أسرتي إلى مدينة ساحلية. زرنا المتحف الذي يقع قرب الميناء وأكلنا السمك الطازج. كانت الرحلة ممتعة وشعرتُ بالراحة بعد عام طويل من العمل."
+    },
+    {
+      "id": "wr_b1_advice",
+      "level": "B1",
+      "topic": "study",
+      "prompt": "Give advice to a new student who wants to learn Arabic.",
+      "objective": "Give recommendations and justify them.",
+      "grammar_targets": [
+        "أنصحك بأن + subjunctive",
+        "يجب أن / من المهمّ أن"
+      ],
+      "vocabulary_targets": [
+        "أنصحك",
+        "تدرّب",
+        "يوميًّا"
+      ],
+      "min_words": 50,
+      "example": "أنصحك بأن تقرأ نصًّا قصيرًا كلّ يوم وأن تكتب الكلمات الجديدة في دفتر. من المهمّ أن تستمع إلى الأخبار وأن تتكلّم مع زملائك بالعربية، لأنّ الممارسة اليومية تجعل التعلّم أسهل."
+    },
+    {
+      "id": "wr_b2_argument",
+      "level": "B2",
+      "topic": "opinions",
+      "prompt": "Write an organized argumentative paragraph with reasons and examples.",
+      "objective": "State a position and support it with reasons and examples in a structured paragraph.",
+      "grammar_targets": [
+        "إنّ وأخواتها",
+        "connectors of contrast and result (مع أنّ، لذلك، بالإضافة إلى)"
+      ],
+      "vocabulary_targets": [
+        "أرى أنّ",
+        "من ناحية أخرى",
+        "على سبيل المثال"
+      ],
+      "min_words": 90,
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_b2_technology",
+      "level": "B2",
+      "topic": "technology",
+      "prompt": "Discuss the advantages and disadvantages of using smartphones in the classroom.",
+      "objective": "Present two sides of an issue and reach a justified conclusion.",
+      "grammar_targets": [
+        "contrast (في حين، بينما)",
+        "conditional with إذا"
+      ],
+      "vocabulary_targets": [
+        "إيجابيات",
+        "سلبيات",
+        "التركيز"
+      ],
+      "min_words": 90
+    },
+    {
+      "id": "wr_b2_complaint",
+      "level": "B2",
+      "topic": "formal correspondence",
+      "prompt": "Write a formal letter of complaint about a service you received.",
+      "objective": "Use formal register to describe a problem and request a specific remedy.",
+      "grammar_targets": [
+        "passive voice",
+        "formal openings and closings"
+      ],
+      "vocabulary_targets": [
+        "شكوى",
+        "تعويض",
+        "أتقدّم إليكم"
+      ],
+      "min_words": 90
+    },
+    {
+      "id": "wr_c1_compare",
+      "level": "C1",
+      "topic": "perspectives",
+      "prompt": "Write a structured essay comparing perspectives on a topic.",
+      "objective": "Compare viewpoints in a well-organised essay with introduction, body and conclusion.",
+      "grammar_targets": [
+        "complex subordination",
+        "nominalisation (المصدر)"
+      ],
+      "vocabulary_targets": [
+        "وجهة نظر",
+        "في المقابل",
+        "خلاصة القول"
+      ],
+      "min_words": 150,
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_c1_summary",
+      "level": "C1",
+      "topic": "academic skills",
+      "prompt": "Summarise the main arguments of an article you have read recently and evaluate them.",
+      "objective": "Summarise and critically evaluate a text using reporting language.",
+      "grammar_targets": [
+        "reported speech (يرى الكاتب أنّ)",
+        "hedging (قد، ربّما، من المحتمل)"
+      ],
+      "vocabulary_targets": [
+        "يشير إلى",
+        "يستند إلى",
+        "مأخذ"
+      ],
+      "min_words": 150
+    },
+    {
+      "id": "wr_c1_proposal",
+      "level": "C1",
+      "topic": "professional writing",
+      "prompt": "Write a proposal to your organisation recommending a change and anticipating objections.",
+      "objective": "Persuade a professional audience and address counter-arguments.",
+      "grammar_targets": [
+        "conditional sentences",
+        "concession (على الرغم من، وإنْ)"
+      ],
+      "vocabulary_targets": [
+        "مقترح",
+        "جدوى",
+        "تحفّظات"
+      ],
+      "min_words": 150
+    },
+    {
+      "id": "wr_c2_analytical",
+      "level": "C2",
+      "topic": "academic",
+      "prompt": "Produce a nuanced academic or analytical text for a specified audience.",
+      "objective": "Write a precise, stylistically appropriate analytical text for expert readers.",
+      "grammar_targets": [
+        "full control of case and mood",
+        "rhetorical connectors"
+      ],
+      "vocabulary_targets": [
+        "إشكالية",
+        "مقاربة",
+        "استنتاج"
+      ],
+      "min_words": 220,
+      "pipeline_prompt": true
+    },
+    {
+      "id": "wr_c2_literary",
+      "level": "C2",
+      "topic": "literature",
+      "prompt": "Write a critical commentary on a literary text of your choice, discussing style as well as content.",
+      "objective": "Analyse stylistic and rhetorical features with appropriate critical terminology.",
+      "grammar_targets": [
+        "الحال والتمييز",
+        "rhetorical devices (التشبيه، الاستعارة)"
+      ],
+      "vocabulary_targets": [
+        "أسلوب",
+        "بلاغة",
+        "دلالة"
+      ],
+      "min_words": 220
+    },
+    {
+      "id": "wr_c2_editorial",
+      "level": "C2",
+      "topic": "media",
+      "prompt": "Write an editorial for a national newspaper on a current social issue, aiming to change readers' minds.",
+      "objective": "Combine argument, register and rhetorical effect for a general educated readership.",
+      "grammar_targets": [
+        "exception and restriction (ما ... إلّا، إنّما)",
+        "emphatic structures"
+      ],
+      "vocabulary_targets": [
+        "الرأي العامّ",
+        "تداعيات",
+        "مسؤولية"
+      ],
+      "min_words": 220
+    },
+    {
+      "id": "wr_b2_cover_letter",
+      "level": "B2",
+      "topic": "work",
+      "prompt": "Write a cover letter applying for a job or internship, explaining why you are a good candidate.",
+      "objective": "Present qualifications persuasively in formal register.",
+      "grammar_targets": [
+        "formal openings and closings",
+        "relative clauses"
+      ],
+      "vocabulary_targets": [
+        "خبرة",
+        "مهارات",
+        "أتطلّع إلى"
+      ],
+      "min_words": 90
+    },
+    {
+      "id": "wr_c1_report",
+      "level": "C1",
+      "topic": "reports",
+      "prompt": "Write a short report on a survey or data of your choice: describe the main findings and what they suggest.",
+      "objective": "Describe data objectively and draw cautious conclusions.",
+      "grammar_targets": [
+        "passive voice",
+        "hedging (يبدو أنّ، من المرجّح)"
+      ],
+      "vocabulary_targets": [
+        "نسبة",
+        "ارتفاع",
+        "انخفاض",
+        "تشير النتائج"
+      ],
+      "min_words": 150
+    },
+    {
+      "id": "wr_c1_review",
+      "level": "C1",
+      "topic": "culture",
+      "prompt": "Write a review of a book, film or exhibition, balancing strengths and weaknesses.",
+      "objective": "Evaluate a cultural work with a balanced, well-supported judgement.",
+      "grammar_targets": [
+        "concession (على الرغم من)",
+        "comparative forms"
+      ],
+      "vocabulary_targets": [
+        "مؤثّر",
+        "يفتقر إلى",
+        "في المجمل"
+      ],
+      "min_words": 150
+    },
+    {
+      "id": "wr_c2_policy",
+      "level": "C2",
+      "topic": "public policy",
+      "prompt": "Write a policy brief for a ministry recommending one measure to improve Arabic literacy, with evidence and anticipated risks.",
+      "objective": "Argue for a policy with precision, evidence and risk analysis for an expert audience.",
+      "grammar_targets": [
+        "conditional sentences",
+        "المفعول المطلق for emphasis"
+      ],
+      "vocabulary_targets": [
+        "توصية",
+        "مؤشّرات",
+        "مخاطر",
+        "تنفيذ"
+      ],
+      "min_words": 220
+    },
+    {
+      "id": "wr_c2_essay_language",
+      "level": "C2",
+      "topic": "language",
+      "prompt": "Write an essay on whether Modern Standard Arabic should be taught alongside a spoken variety from the start, weighing pedagogical arguments.",
+      "objective": "Develop a nuanced argument that weighs competing pedagogical positions.",
+      "grammar_targets": [
+        "exception and restriction (ما ... إلّا)",
+        "complex subordination"
+      ],
+      "vocabulary_targets": [
+        "ازدواجية لغوية",
+        "فصحى",
+        "عامّية",
+        "مقاربة"
+      ],
+      "min_words": 220
+    },
+    {
+      "id": "wr_c2_tribute",
+      "level": "C2",
+      "topic": "biography",
+      "prompt": "Write a prose tribute to a public figure you admire, combining factual biography with a literary register.",
+      "objective": "Blend factual narration with a controlled literary style.",
+      "grammar_targets": [
+        "الحال",
+        "rhetorical devices (التشبيه، الطباق)"
+      ],
+      "vocabulary_targets": [
+        "إرث",
+        "رحل",
+        "خلّد"
+      ],
+      "min_words": 220
+    }
   ]
 }

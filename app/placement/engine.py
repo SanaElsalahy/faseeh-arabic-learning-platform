@@ -36,7 +36,7 @@ from app.services.learner_model import level_for_value, mastery_for_level
 from app.schemas.responses import ProficiencyLevel
 
 PLACEMENT_SKILLS = ("reading", "listening", "writing", "speaking")
-ITEMS_PER_SKILL = {"reading": 6, "listening": 5, "writing": 2, "speaking": 4}
+ITEMS_PER_SKILL = {"reading": 6, "listening": 6, "writing": 2, "speaking": 5}
 START_LEVEL = "B1"
 WINDOW = 4
 MIN_ITEMS_FOR_ESTIMATE = 2
@@ -44,7 +44,7 @@ MIN_ITEMS_FOR_ESTIMATE = 2
 TASK_ORDER = {"reading": ("word_meaning", "read_sentence", "comprehension"),
               "listening": ("listen_and_choose",),
               "writing": ("free_writing",),
-              "speaking": ("read_aloud", "read_aloud", "read_aloud", "scenario")}
+              "speaking": ("read_aloud", "read_aloud", "read_aloud", "read_aloud", "scenario")}
 
 
 class PlacementItem(BaseModel):
@@ -330,7 +330,19 @@ class PlacementEngine:
             return SkillEstimate(skill=progress.skill, level=None, confidence=0.0, items=len(answered),
                                  correct=correct, held_for_review=held, note=note,
                                  levels_visited=[CEFR_LEVELS[v] for v in visited])
-        evidence = [max(0, CEFR_LEVELS.index(i.level) - (0 if i.correct else 1)) for i in judged][-WINDOW:]
+        levels = [CEFR_LEVELS.index(i.level) for i in judged]
+        results = [bool(i.correct) for i in judged]
+        all_evidence = [max(0, lvl - (0 if ok else 1)) for lvl, ok in zip(levels, results)]
+        if all(results):
+            # Never failed: the learner is at least at the highest level passed.
+            evidence = [max(levels)]
+        elif not any(results):
+            evidence = [max(0, min(levels) - 1)]
+        else:
+            # Staircase rule: the early items every strong (or weak) learner gets right (or wrong)
+            # carry little information; estimate from the first reversal onwards.
+            first_change = next(k for k in range(1, len(results)) if results[k] != results[k - 1])
+            evidence = all_evidence[first_change - 1:][-WINDOW:]
         mean = statistics.mean(evidence)
         spread = statistics.pstdev(evidence) if len(evidence) > 1 else 0.0
         level = CEFR_LEVELS[min(len(CEFR_LEVELS) - 1, int(round(mean)))]

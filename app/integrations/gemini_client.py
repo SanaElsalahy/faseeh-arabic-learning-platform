@@ -99,12 +99,24 @@ def reset_gemini_client() -> None:
     with _client_lock:
         _client = None
         _resolved_models.clear()
+        _cooldown.clear()
 
 
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 3
 BACKOFF_SECONDS = 1.5
 _sleep = time.sleep  # indirection so tests can run retries without waiting
+OVERLOAD_COOLDOWN_SECONDS = int(os.getenv("GEMINI_OVERLOAD_COOLDOWN") or 600)
+_cooldown: dict[str, float] = {}  # model -> monotonic time until which it is skipped
+
+
+def is_overloaded(exc: Exception) -> bool:
+    """HTTP 503 (model overloaded) or 429 (rate limited)."""
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    if code in (429, 503):
+        return True
+    text = str(exc).upper()
+    return "503" in text and "UNAVAILABLE" in text or "RESOURCE_EXHAUSTED" in text
 
 
 def is_transient(exc: Exception) -> bool:
@@ -134,6 +146,12 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
     requested = model or configured_model()
     model = effective_model(requested)
     candidates = [model] + [m for m in fallback_models() if m != model]
+    # Skip models that were overloaded a moment ago (circuit breaker); keep order otherwise.
+    now = time.monotonic()
+    ready = [m for m in candidates if _cooldown.get(m, 0.0) <= now]
+    if ready and ready[0] != model:
+        logger.info("Gemini model %s is cooling down after overload; using %s", model, ready[0])
+        model = ready[0]
     config: dict[str, Any] = {"system_instruction": system_instruction, "temperature": temperature}
     if json_output:
         config["response_mime_type"] = "application/json"
@@ -162,6 +180,16 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
                 continue
             if not is_transient(exc):
                 raise last_error from exc
+            position = candidates.index(model) if model in candidates else -1
+            if is_overloaded(exc) and 0 <= position < len(candidates) - 1:
+                # Overloaded (503/429): retrying the same model rarely helps within seconds.
+                # Put it on cooldown and move to the next candidate straight away.
+                _cooldown[model] = time.monotonic() + OVERLOAD_COOLDOWN_SECONDS
+                model = candidates[position + 1]
+                logger.warning("Gemini model overloaded; switching to %s for %d s", model,
+                               OVERLOAD_COOLDOWN_SECONDS)
+                attempts = max(attempts, attempt + 1)
+                continue
             if attempt == attempts:
                 position = candidates.index(model) if model in candidates else -1
                 if 0 <= position < len(candidates) - 1:

@@ -41,14 +41,11 @@ def test_uniform_learner_is_placed_at_their_level_for_objective_skills(level):
     view = run_mock_learner(sup, f"uniform-{level}", {s: level for s in PLACEMENT_SKILLS}, writing_text=LONG_TEXT)
     report = view["report"]
     assert report["status"] == "complete"
-    # Reading and listening: exact band. At the C2 ceiling a neighbouring-level item can be served
-    # when the preferred task has little C2 content, so C1 is accepted there.
-    expected = {level} if level != "C2" else {"C1", "C2"}
-    assert report["skill_levels"]["reading"] in expected
-    assert report["skill_levels"]["listening"] in expected
-    # Speaking: three read-aloud steps from B1 reach at most B2 (scenario needs the LLM).
-    speaking = CEFR_LEVELS.index(report["skill_levels"]["speaking"])
-    assert speaking == min(CEFR_LEVELS.index(level), CEFR_LEVELS.index("B2")) or abs(speaking - CEFR_LEVELS.index(level)) <= 1
+    # Reading, listening and speaking (read-aloud): exact band, including the A1 and C2 ends.
+    assert report["skill_levels"]["reading"] == level
+    assert report["skill_levels"]["listening"] == level
+    assert report["skill_levels"]["speaking"] == level
+    assert report["overall_level"] == level
     assert report["skill_levels"]["writing"] is None  # no LLM: held for review, honestly unassessed
     assert report["estimates"]["writing"]["held_for_review"] == 2
     assert report["overall_level"] in CEFR_LEVELS and report["disclaimer"].startswith("Estimated")

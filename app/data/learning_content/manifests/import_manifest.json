@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-11T11:15:01+00:00",
+  "generated_at": "2026-11-14T16:14:56+00:00",
   "command": "python -m app.data.importers.cli import",
   "seed": "fixed (app.data.importers.base.SEED)",
-  "total_records": 711,
+  "total_records": 747,
   "files": {
     "reading.jsonl": {
       "records": 217,
-      "sha256": "a5f412e1653406d772d0fe1b7aa2089614a8d5d863d134a43b02b14d19982773",
+      "sha256": "0c16dbb3f52371ff88f959bcb9f9827efa96b8c45478dcfc28d251743daa0a73",
       "per_level": {
         "A1": 34,
         "A2": 34,
@@ -17,24 +17,24 @@
       }
     },
     "writing.jsonl": {
-      "records": 94,
-      "sha256": "fe1a1382b6c38219db551aa042f271061df1ba4a7703a0261c33fa3491a05ed8",
+      "records": 100,
+      "sha256": "dd58a025c06ec1830df1e2d034f16ed7c8375828943916bee1353456c951286d",
       "per_level": {
         "A1": 19,
         "A2": 23,
         "B1": 23,
-        "B2": 13,
-        "C1": 13,
-        "C2": 3
+        "B2": 14,
+        "C1": 15,
+        "C2": 6
       }
     },
     "listening.jsonl": {
-      "records": 50,
-      "sha256": "3941c9ca754227c3e65da28a870efe2fe925750aa64c4090345913de7d39b5a3",
+      "records": 74,
+      "sha256": "51ccdc7b1f9585ad92f2a636e26b15df6fe03922061ce395ddfa5e97be4a1367",
       "per_level": {
-        "A1": 6,
-        "A2": 10,
-        "B1": 10,
+        "A1": 14,
+        "A2": 18,
+        "B1": 18,
         "B2": 8,
         "C1": 8,
         "C2": 8
@@ -42,7 +42,7 @@
     },
     "speaking.jsonl": {
       "records": 128,
-      "sha256": "0aa8bca892b05ccfda0f6409891ce911c854fd38ecd6525fdff462433ced36b2",
+      "sha256": "8260da580549252541117365aadf93b7de5035970c56875a3e280bc3a63650ac",
       "per_level": {
         "A1": 23,
         "A2": 27,
@@ -54,7 +54,7 @@
     },
     "vocabulary.jsonl": {
       "records": 210,
-      "sha256": "263f45b2eb7b77d64f343a1502ee83e422edfb5e75adf055c54ca1d4a02817e3",
+      "sha256": "84a12f3858923246b17d44416b5b07a424d7375e6063f65d44c7cef5d8ec3117",
       "per_level": {
         "A1": 40,
         "A2": 40,
@@ -65,15 +65,15 @@
       }
     },
     "grammar.jsonl": {
-      "records": 12,
-      "sha256": "e2f7de21b49f786a3edbfcd4495084552fe2580ff3458c3f402063299ca68fe0",
+      "records": 18,
+      "sha256": "5427ea295308d65b613e0e2c1fbe76d90bb4129d8fcc97992f323a98980ef72a",
       "per_level": {
-        "A1": 2,
-        "A2": 2,
-        "B1": 2,
-        "B2": 2,
-        "C1": 2,
-        "C2": 2
+        "A1": 3,
+        "A2": 3,
+        "B1": 3,
+        "B2": 3,
+        "C1": 3,
+        "C2": 3
       }
     }
   },
@@ -92,7 +92,7 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: CAMeL-Lab/BAREC-Shared-Task-2025-sent (train split)",
       "records_read": 54845,
-      "records_imported": 114,
+      "records_imported": 138,
       "quarantined": {
         "not_arabic_script": 1
       },
@@ -102,7 +102,7 @@
       },
       "per_skill": {
         "speaking": 90,
-        "listening": 24
+        "listening": 48
       },
       "notes": [
         "lexicon_bands.tsv: 27789 words with >= 3 sentence occurrences"
@@ -185,13 +185,13 @@
       "source": "faseeh_team",
       "raw_available": true,
       "raw_location": "app/data/learning_content/raw/team/",
-      "records_read": 54,
-      "records_imported": 54,
+      "records_read": 66,
+      "records_imported": 66,
       "quarantined": {},
       "skipped": {},
       "per_skill": {
-        "grammar": 12,
-        "writing": 18,
+        "grammar": 18,
+        "writing": 24,
         "speaking": 12,
         "reading": 12
       },

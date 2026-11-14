@@ -53,9 +53,10 @@ class Transcription:
     processing_seconds: float = 0.0
     audio_format: Optional[str] = None
     warnings: list[str] = field(default_factory=list)
+    words: list[dict[str, Any]] = field(default_factory=list)  # word, probability, start, end
 
     def as_dict(self) -> dict[str, Any]:
-        return {"text": self.text, "provider": self.provider, "model": self.model,
+        return {"text": self.text, "provider": self.provider, "model": self.model, "words": self.words,
                 "language": self.language, "language_probability": self.language_probability,
                 "duration_seconds": self.duration_seconds, "avg_logprob": self.avg_logprob,
                 "segments": self.segments, "processing_seconds": round(self.processing_seconds, 2),
@@ -193,9 +194,15 @@ class FasterWhisperSTT(SpeechToText):
         try:
             try:
                 segments_iter, info = model.transcribe(path, language=LANGUAGE, beam_size=5,
-                                                       vad_filter=True)
+                                                       vad_filter=True, word_timestamps=True)
                 segments = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
-                             "avg_logprob": round(float(s.avg_logprob), 3)} for s in segments_iter]
+                             "avg_logprob": round(float(s.avg_logprob), 3),
+                             # Per-word recognition probability: how sure Whisper was about each
+                             # word. An intelligibility hint, NOT a pronunciation score.
+                             "words": [{"word": w.word.strip(), "probability": round(float(w.probability), 3),
+                                        "start": round(w.start, 2), "end": round(w.end, 2)}
+                                       for w in (s.words or []) if w.word.strip()]}
+                            for s in segments_iter]
             except Exception as exc:
                 raise STTError(f"Transcription failed ({type(exc).__name__}): the audio could not be decoded.") from exc
         finally:
@@ -206,7 +213,9 @@ class FasterWhisperSTT(SpeechToText):
         text = " ".join(s["text"] for s in segments if s["text"]).strip()
         warnings = [] if text else ["No speech was detected in the recording."]
         logprobs = [s["avg_logprob"] for s in segments]
+        words = [w for s in segments for w in s.get("words", [])]
         return Transcription(
+            words=words,
             text=text, provider=self.name, model=self.model_size, language=info.language,
             language_probability=round(float(info.language_probability), 3),
             duration_seconds=round(float(info.duration), 2),

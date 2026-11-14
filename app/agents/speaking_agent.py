@@ -96,16 +96,28 @@ class SpeakingAgent(ContentSkillAgent):
                               0.85 if asr.get("provider") else 0.75)
         result.correction = None if correct else record.content
         result.score = round(comparison.word_accuracy, 3)
-        result.metrics = {**comparison.as_metrics(), "transcript_source": source, **_asr_metrics(asr)}
+        clarity = word_clarity(asr)
+        result.metrics = {**comparison.as_metrics(), "transcript_source": source, **_asr_metrics(asr),
+                          **clarity}
         result.error_tags = [] if correct else ["words_not_recognised"]
         result.vocabulary_difficulties = comparison.missing_words[:5]
         result.measured = ["word accuracy of the recognised speech against the target (WER)"]
+        if clarity:
+            result.measured.append(CLARITY_NOTE)
         result.not_measured = [PRONUNCIATION_NOTE]
         result.reveal = {"target_text": record.content, "recognised_text": spoken}
+        if clarity.get("unclear_words"):
+            result.reveal["unclear_words"] = clarity["unclear_words"]
+        tips = []
         if comparison.missing_words and not correct:
-            result.tutor_feedback = ("These target words were not recognised in your recording: "
-                                     + "، ".join(comparison.missing_words[:6])
-                                     + ". Say them slowly and clearly, then record again.")
+            tips.append("These target words were not recognised in your recording: "
+                        + "، ".join(comparison.missing_words[:6])
+                        + ". Say them slowly and clearly, then record again.")
+        if clarity.get("unclear_words"):
+            tips.append("The recogniser was unsure about: " + "، ".join(clarity["unclear_words"][:6])
+                        + ". Try these words again more slowly (a clarity hint, not a pronunciation grade).")
+        if tips:
+            result.tutor_feedback = " ".join(tips)
         return result
 
     def _scenario(self, activity: Activity, record: SpeakingRecord, spoken: str,
@@ -118,11 +130,29 @@ class SpeakingAgent(ContentSkillAgent):
         result = self.rubric_result(
             activity, spoken, task_prompt=f"{record.scenario} {record.prompt}", rubric=record.rubric,
             expected_elements=record.expected_elements, targets=record.language_objectives,
-            source_note=note, context=context, extra_metrics={**fluency, **_asr_metrics(asr)})
+            source_note=note, context=context,
+            extra_metrics={**fluency, **_asr_metrics(asr), **word_clarity(asr)})
         result.not_measured = [PRONUNCIATION_NOTE]
         if "words_per_minute" not in fluency:
             result.not_measured.append("fluency timing (no audio duration available)")
         return result
+
+
+CLARITY_NOTE = ("word clarity hint: how confident the speech recogniser was about each word "
+                "(not a pronunciation score)")
+UNCLEAR_PROBABILITY = 0.5
+
+
+def word_clarity(asr: dict[str, Any]) -> dict[str, Any]:
+    """Summarise Whisper's per-word probabilities. Empty when no word timings are available."""
+    words = [w for w in asr.get("words") or [] if isinstance(w, dict) and w.get("word")]
+    if not words:
+        return {}
+    probabilities = [float(w.get("probability", 0.0)) for w in words]
+    unclear = [w["word"] for w in words if float(w.get("probability", 0.0)) < UNCLEAR_PROBABILITY]
+    return {"word_clarity": round(sum(probabilities) / len(probabilities), 3),
+            "unclear_words": unclear[:10],
+            "word_confidences": [{"word": w["word"], "probability": w.get("probability")} for w in words][:40]}
 
 
 def _asr_metrics(asr: dict[str, Any]) -> dict[str, Any]:

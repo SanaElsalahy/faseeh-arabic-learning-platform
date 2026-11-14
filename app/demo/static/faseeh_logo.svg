@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48">
+  <rect x="2" y="6" width="36" height="36" rx="10" fill="#344C3D"/>
+  <text x="20" y="33" text-anchor="middle" font-family="IBM Plex Sans Arabic, Noto Sans Arabic, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#FFFDF8">ف</text>
+  <circle cx="31" cy="13" r="3" fill="#C5A66A"/>
+  <text x="50" y="31" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#29372F">Faseeh</text>
+  <text x="140" y="31" font-family="IBM Plex Sans Arabic, Noto Sans Arabic, Tahoma, sans-serif" font-size="20" font-weight="600" fill="#82977B">فصيح</text>
+</svg>

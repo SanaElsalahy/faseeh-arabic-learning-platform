@@ -19,11 +19,13 @@ from dotenv import load_dotenv
 logger = logging.getLogger(__name__)
 
 GEMINI_MODEL = "gemini-2.5-flash"
-# Tried in order when the configured model is retired for this key (HTTP 404 "no longer
-# available"). Override with GEMINI_FALLBACK_MODELS (comma-separated).
-DEFAULT_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash")
+# Tried in order when the configured model is retired for this key (HTTP 404) or overloaded
+# (503/429). Override with GEMINI_FALLBACK_MODELS (comma-separated).
+DEFAULT_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.8-flash",
+                           "gemini-3.5-flash-lite")
 DEFAULT_TIMEOUT_SECONDS = 60.0
 _resolved_models: dict[str, str] = {}  # configured name -> model that actually answered
+_retired: set[str] = set()             # models that returned 404 for this key
 
 _client: Any = None
 _client_lock = Lock()
@@ -100,6 +102,7 @@ def reset_gemini_client() -> None:
         _client = None
         _resolved_models.clear()
         _cooldown.clear()
+        _retired.clear()
 
 
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
@@ -144,14 +147,17 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
     """
     client = client or get_gemini_client()
     requested = model or configured_model()
-    model = effective_model(requested)
-    candidates = [model] + [m for m in fallback_models() if m != model]
-    # Skip models that were overloaded a moment ago (circuit breaker); keep order otherwise.
+    preferred = effective_model(requested)
+    ordered = list(dict.fromkeys([preferred, *fallback_models()]))
+    # Never retry models that answered 404 for this key; models overloaded a moment ago go to
+    # the back of the line (circuit breaker) instead of being dropped, so something is always left.
+    usable = [m for m in ordered if m not in _retired] or ordered
     now = time.monotonic()
-    ready = [m for m in candidates if _cooldown.get(m, 0.0) <= now]
-    if ready and ready[0] != model:
-        logger.info("Gemini model %s is cooling down after overload; using %s", model, ready[0])
-        model = ready[0]
+    candidates = [m for m in usable if _cooldown.get(m, 0.0) <= now] + \
+        [m for m in usable if _cooldown.get(m, 0.0) > now]
+    model = candidates[0]
+    if model != preferred:
+        logger.info("Gemini model %s is unavailable or cooling down; using %s", preferred, model)
     config: dict[str, Any] = {"system_instruction": system_instruction, "temperature": temperature}
     if json_output:
         config["response_mime_type"] = "application/json"
@@ -173,7 +179,8 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
                 f"Gemini request to {model} failed ({type(exc).__name__}): {_safe(exc)}")
             last_error.__cause__ = exc
             if is_model_unavailable(exc) and model in candidates and candidates.index(model) + 1 < len(candidates):
-                # The model is retired for this key: switch to the next fallback (same attempt budget).
+                # The model is retired for this key: remember that and switch to the next fallback.
+                _retired.add(model)
                 model = candidates[candidates.index(model) + 1]
                 logger.warning("Gemini model unavailable; falling back to %s", model)
                 _resolved_models[requested] = model

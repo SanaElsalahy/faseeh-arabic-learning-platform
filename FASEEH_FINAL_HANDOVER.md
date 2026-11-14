@@ -26,13 +26,21 @@ approved results change the learner's mastery, which is stored in **SQLite** and
 
 **Not done / weak (honest):**
 
-- **Pronunciation is not assessed** (only transcript word accuracy).
-- **Gemini availability and calibration**: for this key `gemini-2.5-flash` is retired (HTTP 404); `gemini-3.8-flash` was often overloaded (503). With `gemini-3.5-flash` the live rubric check agreed with the expected verdict on 3 of 3 samples — a useful sign, but three samples do not establish calibration against teacher scores.
-- Placement test is algorithmically tested with simulated learners only, not validated with real learners; speaking estimates top out at B2.
-- Content is thin in places (C2 writing 3 items, A1 listening 6, grammar 12 topics) and team-authored items are drafts awaiting teacher review.
-- The frontend was verified by type-check and build, **not by a visual browser test** on this machine.
+- **Pronunciation is not scored.** Speaking measures word accuracy against the target and, since
+  2026-11-14, shows Whisper's per-word confidence as a *clarity hint*, clearly labelled as not a
+  pronunciation grade. A real pronunciation score needs a phonetic model.
+- **Gemini latency and availability vary by model.** On 2026-11-14 `gemini-2.5-flash`/`2.5-flash-lite`
+  returned 404 for this key, `3.7`/`3.8-flash` were overloaded (503), `3.5-flash` and `3.6-flash` took
+  about 20 s, `3.5-flash-lite` about 1 s. Retired models are now skipped for good and overloaded ones
+  for 10 minutes, so failover is automatic. Rubric scoring has still not been compared with teacher scores.
+- Placement is validated only with simulated learners (now placed exactly at every level A1–C2 in
+  reading, listening and speaking); not yet piloted with real learners.
+- Content: 747 records; grammar 18 topics, C2 writing 6 prompts, A1 listening 14 items. Team-authored
+  items are drafts awaiting teacher review; C2 vocabulary is still thin (10).
+- The Streamlit app is the main demo interface and was checked in a real (headless) browser in light
+  and dark themes. The React frontend is kept but was not re-verified visually.
 - Not deployed. Docker/Zeabur configuration prepared but not built (no Docker on this machine).
-- `main` has **no branch protection**.
+- `main` has **no branch protection** (needs the repository owner; your account has write access only).
 
 ## 2. Architecture
 

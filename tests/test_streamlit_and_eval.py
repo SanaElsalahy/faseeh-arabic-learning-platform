@@ -41,20 +41,39 @@ def test_live_sections_skip_without_services():
     assert "live_whisper" in report.sections  # ran or skipped, never fabricated
 
 
-def test_streamlit_dashboard_starts_and_renders_pages():
-    from streamlit.testing.v1 import AppTest
+def test_streamlit_app_starts_and_every_page_renders():
     from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
     script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
     app = AppTest.from_file(str(script), default_timeout=180)
     app.run()
     assert not app.exception
-    assert any("System overview" in str(h.value) for h in app.header)
-    assert any("Approved content records" in str(m.label) for m in app.metric)
-    app.sidebar.radio[0].set_value("Reading").run()
-    assert not app.exception and any("Reading agent" in str(h.value) for h in app.header)
-    app.button(key="Reading-get").click().run()
+    labels = [m.label for m in app.metric]
+    assert "Estimated level" in labels and "Placement test" in labels
+    for page in ("placement", "reading", "writing", "listening", "speaking", "vocab_grammar",
+                 "progress", "dev_multi_agent", "dev_datasets", "dev_benchmark", "dev_health"):
+        app.switch_page(f"app_pages/{page}.py").run()
+        assert not app.exception, (page, [e.value for e in app.exception])
+
+
+def test_streamlit_reading_practice_round_trip():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
+    app = AppTest.from_file(str(script), default_timeout=180)
+    app.run()
+    app.switch_page("app_pages/reading.py").run()
+    app.segmented_control(key="practice_reading_task").set_value("read_sentence").run()
+    app.button(key="practice_reading_new").click().run()
     assert not app.exception
-    app.sidebar.radio[0].set_value("Placement test").run()
+    radio = next(r for r in app.radio if r.key and r.key.endswith("_choice"))
+    radio.set_value(radio.options[0]).run()
+    submit = next(b for b in app.button if b.key and b.key.endswith("_submit"))
+    submit.click().run()
     assert not app.exception
-    app.sidebar.radio[0].set_value("Learner progress").run()
-    assert not app.exception
+    # A result panel is shown: either the success or the not-quite alert.
+    assert app.success or app.error

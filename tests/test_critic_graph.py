@@ -68,6 +68,19 @@ class TestCriticRubric:
         final = Critic(llm=llm, use_second_opinion=False).review(result, activity, answer=TEXT, revisions_left=0)
         assert final.decision == CriticDecision.rejected and not final.revision_requested
 
+    def test_short_criterion_names_from_the_llm_are_aligned_and_approved(self):
+        """Gemini shortens 'Task completion: does what the prompt asks' to 'Task completion'."""
+        def short_names(prompt):
+            return {"scores": [{"criterion": c.split(":")[0], "score": 0.8} for c in rubric_lines(prompt)],
+                    "overall": 0.8, "task_completed": True, "corrections": [], "feedback": "Good work."}
+        llm = MockLLM({"RubricEvaluation": short_names,
+                       "SecondOpinion": {"overall": 0.8, "task_completed": True, "concerns": []}})
+        sup = Supervisor(llm=llm)
+        activity = free_writing(sup)
+        response = sup.submit("short", activity.activity_id, TEXT)
+        assert response["critic"].decision == CriticDecision.approved and response["revisions"] == 0
+        assert set(response["result"].rubric_scores) == set(activity.rubric)
+
     def test_dialect_in_feedback_is_rejected(self):
         llm = make_rubric_mock(feedback="Good. مش كده، قول كده: أنا عايز.")
         sup = Supervisor(llm=llm)
@@ -156,6 +169,38 @@ class TestGraph:
                                                         "select_activity", "recommend"]
         snapshot = sup.graph.get_state({"configurable": {"thread_id": "sess-1"}})
         assert snapshot.values["activity_id"] == output["activity"].activity_id
+
+    def test_real_whisper_numpy_metadata_passes_through_the_graph(self):
+        """faster-whisper returns numpy scalars; the checkpointer must still serialise the state."""
+        import numpy as np
+
+        from app.speech.stt import SpeechToText, Transcription
+
+        class NumpySTT(SpeechToText):
+            name = "numpy-fake"
+
+            def __init__(self, text):
+                self.text = text
+
+            def available(self):
+                return True, "fake"
+
+            def transcribe(self, data, filename=None):
+                words = [{"word": w, "probability": np.float64(0.42), "start": np.float64(0.1 * i),
+                          "end": np.float64(0.1 * i + 0.1)} for i, w in enumerate(self.text.split())]
+                return Transcription(text=self.text, provider=self.name, model="small",
+                                     language_probability=np.float64(0.99), duration_seconds=np.float64(2.5),
+                                     words=words)
+
+        sup = Supervisor()
+        activity = next(a for a in sup.agents[Skill.speaking].pool("A1") if a.task == "read_aloud")
+        sup._stt = NumpySTT(activity.expected_answer)
+        wav = b"RIFF" + b"\x00" * 4 + b"WAVE" + b"\x00" * 2000
+        response = sup.submit("np", activity.activity_id, None, audio_bytes=wav, audio_filename="x.wav")
+        assert response["result"].correct is True
+        metrics = response["result"].metrics
+        assert metrics["word_clarity"] == 0.42 and metrics["unclear_words"]  # all words below 0.5
+        assert isinstance(response["asr"]["duration_seconds"], float)
 
     def test_stt_in_graph_uses_mock_provider(self):
         from app.speech.stt import MockSTT

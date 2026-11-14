@@ -5,14 +5,23 @@ the **API / pytest**. Services needing credentials: Gemini (`GEMINI_API_KEY`) fo
 speaking-scenario rubric scoring, AI lessons and the Critic's second opinion. Whisper needs the
 model downloaded once (≈480 MB, automatic on first use). Everything else works offline.
 
-## Streamlit dashboard
+## Streamlit app
+
+Run from the repository root (so `.streamlit/config.toml` and its theme are used):
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 streamlit run app/demo/streamlit_app.py
 ```
 
-Set the learner id in the sidebar (e.g. `tester1`), then:
+The sidebar has two groups. **Learn**: Overview, Placement test, Reading, Writing, Listening,
+Speaking, Vocabulary & grammar, My progress. **Developer**: Multi-agent testing (Supervisor request,
+agent inspector with answer keys, graph), Datasets (coverage, licences, validation), Benchmark &
+evaluation, System health. Light/dark: the app follows your system setting; switch it in the top-right
+menu → Settings → Appearance. Set the learner name in the sidebar (e.g. `tester1`).
+
+The table below describes the earlier dashboard pages; the same checks map onto the new pages
+(agent pages → the skill pages and *Multi-agent testing → Agent inspector*):
 
 | Page | Try | Expected |
 |---|---|---|

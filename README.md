@@ -25,7 +25,7 @@ mastery; a **Progress agent** owns mastery, spaced repetition and recommendation
 | Speech | `app/speech/` | local faster-whisper STT, browser TTS, WER/CER |
 | Arabic text & NLP | `app/services/arabic_text.py`, `app/services/arabic_nlp.py` | normalization profiles; CAMeL Tools morphology with fallback |
 | React frontend | `frontend/` | 14 screens + placement test, RTL/LTR, connected to the API |
-| Streamlit dev dashboard | `app/demo/streamlit_app.py` | test every agent, the graph, placement and benchmarks |
+| Streamlit app (main demo) | `app/demo/streamlit_app.py`, `app/demo/app_pages/`, `app/demo/ui.py` | learner pages (placement, four skills, vocabulary & grammar, progress) and developer pages (multi-agent testing, datasets, benchmarks, health); light and dark themes in `.streamlit/config.toml` |
 | Evaluation | `app/evaluation/` | offline + live benchmarks, reports in `docs/reports/` |
 
 ## Quick start (Windows PowerShell, Python 3.12, Node 20.19+ or 22.12+)

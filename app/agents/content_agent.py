@@ -30,6 +30,21 @@ CRITERION_RUBRIC = "Assessed against the task rubric; the Critic reviews the ass
 SYNTHETIC_SOURCE = "synthetic demonstration catalog (no approved content for this level/type)"
 
 
+def align_criterion(name: str, rubric: list[str]) -> str:
+    """Map a criterion name returned by the LLM to the rubric's exact wording.
+
+    Models often shorten "Task completion: does what the prompt asks" to "Task completion".
+    Only an exact match or the label before the colon counts; anything else is returned
+    unchanged so the Critic's coverage check still rejects it.
+    """
+    wanted = name.strip().casefold()
+    for criterion in rubric:
+        label = criterion.split(":", 1)[0].strip().casefold()
+        if wanted in (criterion.strip().casefold(), label):
+            return criterion
+    return name
+
+
 class NoContentError(LookupError):
     """No approved content matches the request."""
 
@@ -266,17 +281,18 @@ class ContentSkillAgent(SkillAgent):
                               f"(pass mark {PASS_SCORE}). {source_note}", 0.8)
         result.correction = None  # free production has no single correct answer
         result.score = round(evaluation.overall, 3)
-        result.rubric_scores = {s.criterion: round(s.score, 3) for s in evaluation.scores}
+        names = {s.criterion: align_criterion(s.criterion, rubric) for s in evaluation.scores}
+        result.rubric_scores = {names[s.criterion]: round(s.score, 3) for s in evaluation.scores}
         result.tutor_feedback = evaluation.feedback
         result.generated_by = llm.name
         result.error_tags = [] if passed else ["rubric_below_pass_mark"]
         result.vocabulary_difficulties = []
         result.metrics = {**metrics, "task_completed": evaluation.task_completed}
-        result.measured = [s.criterion for s in evaluation.scores]
+        result.measured = list(result.rubric_scores)
         result.reveal = {
             "corrections": [c.model_dump() for c in evaluation.corrections],
             "strengths": evaluation.strengths,
-            "criterion_comments": {s.criterion: s.comment for s in evaluation.scores if s.comment},
+            "criterion_comments": {names[s.criterion]: s.comment for s in evaluation.scores if s.comment},
             **({"example_response": reference} if reference else {}),
         }
         return result

@@ -195,12 +195,14 @@ class FasterWhisperSTT(SpeechToText):
             try:
                 segments_iter, info = model.transcribe(path, language=LANGUAGE, beam_size=5,
                                                        vad_filter=True, word_timestamps=True)
-                segments = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
-                             "avg_logprob": round(float(s.avg_logprob), 3),
+                # float(...) everywhere: faster-whisper returns numpy scalars, which the graph
+                # checkpointer (msgpack) cannot serialise.
+                segments = [{"start": round(float(s.start), 2), "end": round(float(s.end), 2),
+                             "text": s.text.strip(), "avg_logprob": round(float(s.avg_logprob), 3),
                              # Per-word recognition probability: how sure Whisper was about each
                              # word. An intelligibility hint, NOT a pronunciation score.
                              "words": [{"word": w.word.strip(), "probability": round(float(w.probability), 3),
-                                        "start": round(w.start, 2), "end": round(w.end, 2)}
+                                        "start": round(float(w.start), 2), "end": round(float(w.end), 2)}
                                        for w in (s.words or []) if w.word.strip()]}
                             for s in segments_iter]
             except Exception as exc:

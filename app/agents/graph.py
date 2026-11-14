@@ -13,6 +13,7 @@ END instead of crashing. A checkpointer keyed by session id persists graph state
 
 from __future__ import annotations
 
+import json
 import operator
 import threading
 import time
@@ -183,6 +184,8 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         transcription = stt.transcribe(data, state.get("audio_filename"))
         asr = transcription.as_dict()
         asr.pop("segments", None)
+        # Plain JSON types only: the checkpointer cannot serialise numpy scalars from speech models.
+        asr = json.loads(json.dumps(asr, default=lambda value: value.item() if hasattr(value, "item") else str(value)))
         return {"transcript": transcription.text, "asr": asr, "audio_bytes": None,
                 "audio_reference": state.get("audio_reference") or f"upload:{uuid.uuid4().hex[:8]}",
                 "trace": _step("transcribe", started, provider=transcription.provider,

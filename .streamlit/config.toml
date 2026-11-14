@@ -1,0 +1,84 @@
+# Faseeh Streamlit theme: light and dark palettes (users switch in Settings → Appearance).
+# Run Streamlit from the repository root so this file is picked up.
+
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap"
+headingFontWeights = [650, 600, 600, 600, 500, 500]
+headingFontSizes = ["2.1rem", "1.55rem", "1.25rem", "1.05rem", "0.95rem", "0.85rem"]
+baseRadius = "10px"
+buttonRadius = "10px"
+showSidebarBorder = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+# ---------------------------------------------------------------- light: warm ivory and sage
+[theme.light]
+primaryColor = "#344C3D"             # forest green: buttons, links (white text passes AA)
+backgroundColor = "#F7F6F0"          # warm ivory
+secondaryBackgroundColor = "#E9EEE5" # light sage
+textColor = "#29372F"                # charcoal green
+linkColor = "#344C3D"
+borderColor = "#DFE5DC"
+codeBackgroundColor = "#E9EEE5"
+codeTextColor = "#29372F"
+greenColor = "#82977B"
+greenBackgroundColor = "#E9EEE5"
+greenTextColor = "#344C3D"
+yellowColor = "#C5A66A"
+yellowBackgroundColor = "#E9DFC7"
+yellowTextColor = "#6B5321"
+orangeColor = "#C5A66A"
+orangeBackgroundColor = "#F3ECDC"
+orangeTextColor = "#6B5321"
+grayColor = "#778176"
+chartCategoricalColors = ["#344C3D", "#82977B", "#C5A66A", "#778176", "#A9B8A2", "#E9DFC7"]
+dataframeHeaderBackgroundColor = "#E9EEE5"
+dataframeHeaderTextColor = "#29372F"
+dataframeBorderColor = "#DFE5DC"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFDF8"
+secondaryBackgroundColor = "#F7F6F0"
+textColor = "#29372F"
+codeTextColor = "#29372F"
+borderColor = "#DFE5DC"
+primaryColor = "#344C3D"
+linkColor = "#344C3D"
+
+# ---------------------------------------------------------------- dark: deep forest and champagne
+[theme.dark]
+primaryColor = "#6F8F72"             # lifted sage: white button text still readable
+backgroundColor = "#161D19"          # deep forest charcoal
+secondaryBackgroundColor = "#212A24"
+textColor = "#E9EEE5"
+linkColor = "#A9C2A6"
+borderColor = "#2F3B33"
+codeBackgroundColor = "#212A24"
+codeTextColor = "#E9EEE5"
+greenColor = "#8FAA88"
+greenBackgroundColor = "#24342A"
+greenTextColor = "#BFD4BA"
+yellowColor = "#C5A66A"
+yellowBackgroundColor = "#3A3222"
+yellowTextColor = "#E9DFC7"
+orangeColor = "#C5A66A"
+orangeBackgroundColor = "#3A3222"
+orangeTextColor = "#E9DFC7"
+grayColor = "#9AA598"
+chartCategoricalColors = ["#A9C2A6", "#6F8F72", "#C5A66A", "#9AA598", "#E9DFC7", "#4E6B55"]
+dataframeHeaderBackgroundColor = "#212A24"
+dataframeHeaderTextColor = "#E9EEE5"
+dataframeBorderColor = "#2F3B33"
+
+[theme.dark.sidebar]
+backgroundColor = "#1B231E"
+secondaryBackgroundColor = "#161D19"
+textColor = "#E9EEE5"
+codeTextColor = "#E9EEE5"
+borderColor = "#2F3B33"
+primaryColor = "#6F8F72"
+linkColor = "#A9C2A6"
+
+[client]
+toolbarMode = "minimal"

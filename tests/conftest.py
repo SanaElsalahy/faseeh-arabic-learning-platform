@@ -9,8 +9,12 @@ from app.speech.stt import set_stt
 
 
 @pytest.fixture(autouse=True)
-def offline_services(monkeypatch):
-    """No test reaches Gemini, OpenAI or a Whisper model: keys removed, services reset."""
+def offline_services(monkeypatch, tmp_path):
+    """No test reaches Gemini, OpenAI or a Whisper model: keys removed, services reset.
+
+    The learner database points at a temporary file so tests never touch var/.
+    """
+    monkeypatch.setenv("LEARNER_DB_PATH", str(tmp_path / "learners.sqlite3"))
     for name in ("GEMINI_API_KEY", "OPENAI_API_KEY", "GEMINI_MODEL", "DEFAULT_MODEL", "LLM_PROVIDER"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("SPEECH_TO_TEXT_PROVIDER", "mock")

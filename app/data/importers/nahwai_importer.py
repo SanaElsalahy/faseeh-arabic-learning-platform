@@ -97,6 +97,12 @@ class NahwaiImporter(BaseImporter):
                     self.reject(rid, "audio_unusable", f"duration {duration}")
                     continue
                 (audio_dir / f"{rid}.wav").write_bytes(data)
+                from app.data.importers import clip_check
+                review = clip_check.check(f"listening:{rid}", audio_dir / f"{rid}.wav", item["sentence"])
+                if review is not None and not review["ok"]:
+                    (audio_dir / f"{rid}.wav").unlink(missing_ok=True)
+                    self.reject(rid, "audio_transcript_mismatch", f"wer {review['wer']}, length ratio {review['length_ratio']}")
+                    continue
                 chosen.append({**item, "rid": rid, "duration": duration,
                                "audio": f"nahwai/{rid}.wav"})
             distractor_pool = [i["sentence"] for i in pool]

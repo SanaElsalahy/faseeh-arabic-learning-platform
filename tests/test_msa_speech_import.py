@@ -57,3 +57,29 @@ def test_kalila_answer_options_are_phrases():
     text = "زعموا أن أسدا كان في أجمة مجاورة لطريق من طرق الناس، وكان له أصحاب ثلاثة: ذئب وغراب وابن آوى."
     phrases = KalilaImporter.clauses(text)
     assert phrases and all(5 <= len(p.split()) <= 14 for p in phrases)
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("بِشَأْنِ عَزْلِ الرَّئِيسِ الْمِصْرِيِّ السَّابِقِ", "politics"),      # «ئ» in the keyword itself
+    ("تَسْلِيمَ شُحْنَاتٍ مِنَ الذَّخِيرَةِ لِإِسْرَائِيلَ", "politics"),
+    ("إنّ الفلسطينيّين يعانون في قطاع غزّة", "politics"),
+    ("وَما صاحِبُكُم بِمَجنونٍ", "religion"),                            # three-word Qur'an verse
+    ("وَبَيْنَ الشَّرْقِ الَّذِي أَحَبَّهُ وَاعْتَنَقَ دِيَانَتَهُ", "reviewed"),  # reviewed rejection list
+    ("البيتُ كبيرٌ.", None),
+    ("جلس أمام المدرسة", None),
+])
+def test_topic_filter_catches_folded_keywords_and_reviewed_phrases(text, expected):
+    assert sensitive_topic(text) == expected
+
+
+def test_english_translations_are_checked_too():
+    from app.content.topic_filter import record_topic
+    assert record_topic({"content": "ذهبت إلى السوق", "english_translation": "The Palestinians are suffering"}) == "politics"
+    assert record_topic({"content": "ذهبت إلى السوق", "english_translation": "I went to the market"}) is None
+
+
+def test_speaking_comparison_ignores_spelling_only_differences():
+    from app.speech.metrics import compare_transcripts
+    assert compare_transcripts("صَفَاءُ فَتَاةٌ صَغِيرَة", "صفى وفتاته صغيرة", lenient=True).wer == 0.0
+    assert compare_transcripts("صَفَاءُ فَتَاةٌ صَغِيرَة", "صفى وفتاته صغيرة").wer > 0.5   # strict mode unchanged
+    assert compare_transcripts("قلب", "كلب", lenient=True).wer == 1.0                  # different word stays wrong

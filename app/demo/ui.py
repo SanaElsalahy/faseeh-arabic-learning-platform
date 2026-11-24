@@ -101,12 +101,13 @@ STYLE = """
   color: var(--fz-hero-text); border-radius: 18px; padding: 2rem 2.2rem; margin-bottom: .6rem; }
 .fz-hero h1 { color: var(--fz-hero-text); font-size: 2.1rem; margin: 0 0 .3rem; font-weight: 650; }
 .fz-hero p { color: var(--fz-hero-sub); margin: .2rem 0 0; max-width: 46rem; font-size: 1.02rem; }
+[data-testid="stSidebarLogo"], [data-testid="stHeaderLogo"] { height: 2.9rem !important; width: auto !important;
+  max-width: 11rem !important; object-fit: contain !important; }
 .fz-hero.with-logo { position: relative; overflow: hidden; }
-.fz-hero.with-logo .fz-hero-text { position: relative; z-index: 1; max-width: 40rem; }
-.fz-hero-logo { position: absolute; z-index: 0; right: -2.2rem; top: 50%; transform: translateY(-46%);
-  width: 290px; height: auto; opacity: .22; pointer-events: none; user-select: none; }
-@media (max-width: 640px) { .fz-hero-logo { width: 210px; right: -3.5rem; top: auto; bottom: -3rem;
-  transform: none; opacity: .14; } }
+.fz-hero.with-logo .fz-hero-text { position: relative; z-index: 1; max-width: min(40rem, 68%); }
+.fz-hero-logo { position: absolute; z-index: 0; right: 2.4rem; top: 50%; transform: translateY(-50%);
+  height: 82%; width: auto; max-width: 30%; opacity: .2; pointer-events: none; user-select: none; }
+@media (max-width: 640px) { .fz-hero-logo { right: 1rem; height: 46%; top: 1.2rem; transform: none; opacity: .14; } }
 .fz-hero .fz-tag { font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; color: var(--fz-hero-tag);
   font-size: 1.35rem; margin-bottom: .4rem; }
 .fz-eyebrow { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fz-muted);

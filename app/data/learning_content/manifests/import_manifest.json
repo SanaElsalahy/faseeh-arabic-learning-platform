@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-24T13:56:57+00:00",
+  "generated_at": "2026-11-24T15:42:09+00:00",
   "command": "python -m app.data.importers.cli import",
   "seed": "fixed (app.data.importers.base.SEED)",
-  "total_records": 845,
+  "total_records": 836,
   "files": {
     "reading.jsonl": {
-      "records": 181,
-      "sha256": "3370b05e390e681166f8374692b784947b2e4e6fe57b7e2422c0a130d3bc8c70",
+      "records": 180,
+      "sha256": "ba9640f79e6f2290a49f490d6528ba9d8b328d7634fda8f925207a65870aab31",
       "per_level": {
         "A1": 29,
         "A2": 34,
-        "B1": 33,
+        "B1": 32,
         "B2": 37,
         "C1": 30,
         "C2": 18
@@ -18,33 +18,33 @@
     },
     "writing.jsonl": {
       "records": 149,
-      "sha256": "f5a5cd6e6c01828d72111f43559d58b458c1a71f8f237cbd067e1ac536807bfe",
+      "sha256": "c47dbd3aa1d60e83a487b2a21556641cf36683e15c99d13bf317e4e149aec0e8",
       "per_level": {
-        "A1": 22,
+        "A1": 21,
         "A2": 45,
         "B1": 45,
-        "B2": 22,
+        "B2": 23,
         "C1": 9,
         "C2": 6
       }
     },
     "listening.jsonl": {
-      "records": 177,
-      "sha256": "2dcaa212729c02b5c3b87a3fdab6ec32b91e2623825e0c520d880f654befbadf",
+      "records": 171,
+      "sha256": "89edb73dda7b6912664cf762d4bf4faf88891b85e46658d624ca3988cbf87372",
       "per_level": {
-        "A1": 21,
+        "A1": 20,
         "A2": 44,
         "B1": 48,
         "B2": 30,
         "C1": 24,
-        "C2": 10
+        "C2": 5
       }
     },
     "speaking.jsonl": {
-      "records": 135,
-      "sha256": "3b7510d705189e3fd2ea20014528ba948562141bd37d880ca5d5b519b863fb87",
+      "records": 134,
+      "sha256": "fdcc10eb635dfe11b39785beabf37367c8faedd48ba7d171a196267ff061a952",
       "per_level": {
-        "A1": 20,
+        "A1": 19,
         "A2": 37,
         "B1": 34,
         "B2": 14,
@@ -53,12 +53,12 @@
       }
     },
     "vocabulary.jsonl": {
-      "records": 185,
-      "sha256": "ba012c27900622f38f643f819129a664e9a2d3f7ca5d91015ea8fbb62b8c0410",
+      "records": 184,
+      "sha256": "bb53af0f24b6bcd6584fea28198113271a3542472d045f45ee2fe917d0a7bad4",
       "per_level": {
         "A1": 38,
         "A2": 36,
-        "B1": 36,
+        "B1": 35,
         "B2": 35,
         "C1": 31,
         "C2": 9
@@ -82,7 +82,7 @@
     "words": 27789,
     "sha256": "e425f4ebbb62fdafd8f5e331518c0febe5f3e5c2c299fee3095486dba60cbc2a"
   },
-  "audio_files": 177,
+  "audio_files": 171,
   "unreferenced_audio_removed": 0,
   "importers": [
     {
@@ -118,7 +118,8 @@
       "quarantined": {
         "topic_religion": 12,
         "dialect_marker": 1,
-        "topic_politics": 25
+        "topic_politics": 24,
+        "topic_reviewed": 1
       },
       "skipped": {
         "length_format_or_repeated_names": 10523,
@@ -138,7 +139,7 @@
       "records_read": 9544,
       "records_imported": 38,
       "quarantined": {
-        "topic_politics": 37,
+        "topic_politics": 38,
         "topic_religion": 6
       },
       "skipped": {
@@ -155,8 +156,10 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: NahwAI/arabic-tashkeel-speech (train split)",
       "records_read": 1093,
-      "records_imported": 135,
-      "quarantined": {},
+      "records_imported": 132,
+      "quarantined": {
+        "audio_transcript_mismatch": 10
+      },
       "skipped": {
         "speaker_not_approved": 550,
         "too_short_or_duplicate": 383,
@@ -164,9 +167,9 @@
         "topic_politics": 9
       },
       "per_skill": {
-        "listening": 45,
-        "writing": 45,
-        "speaking": 45
+        "listening": 44,
+        "writing": 44,
+        "speaking": 44
       },
       "notes": []
     },
@@ -178,12 +181,15 @@
       "records_read": 1010,
       "records_imported": 52,
       "quarantined": {
-        "audio_unusable": 6
+        "audio_transcript_mismatch": 3,
+        "audio_unusable": 2
       },
       "skipped": {
-        "topic_politics": 122,
-        "topic_religion": 70,
-        "spelling_not_verified": 49,
+        "topic_politics": 147,
+        "topic_religion": 74,
+        "not_real_words": 41,
+        "spelling_not_verified": 48,
+        "topic_reviewed": 20,
         "too_short_or_duplicate": 1
       },
       "per_skill": {
@@ -198,18 +204,21 @@
       "raw_available": true,
       "raw_location": "cached transcripts: data/raw_cache/iraqi_msa/rows.jsonl",
       "records_read": 1761,
-      "records_imported": 62,
+      "records_imported": 59,
       "quarantined": {
-        "audio_unusable": 12
+        "audio_transcript_mismatch": 1,
+        "audio_unusable": 18
       },
       "skipped": {
-        "spelling_not_verified": 843,
-        "topic_politics": 108,
-        "topic_religion": 57,
+        "spelling_not_verified": 842,
+        "topic_politics": 127,
+        "not_real_words": 107,
+        "topic_reviewed": 20,
+        "topic_religion": 62,
         "too_short_or_duplicate": 1
       },
       "per_skill": {
-        "listening": 50,
+        "listening": 47,
         "writing": 12
       },
       "notes": []
@@ -220,21 +229,23 @@
       "raw_available": true,
       "raw_location": "cached transcripts: data/raw_cache/common_voice/rows.jsonl",
       "records_read": 11703,
-      "records_imported": 55,
+      "records_imported": 56,
       "quarantined": {
         "not_arabic_script": 1,
         "dialect_marker": 1,
-        "audio_unusable": 1
+        "audio_transcript_mismatch": 5
       },
       "skipped": {
         "too_short_or_duplicate": 85,
-        "topic_politics": 117,
-        "topic_religion": 4054,
-        "spelling_not_verified": 533
+        "topic_politics": 125,
+        "topic_religion": 4348,
+        "spelling_not_verified": 490,
+        "not_real_words": 498,
+        "topic_reviewed": 7
       },
       "per_skill": {
         "listening": 40,
-        "writing": 15
+        "writing": 16
       },
       "notes": []
     },
@@ -244,17 +255,18 @@
       "raw_available": true,
       "raw_location": "LibriVox MP3 + Arabic Wikisource text (cached in data/raw_cache/kalila/)",
       "records_read": 53,
-      "records_imported": 2,
-      "quarantined": {},
+      "records_imported": 0,
+      "quarantined": {
+        "audio_transcript_mismatch": 1
+      },
       "skipped": {
         "transcript_not_matched": 50,
+        "topic_reviewed": 1,
         "topic_religion": 1,
         "chapter_not_transcribed": 1,
         "chapter_not_cached": 4
       },
-      "per_skill": {
-        "listening": 2
-      },
+      "per_skill": {},
       "notes": []
     },
     {
@@ -263,9 +275,9 @@
       "raw_available": true,
       "raw_location": "kaikki.org-dictionary-Arabic.jsonl (local raw download)",
       "records_read": 233417,
-      "records_imported": 244,
+      "records_imported": 242,
       "quarantined": {
-        "topic_politics": 18,
+        "topic_politics": 20,
         "topic_religion": 8
       },
       "skipped": {
@@ -273,8 +285,8 @@
         "ambiguous_homograph": 816
       },
       "per_skill": {
-        "vocabulary": 185,
-        "reading": 59
+        "vocabulary": 184,
+        "reading": 58
       },
       "notes": []
     },

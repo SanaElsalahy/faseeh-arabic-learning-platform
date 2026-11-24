@@ -4,6 +4,8 @@
 {"source": "kaikki", "source_id": "مَكَان", "reason": "topic_politics", "detail": "religious or political content", "text": "مكان"}
 {"source": "kaikki", "source_id": "وَاحِد", "reason": "topic_religion", "detail": "religious or political content", "text": "واحد"}
 {"source": "kaikki", "source_id": "قِرَاءَة", "reason": "topic_religion", "detail": "religious or political content", "text": "قراءة"}
+{"source": "kaikki", "source_id": "رَئِيس", "reason": "topic_politics", "detail": "religious or political content", "text": "رئيس"}
+{"source": "kaikki", "source_id": "رَئِيس", "reason": "topic_politics", "detail": "religious or political content", "text": "رَئِيس"}
 {"source": "kaikki", "source_id": "مِنْطَقَة", "reason": "topic_politics", "detail": "religious or political content", "text": "منطقة"}
 {"source": "kaikki", "source_id": "نِظَام", "reason": "topic_politics", "detail": "religious or political content", "text": "نظام"}
 {"source": "kaikki", "source_id": "فَقَدَ", "reason": "topic_politics", "detail": "religious or political content", "text": "فقد"}

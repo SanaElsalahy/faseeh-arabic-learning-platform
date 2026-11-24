@@ -23,7 +23,7 @@ from typing import Any, Iterable, Optional
 
 from app.content.models import ContentRecord, LevelBasis
 from app.content.topic_filter import sensitive_topic, tokens as norm_tokens
-from app.data.importers import audio_utils
+from app.data.importers import audio_utils, clip_check
 from app.data.importers.base import BaseImporter, RawSourceUnavailable, stable_id, stable_shuffle
 from app.data.importers.msa_speech_importers import RAW_CACHE, approved_speakers
 
@@ -210,6 +210,11 @@ class KalilaImporter(BaseImporter):
             seg = p["seg"]
             target = self.ctx.audio_root / self.source / f"{rid}.mp3"
             seconds = audio_utils.encode_samples(audio_utils.trim_silence(seg, rate), rate, target)
+            review = clip_check.check(f"listening:{rid}", target, p["text"])
+            if review is not None and not review["ok"]:
+                target.unlink(missing_ok=True)
+                self.reject(rid, "audio_transcript_mismatch", f"wer {review['wer']}, length ratio {review['length_ratio']}")
+                continue
             own = self.clauses(p["text"])
             if not own:
                 target.unlink(missing_ok=True)

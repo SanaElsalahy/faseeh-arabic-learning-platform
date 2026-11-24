@@ -87,7 +87,7 @@ class SpeakingAgent(ContentSkillAgent):
 
     def _read_aloud(self, activity: Activity, record: SpeakingRecord, spoken: str,
                     asr: dict[str, Any], note: str) -> AgentResult:
-        comparison = compare_transcripts(record.content, spoken)
+        comparison = compare_transcripts(record.content, spoken, lenient=True)
         correct = comparison.wer <= READ_ALOUD_PASS_WER
         source = ("Whisper transcript" if asr.get("provider") else "typed transcript")
         result = self._result(activity, correct, spoken,

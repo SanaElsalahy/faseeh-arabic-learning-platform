@@ -6,7 +6,7 @@ Method (see ``docs/placement-test.md``):
   prompts (rubric-scored by the LLM) and speaking items (read-aloud scored by transcript word
   accuracy, a scenario scored by rubric). The regular agents assess them and the Critic reviews
   every result, exactly as in normal practice, but mastery is **not** updated item by item.
-* **Adaptivity** is a one-up / one-down staircase per skill: start at B1, go one level up after a
+* **Adaptivity** is a one-up / one-down staircase per skill: start at B1 (writing at A2), go one level up after a
   correct answer and one down after an incorrect one. An item the system cannot judge (no answer
   key match and no LLM) is recorded as *held for review* and leaves the level unchanged.
 * **Skill estimate**: every judged item gives one piece of *ability evidence* - the item's level
@@ -39,6 +39,9 @@ from app.schemas.responses import ProficiencyLevel
 PLACEMENT_SKILLS = ("reading", "listening", "writing", "speaking")
 ITEMS_PER_SKILL = {"reading": 6, "listening": 6, "writing": 2, "speaking": 5}
 START_LEVEL = "B1"
+# Writing has only two items, so it starts lower: a short A2 prompt (about 25 words) rather than a
+# 50-word B1 essay as the very first writing question. Good answers still move it up.
+START_LEVELS = {"writing": "A2"}
 WINDOW = 4
 MIN_ITEMS_FOR_ESTIMATE = 2
 # Task rotation per skill (an unavailable task is skipped).
@@ -170,7 +173,8 @@ class PlacementEngine:
 
     def start(self, learner_id: str) -> dict[str, Any]:
         session = PlacementSession(session_id=uuid.uuid4().hex, learner_id=learner_id, started_at=_now(),
-                                   skills={s: SkillProgress(skill=s) for s in PLACEMENT_SKILLS})
+                                   skills={s: SkillProgress(skill=s, level_index=CEFR_LEVELS.index(START_LEVELS.get(s, START_LEVEL)))
+                                           for s in PLACEMENT_SKILLS})
         self.supervisor.get_state(learner_id)
         item = self._serve_next(session)
         self._save(session)

@@ -157,6 +157,9 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
                 clip.unlink()
                 removed += 1
 
+    from app.data.importers import clip_check
+    clip_check.save()
+
     lexicon_path = processed / LEXICON_FILENAME
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

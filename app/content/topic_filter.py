@@ -21,6 +21,8 @@ from app.config import PROJECT_ROOT
 from app.services.arabic_text import comparison_text
 
 REFERENCE_DIR = PROJECT_ROOT / "data" / "raw_cache" / "reference"
+# Sentences a reviewer rejected for a political or religious undertone the vocabulary check misses.
+REVIEW_FILE = PROJECT_ROOT / "app" / "data" / "learning_content" / "manifests" / "topic_review.json"
 
 RELIGION = set("""
 الله لله بالله والله تالله اللهم القران قران القراان قراان قرءان القرءان سوره ايه ايات النبي نبي الانبياء رسول الرسول
@@ -41,8 +43,8 @@ POLITICS = set("""
 """.split())
 PREFIXES = ("وال", "فال", "بال", "كال", "لل", "ال", "و", "ف", "ب", "ل", "ك")
 # Stems that mark a topic in any inflected form (الفلسطينيين، الإسرائيلية، الانتخابية ...).
-RELIGION_STEMS = ("اسلام", "مسيح", "يهود", "قران", "قراان", "صلوات", "مساجد", "كنائس", "انبياء")
-POLITICS_STEMS = ("فلسطين", "اسرائيل", "صهيون", "احتلال", "ارهاب", "انتخاب", "برلمان", "عسكري", "سياسي",
+RELIGION_STEMS = ("اسلام", "مسيح", "مصحف", "مصاحف", "معبد", "محجب", "حجاب", "يهود", "قران", "قراان", "صلوات", "مساجد", "كنائس", "انبياء")
+POLITICS_STEMS = ("ديمقراط", "فلسطين", "اسرائيل", "اسراييل", "صهيون", "نزاع", "ناشط", "رقابه", "ذخير", "معتقل", "رياسي", "احتلال", "ارهاب", "انتخاب", "برلمان", "عسكري", "سياسي",
                   "سياسه", "حكوم", "دبلوماس", "انقلاب", "معارض", "مظاهر", "متظاهر", "احتجاج", "مسلح", "جيوش")
 ENGLISH_RELIGION = re.compile(r"\b(god|allah|lord|prophet|quran|koran|bible|church|mosque|pray(?:er|ed|ing|s)?|"
                               r"islam\w*|muslim\w*|christian\w*|jesus|jew(?:s|ish)?|religio\w*|heaven|hell|"
@@ -51,6 +53,10 @@ ENGLISH_POLITICS = re.compile(r"\b(palestin\w*|israel\w*|gaza|west bank|zionis\w
                               r"government\w*|parliament\w*|election\w*|vot(?:e|es|ed|ing)|army|armies|military|"
                               r"soldier\w*|war(?:s|fare)?|terror\w*|politic\w*|minister\w*|protest\w*|"
                               r"revolution\w*|coup|sanction\w*|troops|bomb\w*|missile\w*|killed)\b", re.I)
+
+
+def _fold_set(words) -> frozenset:
+    return frozenset(t for w in words for t in tokens(w))
 
 
 def tokens(text: str) -> list[str]:
@@ -68,6 +74,24 @@ def _ngrams(toks: list[str], n: int = QUOTE_N) -> set[str]:
 
 
 @lru_cache(maxsize=1)
+def _folded_lists() -> tuple[frozenset, frozenset, tuple, tuple]:
+    return (_fold_set(RELIGION), _fold_set(POLITICS),
+            tuple(sorted(_fold_set(RELIGION_STEMS))), tuple(sorted(_fold_set(POLITICS_STEMS))))
+
+
+@lru_cache(maxsize=1)
+def _quran_trigrams(directory: Path = REFERENCE_DIR) -> frozenset:
+    """Three-word phrases of the Qur'an, used only for whole sentences of exactly three words."""
+    quran = directory / "quran.txt"
+    grams: set[str] = set()
+    if quran.is_file():
+        for line in quran.read_text(encoding="utf-8").splitlines():
+            if line.count("|") >= 2:
+                grams |= _ngrams(tokens(line.split("|", 2)[2]), 3)
+    return frozenset(grams)
+
+
+@lru_cache(maxsize=1)
 def _reference_ngrams(directory: Path = REFERENCE_DIR) -> frozenset:
     grams: set[str] = set()
     quran = directory / "quran.txt"
@@ -82,6 +106,15 @@ def _reference_ngrams(directory: Path = REFERENCE_DIR) -> frozenset:
     return frozenset(grams)
 
 
+@lru_cache(maxsize=1)
+def _reviewed_rejections() -> frozenset:
+    import json
+    if not REVIEW_FILE.is_file():
+        return frozenset()
+    entries = json.loads(REVIEW_FILE.read_text(encoding="utf-8")).get("rejected", [])
+    return frozenset(" " + " ".join(tokens(e["text"])) + " " for e in entries)
+
+
 def reference_loaded() -> bool:
     return bool(_reference_ngrams())
 
@@ -89,14 +122,20 @@ def reference_loaded() -> bool:
 def sensitive_topic(text: str) -> Optional[str]:
     """``"religion"`` or ``"politics"`` when the text touches either, else ``None``."""
     toks = tokens(text)
+    joined = " " + " ".join(toks) + " "
+    if toks and any(phrase in joined for phrase in _reviewed_rejections()):
+        return "reviewed"
     if len(toks) >= QUOTE_N and _ngrams(toks) & _reference_ngrams():
         return "religion"
+    if len(toks) == 3 and " ".join(toks) in _quran_trigrams():
+        return "religion"
+    religion, politics, religion_stems, politics_stems = _folded_lists()
     for tok in toks:
         forms = {tok} | {tok[len(p):] for p in PREFIXES if tok.startswith(p) and len(tok) - len(p) >= 2}
         forms |= {"ال" + f for f in list(forms)}
-        if forms & RELIGION or any(f.startswith(st) for f in forms for st in RELIGION_STEMS):
+        if forms & religion or any(f.startswith(st) for f in forms for st in religion_stems):
             return "religion"
-        if forms & POLITICS or any(f.startswith(st) for f in forms for st in POLITICS_STEMS):
+        if forms & politics or any(f.startswith(st) for f in forms for st in politics_stems):
             return "politics"
     if ENGLISH_RELIGION.search(text):
         return "religion"

@@ -23,7 +23,7 @@ GEMINI_MODEL = "gemini-2.5-flash"
 # (503/429). Override with GEMINI_FALLBACK_MODELS (comma-separated).
 DEFAULT_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.8-flash",
                            "gemini-3.5-flash-lite")
-DEFAULT_TIMEOUT_SECONDS = 60.0
+DEFAULT_TIMEOUT_SECONDS = float(os.getenv("GEMINI_REQUEST_TIMEOUT") or 25)  # per HTTP request
 _resolved_models: dict[str, str] = {}  # configured name -> model that actually answered
 _retired: set[str] = set()             # models that returned 404 for this key
 
@@ -103,6 +103,8 @@ def reset_gemini_client() -> None:
         _resolved_models.clear()
         _cooldown.clear()
         _retired.clear()
+        global _busy_until
+        _busy_until = 0.0
 
 
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
@@ -111,6 +113,16 @@ BACKOFF_SECONDS = 1.5
 _sleep = time.sleep  # indirection so tests can run retries without waiting
 OVERLOAD_COOLDOWN_SECONDS = int(os.getenv("GEMINI_OVERLOAD_COOLDOWN") or 600)
 _cooldown: dict[str, float] = {}  # model -> monotonic time until which it is skipped
+# A learner should never wait minutes for an answer: one call (all retries and fallbacks together)
+# gets TIME_BUDGET seconds. When that runs out, Gemini is treated as busy for BUSY_SECONDS so the
+# following calls (e.g. the Critic's second opinion) fail at once and the answer is held for review.
+TIME_BUDGET_SECONDS = float(os.getenv("GEMINI_TIME_BUDGET") or 45)
+BUSY_SECONDS = float(os.getenv("GEMINI_BUSY_SECONDS") or 120)
+_busy_until = 0.0
+
+
+def is_busy() -> bool:
+    return time.monotonic() < _busy_until
 
 
 def is_overloaded(exc: Exception) -> bool:
@@ -145,6 +157,10 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
     ``usage`` (optional dict) is filled with ``attempts`` and token counts when the API reports
     them.
     """
+    global _busy_until
+    if is_busy():
+        raise GeminiResponseError("Gemini is busy (recent requests timed out); try again in a few minutes.")
+    deadline = time.monotonic() + TIME_BUDGET_SECONDS
     client = client or get_gemini_client()
     requested = model or configured_model()
     preferred = effective_model(requested)
@@ -165,6 +181,12 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
     last_error: Optional[GeminiResponseError] = None
     attempt = 0
     while attempt < attempts:
+        if attempt and time.monotonic() > deadline:
+            _busy_until = time.monotonic() + BUSY_SECONDS
+            logger.warning("Gemini time budget (%.0f s) used up; pausing calls for %.0f s",
+                           TIME_BUDGET_SECONDS, BUSY_SECONDS)
+            raise GeminiResponseError(f"Gemini did not answer within {TIME_BUDGET_SECONDS:.0f} s "
+                                      "(service busy); the answer is kept for review.")
         attempt += 1
         if usage is not None:
             usage["attempts"] = attempt

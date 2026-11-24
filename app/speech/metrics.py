@@ -8,6 +8,9 @@ compare a transcript with a target text. It is never used to grade typed answers
 
 from __future__ import annotations
 
+import re
+from difflib import SequenceMatcher
+
 from dataclasses import dataclass
 from typing import Sequence
 
@@ -65,8 +68,46 @@ class TranscriptComparison:
                 "extra_words": self.extra_words[:10]}
 
 
-def compare_transcripts(reference: str, hypothesis: str) -> TranscriptComparison:
+def _fold(word: str) -> str:
+    return re.sub("[أإآٱ]", "ا", word).replace("ؤ", "و").replace("ئ", "ي").replace("ة", "ه").replace("ى", "ي")
+
+
+def similar_word(a: str, b: str, threshold: float = 0.75) -> bool:
+    """True when two recognised words differ only in spelling details: hamza seats, ta marbuta,
+    alif maqsura, long-vowel/hamza endings or a joined و/ف (Whisper writes «صفى» for «صفاء» and
+    «وفتاته» for «فتاةٌ»)."""
+    fa, fb = _fold(a), _fold(b)
+    strip = lambda w: re.sub("[اويءه]+$", "", w) or w
+    variants_a = {fa, strip(fa)} | ({fa[1:], strip(fa[1:])} if fa[:1] in "وف" and len(fa) > 3 else set())
+    variants_b = {fb, strip(fb)}
+    for x in variants_a:
+        for y in variants_b:
+            if x == y and len(x) >= 2:
+                return True
+            if min(len(x), len(y)) >= 3 and SequenceMatcher(None, x, y).ratio() >= threshold:
+                return True
+    return False
+
+
+def compare_transcripts(reference: str, hypothesis: str, *, lenient: bool = False) -> TranscriptComparison:
+    """Word-level comparison. ``lenient=True`` (speaking tasks) counts a recognised word as the
+    target word when it differs only in spelling details (see :func:`similar_word`)."""
     ref, hyp = tokenize(reference, SPEECH_PROFILE), tokenize(hypothesis, SPEECH_PROFILE)
+    if lenient:
+        pool = list(ref)
+        mapped = []
+        for word in hyp:
+            if word in pool:
+                pool.remove(word)
+                mapped.append(word)
+                continue
+            match = next((r for r in pool if similar_word(word, r)), None)
+            if match is not None:
+                pool.remove(match)
+                mapped.append(match)
+            else:
+                mapped.append(word)
+        hyp = mapped
     subs, dels, inss = edit_operations(ref, hyp)
     wer = (subs + dels + inss) / len(ref) if ref else (0.0 if not hyp else 1.0)
     ref_chars, hyp_chars = "".join(ref), "".join(hyp)

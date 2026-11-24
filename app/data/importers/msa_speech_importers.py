@@ -29,7 +29,7 @@ from app.config import CONTENT_ROOT, PROJECT_ROOT
 from app.content.leveling import CEFR_LEVELS, arabic_tokens
 from app.content.models import ContentRecord, LevelBasis
 from app.content.topic_filter import sensitive_topic, tokens as topic_tokens
-from app.data.importers import audio_utils
+from app.data.importers import audio_utils, clip_check
 from app.data.importers.base import BaseImporter, RawSourceUnavailable, stable_id, stable_shuffle
 from app.data.importers.spelling import check as check_spelling
 
@@ -37,6 +37,7 @@ RAW_CACHE = PROJECT_ROOT / "data" / "raw_cache"
 SCREENING = CONTENT_ROOT / "manifests" / "speaker_screening.json"
 MIN_SECONDS, MAX_SECONDS = 1.2, 20.0
 DICTATION_MAX_WORDS = 12
+MIN_KNOWN_WORDS = 0.5   # share of words found in the corpus lexicon (drills have almost none)
 
 
 def approved_speakers(source: str) -> Optional[set[str]]:
@@ -130,6 +131,9 @@ class SpeechCorpusImporter(BaseImporter):
             if not self.screen_arabic(fixed, rid, min_ratio=0.9):
                 continue
             estimate = self.ctx.estimator.estimate_sentence(fixed)
+            if estimate.known_ratio < MIN_KNOWN_WORDS:
+                self.report.skipped["not_real_words"] += 1  # pronunciation drills of the TTS corpora
+                continue
             note = estimate.note + (f"; {repairs} pronunciation spelling(s) repaired" if repairs else "")
             by_level[estimate.level].append({**row, "sentence": fixed, "rid": rid, "unknown": unknown,
                                              "words": len(arabic_tokens(fixed)), "note": note})
@@ -146,7 +150,7 @@ class SpeechCorpusImporter(BaseImporter):
             quota = self.listening_quota.get(level, 0)
             if not quota or not pool:
                 continue
-            shortlist = pool[: quota * 2]
+            shortlist = pool[: quota * 3]
             clips = self.audio(shortlist)
             chosen = []
             for item in shortlist:
@@ -165,6 +169,12 @@ class SpeechCorpusImporter(BaseImporter):
                 if seconds is None or not MIN_SECONDS <= seconds <= MAX_SECONDS:
                     target.unlink(missing_ok=True)
                     self.reject(item["rid"], "audio_unusable", f"duration {seconds}")
+                    continue
+                review = clip_check.check(f"listening:{item['rid']}", target, item["sentence"])
+                if review is not None and not review["ok"]:
+                    target.unlink(missing_ok=True)
+                    self.reject(item["rid"], "audio_transcript_mismatch",
+                                f"wer {review['wer']}, length ratio {review['length_ratio']}: heard «{review['heard'][:120]}»")
                     continue
                 chosen.append({**item, "seconds": seconds, "audio": f"{self.source}/{item['rid']}.mp3"})
             others = [i["sentence"] for i in pool]
@@ -337,7 +347,8 @@ class IraqiMsaImporter(SpeechCorpusImporter):
         for row in rows:
             text = self.clean(row["text"])
             fixed, _, unknown = check_spelling(text)
-            ok = len(arabic_tokens(text)) >= 4 and not sensitive_topic(text) and unknown == 0
+            ok = (len(arabic_tokens(text)) >= 4 and not sensitive_topic(text) and unknown == 0
+                  and self.ctx.estimator.estimate_sentence(fixed).known_ratio >= MIN_KNOWN_WORDS)
             usable.append((row, fixed if ok else None))
         groups, current = [], []
         for row, fixed in usable:
@@ -375,6 +386,11 @@ class IraqiMsaImporter(SpeechCorpusImporter):
             rid = stable_id("iraqi_msa_passage", content)
             target = self.ctx.audio_root / self.source / f"{rid}.mp3"
             audio_utils.encode_samples(joined, 24_000, target)
+            review = clip_check.check(f"listening:{rid}", target, content)
+            if review is not None and not review["ok"]:
+                target.unlink(missing_ok=True)
+                self.reject(rid, "audio_transcript_mismatch", f"wer {review['wer']}, length ratio {review['length_ratio']}")
+                continue
             answer = stable_shuffle(sentences, rid)[0]
             outside = [s for s in all_sentences if s not in sentences]
             distractors = stable_shuffle(outside, rid)[:2]

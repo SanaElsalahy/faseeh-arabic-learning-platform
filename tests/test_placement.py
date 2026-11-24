@@ -177,3 +177,12 @@ def test_each_placement_session_draws_different_questions():
             view = sup.placement.answer(view["session_id"], activity["activity_id"], full.expected_answer)
         sequences.append(tuple(served))
     assert len(set(sequences)) > 1, "every session served the same questions"
+
+
+def test_writing_starts_with_a_short_prompt():
+    sup = Supervisor()
+    view = sup.placement.start("short-writing")
+    while view["current_skill"] != "writing":
+        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
+    first = sup.find_activity(view["activity"]["activity_id"])
+    assert first.level.value == "A2" and (first.details or {}).get("min_words", 0) <= 25

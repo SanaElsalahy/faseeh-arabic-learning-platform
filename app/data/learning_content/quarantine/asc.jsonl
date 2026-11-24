@@ -1,6 +1,5 @@
-{"source": "asc", "source_id": "asc_2392121eac", "reason": "audio_unusable", "detail": "duration 21.84"}
-{"source": "asc", "source_id": "asc_03b295928d", "reason": "audio_unusable", "detail": "duration 25.0"}
-{"source": "asc", "source_id": "asc_f4d45f454d", "reason": "audio_unusable", "detail": "duration 20.22"}
+{"source": "asc", "source_id": "asc_b53732fee2", "reason": "audio_transcript_mismatch", "detail": "wer 0.375, length ratio 1.25: heard «وتضاف إلى ذلك مناجم الفحم وصناعة الأخشاب والألو من يوم»"}
+{"source": "asc", "source_id": "asc_0c5aeb97f7", "reason": "audio_transcript_mismatch", "detail": "wer 0.545, length ratio 0.64: heard «لكن بعض حصولهم على الإذن عام 1989»"}
+{"source": "asc", "source_id": "asc_1a94e09a23", "reason": "audio_unusable", "detail": "duration 31.41"}
 {"source": "asc", "source_id": "asc_85a6ea1032", "reason": "audio_unusable", "detail": "duration 20.1"}
-{"source": "asc", "source_id": "asc_6d73addd08", "reason": "audio_unusable", "detail": "duration 21.3"}
-{"source": "asc", "source_id": "asc_73ae3767f3", "reason": "audio_unusable", "detail": "duration 20.63"}
+{"source": "asc", "source_id": "asc_ac5645e0cf", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.79: heard «وستمتد عمليات المسح على مساحة 4 .612 كم وستتم في منطقة عمليات الوفرة الموجودة ضمن الأراضي المقسمة مع السعودية.»"}

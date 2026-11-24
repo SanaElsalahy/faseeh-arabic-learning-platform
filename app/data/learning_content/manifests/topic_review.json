@@ -1,0 +1,110 @@
+{
+ "reviewed_by": "Claude (manual read of every audio transcript in the app), 24 Nov 2026",
+ "note": "Phrases (matched as a word sequence, spelling-folded) whose sentences carry a political or religious undertone that the vocabulary check misses. Add a line to exclude more.",
+ "rejected": [
+  {
+   "text": "حلم شعوب تلك الدول يتوارى",
+   "reason": "political (peoples' aspirations / uprisings)"
+  },
+  {
+   "text": "مصدرا في الوفد قال",
+   "reason": "political (negotiating delegation)"
+  },
+  {
+   "text": "دول العالم إلى أن تحذو حذو أوروغواي",
+   "reason": "political (detainees, injustice)"
+  },
+  {
+   "text": "الناشطة الحقوقية في مجال العمال",
+   "reason": "political (rights activist)"
+  },
+  {
+   "text": "رفات أولاد مانديلا",
+   "reason": "political figure (Mandela family case)"
+  },
+  {
+   "text": "تخطي العقبات أمام النشر بما فيها الرقابة",
+   "reason": "political (censorship)"
+  },
+  {
+   "text": "يلقون حتفهم كل عام في أحداث عنيفة",
+   "reason": "violence"
+  },
+  {
+   "text": "واعتنق ديانته",
+   "reason": "religious (conversion)"
+  },
+  {
+   "text": "خسائر الاستثمارات الخليجية في مصر",
+   "reason": "political/economic dispute"
+  },
+  {
+   "text": "أصابع الاتهام بحجة التقصير",
+   "reason": "accusations against officials"
+  },
+  {
+   "text": "على الإفطار",
+   "reason": "religious undertone (iftar)"
+  },
+  {
+   "text": "يا نفسي أما تذكرين ما بعد هذه الدار",
+   "reason": "religious (afterlife, sinners)"
+  },
+  {
+   "text": "والمانع من فهمه هو على ما ذكرنا",
+   "reason": "classical religious book (ClArTTS source)"
+  },
+  {
+   "text": "من صور السحر المبين",
+   "reason": "Qur'anic phrase"
+  },
+  {
+   "text": "ونطلب رزقنا",
+   "reason": "religious undertone (provision)"
+  },
+  {
+   "text": "مؤيدي الرئيس يعتبرون القصر الرئاسي",
+   "reason": "political"
+  },
+  {
+   "text": "قيام وقييم",
+   "reason": "pronunciation drill"
+  },
+  {
+   "text": "وفرش مرفوعة",
+   "reason": "Qur'an verse"
+  },
+  {
+   "text": "أسست هذا على أس التقى",
+   "reason": "religious (piety)"
+  },
+  {
+   "text": "لو أحسنوا في ملكنا",
+   "reason": "classical poem about rule"
+  },
+  {
+   "text": "ويكون تارة لتعمية",
+   "reason": "classical religious book (ClArTTS source)"
+  },
+  {
+   "text": "المضرب عن الطعام",
+   "reason": "political (hunger-striking detainee)"
+  },
+  {
+   "text": "الضفة الغربية",
+   "reason": "political place"
+  },
+  {
+   "text": "سيطرت الصين على الإقليم",
+   "reason": "political (territorial control)"
+  },
+  {
+   "text": "الاستثمارات الخليجية",
+   "reason": "political/economic dispute"
+  },
+  {
+   "text": "استثمارات مباشرة من الدول الخليجية",
+   "reason": "political/economic dispute"
+  }
+ ]
+}

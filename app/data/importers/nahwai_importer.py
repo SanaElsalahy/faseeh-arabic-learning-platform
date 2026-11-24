@@ -1,7 +1,9 @@
 """Nahw Arabic Tashkeel Speech (CC BY 4.0): human-read, fully diacritized sentences with audio.
 
 One clip feeds three activities: listening (choose what you heard), writing (dictation) and
-speaking (repeat after the recording). Selected clips are copied to ``audio/nahwai/``.
+speaking (repeat after the recording). Selected clips are copied to ``audio/nahwai/``. Only
+speakers who passed the November 2026 voice check are used, and religious or political sentences
+are skipped.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from typing import Iterable, Optional
 
 from app.content.leveling import CEFR_LEVELS, arabic_tokens
 from app.content.models import ContentRecord, LevelBasis
+from app.content.topic_filter import sensitive_topic
 from app.data.importers.base import (BaseImporter, RawSourceUnavailable, load_hf_dataset,
                                      stable_id, stable_shuffle)
 
@@ -50,13 +53,22 @@ class NahwaiImporter(BaseImporter):
         self.report.raw_location = f"Hugging Face cache: {DATASET} (train split)"
         sentences, diacritized, speakers = split["sentence"], split["transcription"], split["speaker_id"]
 
+        from app.data.importers.msa_speech_importers import approved_speakers
+        allowed = approved_speakers("nahwai")  # voice check, November 2026 data review
         by_level: dict[str, list[dict]] = defaultdict(list)
         seen: set[str] = set()
         for index, sentence in enumerate(sentences):
             self.report.read += 1
             text = self.clean(sentence)
+            if allowed is not None and str(speakers[index]) not in allowed:
+                self.report.skipped["speaker_not_approved"] += 1
+                continue
             if len(arabic_tokens(text)) < 2 or text in seen:
                 self.report.skipped["too_short_or_duplicate"] += 1
+                continue
+            topic = sensitive_topic(text)
+            if topic:
+                self.report.skipped[f"topic_{topic}"] += 1
                 continue
             seen.add(text)
             estimate = self.ctx.estimator.estimate_sentence(text)
@@ -105,7 +117,7 @@ class NahwaiImporter(BaseImporter):
                 "task": "listen_and_choose", "content": item["diacritized"],
                 "audio": item["audio"], "duration_seconds": item["duration"],
                 "speaker": item["speaker"], "audio_kind": "human_recording",
-                "speaker_note": "Native speaker reading fully vowelled Modern Standard Arabic",
+                "speaker_note": "Native speaker reading fully vowelled Modern Standard Arabic (voice-checked)",
                 "questions": [{"question": "Which sentence did you hear?",
                                "answer": item["sentence"],
                                "choices": sorted([item["sentence"], *distractors])}]}

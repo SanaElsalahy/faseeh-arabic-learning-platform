@@ -53,7 +53,7 @@ export function AppShell({ page, learnerId, apiOnline, onNavigate, onLearnerChan
     <div className="app-frame">
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar--open' : ''}`}>
         <button className="brand" onClick={() => navigate('dashboard')} aria-label="Faseeh home">
-          <span className="brand__mark" lang="ar" dir="rtl">ف</span><span className="brand__word"><span className="brand__arabic" lang="ar" dir="rtl">فصيح</span><span className="brand__divider">|</span><span className="brand__english">Faseeh</span></span>
+          <img className="brand__logo" src="/faseeh-logo.png" alt="" width="44" height="43" /><span className="brand__word"><span className="brand__arabic" lang="ar" dir="rtl">فصيح</span><span className="brand__divider">|</span><span className="brand__english">Faseeh</span></span>
         </button>
         {(devMode ? [...navGroups, developerGroup] : navGroups).map(group => <div key={group.label}>
           <div className="sidebar__section-label">{group.label}</div>

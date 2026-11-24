@@ -1,7 +1,11 @@
 # MSA listening and writing data review (November 2026)
 
-**Status:** proposal waiting for team approval. Nothing here has been imported into the app yet;
-listening still uses Nahw.ai and FLEURS.
+**Status:** approved by the team and imported (24 Nov 2026). Listening now uses only these human
+recordings (177 items, A1–C2); FLEURS is retired. Importers: `app/data/importers/msa_speech_importers.py`
+and `kalila_importer.py`; approved voices: `app/data/learning_content/manifests/speaker_screening.json`;
+topic filter for every source: `app/content/topic_filter.py`. Kalila wa Dimna currently contributes
+2 passages (3 of its 8 approved chapters are transcribed so far; re-run the import with `--online`
+to transcribe the rest).
 
 **Why:** the FLEURS clips now used for B1–C2 listening are MSA sentences read with an Egyptian
 accent. The team asked for recordings that are clearly MSA, have a clear and neutral voice, avoid

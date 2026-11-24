@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import statistics
+import random
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -42,7 +43,7 @@ WINDOW = 4
 MIN_ITEMS_FOR_ESTIMATE = 2
 # Task rotation per skill (an unavailable task is skipped).
 TASK_ORDER = {"reading": ("word_meaning", "read_sentence", "comprehension"),
-              "listening": ("listen_and_choose",),
+              "listening": ("listen_and_choose", "listen_and_answer"),  # C2 uses passages
               "writing": ("free_writing",),
               "speaking": ("read_aloud", "read_aloud", "read_aloud", "read_aloud", "scenario")}
 
@@ -280,7 +281,7 @@ class PlacementEngine:
         skill = session.next_skill()
         while skill is not None:
             progress = session.skills[skill]
-            activity = self._pick(skill, progress)
+            activity = self._pick(skill, progress, session.session_id)
             if activity is None:
                 progress.done = True
                 skill = session.next_skill()
@@ -293,7 +294,10 @@ class PlacementEngine:
         session.current_skill, session.current_activity_id = None, None
         return None
 
-    def _pick(self, skill: str, progress: SkillProgress) -> Optional[Activity]:
+    def _pick(self, skill: str, progress: SkillProgress, session_id: str = "") -> Optional[Activity]:
+        """Next item for ``skill``: the preferred task at the learner's current level, chosen at random
+        among the items not yet served (seeded by the session, so each test differs but a reloaded
+        session stays consistent). Falls back to other tasks, then neighbouring levels."""
         agent = self.supervisor.agents[Skill(skill)]
         served = {i.activity_id for i in progress.items}
         order = TASK_ORDER[skill]
@@ -306,7 +310,8 @@ class PlacementEngine:
                 pool = [a for a in agent.pool(lvl, task=task) if a.activity_id not in served
                         and self._usable(a)]
                 if pool:
-                    return pool[0]
+                    rng = random.Random(f"{session_id}:{skill}:{len(progress.items)}")
+                    return rng.choice(pool)
         return None
 
     @staticmethod

@@ -30,7 +30,9 @@ from app.data.importers.base import (BaseImporter, ImportContext, RawSourceUnava
                                      load_sources, read_jsonl)
 from app.data.importers.kaikki_importer import KaikkiImporter
 from app.data.importers.nahwai_importer import NahwaiImporter
-from app.data.importers.fleurs_importer import FleursImporter
+from app.data.importers.kalila_importer import KalilaImporter
+from app.data.importers.msa_speech_importers import (ArabicSpeechCorpusImporter, CommonVoiceImporter,
+                                                     IraqiMsaImporter)
 from app.data.importers.restricted_importers import PadtImporter, WikiReadingImporter
 from app.data.importers.tatoeba_importer import TatoebaImporter
 from app.data.importers.team_importer import TeamImporter
@@ -38,7 +40,8 @@ from app.data.importers.tydiqa_importer import TydiqaImporter
 
 # Order matters: BAREC builds the lexicon that the estimator and the Kaikki importer need.
 IMPORTERS: list[type[BaseImporter]] = [BarecImporter, TatoebaImporter, TydiqaImporter,
-                                       NahwaiImporter, FleursImporter, KaikkiImporter, TeamImporter,
+                                       NahwaiImporter, ArabicSpeechCorpusImporter, IraqiMsaImporter,
+                                       CommonVoiceImporter, KalilaImporter, KaikkiImporter, TeamImporter,
                                        WikiReadingImporter, PadtImporter]
 # Earlier runs wrote FLEURS text here when it was kept out of the curriculum; removed on import.
 STALE_EXPERIMENTAL_FILE = Path("experimental") / "fleurs_accent_exposure.jsonl"

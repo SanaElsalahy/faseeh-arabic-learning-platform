@@ -29,6 +29,14 @@ from app.speech.stt import STTError, stt_status
 from app.speech.tts import TTSError, get_tts
 
 STATIC = Path(__file__).resolve().parent / "static"
+
+
+@st.cache_data(show_spinner=False)
+def logo_data_uri(variant: str = "dark") -> str:
+    """Faseeh logo as a data URI for HTML blocks ("dark" = cream strokes for dark backgrounds)."""
+    import base64
+    name = "faseeh_logo_dark.png" if variant == "dark" else "faseeh_logo.png"
+    return "data:image/png;base64," + base64.b64encode((STATIC / name).read_bytes()).decode()
 SKILL_META: dict[str, dict[str, str]] = {
     "reading": {"label": "Reading", "arabic": "القراءة", "icon": ":material/menu_book:",
                 "blurb": "Words, sentences and passages with comprehension questions.",
@@ -93,6 +101,12 @@ STYLE = """
   color: var(--fz-hero-text); border-radius: 18px; padding: 2rem 2.2rem; margin-bottom: .6rem; }
 .fz-hero h1 { color: var(--fz-hero-text); font-size: 2.1rem; margin: 0 0 .3rem; font-weight: 650; }
 .fz-hero p { color: var(--fz-hero-sub); margin: .2rem 0 0; max-width: 46rem; font-size: 1.02rem; }
+.fz-hero.with-logo { position: relative; overflow: hidden; }
+.fz-hero.with-logo .fz-hero-text { position: relative; z-index: 1; max-width: 40rem; }
+.fz-hero-logo { position: absolute; z-index: 0; right: -2.2rem; top: 50%; transform: translateY(-46%);
+  width: 290px; height: auto; opacity: .22; pointer-events: none; user-select: none; }
+@media (max-width: 640px) { .fz-hero-logo { width: 210px; right: -3.5rem; top: auto; bottom: -3rem;
+  transform: none; opacity: .14; } }
 .fz-hero .fz-tag { font-family: 'IBM Plex Sans Arabic', sans-serif; direction: rtl; color: var(--fz-hero-tag);
   font-size: 1.35rem; margin-bottom: .4rem; }
 .fz-eyebrow { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fz-muted);

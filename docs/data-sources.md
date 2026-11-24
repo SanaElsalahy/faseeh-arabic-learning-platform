@@ -50,6 +50,7 @@ distributed under compatible terms (CC BY-SA 4.0).
 
 ## Proposed replacements for FLEURS (November 2026)
 
-A review of neutral-topic, clearly MSA recordings for A1–C2 listening and dictation is in
-[data-review/README.md](data-review/README.md). It is a proposal awaiting team approval; nothing from it
-has been imported yet.
+Approved and imported on 24 Nov 2026: Arabic Speech Corpus, Iraqi TTS Corpus (MSA folder), Common
+Voice 18 (22 voice-checked speakers), Nahw.ai (4 voice-checked speakers) and Kalila wa Dimna. Every
+source, old and new, now passes a religion/politics filter. Details in
+[data-review/README.md](data-review/README.md).

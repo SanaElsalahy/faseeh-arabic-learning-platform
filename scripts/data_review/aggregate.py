@@ -4,7 +4,7 @@ import json, pathlib, statistics, sys, collections
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = str(pathlib.Path(__file__).resolve().parents[2])  # repository root
 sys.path.insert(0, ROOT)
-from app.data.importers.fleurs_importer import encode_mp3
+from app.data.importers.audio_utils import encode_mp3
 
 SP = pathlib.Path(sys.argv[1])
 MSA_MIN, CLARITY_MIN = 0.80, 0.75          # speaker-level thresholds (medians over their clips)

@@ -8,7 +8,10 @@
       "upstream": "https://tatoeba.org / https://opus.nlpl.eu/Tatoeba.php",
       "publisher": "Tatoeba contributors; OPUS (J. Tiedemann); packaged by ymoslem",
       "purpose": "Parallel English-Arabic sentences",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "arabic_variety": "Mostly MSA; community-contributed, so dialect sentences occur and are screened out",
       "translations": "English for every sentence",
       "cefr_labels": "None",
@@ -19,7 +22,11 @@
       "download": "datasets.load_dataset('ymoslem/Tatoeba-EN-AR')",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["reading", "writing", "vocabulary examples"],
+      "used_for": [
+        "reading",
+        "writing",
+        "vocabulary examples"
+      ],
       "limitations": "No CEFR labels (levels are estimated). Translations are community-written and not individually reviewed by the team."
     },
     "barec": {
@@ -27,7 +34,9 @@
       "url": "https://huggingface.co/datasets/CAMeL-Lab/BAREC-Shared-Task-2025-sent",
       "publisher": "CAMeL Lab, New York University Abu Dhabi",
       "purpose": "Sentence-level readability assessment with 19 expert-annotated levels",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "MSA and Classical Arabic from 26 sources (religious, classical-poetry, learner-corpus, subtitle and machine-generated sources are excluded by the importer)",
       "translations": "None",
       "cefr_labels": "None. 19 readability levels (1-alif ... 19-qaf) annotated by trained annotators; these are native-reader readability levels, not CEFR",
@@ -38,7 +47,11 @@
       "download": "datasets.load_dataset('CAMeL-Lab/BAREC-Shared-Task-2025-sent')",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["speaking (read-aloud texts)", "lexical difficulty bands used by the level estimator", "vocabulary level evidence"],
+      "used_for": [
+        "speaking (read-aloud texts)",
+        "lexical difficulty bands used by the level estimator",
+        "vocabulary level evidence"
+      ],
       "limitations": "The readability-to-CEFR band mapping (1-3 A1, 4-6 A2, 7-9 B1, 10-12 B2, 13-15 C1, 16-19 C2) is a Faseeh team convention, not an official alignment. Derived records are share-alike."
     },
     "nahwai": {
@@ -46,7 +59,9 @@
       "url": "https://huggingface.co/datasets/NahwAI/arabic-tashkeel-speech",
       "publisher": "Nahw.ai",
       "purpose": "Fully diacritized Arabic sentences read aloud (speech + tashkeel)",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "Standard written Arabic read by native speakers (the card does not name the variety; texts are fully diacritized MSA)",
       "translations": "None",
       "cefr_labels": "None",
@@ -57,7 +72,12 @@
       "download": "datasets.load_dataset('NahwAI/arabic-tashkeel-speech')",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["listening", "writing (dictation)", "speaking (repeat after audio)", "Whisper WER benchmark"],
+      "used_for": [
+        "listening",
+        "writing (dictation)",
+        "speaking (repeat after audio)",
+        "Whisper WER benchmark"
+      ],
       "limitations": "No CEFR labels (levels are estimated). No English translations. Short single sentences only."
     },
     "tydiqa": {
@@ -65,7 +85,9 @@
       "url": "https://huggingface.co/datasets/google-research-datasets/tydiqa",
       "publisher": "Google Research",
       "purpose": "Information-seeking question answering over Wikipedia passages",
-      "languages": ["ar (and 10 others)"],
+      "languages": [
+        "ar (and 10 others)"
+      ],
       "arabic_variety": "MSA (Arabic Wikipedia)",
       "translations": "None",
       "cefr_labels": "None",
@@ -76,7 +98,9 @@
       "download": "datasets.load_dataset('google-research-datasets/tydiqa', 'secondary_task')",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["reading (comprehension, B2-C2)"],
+      "used_for": [
+        "reading (comprehension, B2-C2)"
+      ],
       "limitations": "Encyclopaedic register only; questions are factual look-ups, not graded pedagogical questions. Levels are estimated."
     },
     "kaikki": {
@@ -84,7 +108,10 @@
       "url": "https://kaikki.org/dictionary/Arabic/",
       "publisher": "Tatu Ylonen (Wiktextract); content by Wiktionary contributors",
       "purpose": "Machine-readable dictionary: glosses, part of speech, forms",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "arabic_variety": "Entries under the 'Arabic' heading cover MSA and Classical Arabic; dialects have separate language codes and are not used",
       "translations": "English glosses for lemma entries; inflected-form entries only point to their lemma and are skipped",
       "cefr_labels": "None",
@@ -95,7 +122,10 @@
       "download": "https://kaikki.org/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["vocabulary", "reading (word meaning)"],
+      "used_for": [
+        "vocabulary",
+        "reading (word meaning)"
+      ],
       "limitations": "Not a learner dictionary: glosses are not graded and some are rare or literary senses. Only entries whose word also has corpus evidence in BAREC are imported."
     },
     "faseeh_team": {
@@ -103,7 +133,10 @@
       "url": "app/data/learning_content/raw/team/",
       "publisher": "Faseeh project team (drafted with AI assistance)",
       "purpose": "Grammar topics, writing prompts, speaking scenarios, beginner reading passages",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "arabic_variety": "MSA",
       "translations": "English written by the team",
       "cefr_labels": "Assigned by curriculum design, with a written justification per grammar topic",
@@ -114,7 +147,12 @@
       "download": "In the repository",
       "redistribution": "allowed",
       "status": "imported",
-      "used_for": ["grammar", "writing", "speaking", "reading (A1-B1 passages)"],
+      "used_for": [
+        "grammar",
+        "writing",
+        "speaking",
+        "reading (A1-B1 passages)"
+      ],
       "limitations": "review_status is 'team_draft': not yet reviewed by a qualified Arabic-as-a-foreign-language teacher. Served with a visible draft label; set CONTENT_INCLUDE_DRAFTS=false to hide."
     },
     "fleurs": {
@@ -122,7 +160,9 @@
       "url": "https://huggingface.co/datasets/google/fleurs",
       "publisher": "Google Research",
       "purpose": "Multilingual speech benchmark: FLoRes sentences read aloud by people",
-      "languages": ["ar_eg (and 101 others)"],
+      "languages": [
+        "ar_eg (and 101 others)"
+      ],
       "arabic_variety": "Modern Standard Arabic sentences (FLoRes, Wikipedia-style) read aloud by native Egyptian speakers: MSA text, Egyptian accent. Every record says so in speaker_note",
       "translations": "Parallel across languages by sentence id (not imported)",
       "cefr_labels": "None",
@@ -132,16 +172,18 @@
       "attribution": "FLEURS, Google Research (Conneau et al. 2022), CC BY 4.0",
       "download": "datasets.load_dataset('google/fleurs', 'ar_eg') (team pipeline: scripts/convert_fleurs.py)",
       "redistribution": "allowed",
-      "status": "imported",
-      "used_for": ["listening (human recordings, levels estimated)"],
-      "limitations": "No CEFR labels (levels are estimated). Egyptian accent rather than a neutral MSA reading. Sentences skew long and advanced, so most items are B1-C2."
+      "status": "retired",
+      "used_for": [],
+      "limitations": "Retired in November 2026: part of the recordings have an Egyptian accent. Replaced by the sources approved in docs/data-review."
     },
     "wikireading": {
       "name": "ArabiaWikiReading",
       "url": "https://huggingface.co/datasets/ealbilali/ArabiaWikiReading",
       "publisher": "Hugging Face user 'ealbilali'",
       "purpose": "Passage + property-label question + answer span",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "MSA (appears to be Arabic Wikipedia; the page does not say)",
       "translations": "None",
       "cefr_labels": "None",
@@ -160,7 +202,9 @@
       "url": "https://universaldependencies.org/treebanks/ar_padt/index.html",
       "publisher": "Charles University / Universal Dependencies",
       "purpose": "Dependency treebank of newswire text",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "MSA newswire",
       "translations": "None",
       "cefr_labels": "None",
@@ -179,7 +223,9 @@
       "url": "https://sourceforge.net/projects/kelly/",
       "publisher": "KELLY project (Kilgarriff et al. 2014)",
       "purpose": "9,000 frequent words per language mapped to CEFR levels",
-      "languages": ["ar (and 8 others)"],
+      "languages": [
+        "ar (and 8 others)"
+      ],
       "arabic_variety": "MSA (web corpus)",
       "translations": "Partial",
       "cefr_labels": "Yes (A1-C2), frequency-derived",
@@ -198,7 +244,9 @@
       "url": "n/a",
       "publisher": "n/a",
       "purpose": "CEFR-graded Arabic vocabulary",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "MSA",
       "translations": "Unknown",
       "cefr_labels": "Reported to have CEFR levels",
@@ -213,30 +261,37 @@
       "limitations": "Access and licensing not confirmed; no data used and no CEFR word labels claimed from it."
     },
     "common_voice": {
-      "name": "Mozilla Common Voice (Arabic)",
-      "url": "https://commonvoice.mozilla.org/",
-      "publisher": "Mozilla Foundation",
-      "purpose": "Crowd-sourced read speech for ASR",
-      "languages": ["ar"],
-      "arabic_variety": "Mixed: prompts are mostly MSA but speakers and some prompts are dialectal; not guaranteed MSA",
-      "translations": "English for a subset through CoVoST 2 (CC BY-NC 4.0)",
-      "cefr_labels": "None",
-      "formats": "MP3 + TSV",
-      "license": "CC0-1.0 (audio and text); CoVoST 2 translations CC BY-NC 4.0",
-      "license_evidence": "Common Voice terms; dataset requires accepting terms (no attempt to identify speakers)",
-      "attribution": "Mozilla Common Voice",
-      "download": "Requires accepting Mozilla's terms on the Common Voice site",
+      "cefr_labels": "None (levels estimated with Faseeh's estimator)",
+      "translations": "None",
       "redistribution": "allowed",
-      "status": "not_imported",
-      "used_for": [],
-      "limitations": "Not downloaded: gated behind terms acceptance, large, and variety is not reliably MSA. NahwAI covers the audio need with verified MSA text."
+      "status": "imported",
+      "name": "Mozilla Common Voice 18 (Arabic)",
+      "url": "https://commonvoice.mozilla.org/ar",
+      "publisher": "Mozilla Foundation",
+      "purpose": "Crowd-sourced read speech",
+      "languages": [
+        "ar"
+      ],
+      "arabic_variety": "Volunteers reading MSA sentences; only the 22 speakers who passed the voice check are used (manifests/speaker_screening.json)",
+      "formats": "MP3 (Hugging Face parquet mirror MohamedRashad/common-voice-18-arabic)",
+      "license": "CC0 1.0",
+      "license_evidence": "Common Voice dataset licence (CC0)",
+      "attribution": "Mozilla Common Voice 18 (Arabic), CC0",
+      "download": "Hugging Face MohamedRashad/common-voice-18-arabic",
+      "used_for": [
+        "listening",
+        "writing (dictation)"
+      ],
+      "limitations": "Home-microphone recordings; clips need at least 2 up-votes and no down-votes. About 40% of sentences are religious and are removed."
     },
     "camel_tools": {
       "name": "CAMeL Tools and data",
       "url": "https://github.com/CAMeL-Lab/camel_tools",
       "publisher": "CAMeL Lab, NYU Abu Dhabi",
       "purpose": "Arabic NLP toolkit (normalization, morphology, dialect ID)",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "MSA and dialects",
       "translations": "n/a",
       "cefr_labels": "None (frequency does not establish a CEFR level)",
@@ -255,7 +310,9 @@
       "url": "n/a",
       "publisher": "Unknown",
       "purpose": "Single-speaker speech corpus",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "Claimed MSA; unverified",
       "translations": "None",
       "cefr_labels": "None",
@@ -274,7 +331,9 @@
       "url": "https://huggingface.co/datasets",
       "publisher": "Unknown",
       "purpose": "Raw Arabic text / QA",
-      "languages": ["ar"],
+      "languages": [
+        "ar"
+      ],
       "arabic_variety": "Unknown mix",
       "translations": "None",
       "cefr_labels": "None",
@@ -287,6 +346,77 @@
       "status": "not_available",
       "used_for": [],
       "limitations": "Not used."
+    },
+    "asc": {
+      "cefr_labels": "None (levels estimated with Faseeh's estimator)",
+      "translations": "None",
+      "redistribution": "allowed",
+      "status": "imported",
+      "name": "Arabic Speech Corpus",
+      "url": "https://en.arabicspeechcorpus.com/",
+      "publisher": "Nawar Halabi (University of Southampton)",
+      "purpose": "MSA speech-synthesis corpus: studio recordings of Al Jazeera Learn sentences",
+      "languages": [
+        "ar"
+      ],
+      "arabic_variety": "Modern Standard Arabic, one professional voice (voice check: 99.7% MSA, 90% clarity)",
+      "formats": "WAV + Buckwalter transcripts written as pronounced (repaired to standard spelling on import)",
+      "license": "CC BY 4.0",
+      "license_evidence": "Official site arabicspeechcorpus.com (CC BY 4.0); Hugging Face mirror tunis-ai/arabic_speech_corpus",
+      "attribution": "Arabic Speech Corpus, Nawar Halabi (www.arabicspeechcorpus.com), CC BY 4.0",
+      "download": "Hugging Face tunis-ai/arabic_speech_corpus (parquet)",
+      "used_for": [
+        "listening",
+        "writing (dictation)"
+      ],
+      "limitations": "Single voice. 959 nonsense pronunciation drills excluded. News text; religious and political sentences removed."
+    },
+    "iraqi_msa": {
+      "cefr_labels": "None (levels estimated with Faseeh's estimator)",
+      "translations": "None",
+      "redistribution": "allowed",
+      "status": "imported",
+      "name": "Iraqi Dialect TTS Corpus (MSA folder)",
+      "url": "https://github.com/hayderkharrufa/iraqi-dialect-tts-corpus",
+      "publisher": "Hayder Kharrufa, Adam Taha, Mohammed Baraq (2024), doi:10.5281/zenodo.11170567",
+      "purpose": "TTS corpus; only the MSA recordings (ar_hayder) are used",
+      "languages": [
+        "ar"
+      ],
+      "arabic_variety": "Modern Standard Arabic read by one native speaker in a studio (voice check: 99.2% MSA, 90% clarity); the Iraqi-dialect folder is not used",
+      "formats": "WAV + fully vowelled transcripts",
+      "license": "CC BY 4.0",
+      "license_evidence": "Repository README and LICENSE (CC BY 4.0)",
+      "attribution": "Iraqi Dialect TTS Corpus, Kharrufa, Taha & Baraq (2024), CC BY 4.0",
+      "download": "Google Drive link in the repository README",
+      "used_for": [
+        "listening (incl. C2 passages)",
+        "writing (dictation)"
+      ],
+      "limitations": "Single voice. Some transcripts are written as pronounced; those sentences are dropped. Religious and political sentences removed."
+    },
+    "kalila": {
+      "cefr_labels": "None (levels estimated with Faseeh's estimator)",
+      "translations": "None",
+      "redistribution": "allowed",
+      "status": "imported",
+      "name": "Kalila wa Dimna (LibriVox recording)",
+      "url": "https://archive.org/details/kalilawadimna_2608_librivox",
+      "publisher": "LibriVox volunteers; text: Ibn al-Muqaffa' (Arabic Wikisource)",
+      "purpose": "Audiobook of classical Arabic fables",
+      "languages": [
+        "ar"
+      ],
+      "arabic_variety": "Classical Arabic prose read by volunteers; only the 8 chapters whose reader passed the voice check are used",
+      "formats": "MP3 chapters; transcripts taken from the Wikisource text after alignment",
+      "license": "Public Domain",
+      "license_evidence": "LibriVox public-domain dedication (Public Domain Mark 1.0); 8th-century text in the public domain",
+      "attribution": "Kalila wa Dimna, Ibn al-Muqaffa', read by LibriVox volunteers (public domain); text from Arabic Wikisource",
+      "download": "archive.org item kalilawadimna_2608_librivox",
+      "used_for": [
+        "listening (C2 passages)"
+      ],
+      "limitations": "Classical register. Passages are used only when at least 80% of the recognised words match the book; religious passages removed."
     }
   }
 }

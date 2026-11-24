@@ -2064,3 +2064,6 @@ button:disabled {
 .dev-panel__json { max-height:260px; overflow:auto; padding:.6rem; background:var(--paper); border-radius:8px; font-size:.75rem }
 .dev-status__grid { display:grid; gap:.5rem }
 .dev-status__grid summary { cursor:pointer; font-weight:600; text-transform:capitalize }
+
+/* Faseeh logo (calligraphy mark) in the header */
+.brand__logo { width: 44px; height: auto; display: block; flex: 0 0 auto; }

@@ -23,6 +23,7 @@ from pydantic import ValidationError
 from app.config import CONTENT_ROOT, get_settings
 from app.content.leveling import LevelEstimator
 from app.content.models import ContentRecord, ReviewStatus, parse_record
+from app.content.topic_filter import record_topic
 from app.services.arabic_text import (arabic_ratio, comparison_text, dialect_markers, display_text)
 
 SEED = 20261111  # fixed seed: imports are reproducible
@@ -171,6 +172,11 @@ class BaseImporter(ABC):
         if not self.redistributable:
             self.reject(raw.get("source_id") or raw.get("id", "?"), "license_not_redistributable",
                         self.meta.get("license", "unknown"))
+            return None
+        topic = record_topic(raw)
+        if topic:  # learner content stays away from religion and politics (team decision, Nov 2026)
+            self.reject(raw.get("source_id") or raw.get("id", "?"), f"topic_{topic}",
+                        "religious or political content", raw.get("content") or raw.get("prompt"))
             return None
         key = (raw.get("skill", ""), raw.get("task", "") + "|" +
                comparison_text(dedupe_key if dedupe_key is not None else raw.get("content", "")))

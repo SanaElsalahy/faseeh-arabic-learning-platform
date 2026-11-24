@@ -153,13 +153,29 @@ class TestListening:
                 assert (get_settings().audio_dir / activity.audio_reference.removeprefix("/audio/")).is_file()
                 assert activity.details["speaker_note"]
 
-    def test_fleurs_recordings_cover_the_upper_levels_and_name_the_accent(self, sup):
-        for level in ("B1", "B2", "C1", "C2"):
-            fleurs = [a for a in sup.agents[Skill.listening].pool(level) if a.source == "fleurs"]
-            assert fleurs, f"no FLEURS recordings at {level}"
-            for activity in fleurs:
-                assert activity.audio_reference.endswith(".mp3")
-                assert "Egyptian" in activity.details["speaker_note"]
+    def test_listening_uses_only_approved_msa_sources(self, sup):
+        """November 2026 data review: FLEURS (Egyptian accent) is retired; studio MSA voices cover
+        A2–C1 and C2 is built from passages."""
+        approved = {"nahwai", "asc", "iraqi_msa", "common_voice", "kalila"}
+        sources_by_level = {}
+        for level in CEFR_LEVELS:
+            pool = list(sup.agents[Skill.listening].pool(level))
+            sources = {a.source for a in pool}
+            assert sources <= approved, f"{level}: unapproved sources {sources - approved}"
+            sources_by_level[level] = sources
+        for level in ("B1", "B2", "C1"):
+            assert sources_by_level[level] & {"asc", "iraqi_msa"}, f"no studio MSA voice at {level}"
+        c2 = list(sup.agents[Skill.listening].pool("C2"))
+        assert c2 and all(a.activity_type.value == "passage" for a in c2)
+
+    def test_listening_and_dictation_avoid_religion_and_politics(self, sup):
+        from app.content.topic_filter import sensitive_topic
+        for skill in (Skill.listening, Skill.writing):
+            for level in CEFR_LEVELS:
+                for activity in sup.agents[skill].pool(level):
+                    if activity.audio_reference and activity.source != "faseeh_team":
+                        text = activity.transcript or activity.expected_answer or ""
+                        assert sensitive_topic(text) is None, (activity.activity_id, text)
 
 
 # ----------------------------------------------------------------------------- speaking

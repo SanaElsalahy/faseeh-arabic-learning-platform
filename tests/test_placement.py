@@ -160,3 +160,20 @@ def test_placement_never_updates_mastery_item_by_item():
     activity = view["activity"]
     sup.placement.answer(view["session_id"], activity["activity_id"], sup.find_activity(activity["activity_id"]).expected_answer)
     assert sup.get_state("nomastery").mastery == before and not sup.get_state("nomastery").history
+
+
+def test_each_placement_session_draws_different_questions():
+    """Items are chosen at random among those at the learner's current level (not always the first
+    item), while the level still adapts to the answers."""
+    sup = Supervisor()
+    sequences = []
+    for n in range(3):
+        view = sup.placement.start(f"varied-{n}")
+        served = []
+        for _ in range(6):  # the reading part, answering everything correctly
+            activity = view["activity"]
+            served.append(activity["activity_id"])
+            full = sup.find_activity(activity["activity_id"])
+            view = sup.placement.answer(view["session_id"], activity["activity_id"], full.expected_answer)
+        sequences.append(tuple(served))
+    assert len(set(sequences)) > 1, "every session served the same questions"

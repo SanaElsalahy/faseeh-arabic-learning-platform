@@ -22,7 +22,7 @@ from app.demo.ui import (STATIC, developer_mode, get_supervisor, inject_style, l
                          speech_ready, theme_type)
 from app.speech.stt import preload_stt_in_background  # noqa: E402
 
-st.set_page_config(page_title="Faseeh · فصيح", page_icon=str(STATIC / "faseeh_icon.svg"),
+st.set_page_config(page_title="Faseeh · فصيح", page_icon=str(STATIC / "faseeh_icon.png"),
                    layout="wide", initial_sidebar_state="auto")
 
 if "learner_id" not in st.session_state:
@@ -33,8 +33,9 @@ if "tts_rate" not in st.session_state:
 inject_style()
 # Load the Whisper model in the background (once per process) so the first recording is fast.
 preload_stt_in_background()
-logo ="faseeh_logo_dark.svg" if theme_type() == "dark" else "faseeh_logo.svg"
-st.logo(str(STATIC / logo), icon_image=str(STATIC / "faseeh_icon.svg"), size="large")
+# Calligraphic wordmark in the header, in the theme's ink colour (the full logo is on the Overview banner).
+wordmark = "faseeh_wordmark_dark.png" if theme_type() == "dark" else "faseeh_wordmark.png"
+st.logo(str(STATIC / wordmark), size="large")
 
 PAGES = {
     "Learn": [

@@ -1,18 +1,21 @@
 import streamlit as st
 
-from app.demo.ui import SKILL_META, get_supervisor, learner_id
+from app.demo.ui import SKILL_META, get_supervisor, learner_id, logo_data_uri
 
 sup = get_supervisor()
 summary = sup.summary(learner_id())
 placement = sup.placement.latest_report(learner_id())
 
-st.html("""
-<div class="fz-hero">
+st.html(f"""
+<div class="fz-hero with-logo">
+  <img class="fz-hero-logo" src="{logo_data_uri('dark')}" alt="" aria-hidden="true">
+  <div class="fz-hero-text">
   <div class="fz-tag">رحلتك نحو إتقان اللغة العربية</div>
   <h1>Your journey to Arabic fluency</h1>
   <p>Faseeh teaches Modern Standard Arabic through reading, writing, listening and speaking.
   Specialist AI tutors choose your next exercise, and every assessment is checked by a reviewer
   before it changes your progress.</p>
+  </div>
 </div>
 """)
 

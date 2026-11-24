@@ -11,7 +11,7 @@ ROOT = str(pathlib.Path(__file__).resolve().parents[2])  # repository root
 sys.path.insert(0, ROOT)
 from app.config import CONTENT_ROOT
 from app.content.leveling import LevelEstimator, load_lexicon, LEXICON_FILENAME, arabic_tokens, CEFR_LEVELS
-from app.data.importers.fleurs_importer import encode_mp3
+from app.data.importers.audio_utils import encode_mp3
 
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 est = LevelEstimator(load_lexicon(CONTENT_ROOT / "processed" / LEXICON_FILENAME))

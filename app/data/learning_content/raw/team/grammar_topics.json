@@ -826,8 +826,8 @@
         "english": "I drank the tea hot."
       },
       {
-        "arabic": "عاد الجنودُ منتصرين.",
-        "english": "The soldiers returned victorious."
+        "arabic": "عاد اللاعبونَ منتصرين.",
+        "english": "The players returned victorious."
       },
       {
         "arabic": "خرج من البيت وهو يضحك.",
@@ -852,14 +852,14 @@
         "explanation": "The حال is indefinite and accusative."
       },
       {
-        "question": "In عاد الجنودُ منتصرين, which word is the حال?",
+        "question": "In عاد اللاعبونَ منتصرين, which word is the حال?",
         "answer": "منتصرين",
         "choices": [
           "منتصرين",
-          "الجنودُ",
+          "اللاعبونَ",
           "عاد"
         ],
-        "explanation": "منتصرين describes the state of the soldiers when they returned; it is accusative plural."
+        "explanation": "منتصرين describes the state of the players when they returned; it is accusative plural."
       },
       {
         "question": "The حال is normally ___.",
@@ -1308,8 +1308,8 @@
         "english": "I read twenty books this year."
       },
       {
-        "arabic": "بُني المسجد قبل ألفِ سنةٍ.",
-        "english": "The mosque was built a thousand years ago."
+        "arabic": "بُنيت المكتبة قبل ألفِ سنةٍ.",
+        "english": "The library was built a thousand years ago."
       }
     ],
     "exceptions": [

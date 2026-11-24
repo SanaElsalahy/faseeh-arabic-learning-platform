@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { DevModeProvider, useDevMode } from './components/DevMode';
 import { DashboardPage } from './pages/DashboardPage';
-import { AgentPage, OnboardingPage, ProfilePage, ProgressPage, RecommendationsPage, SettingsPage } from './pages/InfoPages';
+import { AgentPage, DeveloperPage, OnboardingPage, ProfilePage, ProgressPage, RecommendationsPage, SettingsPage } from './pages/InfoPages';
 import { LearningPage } from './pages/LearningPage';
 import { PlacementPage } from './pages/PlacementPage';
 import { GrammarPage, VocabularyPage } from './pages/SupportPages';
@@ -9,7 +10,7 @@ import { api } from './services/api';
 import type { PrimarySkill, Skill } from './types/api';
 
 export type PageName = 'dashboard' | 'onboarding' | 'placement' | 'reading' | 'writing' | 'listening' | 'speaking'
-  | 'vocabulary' | 'grammar' | 'progress' | 'recommendations' | 'agent' | 'profile' | 'settings';
+  | 'vocabulary' | 'grammar' | 'progress' | 'recommendations' | 'agent' | 'profile' | 'settings' | 'developer';
 const configuredDemoId = import.meta.env.VITE_DEMO_LEARNER_ID || 'demo_student';
 const PRIMARY = new Set<PageName>(['reading', 'writing', 'listening', 'speaking']);
 
@@ -23,7 +24,8 @@ function initialPage(): PageName {
   catch { return 'dashboard'; }
 }
 
-export default function App() {
+function FaseehApp() {
+  const { devMode } = useDevMode();
   const [page, setPage] = useState<PageName>(initialPage);
   const [learnerId, setLearnerId] = useState(initialLearnerId);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -51,7 +53,14 @@ export default function App() {
     {page === 'progress' && <ProgressPage learnerId={learnerId} refreshKey={refreshKey} />}
     {page === 'recommendations' && <RecommendationsPage learnerId={learnerId} refreshKey={refreshKey} onPractice={practise} />}
     {page === 'agent' && <AgentPage learnerId={learnerId} onProgressUpdated={refreshProgress} />}
+    {page === 'developer' && (devMode
+      ? <DeveloperPage learnerId={learnerId} onProgressUpdated={refreshProgress} />
+      : <DashboardPage learnerId={learnerId} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} />)}
     {page === 'profile' && <ProfilePage learnerId={learnerId} refreshKey={refreshKey} />}
     {page === 'settings' && <SettingsPage learnerId={learnerId} onLearnerChange={changeLearner} />}
   </AppShell>;
+}
+
+export default function App() {
+  return <DevModeProvider><FaseehApp /></DevModeProvider>;
 }

@@ -70,7 +70,13 @@
         "explanation": "ق is a moon letter, so the ل is pronounced: al-qamar."
       }
     ],
-    "cefr_justification": "The article is needed for the simplest noun phrases and is introduced in the first units of Arabic-as-a-foreign-language courses; placed at A1 by the Faseeh team."
+    "cefr_justification": "The article is needed for the simplest noun phrases and is introduced in the first units of Arabic-as-a-foreign-language courses; placed at A1 by the Faseeh team.",
+    "summary": "To say 'the', attach ال to the front of the noun. There is no word for 'a/an': a noun without ال is indefinite.",
+    "common_mistakes": [
+      "Writing ال as a separate word. It is always attached: الكتاب, not ال كتاب.",
+      "Adding ال to a noun that has tanween. A word cannot have both: الكتابُ, not الكتابٌ.",
+      "Dropping the ل in writing before a sun letter. It is silent but still written: الشمس."
+    ]
   },
   {
     "id": "grammar_a1_nominal_sentence",
@@ -139,7 +145,13 @@
         "explanation": "The subject الولد is masculine, so the predicate stays masculine."
       }
     ],
-    "cefr_justification": "Verbless 'X is Y' sentences and basic gender agreement are among the first structures a beginner needs to describe people and things; placed at A1 by the Faseeh team."
+    "cefr_justification": "Verbless 'X is Y' sentences and basic gender agreement are among the first structures a beginner needs to describe people and things; placed at A1 by the Faseeh team.",
+    "summary": "A present-tense sentence can have no verb: a definite subject followed by an indefinite description means 'X is Y'.",
+    "common_mistakes": [
+      "Adding a word for 'is'. Arabic needs none in the present: البيتُ كبيرٌ means 'The house is big'.",
+      "Forgetting agreement: a feminine subject needs a feminine adjective (المدينةُ كبيرةٌ, not المدينةُ كبيرٌ).",
+      "Using هذا with a feminine noun. Say هذه سيارة, not هذا سيارة."
+    ]
   },
   {
     "id": "grammar_a2_past_tense",
@@ -218,7 +230,13 @@
         "explanation": "The suffix for 'they' (masculine) is ـوا."
       }
     ],
-    "cefr_justification": "Talking about completed past events with regular verbs is an A2 can-do in most Arabic-as-a-foreign-language syllabi; placed at A2 by the Faseeh team."
+    "cefr_justification": "Talking about completed past events with regular verbs is an A2 can-do in most Arabic-as-a-foreign-language syllabi; placed at A2 by the Faseeh team.",
+    "summary": "Past-tense verbs take a suffix that shows who did the action, so the pronoun can be left out.",
+    "common_mistakes": [
+      "Using the 'he' form for every person: say أنا كتبتُ, not أنا كتبَ.",
+      "Mixing up ـتُ (I) and ـتَ (you, masculine). Without vowel marks both look like كتبت, so check the context.",
+      "Forgetting that hollow verbs shorten: قلتُ, not قالتُ."
+    ]
   },
   {
     "id": "grammar_a2_idafa",
@@ -288,7 +306,13 @@
         "explanation": "The first term is defined by the second, so it carries neither marker."
       }
     ],
-    "cefr_justification": "Possession and noun-noun phrases are needed for everyday description once basic sentences are known; commonly taught late A1 / A2, placed at A2 by the Faseeh team."
+    "cefr_justification": "Possession and noun-noun phrases are needed for everyday description once basic sentences are known; commonly taught late A1 / A2, placed at A2 by the Faseeh team.",
+    "summary": "To say 'the X of Y', put two nouns side by side. The first noun has no ال and no tanween.",
+    "common_mistakes": [
+      "Putting ال on the first noun: say كتابُ الطالبِ, not الكتابُ الطالبِ.",
+      "Putting an adjective between the two nouns. It goes after the whole phrase: سيارةُ المديرِ الجديدةُ.",
+      "Not pronouncing the ة of the first noun as 't': madīnatu l-qāhira."
+    ]
   },
   {
     "id": "grammar_b1_negation",
@@ -361,7 +385,13 @@
         "explanation": "Past negation uses لم + jussive."
       }
     ],
-    "cefr_justification": "Choosing between three negators requires control of verb moods and time reference, which goes beyond elementary sentences; placed at B1 by the Faseeh team."
+    "cefr_justification": "Choosing between three negators requires control of verb moods and time reference, which goes beyond elementary sentences; placed at B1 by the Faseeh team.",
+    "summary": "The negative word depends on the time: لا for the present, لم for the past, لن for the future.",
+    "common_mistakes": [
+      "Using لا for the past: say لم أذهبْ, not لا ذهبتُ.",
+      "Putting سـ or سوف after لن: say لن أسافرَ, not لن سأسافر.",
+      "Using these words to negate a sentence without a verb. Use ليس: ليس الجوُّ حارًّا."
+    ]
   },
   {
     "id": "grammar_b1_dual_plural",
@@ -434,7 +464,13 @@
         "explanation": "As a direct object the sound masculine plural takes ـينَ."
       }
     ],
-    "cefr_justification": "Case-sensitive number endings are needed to read and write connected text accurately; they follow basic singular agreement in typical syllabi, placed at B1 by the Faseeh team."
+    "cefr_justification": "Case-sensitive number endings are needed to read and write connected text accurately; they follow basic singular agreement in typical syllabi, placed at B1 by the Faseeh team.",
+    "summary": "Use the dual for exactly two (ـان / ـين), the sound masculine plural for groups of men (ـون / ـين), and ـات for the sound feminine plural.",
+    "common_mistakes": [
+      "Using the number two with the dual: say كتابان, not اثنان كتاب.",
+      "Using ـون when the plural is an object or follows a preposition. It needs ـين: رأيتُ المعلّمين.",
+      "Assuming every noun takes ـون or ـات. Many have a broken plural you learn with the word: كتاب → كتب."
+    ]
   },
   {
     "id": "grammar_b2_kana",
@@ -514,7 +550,13 @@
         "explanation": "The subject is nominative (ـون) and the predicate accusative (ـين)."
       }
     ],
-    "cefr_justification": "Requires productive control of case endings on predicates and of sound-plural case forms; placed at B2 by the Faseeh team."
+    "cefr_justification": "Requires productive control of case endings on predicates and of sound-plural case forms; placed at B2 by the Faseeh team.",
+    "summary": "كان and its sisters keep the subject nominative and make the predicate accusative.",
+    "common_mistakes": [
+      "Leaving the predicate nominative: say كان الجوُّ جميلًا, not كان الجوُّ جميلٌ.",
+      "Changing the subject's case. It stays nominative: كان المعلّمون حاضرين.",
+      "Forgetting that ليس works the same way: ليس الامتحانُ صعبًا."
+    ]
   },
   {
     "id": "grammar_b2_inna",
@@ -588,7 +630,13 @@
         "explanation": "The subject of لعلّ is accusative (ـين) and its predicate nominative (ـون)."
       }
     ],
-    "cefr_justification": "Contrasts with كان and requires case control across the clause; typically taught after كان in intermediate courses, placed at B2 by the Faseeh team."
+    "cefr_justification": "Contrasts with كان and requires case control across the clause; typically taught after كان in intermediate courses, placed at B2 by the Faseeh team.",
+    "summary": "إنّ and its sisters do the opposite of كان: the subject becomes accusative and the predicate stays nominative.",
+    "common_mistakes": [
+      "Leaving the subject nominative: say إنّ المعلّمين حاضرون, not إنّ المعلّمون حاضرون.",
+      "Making the predicate accusative by analogy with كان: say إنّ العلمَ نافعٌ, not نافعًا.",
+      "Using إنّ in the middle of a sentence after most verbs. Use أنّ there: علمتُ أنّ الدرسَ سهلٌ."
+    ]
   },
   {
     "id": "grammar_c1_passive",
@@ -644,7 +692,7 @@
         "explanation": "Hollow verbs take ī in the past passive: قِيلَ."
       },
       {
-        "question": "Rewrite in the passive: فتحَ الولدُ البابَ.",
+        "question": "Rewrite in the passive: فتحَ الولدُ البابَ. (The boy opened the door.)",
         "answer": "فُتِحَ البابُ",
         "accepted_answers": [
           "فتح الباب"
@@ -670,7 +718,13 @@
         "explanation": "Hollow verbs take ā in the present passive: يُباعُ."
       }
     ],
-    "cefr_justification": "The internal passive is frequent in news and academic prose and is invisible in unvowelled text, so recognising and producing it is an advanced skill; placed at C1 by the Faseeh team."
+    "cefr_justification": "The internal passive is frequent in news and academic prose and is invisible in unvowelled text, so recognising and producing it is an advanced skill; placed at C1 by the Faseeh team.",
+    "summary": "The passive changes the vowels inside the verb (past: u-i, present: u-a). The doer is not mentioned and the object becomes the subject.",
+    "common_mistakes": [
+      "Keeping the doer in the passive sentence. Standard Arabic normally leaves it out.",
+      "Leaving the new subject accusative. It becomes nominative: فُتِحَ البابُ, not فُتِحَ البابَ.",
+      "Forgetting the vowel change in hollow verbs: قِيلَ and يُقالُ."
+    ]
   },
   {
     "id": "grammar_c1_conditional",
@@ -713,7 +767,7 @@
         "explanation": "لو introduces an unreal condition; its result clause takes لَـ."
       },
       {
-        "question": "Complete (formal open condition): إنْ تدرسْ ___ .",
+        "question": "Complete (formal open condition): إنْ تدرسْ ___ . (If you study, you will succeed.)",
         "answer": "تنجحْ",
         "accepted_answers": [
           "تنجح"
@@ -726,7 +780,7 @@
         "explanation": "After إنْ the result verb is also jussive."
       },
       {
-        "question": "Which particle fits an expected future event: ___ جاء الصيفُ سافرنا?",
+        "question": "Which particle fits an expected future event? ___ جاء الصيفُ سافرنا. (When summer comes, we travel.)",
         "answer": "إذا",
         "choices": [
           "إذا",
@@ -746,7 +800,13 @@
         "explanation": "لَـ marks the result clause after لو."
       }
     ],
-    "cefr_justification": "Distinguishing open, expected and unreal conditions with the right verb moods is needed for argumentation and nuanced reasoning; placed at C1 by the Faseeh team."
+    "cefr_justification": "Distinguishing open, expected and unreal conditions with the right verb moods is needed for argumentation and nuanced reasoning; placed at C1 by the Faseeh team.",
+    "summary": "Use إنْ for a possible condition, إذا for something you expect to happen, and لو for something imagined or impossible.",
+    "common_mistakes": [
+      "Using لو for an expected event: say إذا جاء الصيفُ, not لو جاء الصيفُ.",
+      "Leaving out لَـ in the result of a لو sentence in formal style: لو درستَ لَنجحتَ.",
+      "Forgetting فـ when the result is an imperative or a sentence without a verb: إذا وصلتَ فاتّصلْ بي."
+    ]
   },
   {
     "id": "grammar_c2_hal",
@@ -822,7 +882,13 @@
         "explanation": "ساخنًا describes the state of the tea when it was drunk; in the other sentences ساخن is a predicate or an attributive adjective."
       }
     ],
-    "cefr_justification": "Distinguishing حال from attributive adjectives and predicates depends on fine control of definiteness and case in unvowelled text; placed at C2 by the Faseeh team."
+    "cefr_justification": "Distinguishing حال from attributive adjectives and predicates depends on fine control of definiteness and case in unvowelled text; placed at C2 by the Faseeh team.",
+    "summary": "A حال describes the state of someone or something while the action happens. It is indefinite and accusative.",
+    "common_mistakes": [
+      "Making the حال definite: say جاء الطالبُ مبتسمًا, not المبتسمَ.",
+      "Confusing a حال with an ordinary adjective. An adjective matches its noun in definiteness: الشايَ الساخنَ.",
+      "Forgetting agreement in gender and number: عادتِ الطالباتُ مسروراتٍ."
+    ]
   },
   {
     "id": "grammar_c2_exception",
@@ -876,7 +942,7 @@
         "explanation": "The exception is empty, so the noun is the subject of نجح and is nominative."
       },
       {
-        "question": "In ما رأيتُ إلّا خالدًا, why is خالدًا accusative?",
+        "question": "In ما رأيتُ إلّا خالدًا (I saw no one but Khalid), why is خالدًا accusative?",
         "answer": "It is the object of رأيتُ; the exception is empty",
         "choices": [
           "It is the object of رأيتُ; the exception is empty",
@@ -896,7 +962,13 @@
         "explanation": "The group (الكتب) is mentioned and the sentence is not negated."
       }
     ],
-    "cefr_justification": "Requires analysing sentence type before choosing a case and is typical of formal and literary prose; placed at C2 by the Faseeh team."
+    "cefr_justification": "Requires analysing sentence type before choosing a case and is typical of formal and literary prose; placed at C2 by the Faseeh team.",
+    "summary": "The case of the noun after إلّا depends on the sentence: accusative in a complete positive sentence, and its normal case when the group is not mentioned.",
+    "common_mistakes": [
+      "Making every noun after إلّا accusative: say ما نجح إلّا المجتهدون, not المجتهدين.",
+      "Forgetting that a complete positive exception needs the accusative: حضر الطلابُ إلّا زيدًا.",
+      "Treating غير and سوى like إلّا. The noun after them is genitive."
+    ]
   },
   {
     "id": "grammar_a1_possessive_suffixes",
@@ -969,7 +1041,13 @@
         "explanation": "ـه means 'his'; ة becomes ت before it."
       }
     ],
-    "cefr_justification": "Talking about one's family, home and belongings needs possessive suffixes from the very first lessons; placed at A1 by the Faseeh team."
+    "cefr_justification": "Talking about one's family, home and belongings needs possessive suffixes from the very first lessons; placed at A1 by the Faseeh team.",
+    "summary": "Add a suffix to a noun to say 'my', 'your', 'his', 'her' and so on. A noun with a suffix never takes ال.",
+    "common_mistakes": [
+      "Adding ال as well as a suffix: say كتابي, not الكتابي.",
+      "Keeping ة before a suffix. It becomes ت: سيارتي, not سيارةي.",
+      "Mixing up ـكَ (you, masculine) and ـكِ (you, feminine) when talking to someone."
+    ]
   },
   {
     "id": "grammar_a2_present_tense",
@@ -1042,7 +1120,13 @@
         "explanation": "سـ before the present verb marks the future."
       }
     ],
-    "cefr_justification": "Describing routines and plans with conjugated present-tense verbs is a core A2 can-do; placed at A2 by the Faseeh team."
+    "cefr_justification": "Describing routines and plans with conjugated present-tense verbs is a core A2 can-do; placed at A2 by the Faseeh team.",
+    "summary": "Present-tense verbs take a prefix (and sometimes a suffix) that shows the person. Add سـ or سوف for the future.",
+    "common_mistakes": [
+      "Using the 'he' prefix for every person: say نحن ندرسُ, not نحن يدرسُ.",
+      "Forgetting the ـين ending for 'you' (feminine): أنتِ تكتبين.",
+      "Joining سوف to the verb. It is a separate word (سوف نسافر), while سـ is attached (سنسافر)."
+    ]
   },
   {
     "id": "grammar_b1_relative_pronouns",
@@ -1075,7 +1159,7 @@
     ],
     "exercises": [
       {
-        "question": "Complete: هذه هي الجامعة ___ درستُ فيها.",
+        "question": "Complete: هذه هي الجامعة ___ درستُ فيها. (This is the university where I studied.)",
         "answer": "التي",
         "choices": [
           "التي",
@@ -1085,7 +1169,7 @@
         "explanation": "الجامعة is feminine singular, so it takes التي."
       },
       {
-        "question": "Complete: الطلاب ___ نجحوا سعداء.",
+        "question": "Complete: الطلاب ___ نجحوا سعداء. (The students who passed are happy.)",
         "answer": "الذين",
         "choices": [
           "الذين",
@@ -1095,17 +1179,17 @@
         "explanation": "الطلاب are male persons in the plural: الذين."
       },
       {
-        "question": "Choose the correct sentence.",
-        "answer": "قرأتُ كتابًا مفيدًا",
+        "question": "Which sentence correctly says 'I read a book that I liked'?",
+        "answer": "قرأتُ كتابًا أعجبني",
         "choices": [
-          "قرأتُ كتابًا مفيدًا",
-          "قرأتُ كتابًا الذي مفيد",
-          "قرأتُ الكتاب مفيدًا الذي"
+          "قرأتُ كتابًا أعجبني",
+          "قرأتُ كتابًا الذي أعجبني",
+          "قرأتُ الكتابَ أعجبني الذي"
         ],
-        "explanation": "After an indefinite noun no relative pronoun is used."
+        "explanation": "كتابًا is indefinite, so the clause أعجبني follows it directly with no relative pronoun. الذي can only follow a definite noun (الكتابَ الذي أعجبني), and it comes before the clause, not after it."
       },
       {
-        "question": "Complete: السيارات ___ رأيتُها جديدة.",
+        "question": "Complete: السيارات ___ رأيتُها جديدة. (The cars that I saw are new.)",
         "answer": "التي",
         "choices": [
           "التي",
@@ -1115,7 +1199,13 @@
         "explanation": "Non-human plurals take feminine singular agreement: التي."
       }
     ],
-    "cefr_justification": "Relative clauses are needed to connect ideas in descriptions and narratives, a B1 requirement; placed at B1 by the Faseeh team."
+    "cefr_justification": "Relative clauses are needed to connect ideas in descriptions and narratives, a B1 requirement; placed at B1 by the Faseeh team.",
+    "summary": "Use الذي, التي or الذين to join a clause to a definite noun. After an indefinite noun, no relative pronoun is used.",
+    "common_mistakes": [
+      "Using a relative pronoun after an indefinite noun: say كتابًا قرأتُه, not كتابًا الذي قرأتُه.",
+      "Using الذي with a feminine or non-human plural noun. Use التي: الكتب التي اشتريتُها.",
+      "Leaving out the returning pronoun when the noun follows a preposition in the clause: البيت الذي سكنتُ فيه."
+    ]
   },
   {
     "id": "grammar_b2_comparative",
@@ -1188,7 +1278,13 @@
         "explanation": "Colours cannot form a comparative on أفعل, so use أشدّ + an accusative noun."
       }
     ],
-    "cefr_justification": "Comparing options and arguing for preferences is typical B2 work and needs both the أفعل pattern and the أكثر/أشدّ construction; placed at B2 by the Faseeh team."
+    "cefr_justification": "Comparing options and arguing for preferences is typical B2 work and needs both the أفعل pattern and the أكثر/أشدّ construction; placed at B2 by the Faseeh team.",
+    "summary": "Use the أفعل pattern with مِن to compare ('bigger than'), and أفعل followed by an indefinite noun for the superlative ('the biggest').",
+    "common_mistakes": [
+      "Making the comparative feminine with مِن: say هي أطولُ من أخيها, not طولى or أطولة.",
+      "Putting ال on the superlative before a noun: say أهمُّ درسٍ, not الأهمُّ درسٍ.",
+      "Forcing colour adjectives into أفعل. Use أشدّ or أكثر: أشدُّ حمرةً."
+    ]
   },
   {
     "id": "grammar_c1_numbers",
@@ -1241,7 +1337,7 @@
         "explanation": "A feminine noun takes the number without ة, followed by the plural."
       },
       {
-        "question": "Complete: حضر عشرون ___ .",
+        "question": "Complete: حضر عشرون ___ . (Twenty students attended.)",
         "answer": "طالبًا",
         "accepted_answers": [
           "طالبا"
@@ -1254,7 +1350,7 @@
         "explanation": "After 11–99 the counted noun is accusative singular."
       },
       {
-        "question": "Complete: عاش مئة ___ .",
+        "question": "Complete: عاش مئة ___ . (He lived for a hundred years.)",
         "answer": "عامٍ",
         "accepted_answers": [
           "عام"
@@ -1267,7 +1363,13 @@
         "explanation": "After مئة the noun is genitive singular."
       }
     ],
-    "cefr_justification": "Reverse gender agreement and the shifting case of the counted noun are hard even for advanced learners and matter in formal writing; placed at C1 by the Faseeh team."
+    "cefr_justification": "Reverse gender agreement and the shifting case of the counted noun are hard even for advanced learners and matter in formal writing; placed at C1 by the Faseeh team.",
+    "summary": "For 3 to 10 the number has the opposite gender to the singular noun, and the noun is plural. After 11 to 99 the noun is singular and accusative.",
+    "common_mistakes": [
+      "Matching the gender of the number to the noun: say ثلاثةُ كتبٍ, not ثلاثُ كتبٍ.",
+      "Using a plural noun after 11 to 99: say عشرون طالبًا, not عشرون طلابًا.",
+      "Using a plural after مئة or ألف. The noun stays singular: مئةُ عامٍ."
+    ]
   },
   {
     "id": "grammar_c2_absolute_object",
@@ -1346,6 +1448,12 @@
         "explanation": "كلّ + مصدر is a substitute for the absolute object."
       }
     ],
-    "cefr_justification": "Recognising and producing the absolute object for nuance is characteristic of literary and formal registers at the highest proficiency; placed at C2 by the Faseeh team."
+    "cefr_justification": "Recognising and producing the absolute object for nuance is characteristic of literary and formal registers at the highest proficiency; placed at C2 by the Faseeh team.",
+    "summary": "المفعول المطلق repeats the verb as an accusative verbal noun to emphasise the action, describe how it was done, or say how many times.",
+    "common_mistakes": [
+      "Using a verbal noun from a different verb. It must come from the same verb: فرح فرحًا.",
+      "Leaving it nominative. It is always accusative: نجح نجاحًا باهرًا.",
+      "Confusing it with a direct object, which is a different thing that the action affects."
+    ]
   }
 ]

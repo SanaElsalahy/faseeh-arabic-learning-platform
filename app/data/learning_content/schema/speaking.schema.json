@@ -229,6 +229,13 @@
       ],
       "default": null,
       "title": "Reference Audio"
+    },
+    "ideas": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ideas",
+      "type": "array"
     }
   },
   "required": [

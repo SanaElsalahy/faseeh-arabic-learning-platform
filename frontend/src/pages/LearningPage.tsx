@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityBody, AnswerForm, ContentBadges, LessonView, ResultCard } from '../components/ActivityView';
-import { ErrorState, LoadingState } from '../components/FeedbackStates';
+import { ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
 import { Icon, type IconName } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { api } from '../services/api';
@@ -95,24 +95,24 @@ export function LearningPage({ learnerId, skill, onProgressUpdated, onChangeSkil
           <button className="button button--primary" onClick={() => void getActivity()} disabled={loading || submitting}><Icon name="spark" size={17} />{loading ? 'Finding…' : activity ? 'Another exercise' : 'Get an exercise'}</button>
         </div>
         {error && <ErrorState message={error} />}
-        {loading && <LoadingState label="Asking the Supervisor for an activity…" />}
-        {!activity && !loading && !error && <div className="practice-placeholder"><div className="practice-placeholder__decor"><span dir="rtl">{meta.arabic}</span><i/><b/></div><h3>Ready when you are</h3><p>The Supervisor picks the next {meta.label.toLowerCase()} activity at your level, balancing task types and your due reviews.</p><button className="button button--outline" onClick={() => void getActivity()}>Find my next exercise <Icon name="arrow" size={17} /></button></div>}
+        {loading && <LoadingState label="Finding your next exercise…" />}
+        {!activity && !loading && !error && <div className="practice-placeholder"><div className="practice-placeholder__decor"><span dir="rtl">{meta.arabic}</span><i/><b/></div><h3>Ready when you are</h3><p>Faseeh picks your next {meta.label.toLowerCase()} exercise at your level, mixing task types and the words you need to review.</p><button className="button button--outline" onClick={() => void getActivity()}>Find my next exercise <Icon name="arrow" size={17} /></button></div>}
         {activity && <article className="activity-card">
           <ContentBadges activity={activity} />
           <ActivityBody activity={activity} />
           {(skill === 'reading' || skill === 'writing') && !lesson && <button className="text-link" onClick={() => void showLesson()} disabled={lessonBusy}>{lessonBusy ? 'Preparing…' : 'Show lesson material'}</button>}
           {lesson && <LessonView lesson={lesson} />}
-          <AnswerForm activity={activity} busy={submitting} done={Boolean(result)} onSubmit={submit} />
-          {submitting && <LoadingState label={skill === 'speaking' ? 'Recognising your speech and assessing…' : 'Assessing… the Critic reviews every result'} />}
+          <AnswerForm key={activity.activity_id} activity={activity} busy={submitting} done={Boolean(result)} onSubmit={submit} />
+          {submitting && <ProcessingState label={skill === 'speaking' ? 'Your response is being processed…' : 'Checking your answer…'} />}
         </article>}
-        {result && <ResultCard response={result} onNext={() => void getActivity()} />}
+        {result && <ResultCard response={result} activity={activity} onNext={() => void getActivity()} />}
       </div>
       <aside className="practice-aside">
         <div className="aside-card aside-card--tip"><span className="aside-card__icon"><Icon name={meta.icon} size={19} /></span><p className="eyebrow">HOW {meta.label.toUpperCase()} WORKS</p><ul className="prototype-list">
-          {skill === 'reading' && <><li><span className="availability-dot availability-dot--on"/>Approved texts: Tatoeba sentences, TyDi QA passages, Wiktionary words, team passages</li><li><span className="availability-dot availability-dot--on"/>Answer keys are checked deterministically</li><li><span className="availability-dot availability-dot--partial"/>Open answers go to review</li></>}
-          {skill === 'writing' && <><li><span className="availability-dot availability-dot--on"/>Dictation and translation keys</li><li><span className="availability-dot availability-dot--partial"/>Free writing is scored by Gemini with the rubric, then checked by the Critic</li><li><span className="availability-dot availability-dot--off"/>Without an API key, free writing is saved for review</li></>}
-          {skill === 'listening' && <><li><span className="availability-dot availability-dot--on"/>Human recordings (Nahw.ai, CC BY 4.0) for A1–B2</li><li><span className="availability-dot availability-dot--partial"/>B2–C2 sentences use your browser's Arabic voice</li><li><span className="availability-dot availability-dot--on"/>Transcript shown only after you answer</li></>}
-          {skill === 'speaking' && <><li><span className="availability-dot availability-dot--on"/>Whisper (local) recognises your Arabic</li><li><span className="availability-dot availability-dot--on"/>Word accuracy against the target text</li><li><span className="availability-dot availability-dot--off"/>Pronunciation itself is not scored</li></>}
+          {skill === 'reading' && <><li><span className="availability-dot availability-dot--on"/>Real Arabic sentences, passages and words at your level</li><li><span className="availability-dot availability-dot--on"/>Your answer is checked straight away</li><li><span className="availability-dot availability-dot--on"/>Translations appear after you answer</li></>}
+          {skill === 'writing' && <><li><span className="availability-dot availability-dot--on"/>Translation and dictation are checked straight away</li><li><span className="availability-dot availability-dot--on"/>Free writing gets feedback on content, grammar, vocabulary and spelling</li><li><span className="availability-dot availability-dot--partial"/>Use "Need some ideas?" if you are not sure what to write</li></>}
+          {skill === 'listening' && <><li><span className="availability-dot availability-dot--on"/>Recordings by native speakers</li><li><span className="availability-dot availability-dot--on"/>Replay a recording as often as you like</li><li><span className="availability-dot availability-dot--on"/>The transcript is shown after you answer</li></>}
+          {skill === 'speaking' && <><li><span className="availability-dot availability-dot--on"/>Record yourself, or type what you said</li><li><span className="availability-dot availability-dot--on"/>See which words came through clearly</li><li><span className="availability-dot availability-dot--off"/>Pronunciation itself is not graded yet</li></>}
         </ul></div>
         <div className="aside-card"><p className="eyebrow">A GENTLE REMINDER</p><h3>There is no perfect pace.</h3><p>A few focused minutes beat waiting for a perfect session.</p></div>
       </aside>

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import html
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any, Optional
 
@@ -112,6 +114,18 @@ STYLE = """
   border-radius: 10px; background: var(--fz-surface); width: 100%; }
 [class*="st-key-fzar_"] textarea, [class*="st-key-fzar_"] input[type="text"] { direction: rtl; text-align: right;
   font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 1.2rem; line-height: 1.9; }
+/* Empty answer boxes show an English placeholder, left to right, in light grey. */
+[class*="st-key-fzar_"] textarea:placeholder-shown, [class*="st-key-fzar_"] input[type="text"]:placeholder-shown {
+  direction: ltr; text-align: left; font-family: inherit; font-size: 1rem; }
+[class*="st-key-fz"] textarea::placeholder, [class*="st-key-fz"] input::placeholder { color: var(--fz-muted); opacity: .75; }
+.fz-ex-ar { direction: rtl; text-align: right; font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif;
+  font-size: 1.3rem; line-height: 1.9; color: var(--fz-text); margin: .1rem 0 0; }
+.fz-ex { border-right: 3px solid var(--fz-gold); background: var(--fz-surface); border-radius: 10px;
+  padding: .4rem .8rem; margin: .35rem 0; }
+.fz-ex-en { color: var(--fz-muted); font-size: .92rem; margin: 0 0 .1rem; }
+.fz-bidi bdi { font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif; font-size: 1.06em; }
+.fz-lesson-h { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fz-muted);
+  font-weight: 650; margin: .7rem 0 .15rem; }
 [class*="st-key-fzen_"] [role="radiogroup"] { gap: .4rem; }
 [class*="st-key-fzen_"] [role="radiogroup"] label { font-size: 1.02rem; padding: .35rem .7rem;
   border: 1px solid var(--fz-border); border-radius: 10px; background: var(--fz-surface); width: 100%; }
@@ -154,6 +168,21 @@ def llm_ready() -> bool:
     return get_llm().available()
 
 
+def developer_mode() -> bool:
+    """Learner view (default) or developer view with agent traces, timings and Critic checks.
+
+    Starts from FASEEH_DEVELOPER_MODE or ``?dev=1`` in the URL; the sidebar toggle changes it.
+    """
+    if "dev_mode" not in st.session_state:
+        try:
+            flag = str(st.query_params.get("dev", "")).lower()
+        except Exception:  # noqa: BLE001 - no browser context (tests)
+            flag = ""
+        env = (os.getenv("FASEEH_DEVELOPER_MODE") or "").strip().lower() in {"1", "true", "yes", "on"}
+        st.session_state.dev_mode = flag in {"1", "true", "yes"} or env
+    return bool(st.session_state.dev_mode)
+
+
 # ---------------------------------------------------------------------- text helpers
 
 def has_arabic(text: Optional[str]) -> bool:
@@ -174,6 +203,54 @@ def english_block(text: str) -> None:
 
 def text_block(text: str, *, small: bool = False) -> None:
     (arabic(text, small=small) if has_arabic(text) else english_block(text))
+
+
+ARABIC_RUN = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+"
+                        r"(?:\s+[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+)*")
+
+
+def bidi_html(text: str) -> str:
+    """English text quoting Arabic: each Arabic run is isolated (<bdi dir=rtl>) so punctuation and
+    word order around it render correctly."""
+    out, last = [], 0
+    for match in ARABIC_RUN.finditer(text or ""):
+        out.append(html.escape(text[last:match.start()]))
+        out.append(f'<bdi dir="rtl" lang="ar">{html.escape(match.group(0))}</bdi>')
+        last = match.end()
+    out.append(html.escape((text or "")[last:]))
+    return "".join(out)
+
+
+def bidi(text: str, *, tag: str = "div", css: str = "") -> None:
+    if text:
+        st.html(f'<{tag} class="fz-bidi" style="{css}">{bidi_html(text)}</{tag}>')
+
+
+def is_open_response(activity: Activity) -> bool:
+    """Writing/speaking with no single right answer (assessed with a rubric)."""
+    return not activity.choices and (activity.task in ("free_writing", "scenario") or bool(activity.rubric))
+
+
+def is_feedback_task(activity: Activity) -> bool:
+    """Prompts where the learner gives advice or feedback to someone."""
+    return (activity.details or {}).get("response_kind") == "feedback"
+
+
+def submit_label(activity: Activity) -> str:
+    if is_feedback_task(activity):
+        return "Submit Feedback"
+    return "Submit my answer" if is_open_response(activity) else "Check my answer"
+
+
+def ideas_help(activity: Activity) -> None:
+    """'Need some ideas?': topics and points to discuss, never a model answer."""
+    ideas = [i for i in (activity.details or {}).get("ideas") or [] if isinstance(i, str) and i.strip()]
+    if not ideas:
+        return
+    with st.expander("Need some ideas?", icon=":material/lightbulb:"):
+        st.html("<ul class='fz-bidi' style='margin:.2rem 0'>"
+                + "".join(f"<li>{bidi_html(i)}</li>" for i in ideas) + "</ul>")
+        st.caption("These are only suggestions. Use your own ideas and your own words.")
 
 
 def page_header(title: str, *, eyebrow: str = "", arabic_title: str = "", subtitle: str = "") -> None:
@@ -212,6 +289,19 @@ def content_badges(activity: Activity) -> None:
 # ---------------------------------------------------------------------- media
 
 AUDIO_FORMATS = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg"}
+
+
+def _audio_input_options() -> dict[str, Any]:
+    """Record at 16 kHz when this Streamlit supports it: the rate Whisper uses, so the upload is
+    about a third of the 44.1/48 kHz default and needs no resampling."""
+    import inspect
+    try:
+        return {"sample_rate": 16000} if "sample_rate" in inspect.signature(st.audio_input).parameters else {}
+    except (TypeError, ValueError):
+        return {}
+
+
+AUDIO_INPUT_OPTIONS = _audio_input_options()
 
 
 def audio_path(reference: Optional[str]) -> Optional[Path]:
@@ -264,6 +354,8 @@ def show_activity(activity: Activity, *, hide_content: bool = False) -> None:
     arabic_chars = sum(1 for ch in activity.prompt if "؀" <= ch <= "ۿ")
     if arabic_chars > len(activity.prompt) / 3:
         st.html(f'<div class="fz-q" lang="ar" dir="rtl">{html.escape(activity.prompt)}</div>')
+    elif has_arabic(activity.prompt):  # English question quoting Arabic: keep each part in order
+        bidi(activity.prompt, css="font-size:1.45rem;font-weight:600;line-height:1.7;margin:.3rem 0 .2rem")
     else:
         st.subheader(activity.prompt)
     st.caption(activity.instructions.split(" Level focus:")[0])
@@ -272,6 +364,7 @@ def show_activity(activity: Activity, *, hide_content: bool = False) -> None:
         st.info(details["scenario"], icon=":material/forum:", title="Scenario")
     if details.get("expected_elements"):
         st.markdown("**Include:** " + " · ".join(details["expected_elements"]))
+    ideas_help(activity)
     path = audio_path(activity.audio_reference)
     if path is not None:
         st.audio(str(path), format=AUDIO_FORMATS.get(path.suffix.lower(), "audio/wav"),
@@ -322,17 +415,20 @@ def _free_answer(activity: Activity, key: str) -> dict[str, Any]:
     if activity.skill == Skill.speaking:
         st.markdown("**Record your answer**")
         recording = st.audio_input("Record with your microphone", key=f"{key}_rec",
-                                   label_visibility="collapsed")
+                                   label_visibility="collapsed", **AUDIO_INPUT_OPTIONS)
         typed = st.text_input("Or type what you said", key=f"{key}_typed",
-                              placeholder="اكتب ما قلته…")
+                              placeholder="Type what you said in Arabic...")
         if recording is not None:
             return {"audio": recording.getvalue()}
         return {"transcript": typed} if typed.strip() else {}
     free = activity.task == "free_writing"
     expects_arabic = not english_answer(activity)
+    feedback = is_feedback_task(activity)
+    placeholder = ("Write your feedback here..." if feedback
+                   else "Write your answer in Arabic..." if expects_arabic else "Type your answer here...")
     text = st.text_area(
-        "Your answer", key=f"{key}_text", height=220 if free else 90,
-        placeholder="اكتب إجابتك هنا…" if expects_arabic else "Type your answer…")
+        "Your feedback" if feedback else "Your answer", key=f"{key}_text", height=220 if free else 90,
+        placeholder=placeholder, help="Write your answer in Arabic." if expects_arabic else None)
     if free:
         live_word_count(key, text, (activity.details or {}).get("min_words"))
     return {"answer": text} if text.strip() else {}
@@ -389,27 +485,60 @@ def live_word_count(key: str, text: str, target: Optional[int]) -> None:
 
 def submit_answer(activity: Activity, given: dict[str, Any]) -> Optional[dict[str, Any]]:
     sup = get_supervisor()
+    spoken = bool(given.get("audio"))
     try:
-        with st.spinner("Assessing your answer: agent, then Critic review..."):
+        with st.spinner("Your response is being processed..." if spoken or activity.skill == Skill.speaking
+                        else "Checking your answer..."):
             return sup.submit(learner_id(), activity.activity_id, given.get("answer"),
                               transcript=given.get("transcript"), audio_bytes=given.get("audio"),
                               audio_filename="recording.wav" if given.get("audio") else None)
     except STTError as exc:
-        st.error(str(exc), icon=":material/mic_off:", title="Speech recognition")
+        if developer_mode():
+            st.error(str(exc), icon=":material/mic_off:", title="Speech recognition")
+        else:
+            st.error("We could not process your recording. Please record again, or type what you said.",
+                     icon=":material/mic_off:")
     except KeyError:
         st.error("This activity is no longer available. Get a new one.", icon=":material/error:")
     return None
 
 
-def show_result(response: dict[str, Any], *, developer: bool = False) -> None:
+def not_assessed_reason(result: Any) -> Optional[str]:
+    """Why an open answer could not be assessed, in the learner's terms (None when it was)."""
+    tags, metrics = set(result.error_tags or []), result.metrics or {}
+    if tags & {"no_answer", "no_speech"}:
+        return "We could not find an answer. Please write or record your response and try again."
+    if "not_arabic" in tags:
+        return "Your answer needs to be written in Arabic letters. Switch your keyboard to Arabic and try again."
+    if "too_short" in tags:
+        words, needed = metrics.get("words"), metrics.get("min_words")
+        return ("Your answer is a little too short to assess"
+                + (f" ({words} word{'s' if words != 1 else ''})" if isinstance(words, int) else "") + ". "
+                + (f"Write at least {needed} words and try again." if needed else "Add a few more sentences and try again."))
+    return None
+
+
+def show_result(response: dict[str, Any], *, developer: bool = False, activity: Optional[Activity] = None) -> None:
+    """Learner feedback; in developer mode (or ``developer=True``) also the technical details."""
     result, critic = response["result"], response["critic"]
     decision = critic.decision.value
+    reveal = response.get("reveal") or {}
+    metrics = result.metrics or {}
+    open_task = bool(result.rubric_scores) or (activity is not None and is_open_response(activity))
+    feedback_task = activity is not None and is_feedback_task(activity)
+    reason = not_assessed_reason(result) if decision == "approved" else None
     with st.container(border=True):
         if decision != "approved":
-            st.warning(response["presented_feedback"], icon=":material/hourglass_top:",
-                       title="Saved for review")
-            st.caption("This answer needs a teacher or the AI reviewer before it counts. "
-                       "Your progress has not changed.")
+            st.info("A teacher will review it soon. It will count towards your progress once it has "
+                    "been reviewed.", icon=":material/hourglass_top:",
+                    title="Thank you, your feedback has been saved" if feedback_task
+                    else "Thank you, your answer has been saved")
+        elif reason:
+            st.warning(reason, icon=":material/edit_note:", title="Let's add a little more")
+        elif open_task:
+            title = ("Thank you for your feedback. Here is how it reads" if feedback_task
+                     else f"Feedback on your {'speaking' if result.skill == Skill.speaking else 'writing'}")
+            st.success(response["presented_feedback"], icon=":material/rate_review:", title=title)
         elif result.correct:
             st.success(result.feedback, icon=":material/check_circle:", title="Well done")
         else:
@@ -417,51 +546,91 @@ def show_result(response: dict[str, Any], *, developer: bool = False) -> None:
         if response.get("transcript"):
             st.markdown("**We heard**")
             arabic(response["transcript"], small=True)
-        if decision == "approved" and result.tutor_feedback:
-            st.markdown(result.tutor_feedback)
-        if result.rubric_scores:
-            st.markdown("**Rubric**")
-            for criterion, score in result.rubric_scores.items():
-                st.progress(min(1.0, max(0.0, score)), text=f"{criterion} · {round(score * 100)}%")
-        reveal = response.get("reveal") or {}
-        for correction in reveal.get("corrections", []) or []:
+        if decision == "approved" and not open_task and result.tutor_feedback:
+            bidi(result.tutor_feedback)
+        if decision == "approved" and open_task and not reason:
+            if isinstance(result.score, (int, float)):
+                st.progress(min(1.0, max(0.0, float(result.score))), text=f"Overall · {round(result.score * 100)}%")
+            strengths = [s for s in reveal.get("strengths") or [] if isinstance(s, str)]
+            if strengths:
+                st.markdown("**What worked well**")
+                st.html("<ul class='fz-bidi'>" + "".join(f"<li>{bidi_html(s)}</li>" for s in strengths) + "</ul>")
+            comments = reveal.get("criterion_comments") or {}
+            if result.rubric_scores:
+                st.markdown("**By criterion**")
+                for criterion, score in result.rubric_scores.items():
+                    st.progress(min(1.0, max(0.0, score)), text=f"{criterion.split(':')[0]} · {round(score * 100)}%")
+                    if comments.get(criterion):
+                        st.caption(comments[criterion])
+        corrections = reveal.get("corrections", []) or []
+        if corrections:
+            st.markdown("**Suggested corrections**")
+        for correction in corrections:
             st.html(f'<div class="fz-correction"><s>{html.escape(correction.get("original", ""))}</s> '
                     f'&larr; <b>{html.escape(correction.get("corrected", ""))}</b></div>')
             if correction.get("explanation"):
                 st.caption(correction["explanation"])
-        for key, label in (("reference_answer", "Answer"), ("target_text", "Target text"),
+        for key, label in (("reference_answer", "Correct answer"), ("target_text", "Target text"),
                            ("transcript", "What the recording says"),
                            ("english_translation", "Translation"), ("meaning", "Meaning"),
                            ("explanation", "Why")):
             value = reveal.get(key)
             if isinstance(value, str) and value and not (key == "reference_answer" and result.correct):
                 st.markdown(f"**{label}**")
-                text_block(value, small=True)
-        metrics = result.metrics or {}
+                if has_arabic(value) and not ARABIC_RUN.fullmatch(value.strip()) and key == "explanation":
+                    bidi(value)
+                else:
+                    text_block(value, small=True)
+        if open_task and isinstance(reveal.get("example_response"), str) and decision == "approved" and not reason:
+            with st.expander("See an example answer", icon=":material/description:"):
+                arabic(reveal["example_response"], small=True)
         if isinstance(metrics.get("wer"), (int, float)):
             accuracy = round((1 - float(metrics["wer"])) * 100)
-            st.metric("Words recognised", f"{max(0, accuracy)}%", border=True)
+            st.metric("Words that came through clearly", f"{max(0, accuracy)}%", border=True)
             if metrics.get("missing_words"):
-                st.caption("Not recognised: " + "، ".join(metrics["missing_words"]))
-        if isinstance(metrics.get("word_clarity"), (int, float)):
-            st.caption(f"Clarity hint: the recogniser was {round(metrics['word_clarity'] * 100)}% "
-                       "confident on average"
-                       + (f"; unsure about {'، '.join(metrics['unclear_words'])}" if metrics.get("unclear_words") else "")
-                       + ". This is not a pronunciation grade.")
-        if result.not_measured:
-            st.caption("Not measured: " + "; ".join(result.not_measured))
-        with st.expander("How Faseeh decided", icon=":material/account_tree:", expanded=developer):
-            st.markdown(f"**Critic decision:** {decision.replace('_', ' ')} · reviewed by "
-                        f"{critic.reviewed_by} · progress updated: "
-                        f"{'yes' if response['state_updated'] else 'no'}")
-            st.caption(result.evidence)
-            st.dataframe([{"check": c.name, "passed": c.passed, "detail": c.detail} for c in critic.checks],
-                         hide_index=True, alt="Critic checks")
-            st.dataframe([{"step": s["node"], "ms": s["ms"],
-                           "details": ", ".join(f"{k}={v}" for k, v in s.items() if k not in ("node", "ms"))}
-                          for s in response["trace"]], hide_index=True, alt="Supervisor graph steps")
-            if developer and metrics:
-                st.json(metrics, expanded=False)
+                st.caption("Try these words again: " + "، ".join(metrics["missing_words"]))
+        if metrics.get("unclear_words"):
+            st.caption("Say these more clearly: " + "، ".join(metrics["unclear_words"]))
+        if result.skill == Skill.speaking and decision == "approved":
+            st.caption("Pronunciation itself is not graded yet.")
+        if developer or developer_mode():
+            developer_details(response, expanded=developer)
+
+
+def developer_details(response: dict[str, Any], *, expanded: bool = False) -> None:
+    """Technical view of one submission: graph trace with timings, transcription, assessment,
+    Critic checks and the mastery update. Developer mode only."""
+    result, critic = response["result"], response["critic"]
+    trace = response.get("trace") or []
+    total_ms = sum(float(s.get("ms") or 0) for s in trace)
+    with st.expander(f"Developer details · {round(total_ms)} ms · Critic {critic.decision.value.replace('_', ' ')}",
+                     icon=":material/account_tree:", expanded=expanded):
+        st.markdown(f"**Critic decision:** {critic.decision.value.replace('_', ' ')} · reviewed by "
+                    f"{critic.reviewed_by} · revisions {response.get('revisions', 0)} · mastery updated: "
+                    f"{'yes' if response['state_updated'] else 'no'}")
+        if critic.reasons:
+            st.caption("Critic reasons: " + " ".join(critic.reasons))
+        st.markdown(f"**Assessment:** correct={result.correct} · score={result.score} · "
+                    f"confidence={result.confidence} · by {result.generated_by}")
+        st.caption(result.evidence)
+        if result.measured or result.not_measured:
+            st.caption("Measured: " + ("; ".join(result.measured) or "–")
+                       + " · Not measured: " + ("; ".join(result.not_measured) or "–"))
+        asr = response.get("asr") or {}
+        if asr:
+            st.markdown(f"**Transcription:** {asr.get('provider')} {asr.get('model')} · "
+                        f"{asr.get('processing_seconds')} s for {asr.get('duration_seconds')} s of audio · "
+                        f"format {asr.get('audio_format')} · language p={asr.get('language_probability')}")
+        st.dataframe([{"step": s["node"], "ms": s["ms"],
+                       "details": ", ".join(f"{k}={v}" for k, v in s.items() if k not in ("node", "ms"))}
+                      for s in trace], hide_index=True, alt="Supervisor graph steps")
+        st.dataframe([{"check": c.name, "passed": c.passed, "detail": c.detail} for c in critic.checks],
+                     hide_index=True, alt="Critic checks")
+        if response.get("mastery"):
+            st.caption("Mastery: " + " · ".join(f"{getattr(k, 'value', k)} {round(v * 100)}%"
+                                                 for k, v in response["mastery"].items()))
+        if result.metrics:
+            st.json(result.metrics, expanded=False)
 
 
 # ---------------------------------------------------------------------- practice flow
@@ -520,7 +689,7 @@ def practice(skill: Skill, *, tasks: list[str]) -> None:
                         st.caption("No glossary entries for the words in this text yet.")
             if response is None:
                 given = answer_controls(activity, round_key)
-                if st.button("Check my answer", type="primary", icon=":material/send:",
+                if st.button(submit_label(activity), type="primary", icon=":material/send:",
                              disabled=needs_selection(activity) and not given,
                              key=f"{round_key}_submit", width="stretch"):
                     if not given:
@@ -531,7 +700,7 @@ def practice(skill: Skill, *, tasks: list[str]) -> None:
                             st.session_state[f"{prefix}_response"] = outcome
                             st.rerun()
         if response is not None:
-            show_result(response)
+            show_result(response, activity=activity)
             if st.button("Next exercise", icon=":material/arrow_forward:", type="primary",
                          key=f"{round_key}_next"):
                 st.session_state.pop(f"{prefix}_activity", None)
@@ -542,13 +711,14 @@ def practice(skill: Skill, *, tasks: list[str]) -> None:
 
 
 def lesson_panel(activity: Activity, skill: Skill) -> None:
-    if skill not in (Skill.reading, Skill.writing, Skill.grammar):
+    # Grammar shows its full lesson above the exercise (vocab_grammar page), so no side panel.
+    if skill not in (Skill.reading, Skill.writing):
         return
     with st.container(border=True):
         st.markdown("**Lesson notes**")
         use_ai = st.toggle("Explain with the AI tutor", key=f"lesson_ai_{activity.activity_id}",
                            disabled=not llm_ready(),
-                           help="Uses Gemini to add vocabulary and structure notes. Never shows the answer.")
+                           help="Adds extra vocabulary and sentence-structure notes. It never shows the answer.")
         if st.button("Show notes", key=f"lesson_btn_{activity.activity_id}", icon=":material/school:"):
             with st.spinner("Preparing notes..."):
                 lesson = get_supervisor().lesson(activity.activity_id, use_llm=use_ai)
@@ -558,27 +728,90 @@ def lesson_panel(activity: Activity, skill: Skill) -> None:
             render_lesson(lesson)
 
 
-def render_lesson(lesson: dict[str, Any]) -> None:
-    for key in ("explanation", "explanation_en", "llm_summary", "structure_notes"):
-        if lesson.get(key):
-            st.markdown(lesson[key])
+def _lesson_heading(title: str) -> None:
+    st.html(f'<div class="fz-lesson-h">{html.escape(title)}</div>')
+
+
+def _bullets(items: list[str]) -> None:
+    st.html("<ul class='fz-bidi' style='margin:.1rem 0 .3rem'>"
+            + "".join(f"<li style='margin:.15rem 0'>{bidi_html(i)}</li>" for i in items) + "</ul>")
+
+
+def _examples(examples: list[Any]) -> None:
+    """Arabic example (right-to-left) with its English translation directly below it."""
+    blocks = []
+    for example in examples:
+        if isinstance(example, str):
+            example = {"arabic": example}
+        if isinstance(example, dict) and example.get("arabic"):
+            english = f'<p class="fz-ex-en fz-bidi">{bidi_html(example.get("english") or "")}</p>' if example.get("english") else ""
+            blocks.append(f'<div class="fz-ex"><p class="fz-ex-ar" lang="ar" dir="rtl">'
+                          f'{html.escape(example["arabic"])}</p>{english}</div>')
+    if blocks:
+        st.html("".join(blocks))
+
+
+def render_grammar_lesson(lesson: dict[str, Any], *, practice_note: bool = True) -> None:
+    """Grammar lesson in fixed sections: rule, explanation, Arabic examples with translations,
+    common mistakes, practice. English and Arabic are kept apart; Arabic quoted inside English
+    is isolated so it displays right-to-left correctly."""
+    summary = lesson.get("summary") or (lesson.get("explanation_en") or "").split(". ")[0]
+    _lesson_heading("Grammar rule")
+    bidi(summary, css="font-weight:600;font-size:1.05rem")
+    _lesson_heading("Explanation")
+    bidi(lesson.get("explanation_en") or "")
+    if lesson.get("llm_summary"):
+        bidi(lesson["llm_summary"])
+    if lesson.get("rules"):
+        st.caption("Key points")
+        _bullets(lesson["rules"])
+    examples = (lesson.get("examples") or []) + (lesson.get("llm_examples") or [])
+    if examples:
+        _lesson_heading("Arabic examples")
+        st.caption("Each example is followed by its English translation.")
+        _examples(examples)
+    mistakes = (lesson.get("common_mistakes") or []) + (lesson.get("llm_common_mistakes") or [])
+    if mistakes or lesson.get("exceptions"):
+        _lesson_heading("Common mistakes")
+        if mistakes:
+            _bullets(mistakes)
+        if lesson.get("exceptions"):
+            st.caption("Exceptions to remember")
+            _bullets(lesson["exceptions"])
+    if lesson.get("llm_tip"):
+        _lesson_heading("Study tip")
+        bidi(lesson["llm_tip"])
+    if practice_note:
+        _lesson_heading("Practice")
+        count = lesson.get("exercise_count")
+        st.markdown("Answer the exercise below to check your understanding."
+                    + (f" This topic has {count} exercises; choose **Next exercise** to keep practising." if count else ""))
     if lesson.get("explanation_ar"):
-        arabic(lesson["explanation_ar"], small=True)
-    for rule in lesson.get("rules") or []:
-        st.markdown(f"- {rule}")
+        with st.expander("Read this explanation in Arabic", icon=":material/translate:"):
+            arabic(lesson["explanation_ar"], small=True)
+
+
+def render_lesson(lesson: dict[str, Any]) -> None:
+    if lesson.get("rules") and lesson.get("explanation_en"):
+        render_grammar_lesson(lesson)
+        return
+    for key in ("explanation", "llm_summary", "structure_notes"):
+        if lesson.get(key):
+            bidi(lesson[key])
     for item in lesson.get("vocabulary") or []:
         st.markdown(f"- **{item.get('arabic')}** — {item.get('english')}")
-    for example in (lesson.get("examples") or []) + (lesson.get("llm_examples") or []):
-        if isinstance(example, dict):
-            arabic(example.get("arabic", ""), small=True)
-            st.caption(example.get("english", ""))
-    for question in lesson.get("questions") or []:
-        if isinstance(question, dict) and question.get("focus") != "source_question":
-            st.markdown(f"- {question.get('question')}")
+    _examples(lesson.get("examples") or [])
+    if lesson.get("contextual_examples"):
+        _examples(lesson["contextual_examples"])
+    questions = [q.get("question") for q in lesson.get("questions") or []
+                 if isinstance(q, dict) and q.get("focus") != "source_question" and q.get("question")]
+    if questions:
+        st.caption("Questions to think about")
+        _bullets(questions)
     for warning in lesson.get("warnings") or []:
         st.caption(warning)
     st.caption("Notes from approved content" if lesson.get("generated_by") in (None, "content", "offline-template")
-               else f"AI-generated notes ({lesson.get('generated_by')}), checked so they never reveal the answer")
+               else "Includes notes from the AI tutor, checked so they never reveal the answer")
 
 
 def progress_panel(skill: Skill) -> None:

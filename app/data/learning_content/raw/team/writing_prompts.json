@@ -24,7 +24,12 @@
       ],
       "min_words": 8,
       "example": "اسمي سارة. أنا من كندا. أنا طالبة.",
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "Your name",
+        "Where you are from",
+        "What you do (student, teacher, engineer...)"
+      ]
     },
     {
       "id": "wr_a1_family",
@@ -43,7 +48,12 @@
         "أخت"
       ],
       "min_words": 8,
-      "example": "أبي معلّم. أمّي طبيبة. عندي أخ صغير."
+      "example": "أبي معلّم. أمّي طبيبة. عندي أخ صغير.",
+      "ideas": [
+        "How many people are in your family",
+        "A name and one detail about one person",
+        "Where your family lives"
+      ]
     },
     {
       "id": "wr_a1_room",
@@ -61,7 +71,12 @@
         "نافذة"
       ],
       "min_words": 8,
-      "example": "هذه غرفتي. في الغرفة سرير ونافذة. الغرفة صغيرة وجميلة."
+      "example": "هذه غرفتي. في الغرفة سرير ونافذة. الغرفة صغيرة وجميلة.",
+      "ideas": [
+        "Is your room big or small?",
+        "One or two things in your room (a bed, a desk, a window)",
+        "A colour you can see in your room"
+      ]
     },
     {
       "id": "wr_a2_routine",
@@ -80,7 +95,12 @@
       ],
       "min_words": 25,
       "example": "أستيقظ في الساعة السابعة صباحًا. أتناول الفطور ثمّ أذهب إلى العمل. في المساء أقرأ كتابًا أو أزور أصدقائي.",
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "What time you wake up",
+        "What you do in the morning, the afternoon and the evening",
+        "Words for order: first, then, after that"
+      ]
     },
     {
       "id": "wr_a2_weekend",
@@ -98,13 +118,18 @@
         "شاهدتُ"
       ],
       "min_words": 25,
-      "example": "في عطلة نهاية الأسبوع زرتُ جدّي. تناولنا الغداء معًا ثمّ ذهبنا إلى الحديقة. في المساء شاهدتُ فيلمًا مع أختي."
+      "example": "في عطلة نهاية الأسبوع زرتُ جدّي. تناولنا الغداء معًا ثمّ ذهبنا إلى الحديقة. في المساء شاهدتُ فيلمًا مع أختي.",
+      "ideas": [
+        "Where you went",
+        "Who you were with",
+        "One thing you enjoyed"
+      ]
     },
     {
       "id": "wr_a2_city",
       "level": "A2",
       "topic": "places",
-      "prompt": "Write a short message to a friend describing your city.",
+      "prompt": "Write a short message to a friend describing the city or town where you live.",
       "objective": "Describe a place with adjectives and simple comparisons.",
       "grammar_targets": [
         "idafa",
@@ -117,13 +142,18 @@
         "قريب من"
       ],
       "min_words": 25,
-      "example": "مدينتي صغيرة وهادئة. فيها سوق قديم وحديقة كبيرة. بيتي قريب من مركز المدينة."
+      "example": "مدينتي صغيرة وهادئة. فيها سوق قديم وحديقة كبيرة. بيتي قريب من مركز المدينة.",
+      "ideas": [
+        "The name of your city and where it is",
+        "One or two places you like there",
+        "What the weather is usually like"
+      ]
     },
     {
       "id": "wr_b1_problem_email",
       "level": "B1",
       "topic": "problems",
-      "prompt": "Write an email explaining a problem and requesting help.",
+      "prompt": "Write an email to your university's student services office. Explain a problem you have and ask them to help you solve it.",
       "objective": "Explain a situation, give a reason and make a polite request in connected text.",
       "grammar_targets": [
         "لأنّ / بسبب",
@@ -136,7 +166,12 @@
       ],
       "min_words": 50,
       "example": "السيد المدير المحترم، تحية طيبة وبعد، أكتب إليكم لأنّ جهاز الحاسوب في مكتبي لا يعمل منذ يومين. أرجو أن ترسلوا فنيًّا لإصلاحه في أقرب وقت. وتفضّلوا بقبول فائق الاحترام.",
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "Example problems: you cannot log in to your online courses, your timetable is wrong, or something in your room is broken",
+        "When the problem started and how it affects you",
+        "What you would like them to do, and a polite closing"
+      ]
     },
     {
       "id": "wr_b1_trip",
@@ -154,13 +189,18 @@
         "استمتعتُ"
       ],
       "min_words": 50,
-      "example": "في الصيف الماضي سافرتُ مع أسرتي إلى مدينة ساحلية. زرنا المتحف الذي يقع قرب الميناء وأكلنا السمك الطازج. كانت الرحلة ممتعة وشعرتُ بالراحة بعد عام طويل من العمل."
+      "example": "في الصيف الماضي سافرتُ مع أسرتي إلى مدينة ساحلية. زرنا المتحف الذي يقع قرب الميناء وأكلنا السمك الطازج. كانت الرحلة ممتعة وشعرتُ بالراحة بعد عام طويل من العمل.",
+      "ideas": [
+        "Where you went and who you travelled with",
+        "Two things you did there",
+        "How you felt, and whether you would go back"
+      ]
     },
     {
       "id": "wr_b1_advice",
       "level": "B1",
       "topic": "study",
-      "prompt": "Give advice to a new student who wants to learn Arabic.",
+      "prompt": "A friend is about to start learning Arabic. Write them a short message with at least three pieces of advice, and explain why each one helps.",
       "objective": "Give recommendations and justify them.",
       "grammar_targets": [
         "أنصحك بأن + subjunctive",
@@ -172,13 +212,20 @@
         "يوميًّا"
       ],
       "min_words": 50,
-      "example": "أنصحك بأن تقرأ نصًّا قصيرًا كلّ يوم وأن تكتب الكلمات الجديدة في دفتر. من المهمّ أن تستمع إلى الأخبار وأن تتكلّم مع زملائك بالعربية، لأنّ الممارسة اليومية تجعل التعلّم أسهل."
+      "example": "أنصحك بأن تقرأ نصًّا قصيرًا كلّ يوم وأن تكتب الكلمات الجديدة في دفتر. من المهمّ أن تستمع إلى الأخبار وأن تتكلّم مع زملائك بالعربية، لأنّ الممارسة اليومية تجعل التعلّم أسهل.",
+      "ideas": [
+        "What to practise every day, and for how long",
+        "How to learn and remember new words",
+        "Using Arabic media: news, songs, podcasts or series",
+        "Why it is fine to make mistakes"
+      ],
+      "response_kind": "feedback"
     },
     {
       "id": "wr_b2_argument",
       "level": "B2",
       "topic": "opinions",
-      "prompt": "Write an organized argumentative paragraph with reasons and examples.",
+      "prompt": "Is learning Arabic worth the effort? Write an argumentative paragraph that answers this question: state your opinion clearly, give at least two reasons, and support each reason with an example.",
       "objective": "State a position and support it with reasons and examples in a structured paragraph.",
       "grammar_targets": [
         "إنّ وأخواتها",
@@ -190,7 +237,13 @@
         "على سبيل المثال"
       ],
       "min_words": 90,
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "The importance of learning Arabic",
+        "The challenges of learning a new language",
+        "The benefits of practising Arabic every day",
+        "Linking words: أولًا، ثانيًا، على سبيل المثال، لذلك"
+      ]
     },
     {
       "id": "wr_b2_technology",
@@ -207,13 +260,18 @@
         "سلبيات",
         "التركيز"
       ],
-      "min_words": 90
+      "min_words": 90,
+      "ideas": [
+        "Advantages: finding information quickly, learning apps, working together on projects",
+        "Disadvantages: distraction, less face-to-face interaction, cheating",
+        "Your conclusion: should schools allow them, ban them, or set rules?"
+      ]
     },
     {
       "id": "wr_b2_complaint",
       "level": "B2",
       "topic": "formal correspondence",
-      "prompt": "Write a formal letter of complaint about a service you received.",
+      "prompt": "Write a formal letter of complaint to a company about a service you received that was not acceptable.",
       "objective": "Use formal register to describe a problem and request a specific remedy.",
       "grammar_targets": [
         "passive voice",
@@ -224,13 +282,18 @@
         "تعويض",
         "أتقدّم إليكم"
       ],
-      "min_words": 90
+      "min_words": 90,
+      "ideas": [
+        "Example services: a hotel stay, an internet or phone provider, a late or damaged delivery",
+        "What happened and when",
+        "What you expect the company to do (a refund, a repair, an apology)"
+      ]
     },
     {
       "id": "wr_c1_compare",
       "level": "C1",
       "topic": "perspectives",
-      "prompt": "Write a structured essay comparing perspectives on a topic.",
+      "prompt": "Some people prefer to live in a big city; others prefer a small town or the countryside. Write a structured essay that compares these two points of view fairly, then give and justify your own opinion.",
       "objective": "Compare viewpoints in a well-organised essay with introduction, body and conclusion.",
       "grammar_targets": [
         "complex subordination",
@@ -242,13 +305,18 @@
         "خلاصة القول"
       ],
       "min_words": 150,
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "Work opportunities, services and culture in the city",
+        "Calm, nature, community and the cost of living outside it",
+        "An introduction, one paragraph for each view, and a conclusion with your opinion"
+      ]
     },
     {
       "id": "wr_c1_summary",
       "level": "C1",
       "topic": "academic skills",
-      "prompt": "Summarise the main arguments of an article you have read recently and evaluate them.",
+      "prompt": "Summarise the main arguments of an article you have read recently (in any language), then evaluate how convincing they are.",
       "objective": "Summarise and critically evaluate a text using reporting language.",
       "grammar_targets": [
         "reported speech (يرى الكاتب أنّ)",
@@ -259,7 +327,12 @@
         "يستند إلى",
         "مأخذ"
       ],
-      "min_words": 150
+      "min_words": 150,
+      "ideas": [
+        "If no article comes to mind, choose a well-known debate: working from home, electric cars, or artificial intelligence in education",
+        "Present the writer's two or three main arguments in your own words",
+        "Say which argument is strongest and which is weakest, and why"
+      ]
     },
     {
       "id": "wr_c1_proposal",
@@ -276,13 +349,18 @@
         "جدوى",
         "تحفّظات"
       ],
-      "min_words": 150
+      "min_words": 150,
+      "ideas": [
+        "Example changes: flexible working hours, a mentoring programme, reducing paper use",
+        "Why the change is needed and what it would improve",
+        "One or two likely objections and how you would answer them"
+      ]
     },
     {
       "id": "wr_c2_analytical",
       "level": "C2",
       "topic": "academic",
-      "prompt": "Produce a nuanced academic or analytical text for a specified audience.",
+      "prompt": "Write an analytical article for university students on how social media is changing the way young people use Arabic. Discuss at least two effects, weigh the evidence, and reach a balanced conclusion.",
       "objective": "Write a precise, stylistically appropriate analytical text for expert readers.",
       "grammar_targets": [
         "full control of case and mood",
@@ -294,7 +372,12 @@
         "استنتاج"
       ],
       "min_words": 220,
-      "pipeline_prompt": true
+      "pipeline_prompt": true,
+      "ideas": [
+        "Mixing Arabic with English, or writing Arabic in Latin letters (Arabizi)",
+        "More reading and writing in Arabic every day than before",
+        "Effects on Modern Standard Arabic compared with the spoken dialects"
+      ]
     },
     {
       "id": "wr_c2_literary",
@@ -311,7 +394,12 @@
         "بلاغة",
         "دلالة"
       ],
-      "min_words": 220
+      "min_words": 220,
+      "ideas": [
+        "A poem by Mahmoud Darwish or Nizar Qabbani",
+        "A novel or short story by Naguib Mahfouz or Tayeb Salih",
+        "Comment on imagery, word choice and structure, as well as the ideas"
+      ]
     },
     {
       "id": "wr_c2_editorial",
@@ -328,7 +416,12 @@
         "تداعيات",
         "مسؤولية"
       ],
-      "min_words": 220
+      "min_words": 220,
+      "ideas": [
+        "Example issues: the cost of housing for young people, reading habits, protecting the environment, the place of Arabic in schools",
+        "Open with a strong claim, then support it with evidence",
+        "Answer the main counter-argument before your conclusion"
+      ]
     },
     {
       "id": "wr_b2_cover_letter",
@@ -345,7 +438,12 @@
         "مهارات",
         "أتطلّع إلى"
       ],
-      "min_words": 90
+      "min_words": 90,
+      "ideas": [
+        "The position you are applying for and where you saw it",
+        "Two skills or experiences that make you suitable",
+        "Why you want to work for this organisation"
+      ]
     },
     {
       "id": "wr_c1_report",
@@ -363,7 +461,12 @@
         "انخفاض",
         "تشير النتائج"
       ],
-      "min_words": 150
+      "min_words": 150,
+      "ideas": [
+        "Example data: a class survey about study habits, or statistics on how people use public transport",
+        "Describe the two or three most important findings",
+        "What the findings suggest, and one recommendation"
+      ]
     },
     {
       "id": "wr_c1_review",
@@ -380,7 +483,12 @@
         "يفتقر إلى",
         "في المجمل"
       ],
-      "min_words": 150
+      "min_words": 150,
+      "ideas": [
+        "A film, novel or exhibition you saw recently",
+        "What works well and what is less successful",
+        "Who you would recommend it to"
+      ]
     },
     {
       "id": "wr_c2_policy",
@@ -398,7 +506,12 @@
         "مخاطر",
         "تنفيذ"
       ],
-      "min_words": 220
+      "min_words": 220,
+      "ideas": [
+        "Example measures: a national reading programme, Arabic libraries in every school, Arabic children's apps",
+        "Evidence that the measure works, and what it would cost",
+        "Risks and how to reduce them"
+      ]
     },
     {
       "id": "wr_c2_essay_language",
@@ -416,7 +529,12 @@
         "عامّية",
         "مقاربة"
       ],
-      "min_words": 220
+      "min_words": 220,
+      "ideas": [
+        "Arguments for: learners can talk to people from the start",
+        "Arguments against: time, confusion, and the choice of dialect",
+        "Your own reasoned position"
+      ]
     },
     {
       "id": "wr_c2_tribute",
@@ -433,7 +551,12 @@
         "رحل",
         "خلّد"
       ],
-      "min_words": 220
+      "min_words": 220,
+      "ideas": [
+        "Choose someone you admire: a writer, a scientist, an activist or an artist",
+        "Key facts from their life and work",
+        "Why they matter to you, written in a literary register"
+      ]
     }
   ]
 }

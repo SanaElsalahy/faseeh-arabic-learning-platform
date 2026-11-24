@@ -48,6 +48,7 @@ class TeamImporter(BaseImporter):
                 "explanation_ar": topic["explanation_ar"], "rules": topic["rules"],
                 "examples": topic["examples"], "exceptions": topic.get("exceptions", []),
                 "exercises": topic["exercises"], "cefr_justification": topic["cefr_justification"],
+                "summary": topic.get("summary"), "common_mistakes": topic.get("common_mistakes", []),
                 "source_id": topic["id"]}, dedupe_key=topic["id"])
 
     def _writing(self) -> Iterable[Optional[ContentRecord]]:
@@ -62,6 +63,8 @@ class TeamImporter(BaseImporter):
                 "vocabulary_targets": prompt.get("vocabulary_targets", []),
                 "min_words": prompt.get("min_words"),
                 "reference_answers": [prompt["example"]] if prompt.get("example") else [],
+                "ideas": prompt.get("ideas", []),
+                "response_kind": prompt.get("response_kind", "answer"),
                 "source_id": prompt["id"]}, dedupe_key=prompt["id"])
 
     def _speaking(self) -> Iterable[Optional[ContentRecord]]:
@@ -73,6 +76,7 @@ class TeamImporter(BaseImporter):
                 "task": "scenario", "scenario": item["scenario"], "prompt": item["prompt"],
                 "expected_elements": item["expected_elements"], "rubric": data["rubric"],
                 "language_objectives": item.get("language_objectives", []),
+                "ideas": item.get("ideas", []),
                 "source_id": item["id"]}, dedupe_key=item["id"])
 
     def _reading(self) -> Iterable[Optional[ContentRecord]]:

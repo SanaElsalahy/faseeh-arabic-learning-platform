@@ -52,10 +52,13 @@ export function TtsButton({ text, rate = 0.9, label = 'Listen' }: { text: string
   </div>;
 }
 
-interface RecorderProps { onRecorded: (blob: Blob) => void; disabled?: boolean }
+interface RecorderProps { onRecorded: (blob: Blob) => void; disabled?: boolean; busy?: boolean }
 
-/** Microphone recording with MediaRecorder; the blob is uploaded for Whisper transcription. */
-export function Recorder({ onRecorded, disabled }: RecorderProps) {
+/**
+ * Microphone recording with MediaRecorder. Records compressed Opus (WebM/Ogg) where the browser
+ * supports it, mono, so the upload is small; the server transcribes it.
+ */
+export function Recorder({ onRecorded, disabled, busy }: RecorderProps) {
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState('');
   const [seconds, setSeconds] = useState(0);
@@ -69,9 +72,10 @@ export function Recorder({ onRecorded, disabled }: RecorderProps) {
   async function start() {
     setError('');
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
       const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported(t));
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      // 32 kbit/s Opus is plenty for speech recognition and keeps the upload small.
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
       chunks.current = [];
       recorder.ondataavailable = event => { if (event.data.size) chunks.current.push(event.data); };
       recorder.onstop = () => {
@@ -94,7 +98,8 @@ export function Recorder({ onRecorded, disabled }: RecorderProps) {
 
   if (!supported) return <p className="inline-note">Recording is not supported in this browser; type a transcript instead.</p>;
   return <div className="recorder">
-    {recording
+    {busy && !recording ? <button type="button" className="button button--outline" disabled><span className="spinner spinner--inline" aria-hidden="true" /> Processing your recording…</button>
+      : recording
       ? <button type="button" className="button button--primary" onClick={stop}><Icon name="stop" size={16} /> Stop recording ({seconds}s)</button>
       : <button type="button" className="button button--outline" onClick={() => void start()} disabled={disabled}><Icon name="mic" size={16} /> Record with microphone</button>}
     {error && <small className="form-error">{error}</small>}

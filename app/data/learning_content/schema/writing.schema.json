@@ -242,6 +242,22 @@
       ],
       "default": null,
       "title": "Audio"
+    },
+    "ideas": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ideas",
+      "type": "array"
+    },
+    "response_kind": {
+      "default": "answer",
+      "enum": [
+        "answer",
+        "feedback"
+      ],
+      "title": "Response Kind",
+      "type": "string"
     }
   },
   "required": [

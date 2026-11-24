@@ -75,9 +75,9 @@ export function VocabularyPage({ learnerId, onProgressUpdated }: { learnerId: st
         {activity && <article className="activity-card"><ContentBadges activity={activity} /><ActivityBody activity={activity} />
           {!lesson && !result && <button className="text-link" onClick={() => api.lesson(activity.activity_id).then(r => setLesson(r.lesson)).catch(() => undefined)}>Show study card (reveals the answer)</button>}
           {lesson && <LessonView lesson={lesson} />}
-          <AnswerForm activity={activity} busy={busy} done={Boolean(result)} onSubmit={submit} />
+          <AnswerForm key={activity.activity_id} activity={activity} busy={busy} done={Boolean(result)} onSubmit={submit} />
         </article>}
-        {result && <ResultCard response={result} onNext={() => void practise()} />}
+        {result && <ResultCard response={result} activity={activity} onNext={() => void practise()} />}
       </div>
       <aside className="practice-aside"><div className="aside-card"><p className="eyebrow">YOUR WORDS</p>{mastery ? <><div className="summary-stat"><span className="summary-stat__number">{mastery.known.length}</span><span>known (3+ correct in a row)</span></div><div className="summary-line"><span>Learning</span><strong>{mastery.learning.length}</strong></div><div className="summary-line"><span>Due for review</span><strong>{mastery.due_for_review.length}</strong></div>{mastery.due_for_review.length > 0 && <div className="word-chip-list">{mastery.due_for_review.slice(0, 8).map(w => <span className="word-chip" lang="ar" dir="rtl" key={w}>{w}</span>)}</div>}</> : <p>Practise a word to start tracking.</p>}</div></aside>
     </section>
@@ -118,7 +118,7 @@ export function GrammarPage({ learnerId, onProgressUpdated }: { learnerId: strin
 
   const details = activity?.details ?? {};
   return <>
-    <PageHeading eyebrow="SUPPORT SKILL" title={<>Grammar <span className="heading-arabic" lang="ar" dir="rtl">القواعد</span></>} description="Twelve MSA topics from the definite article to exception with إلّا, each with rules, examples and exercises. Topics are team-authored drafts awaiting teacher review; your weak topics are scheduled for spaced review." />
+    <PageHeading eyebrow="SUPPORT SKILL" title={<>Grammar <span className="heading-arabic" lang="ar" dir="rtl">القواعد</span></>} description={`${topics.length || 'Several'} Modern Standard Arabic topics, from the definite article to exceptions. Each lesson explains the rule in English, shows Arabic examples with translations and common mistakes, then lets you practise. Topics you find difficult come back for review.`} />
     <section className="practice-layout">
       <div className="practice-main">
         <div className="practice-toolbar">
@@ -129,12 +129,12 @@ export function GrammarPage({ learnerId, onProgressUpdated }: { learnerId: strin
         {loading && <LoadingState label="Loading topics…" />}
         {activity && <article className="activity-card">
           <ContentBadges activity={activity} />
-          {typeof details.title === 'string' && <p className="eyebrow">{details.title} · exercise {String(details.exercise_number)} of {String(details.exercise_count)}</p>}
-          {lesson && <details className="rubric" open={!result}><summary>Lesson: {typeof details.title === 'string' ? details.title : 'rules and examples'}</summary><LessonView lesson={lesson} /></details>}
+          {lesson && <details className="rubric lesson-toggle" open={!result}><summary>Lesson: {typeof details.title === 'string' ? details.title : 'rules and examples'}</summary><LessonView lesson={lesson} /></details>}
+          <p className="eyebrow practice-heading">PRACTICE{typeof details.exercise_number === 'number' ? ` · EXERCISE ${String(details.exercise_number)} OF ${String(details.exercise_count)}` : ''}</p>
           <ActivityBody activity={{ ...activity, content: '' }} />
-          <AnswerForm activity={activity} busy={busy} done={Boolean(result)} onSubmit={submit} />
+          <AnswerForm key={activity.activity_id} activity={activity} busy={busy} done={Boolean(result)} onSubmit={submit} />
         </article>}
-        {result && <ResultCard response={result} onNext={() => void exercise()} />}
+        {result && <ResultCard response={result} activity={activity} onNext={() => void exercise()} />}
       </div>
       <aside className="practice-aside"><div className="aside-card"><p className="eyebrow">TOPICS BY LEVEL</p><ul className="topic-list">{topics.map(t => <li key={t.id}><button className="text-link" onClick={() => void exercise(t.level)} disabled={busy}><span className="activity-level">{t.level}</span> {t.title}</button></li>)}</ul></div></aside>
     </section>

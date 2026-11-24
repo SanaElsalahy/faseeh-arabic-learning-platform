@@ -53,7 +53,7 @@ class SpeakingAgent(ContentSkillAgent):
             rubric=record.rubric,
             details={"scenario": record.scenario, "expected_elements": record.expected_elements,
                      "language_objectives": record.language_objectives,
-                     "pronunciation_scored": False})]
+                     "ideas": record.ideas, "pronunciation_scored": False})]
 
     def assess(self, activity: Activity, answer: str | None, audio_reference: str | None,
                transcript: str | None, learner_state: LearnerState,

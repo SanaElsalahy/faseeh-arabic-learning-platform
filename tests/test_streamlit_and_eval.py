@@ -52,10 +52,30 @@ def test_streamlit_app_starts_and_every_page_renders():
     assert not app.exception
     labels = [m.label for m in app.metric]
     assert "Estimated level" in labels and "Placement test" in labels
-    for page in ("placement", "reading", "writing", "listening", "speaking", "vocab_grammar",
-                 "progress", "dev_multi_agent", "dev_datasets", "dev_benchmark", "dev_health"):
+    for page in ("placement", "reading", "writing", "listening", "speaking", "vocab_grammar", "progress"):
         app.switch_page(f"app_pages/{page}.py").run()
         assert not app.exception, (page, [e.value for e in app.exception])
+    # Developer pages exist only in developer mode (sidebar toggle / ?dev=1).
+    app.session_state["dev_mode"] = True
+    app.run()
+    for page in ("dev_multi_agent", "dev_datasets", "dev_benchmark", "dev_health"):
+        app.switch_page(f"app_pages/{page}.py").run()
+        assert not app.exception, (page, [e.value for e in app.exception])
+
+
+def test_streamlit_learners_do_not_see_developer_pages():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
+    app = AppTest.from_file(str(script), default_timeout=180)
+    app.run()
+    assert app.session_state["dev_mode"] is False
+    toggle = app.toggle(key="dev_mode")
+    assert toggle.value is False
+    toggle.set_value(True).run()
+    assert not app.exception and app.session_state["dev_mode"] is True
 
 
 def test_streamlit_reading_practice_round_trip():
@@ -77,3 +97,25 @@ def test_streamlit_reading_practice_round_trip():
     assert not app.exception
     # A result panel is shown: either the success or the not-quite alert.
     assert app.success or app.error
+    # Learner view: no agent trace, timings or Critic checks.
+    assert not any("Developer details" in e.label for e in app.expander)
+
+
+def test_streamlit_free_writing_box_starts_empty_with_english_placeholder():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
+    app = AppTest.from_file(str(script), default_timeout=180)
+    app.run()
+    app.switch_page("app_pages/writing.py").run()
+    app.segmented_control(key="practice_writing_task").set_value("free_writing").run()
+    app.button(key="practice_writing_new").click().run()
+    assert not app.exception
+    box = next(t for t in app.text_area if t.key and t.key.endswith("_text"))
+    assert box.value == ""
+    assert box.placeholder in ("Write your answer in Arabic...", "Write your feedback here...")
+    submit = next(b for b in app.button if b.key and b.key.endswith("_submit"))
+    assert submit.label in ("Submit my answer", "Submit Feedback")
+    assert any(e.label == "Need some ideas?" for e in app.expander)

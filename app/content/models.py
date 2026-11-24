@@ -130,6 +130,12 @@ class WritingRecord(ContentRecord):
     vocabulary_targets: list[str] = Field(default_factory=list)
     min_words: Optional[int] = None
     audio: Optional[str] = None                       # dictation only
+    # Optional learner help shown under the prompt as "Need some ideas?": short English points
+    # that suggest what to write about without giving the answer away.
+    ideas: list[str] = Field(default_factory=list)
+    # "feedback" for prompts where the learner gives advice or feedback to someone; the interface
+    # then labels the response as feedback. Assessment is the same rubric either way.
+    response_kind: Literal["answer", "feedback"] = "answer"
 
     @model_validator(mode="after")
     def _task_requirements(self) -> "WritingRecord":
@@ -164,6 +170,7 @@ class SpeakingRecord(ContentRecord):
     rubric: list[str] = Field(default_factory=list)
     language_objectives: list[str] = Field(default_factory=list)
     reference_audio: Optional[str] = None
+    ideas: list[str] = Field(default_factory=list)   # "Need some ideas?" points (scenarios)
 
     @model_validator(mode="after")
     def _task_requirements(self) -> "SpeakingRecord":
@@ -201,6 +208,8 @@ class GrammarRecord(ContentRecord):
     exceptions: list[str] = Field(default_factory=list)
     exercises: list[Question] = Field(min_length=2)
     cefr_justification: str = Field(min_length=10)
+    summary: Optional[str] = None                     # the rule in one or two plain English sentences
+    common_mistakes: list[str] = Field(default_factory=list)  # English, learner-facing
 
 
 AnyRecord = Union[ReadingRecord, WritingRecord, ListeningRecord, SpeakingRecord,

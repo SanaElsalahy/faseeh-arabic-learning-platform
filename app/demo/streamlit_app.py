@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.demo.ui import STATIC, get_supervisor, inject_style, llm_ready, speech_ready, theme_type  # noqa: E402
+from app.demo.ui import (STATIC, developer_mode, get_supervisor, inject_style, llm_ready,  # noqa: E402
+                         speech_ready, theme_type)
+from app.speech.stt import preload_stt_in_background  # noqa: E402
 
 st.set_page_config(page_title="Faseeh · فصيح", page_icon=str(STATIC / "faseeh_icon.svg"),
                    layout="wide", initial_sidebar_state="auto")
@@ -29,7 +31,9 @@ if "tts_rate" not in st.session_state:
     st.session_state.tts_rate = 0.9
 
 inject_style()
-logo = "faseeh_logo_dark.svg" if theme_type() == "dark" else "faseeh_logo.svg"
+# Load the Whisper model in the background (once per process) so the first recording is fast.
+preload_stt_in_background()
+logo ="faseeh_logo_dark.svg" if theme_type() == "dark" else "faseeh_logo.svg"
 st.logo(str(STATIC / logo), icon_image=str(STATIC / "faseeh_icon.svg"), size="large")
 
 PAGES = {
@@ -62,7 +66,10 @@ PAGES = {
                 help="Configuration, agents, speech, NLP and database status."),
     ],
 }
-page = st.navigation(PAGES, position="sidebar", expanded=True)
+# Learners only see the learning pages. The developer pages (agent traces, datasets, benchmarks,
+# system health) appear when developer mode is on: sidebar toggle, ?dev=1 or FASEEH_DEVELOPER_MODE.
+visible = PAGES if developer_mode() else {"Learn": PAGES["Learn"]}
+page = st.navigation(visible, position="sidebar", expanded=True)
 
 with st.sidebar:
     st.html('<div class="fz-ar fz-accent-ar" style="font-size:1.05rem;margin-top:-.4rem">'
@@ -81,9 +88,12 @@ with st.sidebar:
             st.markdown(f":material/school: Level **{state.level.value}** · {source}")
         except Exception as exc:  # noqa: BLE001 - keep the sidebar usable; the page shows details
             st.caption(f"Profile unavailable: {type(exc).__name__}")
-    ai, (speech, _) = llm_ready(), speech_ready()
-    st.caption(("AI tutor ready" if ai else "AI tutor offline") + " · "
-               + ("speech ready" if speech else "speech offline"))
     st.caption("Modern Standard Arabic · English guidance")
+    if st.toggle("Developer mode", key="dev_mode",
+                 help="Shows agent traces, timings, speech-recognition details, Critic checks and the "
+                      "developer pages. Learners do not need this."):
+        ai, (speech, _) = llm_ready(), speech_ready()
+        st.caption(("AI tutor ready" if ai else "AI tutor offline") + " · "
+                   + ("speech ready" if speech else "speech offline"))
 
 page.run()

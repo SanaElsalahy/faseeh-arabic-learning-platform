@@ -8,6 +8,10 @@
 
 Audio is validated (format by magic bytes, size) before any model is touched. Whisper gives
 text only: nothing here scores pronunciation.
+
+Latency: loading the Whisper model takes several seconds, so :func:`preload_stt_in_background`
+loads it when the app starts instead of on the learner's first recording. Audio is decoded from
+memory (no temporary file) and CTranslate2 uses the available cores (up to eight).
 """
 
 from __future__ import annotations
@@ -15,7 +19,6 @@ from __future__ import annotations
 import io
 import logging
 import os
-import tempfile
 import threading
 import time
 from abc import ABC, abstractmethod
@@ -142,11 +145,17 @@ class FasterWhisperSTT(SpeechToText):
     _models: dict[tuple[str, str, str], Any] = {}
 
     def __init__(self, model_size: Optional[str] = None, device: Optional[str] = None,
-                 compute_type: Optional[str] = None) -> None:
+                 compute_type: Optional[str] = None, beam_size: Optional[int] = None,
+                 cpu_threads: Optional[int] = None) -> None:
         settings = get_settings()
         self.model_size = model_size or settings.whisper_model
         self.device = device or settings.whisper_device
         self.compute_type = compute_type or settings.whisper_compute_type
+        self.beam_size = beam_size or settings.whisper_beam_size
+        threads = cpu_threads if cpu_threads is not None else settings.whisper_cpu_threads
+        # faster-whisper defaults to 4 threads; use the machine's cores instead (capped at 8,
+        # leaving one for the web server).
+        self.cpu_threads = threads or max(1, min(8, (os.cpu_count() or 4) - 1))
 
     def available(self) -> tuple[bool, str]:
         try:
@@ -154,6 +163,10 @@ class FasterWhisperSTT(SpeechToText):
         except ImportError:
             return False, "faster-whisper is not installed (pip install faster-whisper)"
         return True, f"faster-whisper {self.model_size} on {self.device} ({self.compute_type})"
+
+    @classmethod
+    def is_loaded(cls) -> bool:
+        return bool(cls._models)
 
     @classmethod
     def model_is_cached(cls, model_size: str) -> bool:
@@ -175,7 +188,8 @@ class FasterWhisperSTT(SpeechToText):
             except ImportError as exc:
                 raise STTUnavailable("faster-whisper is not installed (pip install faster-whisper).") from exc
             try:
-                model = WhisperModel(self.model_size, device=self.device, compute_type=self.compute_type)
+                model = WhisperModel(self.model_size, device=self.device, compute_type=self.compute_type,
+                                     cpu_threads=self.cpu_threads if self.device == "cpu" else 0)
             except Exception as exc:  # download failure, unsupported compute type, ...
                 raise STTUnavailable(
                     f"Could not load Whisper model '{self.model_size}' ({type(exc).__name__}). "
@@ -188,30 +202,24 @@ class FasterWhisperSTT(SpeechToText):
         fmt = validate_audio(data, filename)
         model = self._model()
         started = time.perf_counter()
-        with tempfile.NamedTemporaryFile(suffix=f".{fmt}", delete=False) as handle:
-            handle.write(data)
-            path = handle.name
         try:
-            try:
-                segments_iter, info = model.transcribe(path, language=LANGUAGE, beam_size=5,
-                                                       vad_filter=True, word_timestamps=True)
-                # float(...) everywhere: faster-whisper returns numpy scalars, which the graph
-                # checkpointer (msgpack) cannot serialise.
-                segments = [{"start": round(float(s.start), 2), "end": round(float(s.end), 2),
-                             "text": s.text.strip(), "avg_logprob": round(float(s.avg_logprob), 3),
-                             # Per-word recognition probability: how sure Whisper was about each
-                             # word. An intelligibility hint, NOT a pronunciation score.
-                             "words": [{"word": w.word.strip(), "probability": round(float(w.probability), 3),
-                                        "start": round(float(w.start), 2), "end": round(float(w.end), 2)}
-                                       for w in (s.words or []) if w.word.strip()]}
-                            for s in segments_iter]
-            except Exception as exc:
-                raise STTError(f"Transcription failed ({type(exc).__name__}): the audio could not be decoded.") from exc
-        finally:
-            try:
-                os.unlink(path)
-            except OSError:
-                pass
+            # Decoded straight from memory (PyAV reads the file-like object), so no temporary
+            # file is written and deleted. VAD trims silence, so less audio is decoded.
+            segments_iter, info = model.transcribe(io.BytesIO(data), language=LANGUAGE,
+                                                   beam_size=self.beam_size, vad_filter=True,
+                                                   word_timestamps=True)
+            # float(...) everywhere: faster-whisper returns numpy scalars, which the graph
+            # checkpointer (msgpack) cannot serialise.
+            segments = [{"start": round(float(s.start), 2), "end": round(float(s.end), 2),
+                         "text": s.text.strip(), "avg_logprob": round(float(s.avg_logprob), 3),
+                         # Per-word recognition probability: how sure Whisper was about each
+                         # word. An intelligibility hint, NOT a pronunciation score.
+                         "words": [{"word": w.word.strip(), "probability": round(float(w.probability), 3),
+                                    "start": round(float(w.start), 2), "end": round(float(w.end), 2)}
+                                   for w in (s.words or []) if w.word.strip()]}
+                        for s in segments_iter]
+        except Exception as exc:
+            raise STTError(f"Transcription failed ({type(exc).__name__}): the audio could not be decoded.") from exc
         text = " ".join(s["text"] for s in segments if s["text"]).strip()
         warnings = [] if text else ["No speech was detected in the recording."]
         logprobs = [s["avg_logprob"] for s in segments]
@@ -286,4 +294,43 @@ def stt_status() -> dict[str, Any]:
     status = {"provider": service.name, "available": usable, "detail": reason}
     if isinstance(service, FasterWhisperSTT):
         status["model_cached"] = FasterWhisperSTT.model_is_cached(service.model_size)
+        status["model_loaded"] = FasterWhisperSTT.is_loaded()
+        status["beam_size"] = service.beam_size
+        status["cpu_threads"] = service.cpu_threads
     return status
+
+
+_preload_started = False
+_preload_guard = threading.Lock()
+
+
+def preload_stt_in_background() -> bool:
+    """Load the local Whisper model on a daemon thread so the first recording is not delayed.
+
+    Returns True when a preload was started. Does nothing for other providers, when the model is
+    not on disk yet (no surprise download of several hundred MB at start-up), when it is already
+    loaded, or when disabled with ``WHISPER_PRELOAD=false``.
+    """
+    global _preload_started
+    settings = get_settings()
+    service = get_stt()
+    if not settings.whisper_preload or not isinstance(service, FasterWhisperSTT):
+        return False
+    if FasterWhisperSTT.is_loaded() or not service.available()[0] \
+            or not FasterWhisperSTT.model_is_cached(service.model_size):
+        return False
+    with _preload_guard:
+        if _preload_started:
+            return False
+        _preload_started = True
+
+    def load() -> None:
+        started = time.perf_counter()
+        try:
+            service._model()
+            logger.info("Whisper model %s loaded in %.1fs", service.model_size, time.perf_counter() - started)
+        except STTError as exc:  # raised again, with details, on the first real request
+            logger.warning("Whisper preload failed: %s", exc)
+
+    threading.Thread(target=load, name="whisper-preload", daemon=True).start()
+    return True

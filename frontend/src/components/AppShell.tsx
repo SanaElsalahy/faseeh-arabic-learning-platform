@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
+import { useDevMode } from './DevMode';
 import { Icon, type IconName } from './Icon';
 import type { PageName } from '../App';
 
@@ -12,10 +13,13 @@ const navGroups: { label: string; items: { id: PageName; label: string; icon: Ic
     { id: 'progress', label: 'Progress', icon: 'chart' }, { id: 'recommendations', label: 'Next steps', icon: 'compass' },
     { id: 'agent', label: 'Learning guide', icon: 'chat' }, { id: 'profile', label: 'My profile', icon: 'user' }, { id: 'settings', label: 'Settings', icon: 'gear' }] },
 ];
+// Shown only in developer mode (Settings → Developer mode, or ?dev=1).
+const developerGroup: typeof navGroups[number] = { label: 'DEVELOPER', items: [{ id: 'developer', label: 'Developer console', icon: 'gear' }] };
 const pageTitles: Record<PageName, string> = {
   dashboard: 'Your learning space', onboarding: 'Welcome', placement: 'Placement test', reading: 'Reading', writing: 'Writing',
   listening: 'Listening', speaking: 'Speaking', vocabulary: 'Vocabulary', grammar: 'Grammar', progress: 'Your progress',
   recommendations: 'Next steps', agent: 'Learning guide', profile: 'Your learner profile', settings: 'Settings',
+  developer: 'Developer console',
 };
 
 interface Props {
@@ -28,6 +32,7 @@ interface Props {
 }
 
 export function AppShell({ page, learnerId, apiOnline, onNavigate, onLearnerChange, children }: Props) {
+  const { devMode } = useDevMode();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [draftId, setDraftId] = useState(learnerId);
   const [editingId, setEditingId] = useState(false);
@@ -50,14 +55,14 @@ export function AppShell({ page, learnerId, apiOnline, onNavigate, onLearnerChan
         <button className="brand" onClick={() => navigate('dashboard')} aria-label="Faseeh home">
           <span className="brand__mark" lang="ar" dir="rtl">ف</span><span className="brand__word"><span className="brand__arabic" lang="ar" dir="rtl">فصيح</span><span className="brand__divider">|</span><span className="brand__english">Faseeh</span></span>
         </button>
-        {navGroups.map(group => <div key={group.label}>
+        {(devMode ? [...navGroups, developerGroup] : navGroups).map(group => <div key={group.label}>
           <div className="sidebar__section-label">{group.label}</div>
           <nav className="side-nav" aria-label={group.label}>
             {group.items.map(item => <button key={item.id} className={`side-nav__item ${page === item.id ? 'side-nav__item--active' : ''}`} onClick={() => navigate(item.id)} aria-current={page === item.id ? 'page' : undefined}><Icon name={item.icon} size={18} /><span>{item.label}</span>{page === item.id && <span className="side-nav__active-dot" />}</button>)}
           </nav>
         </div>)}
         <div className="sidebar__bottom">
-          <div className="sidebar-note"><span className="sidebar-note__leaf"><Icon name="leaf" size={16} /></span><p><strong>Modern Standard Arabic</strong>English guidance · approved content · AI tutor reviewed by a Critic</p></div>
+          <div className="sidebar-note"><span className="sidebar-note__leaf"><Icon name="leaf" size={16} /></span><p><strong>Modern Standard Arabic</strong>English guidance · reviewed content · feedback you can trust</p></div>
           <div className="sidebar__footer"><span className={`api-status__dot ${apiOnline === false ? 'api-status__dot--offline' : ''}`} />{apiOnline === null ? 'Checking server…' : apiOnline ? 'Server connected' : 'Server offline'}</div>
         </div>
       </aside>

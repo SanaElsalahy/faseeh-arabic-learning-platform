@@ -306,6 +306,25 @@
       "minLength": 10,
       "title": "Cefr Justification",
       "type": "string"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary"
+    },
+    "common_mistakes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Common Mistakes",
+      "type": "array"
     }
   },
   "required": [

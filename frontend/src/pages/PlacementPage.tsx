@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityBody, AnswerForm, ContentBadges } from '../components/ActivityView';
-import { ErrorState, LoadingState } from '../components/FeedbackStates';
+import { ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
 import { Icon } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { api } from '../services/api';
@@ -100,8 +100,9 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
         <article className="activity-card">
           <ContentBadges activity={view.activity} />
           <ActivityBody activity={view.activity} />
-          <AnswerForm activity={view.activity} busy={busy} done={false} onSubmit={answer} />
-          {busy && <LoadingState label="Assessing…" />}
+          {/* key: each question gets a fresh form, so the previous answer is never carried over */}
+          <AnswerForm key={view.activity.activity_id} activity={view.activity} busy={busy} done={false} onSubmit={answer} />
+          {busy && <ProcessingState label="Saving your answer…" />}
           <div className="result-card__actions"><button className="text-link" onClick={() => void answer({ skip: true })} disabled={busy}>Skip this item (counts as incorrect)</button><button className="text-link" onClick={() => void finishEarly()} disabled={busy}>Finish early</button></div>
         </article>
       </div>

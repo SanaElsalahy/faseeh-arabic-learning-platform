@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { ActivityBody, AnswerForm, ContentBadges, ResultCard } from '../components/ActivityView';
+import { ActivityBody, AnswerForm, ContentBadges, DeveloperDetails, ResultCard } from '../components/ActivityView';
 import { ActivityHistory } from '../components/ActivityHistory';
 import { CefrJourney } from '../components/CefrJourney';
-import { EmptyState, ErrorState, LoadingState } from '../components/FeedbackStates';
+import { useDevMode } from '../components/DevMode';
+import { EmptyState, ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
 import { Icon } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { SkillProgressCard } from '../components/SkillProgressCard';
@@ -63,7 +64,7 @@ export function RecommendationsPage({ learnerId, refreshKey, onPractice }: { lea
   const [error, setError] = useState('');
   useEffect(() => { api.recommendations(learnerId).then(r => setItems(r.recommendations)).catch(err => setError(err instanceof Error ? err.message : 'Unavailable')); }, [learnerId, refreshKey]);
   return <>
-    <PageHeading eyebrow="RECOMMENDATIONS" title="What the Progress agent suggests" description="Ordered by priority: due spaced reviews first, then weak topics, then your least practised skills, then a stretch item." />
+    <PageHeading eyebrow="RECOMMENDATIONS" title="What to practise next" description="Ordered by priority: due spaced reviews first, then weak topics, then your least practised skills, then a stretch item." />
     {error && <ErrorState message={error} />}
     {!items && !error && <LoadingState />}
     {items && items.length === 0 && <EmptyState title="Nothing due yet" detail="Practise any skill and recommendations will appear." />}
@@ -73,8 +74,14 @@ export function RecommendationsPage({ learnerId, refreshKey, onPractice }: { lea
 
 // ------------------------------------------------------------------ agent guide
 
-export function AgentPage({ learnerId, onProgressUpdated }: { learnerId: string; onProgressUpdated: () => void }) {
-  const [message, setMessage] = useState('I want to practise B1 grammar');
+/**
+ * Learners: "tell us what you want to practise". Developers (developer mode, or the developer
+ * console) additionally see the parsed intent and every Supervisor step with timings.
+ */
+export function AgentPage({ learnerId, onProgressUpdated, developer = false }: { learnerId: string; onProgressUpdated: () => void; developer?: boolean }) {
+  const { devMode } = useDevMode();
+  const showInternals = developer || devMode;
+  const [message, setMessage] = useState(developer ? 'I want to practise B1 grammar' : '');
   const [response, setResponse] = useState<LearningRequestResponse | null>(null);
   const [result, setResult] = useState<SubmissionResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -83,7 +90,7 @@ export function AgentPage({ learnerId, onProgressUpdated }: { learnerId: string;
     event.preventDefault();
     setBusy(true); setError(''); setResult(null);
     try { setResponse(await api.learningRequest(learnerId, message)); }
-    catch (err) { setError(err instanceof Error ? err.message : 'The Supervisor could not answer.'); }
+    catch (err) { setError(err instanceof Error ? err.message : 'We could not find an exercise for that request.'); }
     finally { setBusy(false); }
   }
   async function submit(input: { answer?: string; transcript?: string; blob?: Blob }) {
@@ -96,15 +103,36 @@ export function AgentPage({ learnerId, onProgressUpdated }: { learnerId: string;
     finally { setBusy(false); }
   }
   return <>
-    <PageHeading eyebrow="LEARNING GUIDE" title="Ask the Supervisor" description="Type what you want to practise in English or Arabic. The Supervisor reads your request, checks your level, routes it to the right agent and shows every step." />
-    <form className="search-row" onSubmit={send}><input dir="auto" value={message} onChange={e => setMessage(e.target.value)} aria-label="Your request" /><button className="button button--primary" type="submit" disabled={busy}><Icon name="chat" size={16} /> Send</button></form>
+    {developer
+      ? <PageHeading eyebrow="DEVELOPER" title="Agent console" description="Send a request to the Supervisor and inspect the parsed intent, each graph step with its timing, the agent's assessment, the Critic checks and the mastery update." />
+      : <PageHeading eyebrow="LEARNING GUIDE" title="What would you like to practise?" description="Type what you want to practise in English or Arabic, for example “reading at B1” or “a listening exercise”, and Faseeh will find a suitable exercise for you." />}
+    <form className="search-row" onSubmit={send}><input dir="auto" value={message} onChange={e => setMessage(e.target.value)} aria-label="Your request" placeholder="For example: I want to practise B1 grammar" /><button className="button button--primary" type="submit" disabled={busy || !message.trim()}><Icon name="chat" size={16} /> {developer ? 'Send to the Supervisor' : 'Find an exercise'}</button></form>
     {error && <ErrorState message={error} />}
     {response && <section className="practice-layout"><div className="practice-main">
-      <div className="surface-card"><p className="eyebrow">SUPERVISOR</p><p>{response.message}</p><p className="inline-note">Intent: skill {response.intent.skill ?? '—'}, level {response.intent.level ?? 'your level'}, task {response.intent.task ?? 'any'} · method {response.intent.method} · confidence {Math.round(response.intent.confidence * 100)}%</p>
-        {response.trace.length > 0 && <ol className="trace-list">{response.trace.map((s, i) => <li key={i}><code>{s.node}</code><small>{s.ms} ms</small>{Object.entries(s).filter(([k]) => !['node', 'ms'].includes(k)).map(([k, v]) => <span className="trace__kv" key={k}>{k}={String(v)}</span>)}</li>)}</ol>}</div>
-      {response.activity && <article className="activity-card"><ContentBadges activity={response.activity} /><ActivityBody activity={response.activity} /><AnswerForm activity={response.activity} busy={busy} done={Boolean(result)} onSubmit={submit} /></article>}
-      {result && <ResultCard response={result} />}
+      <div className="surface-card"><p>{response.message}</p>
+        {showInternals && <><p className="inline-note">Intent: skill {response.intent.skill ?? '—'}, level {response.intent.level ?? 'your level'}, task {response.intent.task ?? 'any'} · method {response.intent.method} · confidence {Math.round(response.intent.confidence * 100)}%</p>
+        {response.trace.length > 0 && <ol className="trace-list">{response.trace.map((s, i) => <li key={i}><code>{s.node}</code><small>{s.ms} ms</small>{Object.entries(s).filter(([k]) => !['node', 'ms'].includes(k)).map(([k, v]) => <span className="trace__kv" key={k}>{k}={String(v)}</span>)}</li>)}</ol>}</>}</div>
+      {response.activity && <article className="activity-card"><ContentBadges activity={response.activity} /><ActivityBody activity={response.activity} /><AnswerForm key={response.activity.activity_id} activity={response.activity} busy={busy} done={Boolean(result)} onSubmit={submit} />{busy && <ProcessingState />}</article>}
+      {result && <ResultCard response={result} activity={response.activity} />}
+      {result && developer && !devMode && <DeveloperDetails response={result} />}
     </div><aside className="practice-aside"><div className="aside-card"><p className="eyebrow">TRY</p><ul className="prototype-list"><li>“reading comprehension passage B2”</li><li>“أريد تمرين استماع”</li><li>“dictation please”</li><li>“let me record myself speaking”</li></ul></div></aside></section>}
+  </>;
+}
+
+// ------------------------------------------------------------------ developer console
+
+/** Developer-only page: agent console plus the server's configuration and service status. */
+export function DeveloperPage({ learnerId, onProgressUpdated }: { learnerId: string; onProgressUpdated: () => void }) {
+  const [status, setStatus] = useState<SystemStatus | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => { api.systemStatus().then(setStatus).catch(err => setError(err instanceof Error ? err.message : 'Status unavailable')); }, []);
+  return <>
+    <AgentPage learnerId={learnerId} onProgressUpdated={onProgressUpdated} developer />
+    <section className="surface-card dev-status"><div className="card-heading"><div><p className="eyebrow">SYSTEM STATUS</p><h2>Configuration and services</h2></div><span className="card-heading__icon"><Icon name="gear" size={18} /></span></div>
+      {error && <ErrorState message={error} />}
+      {status && <div className="dev-status__grid">{(['config', 'speech', 'nlp', 'database', 'content', 'agents'] as const).map(key => key in status
+        ? <details key={key} open={key === 'config' || key === 'speech'}><summary>{key}</summary><pre className="dev-panel__json">{JSON.stringify((status as unknown as Record<string, unknown>)[key], null, 2)}</pre></details> : null)}</div>}
+    </section>
   </>;
 }
 
@@ -125,7 +153,7 @@ export function OnboardingPage({ learnerId, onLearnerChange, onPlacement, onDone
     <PageHeading eyebrow="WELCOME · أهلاً بك" title="Let’s set up your learning" description="Faseeh teaches Modern Standard Arabic through four skills, with vocabulary and grammar support. Tell us who you are and how you would like to start." />
     <section className="onboarding-grid">
       <div className="surface-card"><p className="eyebrow">STEP 1</p><h2>Your learner name</h2><p>Progress is stored under this name on the server (no password in this prototype).</p><input className="text-input" value={draft} onChange={e => setDraft(e.target.value)} aria-label="Learner name" /></div>
-      <div className="surface-card onboarding-choice"><p className="eyebrow">STEP 2 · RECOMMENDED</p><h2>Take the placement test</h2><p>About 15 minutes across reading, writing, listening and speaking. You get a separate estimate for each skill and the Supervisor starts you there.</p><button className="button button--primary" onClick={() => { onLearnerChange(draft.trim() || learnerId); onPlacement(); }}><Icon name="flag" size={17} /> Start the placement test</button></div>
+      <div className="surface-card onboarding-choice"><p className="eyebrow">STEP 2 · RECOMMENDED</p><h2>Take the placement test</h2><p>About 15 minutes across reading, writing, listening and speaking. You get a separate estimate for each skill, and your practice starts at those levels.</p><button className="button button--primary" onClick={() => { onLearnerChange(draft.trim() || learnerId); onPlacement(); }}><Icon name="flag" size={17} /> Start the placement test</button></div>
       <div className="surface-card onboarding-choice"><p className="eyebrow">STEP 2 · ALTERNATIVE</p><h2>Choose a level yourself</h2><p>Pick a CEFR band to start from; practice results will adjust it.</p><div className="level-picker">{LEVELS.map(l => <button key={l} className={`level-chip ${level === l ? 'level-chip--active' : ''}`} onClick={() => setLevel(l)} aria-pressed={level === l}>{l}</button>)}</div>{error && <p className="form-error">{error}</p>}<button className="button button--outline" onClick={() => void chooseLevel()} disabled={busy}>Start at {level} <Icon name="arrow" size={16} /></button></div>
     </section>
   </>;
@@ -134,6 +162,7 @@ export function OnboardingPage({ learnerId, onLearnerChange, onPlacement, onDone
 // ------------------------------------------------------------------ settings
 
 export function SettingsPage({ learnerId, onLearnerChange }: { learnerId: string; onLearnerChange: (id: string) => void }) {
+  const { devMode, setDevMode } = useDevMode();
   const [base, setBase] = useState(apiBaseUrl());
   const [draft, setDraft] = useState(learnerId);
   const [status, setStatus] = useState<SystemStatus | null>(null);
@@ -144,9 +173,11 @@ export function SettingsPage({ learnerId, onLearnerChange }: { learnerId: string
   return <>
     <PageHeading eyebrow="SETTINGS" title="Settings" description="Local preferences for this browser and the server connection." />
     <section className="onboarding-grid">
-      <div className="surface-card"><p className="eyebrow">SERVER</p><h2>API address</h2><input className="text-input" value={base} onChange={e => setBase(e.target.value)} aria-label="API base URL" /><div className="result-card__actions"><button className="button button--outline" onClick={() => { setApiBaseUrl(base); void check(); }}>Save & test</button><button className="text-link" onClick={() => { setApiBaseUrl(null); setBase(apiBaseUrl()); void check(); }}>Reset to default</button></div>{error && <p className="form-error">{error}</p>}{status && <ul className="prototype-list"><li><span className="availability-dot availability-dot--on"/>Backend online · {status.content.total_records} approved content records</li><li><span className={`availability-dot ${String(status.config.gemini_api_key) === 'configured' ? 'availability-dot--on' : 'availability-dot--off'}`}/>AI tutor (Gemini): {String(status.config.gemini_api_key)} · model {String(status.config.default_model)}</li><li><span className={`availability-dot ${status.speech.stt.available ? 'availability-dot--on' : 'availability-dot--off'}`}/>Speech recognition: {status.speech.stt.detail}</li><li><span className="availability-dot availability-dot--on"/>Text-to-speech: {status.speech.tts.detail}</li><li><span className="availability-dot availability-dot--on"/>Arabic NLP: {status.nlp.backend}</li><li><span className="availability-dot availability-dot--on"/>Database: {String(status.database.backend)}</li></ul>}</div>
+      <div className="surface-card"><p className="eyebrow">SERVER</p><h2>API address</h2><input className="text-input" value={base} onChange={e => setBase(e.target.value)} aria-label="API base URL" /><div className="result-card__actions"><button className="button button--outline" onClick={() => { setApiBaseUrl(base); void check(); }}>Save & test</button><button className="text-link" onClick={() => { setApiBaseUrl(null); setBase(apiBaseUrl()); void check(); }}>Reset to default</button></div>{error && <p className="form-error">{error}</p>}{status && !devMode && <p className="inline-note"><span className="availability-dot availability-dot--on"/> Connected to the learning server.</p>}{status && devMode && <ul className="prototype-list"><li><span className="availability-dot availability-dot--on"/>Backend online · {status.content.total_records} approved content records</li><li><span className={`availability-dot ${String(status.config.gemini_api_key) === 'configured' ? 'availability-dot--on' : 'availability-dot--off'}`}/>AI tutor (Gemini): {String(status.config.gemini_api_key)} · model {String(status.config.default_model)}</li><li><span className={`availability-dot ${status.speech.stt.available ? 'availability-dot--on' : 'availability-dot--off'}`}/>Speech recognition: {status.speech.stt.detail}</li><li><span className="availability-dot availability-dot--on"/>Text-to-speech: {status.speech.tts.detail}</li><li><span className="availability-dot availability-dot--on"/>Arabic NLP: {status.nlp.backend}</li><li><span className="availability-dot availability-dot--on"/>Database: {String(status.database.backend)}</li></ul>}</div>
       <div className="surface-card"><p className="eyebrow">LEARNER</p><h2>Learner name</h2><input className="text-input" value={draft} onChange={e => setDraft(e.target.value)} aria-label="Learner name" /><button className="button button--outline" onClick={() => onLearnerChange(draft.trim() || learnerId)}>Switch learner</button></div>
       <div className="surface-card"><p className="eyebrow">SPEECH</p><h2>Text-to-speech speed</h2><input type="range" min={0.5} max={1.5} step={0.1} value={rate} onChange={e => { setRate(Number(e.target.value)); try { window.localStorage.setItem('faseeh.ttsRate', e.target.value); } catch { /* ignore */ } }} aria-label="TTS rate" /><p>{rate.toFixed(1)}× · uses your browser's Arabic voice when installed.</p></div>
+      <div className="surface-card"><p className="eyebrow">FOR DEVELOPERS</p><h2>Developer mode</h2><p>Shows technical details for testing: agent steps and timings, speech-recognition details, assessment decisions, Critic checks and mastery updates, plus the developer console. Learners do not need this.</p>
+        <label className="toggle-row"><input type="checkbox" checked={devMode} onChange={e => setDevMode(e.target.checked)} /> Show developer tools</label></div>
     </section>
   </>;
 }

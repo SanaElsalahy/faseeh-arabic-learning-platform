@@ -22,6 +22,7 @@ INSTRUCTIONS = {
     "translate_to_arabic": "Write the Arabic translation of the English sentence.",
     "dictation": "Play the recording and type exactly what you hear in Arabic.",
     "free_writing": "Write your answer in Arabic. It is assessed with the rubric shown below.",
+    "free_writing_feedback": "Write your feedback in Arabic. It is assessed with the rubric shown below.",
     "sentence_construction": "Build a correct Arabic sentence.",
 }
 
@@ -42,13 +43,18 @@ class WritingAgent(ContentSkillAgent):
         keyed = record.task != "free_writing"
         details: dict[str, Any] = {"objective": record.objective}
         if record.task == "free_writing":
+            # response_kind / ideas are learner-interface hints; scoring is the same rubric.
             details.update({"grammar_targets": record.grammar_targets,
                             "vocabulary_targets": record.vocabulary_targets,
-                            "min_words": record.min_words, "topic": record.title})
+                            "min_words": record.min_words, "topic": record.title,
+                            "response_kind": record.response_kind, "ideas": record.ideas})
+        instructions = INSTRUCTIONS[record.task]
+        if record.task == "free_writing" and record.response_kind == "feedback":
+            instructions = INSTRUCTIONS["free_writing_feedback"]
         return [Activity(
             **self.common_fields(record), activity_id=record.id,
             activity_type=ActivityType.passage if record.task == "free_writing" else ActivityType.sentence,
-            prompt=record.prompt, instructions=INSTRUCTIONS[record.task],
+            prompt=record.prompt, instructions=instructions,
             content=(record.english_translation or "") if record.task == "translate_to_arabic" else "",
             expected_answer=record.reference_answers[0] if keyed else "",
             accepted_answers=record.reference_answers[1:] if keyed else [],

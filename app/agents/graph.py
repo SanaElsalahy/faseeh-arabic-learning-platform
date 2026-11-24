@@ -231,7 +231,11 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         approved = may_present(report)
         if approved:
             presented = result.feedback
-            if result.tutor_feedback:
+            if result.rubric_scores and result.tutor_feedback:
+                # Open writing/speaking has no single right answer: present the rubric feedback
+                # itself, not a "Correct"/"Not quite" verdict line in front of it.
+                presented = result.tutor_feedback
+            elif result.tutor_feedback:
                 presented = f"{result.feedback} {result.tutor_feedback}".strip()
         else:
             presented = fallback_feedback(report)

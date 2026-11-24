@@ -2003,3 +2003,64 @@ button:disabled {
   .rubric-score { grid-template-columns:1fr 3rem }
   .practice-toolbar { flex-direction:column; align-items:stretch }
 }
+
+/* ---- Learner answer fields: English placeholder in light grey, Arabic typing right-to-left ---- */
+.answer-input-label textarea::placeholder { font:14px 'Avenir Next','Segoe UI',sans-serif; color:#a9a59b; opacity:1 }
+.answer-input-label textarea:placeholder-shown { direction:ltr; text-align:left }
+.answer-textarea--arabic:not(:placeholder-shown) { font-size:18px; line-height:1.9 }
+.answer-input-hint { font-size:.82rem; color:var(--muted); font-weight:400 }
+.word-count { margin:-.2rem 0 0; font-size:.8rem; color:var(--muted) }
+.word-count--reached { color:var(--sage-dark) }
+
+/* ---- Arabic quoted inside English text ---- */
+.inline-ar { font-family:'Geeza Pro','Noto Naskh Arabic',serif; font-size:1.08em; unicode-bidi:isolate }
+
+/* ---- "Need some ideas?" ---- */
+.ideas-help { margin:.7rem 0; padding:.55rem .85rem; border:1px dashed var(--line); border-radius:12px; background:var(--paper); font-size:.92rem }
+.ideas-help summary { cursor:pointer; color:var(--sage-dark); font-weight:600; display:flex; align-items:center; gap:.4rem }
+.ideas-help ul { margin:.5rem 0 .3rem; padding-inline-start:1.2rem }
+.ideas-help li { margin:.2rem 0 }
+.ideas-help__note { margin:.2rem 0 0; font-size:.8rem; color:var(--muted) }
+
+/* ---- Structured lessons ---- */
+.lesson-section { padding:.55rem 0; border-top:1px solid rgba(80,107,88,.15) }
+.lesson-section:first-of-type { border-top:0 }
+.lesson-section h4 { margin:0 0 .35rem; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--sage-dark) }
+.lesson-section p { margin:.25rem 0; line-height:1.6 }
+.lesson-section ul { margin:.25rem 0; padding-inline-start:1.2rem }
+.lesson-section li { margin:.2rem 0; line-height:1.55 }
+.lesson-rule { font-size:1.02rem; font-weight:600 }
+.lesson-subhead { font-size:.8rem; color:var(--muted) }
+.example-list { list-style:none; margin:.3rem 0; padding:0; display:grid; gap:.45rem }
+.example-list li { padding:.45rem .7rem; background:var(--paper); border-radius:10px; border-inline-start:3px solid var(--gold) }
+.example-list__arabic { margin:0; direction:rtl; text-align:right; font:20px/1.8 'Geeza Pro','Noto Naskh Arabic',serif; color:var(--ink) }
+.example-list__english { margin:.1rem 0 0; font-size:.88rem; color:var(--muted) }
+.mistake-list li::marker { content:'✗  '; color:var(--terra) }
+.lesson-arabic { margin-top:.4rem; font-size:.88rem }
+.lesson-arabic summary { cursor:pointer; color:var(--sage-dark) }
+.lesson-arabic p { direction:rtl; text-align:right; font:17px/1.9 'Geeza Pro','Noto Naskh Arabic',serif }
+.lesson-card__source { margin:.4rem 0 0; font-size:.75rem; color:var(--muted) }
+.lesson-encouragement { font-style:italic; color:var(--sage-dark) }
+.vocab-notes small { color:var(--muted) }
+.practice-heading { margin:.9rem 0 .1rem }
+
+/* ---- Feedback on open answers ---- */
+.overall-score { display:grid; grid-template-columns:auto minmax(0,1fr) 3.2rem; gap:.6rem; align-items:center; margin:.6rem 0; font-weight:600 }
+.strength-list { margin:.2rem 0; padding-inline-start:1.2rem }
+.rubric-score__comment { grid-column:1 / -1; color:var(--muted); margin-top:-.2rem }
+
+/* ---- Processing indicator ---- */
+.state-card__elapsed { color:var(--muted); font-variant-numeric:tabular-nums }
+.spinner--inline { display:inline-block; width:14px; height:14px; vertical-align:-2px; margin-inline-end:.35rem }
+
+/* ---- Developer mode ---- */
+.toggle-row { display:flex; align-items:center; gap:.5rem; font-weight:600; cursor:pointer }
+.dev-panel { margin-top:.9rem; padding:.7rem .9rem; border-radius:12px; border:1px dashed #b9b4a6; background:#f4f3ee; font-size:.82rem }
+.dev-panel summary { cursor:pointer; color:#5d5a52; font-weight:600; display:flex; align-items:center; gap:.4rem }
+.dev-panel__grid { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.25rem .8rem; margin:.6rem 0 }
+.dev-panel__grid dt { color:var(--muted) }
+.dev-panel__grid dd { margin:0; word-break:break-word }
+.dev-panel__label { margin:.6rem 0 .2rem; font-weight:600; color:#5d5a52 }
+.dev-panel__json { max-height:260px; overflow:auto; padding:.6rem; background:var(--paper); border-radius:8px; font-size:.75rem }
+.dev-status__grid { display:grid; gap:.5rem }
+.dev-status__grid summary { cursor:pointer; font-weight:600; text-transform:capitalize }

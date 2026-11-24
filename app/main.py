@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Optional
 
@@ -21,12 +22,20 @@ from app.schemas.requests import (ActivityRequest, LearningRequest, LevelRequest
 from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, Activity, LearnerProfile, ProgressResponse,
                                    Skill)
 from app.services import arabic_nlp
-from app.speech.stt import STTError, STTUnavailable, get_stt, stt_status
+from app.speech.stt import STTError, STTUnavailable, get_stt, preload_stt_in_background, stt_status
 from app.speech.tts import TTSError, get_tts, tts_status
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="Faseeh Arabic Learning Platform API", version="0.3.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Load the Whisper model in the background so the first spoken answer is not delayed by it.
+    preload_stt_in_background()
+    yield
+
+
+app = FastAPI(title="Faseeh Arabic Learning Platform API", version="0.3.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     # Local Vite dev/preview origins plus any comma-separated origins in CORS_ORIGINS

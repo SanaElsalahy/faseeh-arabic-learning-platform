@@ -38,10 +38,11 @@ class GrammarAgent(ContentSkillAgent):
                 **self.common_fields(record), activity_id=f"{record.id}#ex{number}",
                 activity_type=ActivityType.sentence, prompt=exercise.question,
                 instructions=f"Grammar topic: {record.title}. Answer the exercise.",
-                content=record.explanation_ar, choices=list(exercise.choices),
+                # The explanation belongs to the lesson, not to every exercise screen.
+                content="", choices=list(exercise.choices),
                 expected_answer=exercise.answer, accepted_answers=exercise.accepted_answers,
                 assessment_criteria=[CRITERION_KEYED],
-                details={"topic": record.topic, "title": record.title,
+                details={"topic": record.topic, "title": record.title, "summary": record.summary,
                          "explanation_en": record.explanation_en, "rules": record.rules,
                          "examples": [e.model_dump() for e in record.examples],
                          "exceptions": record.exceptions,
@@ -74,6 +75,8 @@ class GrammarAgent(ContentSkillAgent):
             "explanation_en": record.explanation_en, "explanation_ar": record.explanation_ar,
             "rules": record.rules, "examples": [e.model_dump() for e in record.examples],
             "exceptions": record.exceptions, "cefr_justification": record.cefr_justification,
+            "summary": record.summary, "common_mistakes": record.common_mistakes,
+            "exercise_count": len(record.exercises),
             "review_status": record.review_status.value, "generated_by": "content",
         }
         if use_llm and self.llm.available():

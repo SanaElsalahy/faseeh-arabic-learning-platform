@@ -33,9 +33,9 @@ if "tts_rate" not in st.session_state:
 inject_style()
 # Load the Whisper model in the background (once per process) so the first recording is fast.
 preload_stt_in_background()
-# Calligraphic wordmark in the header, in the theme's ink colour (the full logo is on the Overview banner).
-wordmark = "faseeh_wordmark_dark.png" if theme_type() == "dark" else "faseeh_wordmark.png"
-st.logo(str(STATIC / wordmark), size="large")
+# The complete Faseeh logo, centred at the top of the sidebar, in the theme's ink colour.
+logo = "faseeh_logo_dark.png" if theme_type() == "dark" else "faseeh_logo.png"
+st.logo(str(STATIC / logo), size="large")
 
 PAGES = {
     "Learn": [

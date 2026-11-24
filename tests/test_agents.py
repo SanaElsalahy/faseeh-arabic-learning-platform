@@ -154,8 +154,8 @@ class TestListening:
                 assert activity.details["speaker_note"]
 
     def test_listening_uses_only_approved_msa_sources(self, sup):
-        """November 2026 data review: FLEURS (Egyptian accent) is retired; studio MSA voices cover
-        A2–C1 and C2 is built from passages."""
+        """November 2026 data review: FLEURS (Egyptian accent) and the Iraqi corpus (synthetic-sounding
+        voice) are retired; the studio MSA voice covers A2–C2 (C2 = long sentences)."""
         approved = {"nahwai", "asc", "iraqi_msa", "common_voice", "kalila"}
         sources_by_level = {}
         for level in CEFR_LEVELS:
@@ -166,7 +166,9 @@ class TestListening:
         for level in ("B1", "B2", "C1"):
             assert sources_by_level[level] & {"asc", "iraqi_msa"}, f"no studio MSA voice at {level}"
         c2 = list(sup.agents[Skill.listening].pool("C2"))
-        assert c2 and all(a.activity_type.value == "passage" for a in c2)
+        assert c2, "no C2 listening"
+        assert all(a.source == "asc" and (a.details or {}).get("duration_seconds", 0) >= 16 for a in c2),             "C2 should be long studio recordings"
+        assert not any(a.source == "iraqi_msa" for lvl in CEFR_LEVELS for a in sup.agents[Skill.listening].pool(lvl)),             "the Iraqi corpus is retired"
 
     def test_listening_and_dictation_avoid_religion_and_politics(self, sup):
         from app.content.topic_filter import sensitive_topic

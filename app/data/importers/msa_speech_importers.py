@@ -57,6 +57,8 @@ class SpeechCorpusImporter(BaseImporter):
     phonetic_transcripts = False
     max_unknown_listening = 1
     screening_key = ""
+    long_c2_seconds: Optional[float] = None   # C1 clips at least this long are offered as C2
+    long_c2_quota = 0
 
     # -------------------------------------------------------------- subclass hooks
 
@@ -178,11 +180,20 @@ class SpeechCorpusImporter(BaseImporter):
                     continue
                 chosen.append({**item, "seconds": seconds, "audio": f"{self.source}/{item['rid']}.mp3"})
             others = [i["sentence"] for i in pool]
+            if self.long_c2_seconds and level == "C1":
+                # A long sentence at natural speed is harder to follow than to read: offer it as C2.
+                long_items = [i for i in chosen if i["seconds"] >= self.long_c2_seconds][: self.long_c2_quota]
+                for item in long_items:
+                    item["level_override"] = "C2"
+                    item["note"] += f"; offered as C2: a {item['seconds']:.0f}-second sentence at natural speed"
             dictations = 0
             for item in sorted(chosen, key=lambda i: i["words"]):
                 distractors = stable_shuffle([s for s in others if s != item["sentence"]], item["rid"])[:2]
+                item_level = item.get("level_override", level)
                 if len(distractors) == 2:
-                    yield self.accept(self.listening(item, level, distractors))
+                    yield self.accept(self.listening(item, item_level, distractors))
+                if item_level != level:
+                    continue
                 if dictations < self.dictation_quota and item["unknown"] == 0 and item["words"] <= DICTATION_MAX_WORDS:
                     record = self.accept(self.dictation(item, level), dedupe_key=item["sentence"])
                     dictations += record is not None
@@ -275,7 +286,9 @@ def _parquet_rows(urls: list[str], columns: list[str]) -> Iterable[tuple[str, in
 class ArabicSpeechCorpusImporter(SpeechCorpusImporter):
     name = source = "asc"
     speaker_note = "Professional voice reading Modern Standard Arabic (studio recording)"
-    listening_quota = {"A2": 6, "B1": 10, "B2": 12, "C1": 12}
+    listening_quota = {"A2": 8, "B1": 14, "B2": 16, "C1": 24}   # C1 includes the long clips used for C2
+    long_c2_seconds = 16.0
+    long_c2_quota = 12
     phonetic_transcripts = True
     DATASET = "tunis-ai/arabic_speech_corpus"
 

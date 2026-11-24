@@ -101,8 +101,12 @@ STYLE = """
   color: var(--fz-hero-text); border-radius: 18px; padding: 2rem 2.2rem; margin-bottom: .6rem; }
 .fz-hero h1 { color: var(--fz-hero-text); font-size: 2.1rem; margin: 0 0 .3rem; font-weight: 650; }
 .fz-hero p { color: var(--fz-hero-sub); margin: .2rem 0 0; max-width: 46rem; font-size: 1.02rem; }
-[data-testid="stSidebarLogo"], [data-testid="stHeaderLogo"] { height: 2.9rem !important; width: auto !important;
-  max-width: 11rem !important; object-fit: contain !important; }
+[data-testid="stSidebarHeader"] { position: relative; justify-content: center; height: auto; min-height: 4.6rem;
+  padding-top: .4rem; padding-bottom: .2rem; }
+[data-testid="stSidebarHeader"] [data-testid="stSidebarLogo"] { height: 4rem !important; width: auto !important;
+  max-width: none !important; object-fit: contain !important; overflow: visible !important; margin: 0 auto; }
+[data-testid="stSidebarHeader"] [data-testid="stSidebarCollapseButton"] { position: absolute; right: 0; top: .6rem; }
+[data-testid="stHeaderLogo"] { height: 2.6rem !important; width: auto !important; object-fit: contain !important; }
 .fz-hero.with-logo { position: relative; overflow: hidden; }
 .fz-hero.with-logo .fz-hero-text { position: relative; z-index: 1; max-width: min(40rem, 68%); }
 .fz-hero-logo { position: absolute; z-index: 0; right: 2.4rem; top: 50%; transform: translateY(-50%);

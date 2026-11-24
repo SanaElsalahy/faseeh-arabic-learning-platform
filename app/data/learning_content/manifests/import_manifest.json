@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-24T15:42:09+00:00",
+  "generated_at": "2026-11-24T16:01:15+00:00",
   "command": "python -m app.data.importers.cli import",
   "seed": "fixed (app.data.importers.base.SEED)",
-  "total_records": 836,
+  "total_records": 799,
   "files": {
     "reading.jsonl": {
       "records": 180,
@@ -17,27 +17,27 @@
       }
     },
     "writing.jsonl": {
-      "records": 149,
-      "sha256": "c47dbd3aa1d60e83a487b2a21556641cf36683e15c99d13bf317e4e149aec0e8",
+      "records": 137,
+      "sha256": "d7762af1dcb1d19edcc89e74e3847f37dfe3363ab07577a07766cbd82dc3f518",
       "per_level": {
         "A1": 21,
-        "A2": 45,
-        "B1": 45,
-        "B2": 23,
+        "A2": 41,
+        "B1": 41,
+        "B2": 19,
         "C1": 9,
         "C2": 6
       }
     },
     "listening.jsonl": {
-      "records": 171,
-      "sha256": "89edb73dda7b6912664cf762d4bf4faf88891b85e46658d624ca3988cbf87372",
+      "records": 146,
+      "sha256": "cd5cda2f159371ed4ebc18e0212895b02e866b46748b771bf01bbcb05b29922a",
       "per_level": {
         "A1": 20,
-        "A2": 44,
-        "B1": 48,
-        "B2": 30,
-        "C1": 24,
-        "C2": 5
+        "A2": 38,
+        "B1": 42,
+        "B2": 22,
+        "C1": 12,
+        "C2": 12
       }
     },
     "speaking.jsonl": {
@@ -82,7 +82,7 @@
     "words": 27789,
     "sha256": "e425f4ebbb62fdafd8f5e331518c0febe5f3e5c2c299fee3095486dba60cbc2a"
   },
-  "audio_files": 171,
+  "audio_files": 146,
   "unreferenced_audio_removed": 0,
   "importers": [
     {
@@ -179,10 +179,10 @@
       "raw_available": true,
       "raw_location": "cached transcripts: data/raw_cache/asc/rows.jsonl",
       "records_read": 1010,
-      "records_imported": 52,
+      "records_imported": 74,
       "quarantined": {
-        "audio_transcript_mismatch": 3,
-        "audio_unusable": 2
+        "audio_transcript_mismatch": 5,
+        "audio_unusable": 5
       },
       "skipped": {
         "topic_politics": 147,
@@ -193,32 +193,7 @@
         "too_short_or_duplicate": 1
       },
       "per_skill": {
-        "listening": 40,
-        "writing": 12
-      },
-      "notes": []
-    },
-    {
-      "importer": "iraqi_msa",
-      "source": "iraqi_msa",
-      "raw_available": true,
-      "raw_location": "cached transcripts: data/raw_cache/iraqi_msa/rows.jsonl",
-      "records_read": 1761,
-      "records_imported": 59,
-      "quarantined": {
-        "audio_transcript_mismatch": 1,
-        "audio_unusable": 18
-      },
-      "skipped": {
-        "spelling_not_verified": 842,
-        "topic_politics": 127,
-        "not_real_words": 107,
-        "topic_reviewed": 20,
-        "topic_religion": 62,
-        "too_short_or_duplicate": 1
-      },
-      "per_skill": {
-        "listening": 47,
+        "listening": 62,
         "writing": 12
       },
       "notes": []

@@ -375,7 +375,7 @@
       "cefr_labels": "None (levels estimated with Faseeh's estimator)",
       "translations": "None",
       "redistribution": "allowed",
-      "status": "imported",
+      "status": "retired",
       "name": "Iraqi Dialect TTS Corpus (MSA folder)",
       "url": "https://github.com/hayderkharrufa/iraqi-dialect-tts-corpus",
       "publisher": "Hayder Kharrufa, Adam Taha, Mohammed Baraq (2024), doi:10.5281/zenodo.11170567",
@@ -389,11 +389,8 @@
       "license_evidence": "Repository README and LICENSE (CC BY 4.0)",
       "attribution": "Iraqi Dialect TTS Corpus, Kharrufa, Taha & Baraq (2024), CC BY 4.0",
       "download": "Google Drive link in the repository README",
-      "used_for": [
-        "listening (incl. C2 passages)",
-        "writing (dictation)"
-      ],
-      "limitations": "Single voice. Some transcripts are written as pronounced; those sentences are dropped. Religious and political sentences removed."
+      "used_for": [],
+      "limitations": "Retired 24 Nov 2026 after team review: the voice sounds synthetic and the pronunciation is not reliable enough for learners. The importer is kept but not run."
     },
     "kalila": {
       "cefr_labels": "None (levels estimated with Faseeh's estimator)",

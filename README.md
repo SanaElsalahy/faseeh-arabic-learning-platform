@@ -85,6 +85,7 @@ cd frontend; npm run build                    # TypeScript check + production bu
 | Final implementation report | [FASEEH_FINAL_IMPLEMENTATION_REPORT.md](FASEEH_FINAL_IMPLEMENTATION_REPORT.md) |
 | Team workflow, branches, commits | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Architecture | [docs/architecture.md](docs/architecture.md) |
+| MSA listening/writing data review (Nov 2026, awaiting approval) | [docs/data-review/README.md](docs/data-review/README.md) |
 | Data architecture, sources, import guide | [docs/data-architecture.md](docs/data-architecture.md), [docs/data-sources.md](docs/data-sources.md), [docs/data-import-guide.md](docs/data-import-guide.md) |
 | Learner progress & placement | [docs/learner-progress.md](docs/learner-progress.md), [docs/placement-test.md](docs/placement-test.md) |
 | Speech | [docs/speech-architecture.md](docs/speech-architecture.md) |

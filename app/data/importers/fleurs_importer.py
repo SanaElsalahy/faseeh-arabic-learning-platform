@@ -24,6 +24,7 @@ from app.data.importers.base import (BaseImporter, RawSourceUnavailable, read_js
 PER_LEVEL = 14
 MIN_SECONDS, MAX_SECONDS = 1.0, 25.0
 MP3_BITRATE = 48_000
+MP3_RATES = (8_000, 11_025, 12_000, 16_000, 22_050, 24_000, 32_000, 44_100, 48_000)
 SPEAKER_NOTE = "Native speaker (Egyptian accent) reading Modern Standard Arabic"
 # A long recording at natural speed in a regional accent is harder to follow than the same
 # sentence is to read, so the listening level is one band above the text estimate for long clips.
@@ -51,6 +52,8 @@ def encode_mp3(source: Path, target: Path, *, bitrate: int = MP3_BITRATE) -> Opt
     with av.open(str(source)) as inp, av.open(str(target), "w", format="mp3") as out:
         in_stream = inp.streams.audio[0]
         rate = in_stream.rate or rate
+        if rate not in MP3_RATES:  # e.g. ClArTTS is 40.1 kHz: resample to a rate MP3 supports
+            rate = min((r for r in MP3_RATES if r >= rate), default=48_000)
         stream = out.add_stream("mp3", rate=rate)
         stream.bit_rate = bitrate
         stream.layout = "mono"

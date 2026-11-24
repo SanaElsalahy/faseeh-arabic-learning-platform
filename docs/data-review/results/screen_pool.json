@@ -1,0 +1,78 @@
+{
+ "asc": {
+  "unique": 954,
+  "removed": {
+   "politics": 106,
+   "religion": 84
+  },
+  "kept": 764,
+  "levels": {
+   "A1": 1,
+   "A2": 42,
+   "B1": 235,
+   "B2": 383,
+   "C1": 103,
+   "C2": 0
+  },
+  "speakers": 1,
+  "examples_removed": []
+ },
+ "iraqi_msa": {
+  "unique": 1760,
+  "removed": {
+   "politics": 96,
+   "religion": 74
+  },
+  "kept": 1590,
+  "levels": {
+   "A1": 0,
+   "A2": 496,
+   "B1": 660,
+   "B2": 340,
+   "C1": 94,
+   "C2": 0
+  },
+  "speakers": 1,
+  "examples_removed": []
+ },
+ "cv18": {
+  "unique": 27347,
+  "removed": {
+   "politics": 354,
+   "religion": 10927
+  },
+  "kept": 16066,
+  "levels": {
+   "A1": 853,
+   "A2": 9289,
+   "B1": 5443,
+   "B2": 481,
+   "C1": 0,
+   "C2": 0
+  },
+  "speakers": 85,
+  "examples_removed": []
+ },
+ "nahwai": {
+  "unique": 153,
+  "removed": {
+   "politics": 7,
+   "religion": 2
+  },
+  "kept": 144,
+  "levels": {
+   "A1": 4,
+   "A2": 107,
+   "B1": 33,
+   "B2": 0,
+   "C1": 0,
+   "C2": 0
+  },
+  "speakers": 7,
+  "examples_removed": []
+ },
+ "kalila": {
+  "tracks": 26,
+  "note": "transcripts need alignment with the public-domain text"
+ }
+}

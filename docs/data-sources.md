@@ -47,3 +47,9 @@ Wikipedia CC BY-SA · English Wiktionary contributors, CC BY-SA 4.0 / GFDL, extr
 Wiktextract (Ylonen, LREC 2022), https://kaikki.org · CAMeL Tools (Obeid et al. 2020), MIT.
 Because BAREC, Wikipedia and Wiktionary are share-alike, the derived approved content is
 distributed under compatible terms (CC BY-SA 4.0).
+
+## Proposed replacements for FLEURS (November 2026)
+
+A review of neutral-topic, clearly MSA recordings for A1–C2 listening and dictation is in
+[data-review/README.md](data-review/README.md). It is a proposal awaiting team approval; nothing from it
+has been imported yet.

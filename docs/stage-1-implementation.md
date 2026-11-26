@@ -154,6 +154,8 @@ If the backend runs elsewhere, start Vite with `FASEEH_BACKEND_URL=http://host:p
 
 ## Still pending (Stage 2)
 
+> **Update (2026-11-27): all of this is now implemented.** See [stage-2-implementation.md](stage-2-implementation.md).
+
 Secure sign-up and sign-in, Argon2id password storage, server-side sessions and cookies,
 developer authorization (`DEVELOPER_KEY`, `DEVELOPER_USERNAMES`), rate limiting and lockout,
 CSRF/Origin checks, learner ownership checks on every learner route, the `/dev/*` data API,

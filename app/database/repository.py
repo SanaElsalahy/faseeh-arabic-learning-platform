@@ -13,17 +13,35 @@ What is never stored: raw audio, API keys, or any secret. Answers are truncated 
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 import threading
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, Union
 
-SCHEMA_VERSION = 2
+from app.database.auth_store import AuthStoreMixin
+from app.database.dev_queries import DevQueriesMixin
+from app.database.migrations_v3_v4 import migration_v3, migration_v4
+from app.database.monitoring_store import MonitoringStoreMixin
+
+logger = logging.getLogger(__name__)
+
+SCHEMA_VERSION = 4
 MAX_ANSWER_CHARS = 2000
 
-MIGRATIONS: dict[int, list[str]] = {
+# A migration step is either a SQL statement or a callable taking the connection (used where a
+# step must check the current schema first, e.g. ``ALTER TABLE ... ADD COLUMN`` only when absent).
+MigrationStep = Union[str, Callable[[sqlite3.Connection], None]]
+
+
+class MigrationError(RuntimeError):
+    """A migration could not be applied safely; the database was left unchanged."""
+
+
+MIGRATIONS: dict[int, list[MigrationStep]] = {
     1: [
         """CREATE TABLE IF NOT EXISTS learners (
                learner_id TEXT PRIMARY KEY,
@@ -123,7 +141,16 @@ MIGRATIONS: dict[int, list[str]] = {
                created_at TEXT NOT NULL)""",
         "CREATE INDEX IF NOT EXISTS idx_placements_learner ON placements(learner_id, id)",
     ],
+    # v3: accounts (users, auth_sessions, auth_failures, admin_audit) and learners.is_demo.
+    3: [migration_v3],
+    # v4: monitoring (agent_events, app_logs).
+    4: [migration_v4],
 }
+
+# Tables whose rows a migration must never lose (checked before every migration commits).
+PRESERVED_TABLES = ("learners", "sessions", "attempts", "skill_mastery", "vocabulary_mastery",
+                    "grammar_mastery", "review_schedule", "mistakes", "recommendations",
+                    "placement_sessions", "placements")
 
 
 def utcnow() -> str:
@@ -208,15 +235,23 @@ class LearnerRepository(ABC):
     def summary(self) -> dict[str, Any]: ...
 
 
-class SqliteLearnerRepository(LearnerRepository):
-    """SQLite implementation. ``":memory:"`` gives an isolated database for tests."""
+class SqliteLearnerRepository(AuthStoreMixin, MonitoringStoreMixin, DevQueriesMixin, LearnerRepository):
+    """SQLite implementation. ``":memory:"`` gives an isolated database for tests.
 
-    def __init__(self, path: Path | str = ":memory:") -> None:
+    Account, session, monitoring and developer read queries live in the mixins
+    (``app/database/auth_store.py``, ``monitoring_store.py``, ``dev_queries.py``); they share this
+    connection and lock, so every write still goes through one serialised connection.
+    """
+
+    def __init__(self, path: Path | str = ":memory:", *, backup_dir: Path | str | None = None) -> None:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self.backup_dir = Path(backup_dir) if backup_dir else (
+            None if self.path == ":memory:" else Path(self.path).parent / "backups")
+        self.last_backup: Optional[Path] = None
         self._lock = threading.RLock()
-        self._conn = sqlite3.connect(self.path, check_same_thread=False)
+        self._conn = sqlite3.connect(self.path, check_same_thread=False, timeout=15)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA foreign_keys = ON")
         self.migrate()
@@ -230,29 +265,113 @@ class SqliteLearnerRepository(LearnerRepository):
             return int(row["v"] or 0)
 
     def migrate(self) -> int:
-        """Apply pending migrations in order. Safe to call on every start; never drops data."""
+        """Apply pending migrations in order. Safe to call on every start; never drops data.
+
+        Before upgrading a database that already holds data, a verified copy is written to
+        ``backup_dir`` (see :meth:`backup`). Each migration runs in one transaction: if any step
+        fails, or if any preserved table would end up with fewer rows, it is rolled back and
+        :class:`MigrationError` is raised, leaving the database as it was.
+        """
         with self._lock:
             current = self.schema_version()
-            for version in sorted(MIGRATIONS):
-                if version <= current:
-                    continue
-                with self._conn:
-                    for statement in MIGRATIONS[version]:
-                        self._conn.execute(statement)
+            pending = [v for v in sorted(MIGRATIONS) if v > current]
+            if not pending:
+                return current
+            if current >= 1 and self.path != ":memory:" and self.backup_dir is not None:
+                self.last_backup = self.backup(label=f"pre-v{pending[-1]}")
+            for version in pending:
+                before = self._row_counts()
+                self._conn.execute("BEGIN IMMEDIATE")
+                try:
+                    for step in MIGRATIONS[version]:
+                        if callable(step):
+                            step(self._conn)
+                        else:
+                            self._conn.execute(step)
+                    after = self._row_counts()
+                    lost = {t: (before[t], after.get(t, 0)) for t in before if after.get(t, 0) < before[t]}
+                    if lost:
+                        raise MigrationError(f"migration v{version} would lose rows: {lost}")
                     self._conn.execute("INSERT INTO schema_version (version) VALUES (?)", (version,))
+                    self._conn.execute("COMMIT")
+                except Exception as exc:
+                    self._conn.execute("ROLLBACK")
+                    if isinstance(exc, MigrationError):
+                        raise
+                    raise MigrationError(f"migration v{version} failed: {type(exc).__name__}: {exc}") from exc
             return self.schema_version()
+
+    def _row_counts(self) -> dict[str, int]:
+        existing = {row[0] for row in self._conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table'")}
+        return {t: self._conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]  # noqa: S608 - fixed names
+                for t in PRESERVED_TABLES if t in existing}
+
+    def backup(self, label: str = "manual", directory: Path | str | None = None) -> Path:
+        """Write a consistent copy of the database (SQLite online backup API) and verify it.
+
+        The copy must pass ``PRAGMA integrity_check`` and hold the same schema version and the same
+        row count in every preserved table; otherwise the copy is removed and
+        :class:`MigrationError` is raised. Returns the path of the verified copy.
+        """
+        if self.path == ":memory:":
+            raise MigrationError("an in-memory database has no file to back up")
+        target_dir = Path(directory) if directory else (self.backup_dir or Path(self.path).parent / "backups")
+        target_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        target = target_dir / f"{Path(self.path).stem}.{label}.{stamp}.sqlite3"
+        with self._lock:
+            copy = sqlite3.connect(str(target))
+            try:
+                self._conn.backup(copy)
+            finally:
+                copy.close()
+            expected_counts = self._row_counts()
+            expected_version = self.schema_version()
+        check = sqlite3.connect(f"file:{target.as_posix()}?mode=ro", uri=True)
+        try:
+            ok = check.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+            version = check.execute("SELECT MAX(version) FROM schema_version").fetchone()[0] or 0
+            counts = {t: check.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]  # noqa: S608
+                      for t in expected_counts}
+        except sqlite3.Error:
+            ok, version, counts = False, -1, {}
+        finally:
+            check.close()
+        if not ok or version != expected_version or counts != expected_counts:
+            target.unlink(missing_ok=True)
+            raise MigrationError("database backup could not be verified; nothing was migrated")
+        logger.info("Learner database backed up to %s", target.name)
+        return target
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        """One write transaction across several statements (all or nothing)."""
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                yield self._conn
+            except BaseException:
+                self._conn.execute("ROLLBACK")
+                raise
+            else:
+                self._conn.execute("COMMIT")
 
     def close(self) -> None:
         with self._lock:
             self._conn.close()
 
-    def _run(self, sql: str, params: Iterable[Any] = ()) -> sqlite3.Cursor:
-        with self._lock, self._conn:
-            return self._conn.execute(sql, tuple(params))
+    @staticmethod
+    def _params(params: Iterable[Any] | Mapping[str, Any]) -> tuple[Any, ...] | Mapping[str, Any]:
+        return params if isinstance(params, Mapping) else tuple(params)
 
-    def _rows(self, sql: str, params: Iterable[Any] = ()) -> list[dict[str, Any]]:
+    def _run(self, sql: str, params: Iterable[Any] | Mapping[str, Any] = ()) -> sqlite3.Cursor:
+        with self._lock, self._conn:
+            return self._conn.execute(sql, self._params(params))
+
+    def _rows(self, sql: str, params: Iterable[Any] | Mapping[str, Any] = ()) -> list[dict[str, Any]]:
         with self._lock:
-            return [dict(row) for row in self._conn.execute(sql, tuple(params)).fetchall()]
+            return [dict(row) for row in self._conn.execute(sql, self._params(params)).fetchall()]
 
     # ------------------------------------------------------------------ learners / sessions
 
@@ -443,9 +562,8 @@ class SqliteLearnerRepository(LearnerRepository):
         return rows
 
     def summary(self) -> dict[str, Any]:
-        tables = ["learners", "sessions", "attempts", "skill_mastery", "vocabulary_mastery",
-                  "grammar_mastery", "review_schedule", "mistakes", "recommendations",
-                  "placement_sessions", "placements"]
+        tables = [*PRESERVED_TABLES, "users", "auth_sessions", "auth_failures", "admin_audit",
+                  "agent_events", "app_logs"]
         counts = {t: self._rows(f"SELECT COUNT(*) AS n FROM {t}")[0]["n"] for t in tables}
         return {"backend": "sqlite", "path": self.path if self.path == ":memory:" else Path(self.path).name,
                 "schema_version": self.schema_version(), "rows": counts}

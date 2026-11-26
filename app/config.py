@@ -108,4 +108,90 @@ def public_status() -> dict:
         "include_draft_content": s.include_draft_content,
         "database": s.database_path.name,
         "critic_max_revisions": s.max_revisions,
+        # Reported as configured/missing and a count only: never the key or the usernames.
+        "developer_key": "configured" if get_auth_settings().developer_key_configured else "missing",
+        "developer_usernames": len(get_auth_settings().developer_usernames),
+        "monitoring": "on" if get_monitoring_settings().enabled else "off",
     }
+
+
+# ---------------------------------------------------------------------- accounts and security
+
+LOCAL_ORIGINS = ("http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173")
+
+
+def _int(name: str, default: int, minimum: int = 0) -> int:
+    try:
+        return max(minimum, int((os.getenv(name) or "").strip() or default))
+    except ValueError:
+        return default
+
+
+def _csv(name: str) -> tuple[str, ...]:
+    return tuple(part.strip() for part in (os.getenv(name) or "").split(",") if part.strip())
+
+
+@dataclass(frozen=True)
+class AuthSettings:
+    """Account, session and abuse-protection settings. Holds no secret values.
+
+    The developer key itself is read only by :func:`developer_key` at the moment it is compared,
+    so it never sits in a settings object that could be printed or logged.
+    """
+    developer_usernames: frozenset[str]
+    developer_key_configured: bool
+    learner_idle_seconds: int
+    learner_max_seconds: int
+    developer_idle_seconds: int
+    developer_max_seconds: int
+    secure_cookies: str              # auto | true | false
+    allowed_origins: tuple[str, ...]
+    trust_proxy_headers: bool
+    failure_window_seconds: int
+    max_failures_per_user: int
+    max_failures_per_ip: int
+    max_developer_failures: int
+    lockout_base_seconds: int
+    lockout_max_seconds: int
+
+
+def developer_key() -> str:
+    """The configured developer key ('' when unset). Compare it with hmac.compare_digest only."""
+    return (os.getenv("DEVELOPER_KEY") or "").strip()
+
+
+def get_auth_settings() -> AuthSettings:
+    return AuthSettings(
+        developer_usernames=frozenset(u.lower() for u in _csv("DEVELOPER_USERNAMES")),
+        developer_key_configured=len(developer_key()) >= 32,
+        learner_idle_seconds=_int("LEARNER_SESSION_IDLE_DAYS", 7, 1) * 86400,
+        learner_max_seconds=_int("LEARNER_SESSION_MAX_DAYS", 30, 1) * 86400,
+        developer_idle_seconds=_int("DEVELOPER_SESSION_IDLE_MINUTES", 30, 1) * 60,
+        developer_max_seconds=_int("DEVELOPER_SESSION_MAX_HOURS", 8, 1) * 3600,
+        secure_cookies=(os.getenv("SESSION_SECURE_COOKIES") or "auto").strip().lower(),
+        allowed_origins=tuple(dict.fromkeys((*LOCAL_ORIGINS, *_csv("CORS_ORIGINS"), *_csv("ALLOWED_ORIGINS")))),
+        trust_proxy_headers=_flag("TRUST_PROXY_HEADERS", False),
+        failure_window_seconds=_int("AUTH_FAILURE_WINDOW_MINUTES", 15, 1) * 60,
+        max_failures_per_user=_int("AUTH_MAX_FAILURES_PER_USER", 5, 1),
+        max_failures_per_ip=_int("AUTH_MAX_FAILURES_PER_IP", 20, 1),
+        max_developer_failures=_int("AUTH_MAX_DEVELOPER_FAILURES", 3, 1),
+        lockout_base_seconds=_int("AUTH_LOCKOUT_BASE_SECONDS", 30, 1),
+        lockout_max_seconds=_int("AUTH_LOCKOUT_MAX_SECONDS", 900, 1),
+    )
+
+
+@dataclass(frozen=True)
+class MonitoringSettings:
+    enabled: bool
+    retention_days: int
+    max_agent_events: int
+    max_app_logs: int
+
+
+def get_monitoring_settings() -> MonitoringSettings:
+    return MonitoringSettings(
+        enabled=_flag("MONITORING_ENABLED", True),
+        retention_days=_int("MONITORING_RETENTION_DAYS", 30, 1),
+        max_agent_events=_int("MONITORING_MAX_AGENT_EVENTS", 50000, 100),
+        max_app_logs=_int("MONITORING_MAX_APP_LOGS", 20000, 100),
+    )

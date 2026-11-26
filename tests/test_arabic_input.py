@@ -142,36 +142,38 @@ def test_placement_writing_items_must_be_arabic(client):
     assert accepted.status_code == 200
 
 
-# ------------------------------------------------------------------ Stage 1 auth and developer stubs
+# ------------------------------------------------------------------ auth and developer API (Stage 2)
+# Stage 1 asserted 501 placeholders here. Stage 2 implements the endpoints, so the same guarantees
+# are checked against the real behaviour: nothing pretends a sign-in worked, failures set no cookie,
+# and the developer API gives no data without a verified developer session.
 
-def test_auth_session_reports_accounts_unavailable(client):
-    body = client.get("/auth/session").json()
-    assert body == {"authenticated": False, "auth_available": False, "user": None}
+def test_auth_session_reports_signed_out_with_accounts_available(auth_client):
+    body = auth_client.get("/auth/session").json()
+    assert body == {"authenticated": False, "auth_available": True, "user": None}
 
 
 @pytest.mark.parametrize("path, payload", [
     ("/auth/login", {"username": "arwa", "password": "longenough"}),
-    ("/auth/signup", {"username": "newuser", "password": "longenough"}),
     ("/auth/developer/login", {"username": "dev", "password": "longenough", "developer_key": "anything"}),
 ])
-def test_sign_in_endpoints_do_not_pretend_to_work(client, path, payload):
-    response = client.post(path, json=payload)
-    assert response.status_code == 501
-    assert response.json()["detail"]["code"] == "auth_not_available"
+def test_failed_sign_in_does_not_pretend_to_work(auth_client, path, payload):
+    response = auth_client.post(path, json=payload)
+    assert response.status_code == 401
     assert "set-cookie" not in response.headers
+    assert auth_client.get("/auth/session").json()["authenticated"] is False
 
 
 def test_sign_in_inputs_are_validated(client):
     assert client.post("/auth/login", json={"username": "ab", "password": "x"}).status_code == 422
 
 
-def test_developer_api_returns_no_data_in_stage_1(client):
-    assert client.get("/dev").json()["available"] is False
+def test_developer_api_returns_no_data_without_a_developer_session(auth_client):
+    assert auth_client.get("/dev").status_code == 401
     for section in ("learners", "users", "attempts", "logs", "errors"):
-        response = client.get(f"/dev/{section}")
-        assert response.status_code == 501
-        assert response.json()["detail"]["code"] == "dev_api_not_available"
-    assert client.get("/dev/not-a-section").status_code == 404
+        response = auth_client.get(f"/dev/{section}")
+        assert response.status_code == 401
+        assert "items" not in response.json()
+    assert auth_client.get("/dev/not-a-section").status_code == 401  # nothing is revealed before auth
 
 
 def test_frontend_has_no_developer_secret_or_client_side_switch():

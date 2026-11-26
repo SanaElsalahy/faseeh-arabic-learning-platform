@@ -2211,3 +2211,8 @@ html[lang="ar"] .auth-card h1 { font-family:'Geeza Pro','Noto Naskh Arabic',seri
 .dev-record { margin-top:12px }
 .dev-record__head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px }
 @media(max-width:850px) { .dev-layout { grid-template-columns:1fr } .dev-nav { position:static; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) } }
+
+/* Stage 2: developer account actions and paging */
+.dev-actions { display:grid; gap:.75rem; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line) }
+.dev-actions .dev-filters input { font:inherit; padding:.45rem .6rem; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); margin-inline-start:.5rem }
+.dev-section__count { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap }

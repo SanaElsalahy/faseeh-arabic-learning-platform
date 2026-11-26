@@ -73,6 +73,13 @@ export const ar: Record<MessageKey, string> = {
   'error.arabic_only_disallowed': 'يُرجى كتابة إجابتك بالعربية فقط، واحذف أي حروف إنجليزية أو غير عربية.',
   'error.arabic_only_no_arabic': 'يجب أن تحتوي إجابتك على كلمة عربية واحدة على الأقل.',
   'error.arabic_only_empty': 'اكتب إجابتك أولاً.',
+  'error.session_expired': 'انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.',
+  'error.not_authenticated': 'يُرجى تسجيل الدخول للمتابعة.',
+  'error.forbidden': 'يمكنك فتح بيانات تعلّمك فقط.',
+  'error.too_many_attempts': 'محاولات كثيرة جدًا. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.',
+  'error.csrf_header_missing': 'حُظر الطلب لحمايتك. يُرجى إعادة تحميل الصفحة.',
+  'error.origin_not_allowed': 'حُظر الطلب لحمايتك. يُرجى إعادة تحميل الصفحة.',
+  'error.accounts_unavailable': 'الحسابات غير متاحة مؤقتًا. يُرجى المحاولة بعد قليل.',
   'error.loadProgress': 'تعذّر تحميل تقدّمك.',
   'error.noExercise': 'لم نجد تمريناً بهذه الإعدادات. جرّب مستوى أو نوع تمرين آخر.',
   'error.noLesson': 'لا يوجد درس لهذا التمرين بعد.',
@@ -126,6 +133,8 @@ export const ar: Record<MessageKey, string> = {
   'auth.prototype.namePlaceholder': 'اسم المتعلّم',
   'auth.prototype.continue': 'متابعة',
   'auth.prototype.warning': 'لا توجد كلمة مرور: كل من يكتب الاسم نفسه يرى التقدّم نفسه.',
+  'auth.expired': 'انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.',
+  'auth.signedOut': 'لقد سجّلت الخروج.',
 
   // ---------------------------------------------------------------- shell
   'nav.label': 'التنقّل الرئيسي',

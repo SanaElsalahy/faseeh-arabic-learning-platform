@@ -18,14 +18,11 @@ export type PageName = 'dashboard' | 'onboarding' | 'placement' | 'reading' | 'w
 const PRIMARY = new Set<PageName>(['reading', 'writing', 'listening', 'speaking']);
 
 /**
- * Developer dashboard visibility:
- * - a developer session confirmed by the server (Stage 2), or
- * - the local Vite dev server (`npm run dev`) as a layout preview. A production build removes this
- *   branch entirely, and the preview only ever shows data the backend's protected /dev endpoints
- *   return, which in Stage 1 is none. It is not an access control and is not used as one.
+ * The developer dashboard is shown only for a developer session confirmed by the server. This is
+ * navigation only: every /dev request is authorised again by the backend from its own session.
  */
 function canOpenDeveloperDashboard(user: CurrentUser): boolean {
-  return user.isDeveloper || import.meta.env.DEV;
+  return user.isDeveloper;
 }
 
 function FaseehApp({ user }: { user: CurrentUser }) {
@@ -60,7 +57,7 @@ function FaseehApp({ user }: { user: CurrentUser }) {
     {page === 'progress' && <ProgressPage learnerId={learnerId} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} />}
     {page === 'agent' && <AgentPage learnerId={learnerId} onProgressUpdated={refreshProgress} />}
     {page === 'settings' && <SettingsPage />}
-    {page === 'developer' && (showDeveloper ? <DevDashboardPage verified={user.isDeveloper} /> : <DashboardPage learnerId={learnerId} name={user.name} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} onProgress={() => setPage('progress')} />)}
+    {page === 'developer' && (showDeveloper ? <DevDashboardPage /> : <DashboardPage learnerId={learnerId} name={user.name} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} onProgress={() => setPage('progress')} />)}
   </AppShell>;
 }
 

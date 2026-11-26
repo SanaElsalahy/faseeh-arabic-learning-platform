@@ -33,14 +33,26 @@ export class ApiError extends Error {
   }
 }
 
+/** Fired when the server says the session is missing or has ended, so the app can return to sign-in. */
+export const SESSION_ENDED_EVENT = 'faseeh:session-ended';
+const SESSION_CODES = new Set(['session_expired', 'not_authenticated']);
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
+  const method = (init?.method ?? 'GET').toUpperCase();
   try {
     const isForm = init?.body instanceof FormData;
     response = await fetch(`${BASE}${path}`, {
-      credentials: 'same-origin', // Stage 2 session cookies are sent only to our own origin
+      // The session is an HttpOnly cookie the browser sends to our own origin; JavaScript never sees it.
+      credentials: 'same-origin',
       ...init,
-      headers: { ...(init?.body && !isForm ? { 'Content-Type': 'application/json' } : {}), ...init?.headers },
+      headers: {
+        ...(init?.body && !isForm ? { 'Content-Type': 'application/json' } : {}),
+        // Required by the backend on every state-changing request (CSRF protection).
+        ...(SAFE_METHODS.has(method) ? {} : { 'X-Faseeh-Request': '1' }),
+        ...init?.headers,
+      },
     });
   } catch {
     throw new ApiError('network', 'network', 0);
@@ -60,6 +72,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
         if (d.message) message = d.message;
       }
     } catch { /* keep the status message */ }
+    if (response.status === 401 && SESSION_CODES.has(code) && !path.startsWith('/auth/')) {
+      window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: code }));
+    }
     throw new ApiError(message, code, response.status, detail);
   }
   return response.json() as Promise<T>;
@@ -71,11 +86,12 @@ const json = (body: unknown, method = 'POST'): RequestInit => ({ method, body: J
 // ------------------------------------------------------------------ authentication (Stage 2 contract)
 
 export type Role = 'learner' | 'developer';
-export interface SessionUser { username: string; learner_id: string; role: Role }
+/** Safe account fields from the server. Never contains passwords, hashes or tokens. */
+export interface SessionUser { id?: number; username: string; display_name?: string; learner_id: string; role: Role; session?: Role }
 export interface SessionInfo { authenticated: boolean; auth_available: boolean; user: SessionUser | null }
 
 export const authApi = {
-  /** Stage 1 backends answer `auth_available: false`; older backends without /auth answer 404. */
+  /** Stage 2 backends answer `auth_available: true`. Older backends answer `false` (Stage 1) or 404. */
   session: async (): Promise<SessionInfo> => {
     try { return await request<SessionInfo>('/auth/session'); }
     catch (err) {
@@ -93,7 +109,7 @@ export const authApi = {
 // ------------------------------------------------------------------ developer data (Stage 2 contract)
 
 export type DevSection = 'learners' | 'users' | 'progress' | 'mastery' | 'activities' | 'attempts' | 'placements'
-  | 'recommendations' | 'agents' | 'routing' | 'critic' | 'logs' | 'errors';
+  | 'recommendations' | 'sessions' | 'runs' | 'agents' | 'routing' | 'critic' | 'logs' | 'errors' | 'audit';
 export interface DevPage { items: Record<string, unknown>[]; total: number; next_cursor?: string | null }
 
 export const devApi = {
@@ -101,6 +117,14 @@ export const devApi = {
     const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '')).toString();
     return request<DevPage>(`/dev/${section}${query ? `?${query}` : ''}`);
   },
+  runEvents: (runId: string) => request<{ run_id: string; events: Record<string, unknown>[] }>(`/dev/runs/${encodeURIComponent(runId)}/events`),
+  learnerOverview: (learnerId: string) => request<Record<string, unknown>>(`/dev/learners/${encodeURIComponent(learnerId)}/overview`),
+  // Account configuration (audited on the server). There are no endpoints that change learner progress.
+  linkLearner: (userId: number, learnerId: string) =>
+    request<{ ok: boolean }>(`/dev/users/${userId}/link-learner`, json({ learner_id: learnerId, confirm: true })),
+  resetPassword: (userId: number, newPassword: string) =>
+    request<{ ok: boolean }>(`/dev/users/${userId}/password-reset`, json({ new_password: newPassword })),
+  revokeSessions: (userId: number) => request<{ ok: boolean; revoked: number }>(`/dev/users/${userId}/revoke-sessions`, { method: 'POST' }),
 };
 
 // ------------------------------------------------------------------ learning

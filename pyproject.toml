@@ -5,7 +5,7 @@ description = "Faseeh: multi-agent Modern Standard Arabic learning platform"
 requires-python = ">=3.11"
 # The full, pinned dependency list lives in requirements.txt.
 dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "python-multipart>=0.0.9",
-                "httpx>=0.27,<1", "pydantic>=2.7,<3", "python-dotenv>=1.0,<2",
+                "httpx>=0.27,<1", "pydantic>=2.7,<3", "python-dotenv>=1.0,<2", "argon2-cffi>=23.1,<26",
                 "google-genai>=1.0,<4", "langgraph>=1.0,<2", "faster-whisper>=1.1,<2", "av>=15,<19",
                 "camel-tools>=1.5,<2", "streamlit>=1.40,<2", "pytest>=8,<9"]
 

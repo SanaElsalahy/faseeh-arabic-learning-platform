@@ -7,11 +7,11 @@ levels **A1–C2**. A LangGraph **Supervisor** routes every request to a special
 mastery; a **Progress agent** owns mastery, spaced repetition and recommendations. An adaptive
 **placement test** gives each learner a separate starting level per skill.
 
-> Status (2026-11-26): working prototype. **Stage 1** (interface, English/Arabic, Arabic-only
-> answers, sign-in screen, developer dashboard layout) is done; **accounts are not**. Sign-in
-> forms report that accounts are not available yet, and learners continue under a name without
-> a password, as before. See [docs/stage-1-implementation.md](docs/stage-1-implementation.md) and
-> the plan for accounts in [docs/stage-2-plan.md](docs/stage-2-plan.md).
+> Status (2026-11-27): working prototype. **Stage 1** (interface, English/Arabic, Arabic-only
+> answers) and **Stage 2** (real accounts with Argon2id passwords, server-side sessions, learner
+> data isolation, protected developer dashboard, persistent AI monitoring) are done. See
+> [docs/stage-2-implementation.md](docs/stage-2-implementation.md) and
+> [docs/authentication.md](docs/authentication.md).
 > Older status: [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md).
 
 ## What is in the box
@@ -30,7 +30,9 @@ mastery; a **Progress agent** owns mastery, spaced repetition and recommendation
 | Arabic text & NLP | `app/services/arabic_text.py`, `app/services/arabic_nlp.py` | normalization profiles; CAMeL Tools morphology with fallback |
 | React frontend (learner product) | `frontend/` | sign-in screen, Home, four skills, vocabulary, grammar, progress, learning guide, settings, placement test, developer dashboard; full English/Arabic interface (LTR/RTL) |
 | Arabic-only answer check | `app/services/arabic_input.py`, `frontend/src/lib/arabicInput.ts` | server check before grading + browser input guard, shared test cases |
-| Auth / developer API (Stage 2 contract) | `app/api/auth_routes.py`, `app/api/dev_routes.py` | Stage 1: answer `501`, no accounts yet |
+| Accounts and access control | `app/auth/`, `app/api/auth_routes.py` | Argon2id, HttpOnly session cookies, CSRF/origin checks, persistent lockouts, ownership checks on every learner route |
+| Developer API | `app/api/dev_routes.py`, `app/database/dev_queries.py` | `/dev/*` behind a verified developer session; read-only learner data; audited account actions |
+| Monitoring | `app/services/monitoring.py` | `agent_events` (every Supervisor run) and `app_logs` (warnings, API errors) with retention |
 | Streamlit app (local tool) | `app/demo/streamlit_app.py`, `app/demo/app_pages/`, `app/demo/ui.py` | local only (127.0.0.1); developer pages only with `FASEEH_DEVELOPER_MODE=true` |
 | Evaluation | `app/evaluation/` | offline + live benchmarks, reports in `docs/reports/` |
 
@@ -46,6 +48,9 @@ python -m pip install -r requirements.txt
 camel_data -i morphology-db-msa-r13          # optional: CAMeL MSA morphology (~40 MB)
 Copy-Item .env.example .env                   # then put your GEMINI_API_KEY in .env
 ```
+
+On first start the backend upgrades an existing learner database to schema v4, after writing a
+verified backup to `var\backups\` ([details](docs/authentication.md#8-database-schema-backup-and-restore)).
 
 Terminal 1 — backend (creates `var\faseeh_learners.sqlite3` on first start):
 
@@ -72,6 +77,12 @@ $env:FASEEH_DEVELOPER_MODE="true"; streamlit run app/demo/streamlit_app.py   # h
 API docs: <http://127.0.0.1:8000/docs>. Without a Gemini key everything runs except rubric
 scoring of free writing / speaking scenarios, which is then held for teacher review.
 
+**Accounts.** Open <http://127.0.0.1:5173> and choose *Create account*. Each account has its own
+progress. To use the developer dashboard, follow
+[Set up developer access locally](docs/authentication.md#set-up-developer-access-locally-step-by-step):
+put `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` in `.env`, restart the backend, sign up, then run
+`python -m app.auth.admin grant-developer <username>`.
+
 ## Tests and benchmarks
 
 ```powershell
@@ -79,6 +90,7 @@ python -m pytest -q                           # full offline suite (no keys, no 
 python -m app.evaluation.run --offline        # deterministic benchmark -> docs/reports/
 python -m app.evaluation.run --live           # adds Gemini rubric + Whisper WER checks
 python -m app.data.importers.cli validate     # content schema / licence / audio integrity
+python -m pytest -q tests/test_auth.py tests/test_auth_isolation.py tests/test_migrations_stage2.py tests/test_monitoring.py
 cd frontend; npm test                         # browser-side Arabic validator (Node test runner)
 cd frontend; npm run build                    # TypeScript check + production build
 ```
@@ -90,7 +102,9 @@ cd frontend; npm run build                    # TypeScript check + production bu
 | Handover: status, how to run/test, backlog | [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md) |
 | Final implementation report | [FASEEH_FINAL_IMPLEMENTATION_REPORT.md](FASEEH_FINAL_IMPLEMENTATION_REPORT.md) |
 | Stage 1 (interface, bilingual UI, Arabic-only answers) | [docs/stage-1-implementation.md](docs/stage-1-implementation.md) |
-| Stage 2 plan (accounts, sessions, developer access, monitoring) | [docs/stage-2-plan.md](docs/stage-2-plan.md) |
+| Stage 2 (accounts, sessions, developer access, monitoring): what changed | [docs/stage-2-implementation.md](docs/stage-2-implementation.md) |
+| Accounts, sessions, developer access, backups: how it works and how to set it up | [docs/authentication.md](docs/authentication.md) |
+| Stage 2 plan (written before implementation) | [docs/stage-2-plan.md](docs/stage-2-plan.md) |
 | Team workflow, branches, commits | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Architecture | [docs/architecture.md](docs/architecture.md) |
 | MSA listening/writing data review (Nov 2026, awaiting approval) | [docs/data-review/README.md](docs/data-review/README.md) |

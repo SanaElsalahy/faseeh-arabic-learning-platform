@@ -25,6 +25,7 @@ from app.content.store import ContentStore
 from app.integrations.llm import LLMService, get_llm
 from app.placement.engine import PlacementEngine
 from app.schemas.responses import Activity, ActivityType, ProficiencyLevel, Skill
+from app.services import monitoring
 from app.services.critic import Critic
 from app.services.shared_memory import LearnerState, SharedMemory
 from app.speech.stt import STTError, SpeechToText, get_stt
@@ -105,7 +106,12 @@ class Supervisor:
                 "approved": False, "presented_feedback": "", "progress": {}, "recommendations": [],
                 "error": None, "error_kind": None, "session_id": session_id}
         LAST_EXCEPTION.value = None
-        output = self.graph.invoke({**base, **state, "trace": []}, config=config)
+        flow = "request" if (state.get("request") or {}).get("message") else state.get("mode", "select")
+        # Monitoring only observes the run (trace -> agent_events); it never changes the outcome
+        # and its own failures are swallowed (app/services/monitoring.py).
+        with monitoring.graph_run(self.memory.repository, flow, state.get("learner_id")) as run:
+            output = self.graph.invoke({**base, **state, "trace": []}, config=config)
+            run.output = output
         if output.get("error"):
             original = getattr(LAST_EXCEPTION, "value", None)
             LAST_EXCEPTION.value = None

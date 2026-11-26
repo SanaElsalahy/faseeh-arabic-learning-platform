@@ -71,6 +71,13 @@ export const en = {
   'error.arabic_only_disallowed': 'Please write your answer in Arabic only. Remove any English or other non-Arabic letters.',
   'error.arabic_only_no_arabic': 'Your answer needs at least one Arabic word.',
   'error.arabic_only_empty': 'Write your answer first.',
+  'error.session_expired': 'Your session has ended. Please sign in again.',
+  'error.not_authenticated': 'Please sign in to continue.',
+  'error.forbidden': 'You can only open your own learning data.',
+  'error.too_many_attempts': 'Too many attempts. Please wait a few minutes and try again.',
+  'error.csrf_header_missing': 'The request was blocked for your security. Please reload the page.',
+  'error.origin_not_allowed': 'The request was blocked for your security. Please reload the page.',
+  'error.accounts_unavailable': 'Accounts are temporarily unavailable. Please try again soon.',
   'error.loadProgress': 'We couldn’t load your progress.',
   'error.noExercise': 'We couldn’t find an exercise with these settings. Try another level or task.',
   'error.noLesson': 'There’s no lesson for this exercise yet.',
@@ -124,6 +131,8 @@ export const en = {
   'auth.prototype.namePlaceholder': 'Learner name',
   'auth.prototype.continue': 'Continue',
   'auth.prototype.warning': 'There’s no password: anyone who types the same name sees the same progress.',
+  'auth.expired': 'Your session has ended. Please sign in again.',
+  'auth.signedOut': 'You’re signed out.',
 
   // ---------------------------------------------------------------- shell
   'nav.label': 'Main navigation',

@@ -1,7 +1,8 @@
 # Stage 2 plan: accounts, developer access and monitoring
 
-Status: **planned, not implemented.** Stage 1 (see [stage-1-implementation.md](stage-1-implementation.md))
-built the interfaces; nothing in this document exists in the database yet.
+Status: **implemented (2026-11-27).** This is the plan as written before the work. What was built,
+and where it differs from this plan, is in [stage-2-implementation.md](stage-2-implementation.md);
+how it works and how to configure it is in [authentication.md](authentication.md).
 
 Stage 2 adds real accounts, server-side sessions, developer authorization, learner data isolation
 and monitoring storage. It is the first stage that changes the SQLite schema.

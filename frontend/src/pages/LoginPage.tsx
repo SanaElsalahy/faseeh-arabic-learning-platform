@@ -9,8 +9,9 @@ import { ApiError, authApi } from '../services/api';
  * First screen: learner sign-in / sign-up, developer sign-in, and (Stage 1 only) continuing
  * without an account.
  *
- * The forms call the real Stage 2 endpoints. In Stage 1 the server answers that accounts are not
- * available yet, and the page says exactly that; nothing here pretends a sign-in succeeded.
+ * The forms call the real endpoints (Stage 2: Argon2id accounts, server-side sessions). Only a
+ * session the server confirms signs anyone in; nothing here pretends a sign-in succeeded. The
+ * "continue without an account" path appears only against an older server without accounts.
  * Passwords and the developer key are sent once over the request and never stored in the browser.
  */
 type Tab = 'learner' | 'developer';
@@ -186,7 +187,7 @@ function WithoutAccount() {
 
 export function LoginPage() {
   const { t } = useI18n();
-  const { status, authAvailable, refresh } = useAuth();
+  const { status, authAvailable, refresh, sessionNotice } = useAuth();
   const [tab, setTab] = useState<Tab>('learner');
   const [notice, setNotice] = useState('');
 
@@ -206,6 +207,7 @@ export function LoginPage() {
           <button role="tab" id="tab-developer" aria-controls="panel-developer" aria-selected={tab === 'developer'} className={`auth-tab ${tab === 'developer' ? 'auth-tab--active' : ''}`} onClick={() => { setTab('developer'); setNotice(''); }}><Icon name="key" size={16} /> {t('auth.tab.developer')}</button>
         </div>
         {!authAvailable && <p className="auth-notice" role="note"><Icon name="clock" size={16} /> {tab === 'developer' ? t('auth.stage1.developer') : t('auth.stage1.learner')}</p>}
+        {sessionNotice === 'expired' && !notice && <p className="auth-notice auth-notice--strong" role="status"><Icon name="clock" size={16} /> {t('auth.expired')}</p>}
         {notice && <p className="auth-notice auth-notice--strong" role="status">{notice}</p>}
         <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
           {tab === 'learner' ? <LearnerForm onNotice={setNotice} /> : <DeveloperForm onNotice={setNotice} />}

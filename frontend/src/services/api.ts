@@ -4,52 +4,106 @@ import type {
   TtsRequest, VocabularySearchHit,
 } from '../types/api';
 
-const DEFAULT_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const STORAGE_KEY = 'faseeh.apiBase';
+/**
+ * The API address comes only from the build (VITE_API_BASE_URL). The default, `/api`, is the same
+ * origin as the app: the Vite dev server proxies it to the backend (vite.config.ts). Same-origin is
+ * what Stage 2 needs for HttpOnly session cookies, so learners can no longer change it in Settings.
+ */
+const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
-/** The API base URL is configurable from Settings (stored in this browser only). */
 export function apiBaseUrl(): string {
-  try { return (window.localStorage.getItem(STORAGE_KEY) || DEFAULT_BASE).replace(/\/$/, ''); }
-  catch { return DEFAULT_BASE; }
-}
-
-export function setApiBaseUrl(url: string | null): void {
-  try {
-    if (url && url.trim()) window.localStorage.setItem(STORAGE_KEY, url.trim());
-    else window.localStorage.removeItem(STORAGE_KEY);
-  } catch { /* storage can be unavailable */ }
+  return BASE;
 }
 
 export function audioUrl(reference: string | null): string | null {
   if (!reference) return null;
-  return reference.startsWith('http') ? reference : `${apiBaseUrl()}${reference}`;
+  return reference.startsWith('http') ? reference : `${BASE}${reference}`;
+}
+
+/**
+ * Error from the API. `code` is stable and translated by the UI:
+ * - `network`: the server could not be reached
+ * - a backend code such as `arabic_only_disallowed`, `auth_not_available`, `dev_api_not_available`
+ * - `http_<status>` when the backend sent no code
+ */
+export class ApiError extends Error {
+  constructor(message: string, readonly code: string, readonly status: number, readonly detail?: unknown) {
+    super(message);
+    this.name = 'ApiError';
+  }
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     const isForm = init?.body instanceof FormData;
-    response = await fetch(`${apiBaseUrl()}${path}`, {
+    response = await fetch(`${BASE}${path}`, {
+      credentials: 'same-origin', // Stage 2 session cookies are sent only to our own origin
       ...init,
       headers: { ...(init?.body && !isForm ? { 'Content-Type': 'application/json' } : {}), ...init?.headers },
     });
   } catch {
-    throw new Error(`Could not reach the learning server at ${apiBaseUrl()}. Check that the backend is running (uvicorn app.main:app).`);
+    throw new ApiError('network', 'network', 0);
   }
   if (!response.ok) {
-    let detail = `Request failed (${response.status})`;
+    let message = `Request failed (${response.status})`;
+    let code = `http_${response.status}`;
+    let detail: unknown;
     try {
-      const body = await response.json() as { detail?: string | { msg: string }[] };
-      if (typeof body.detail === 'string') detail = body.detail;
-      else if (Array.isArray(body.detail)) detail = body.detail.map(d => d.msg).join('; ');
+      const body = await response.json() as { detail?: unknown };
+      detail = body.detail;
+      if (typeof body.detail === 'string') message = body.detail;
+      else if (Array.isArray(body.detail)) message = body.detail.map(d => (d as { msg?: string }).msg ?? '').join('; ');
+      else if (body.detail && typeof body.detail === 'object') {
+        const d = body.detail as { code?: string; message?: string };
+        if (d.code) code = d.code;
+        if (d.message) message = d.message;
+      }
     } catch { /* keep the status message */ }
-    throw new Error(detail);
+    throw new ApiError(message, code, response.status, detail);
   }
   return response.json() as Promise<T>;
 }
 
 const learnerPath = (learnerId: string, suffix: string) => `/learners/${encodeURIComponent(learnerId)}${suffix}`;
-const json = (body: unknown): RequestInit => ({ method: 'POST', body: JSON.stringify(body) });
+const json = (body: unknown, method = 'POST'): RequestInit => ({ method, body: JSON.stringify(body) });
+
+// ------------------------------------------------------------------ authentication (Stage 2 contract)
+
+export type Role = 'learner' | 'developer';
+export interface SessionUser { username: string; learner_id: string; role: Role }
+export interface SessionInfo { authenticated: boolean; auth_available: boolean; user: SessionUser | null }
+
+export const authApi = {
+  /** Stage 1 backends answer `auth_available: false`; older backends without /auth answer 404. */
+  session: async (): Promise<SessionInfo> => {
+    try { return await request<SessionInfo>('/auth/session'); }
+    catch (err) {
+      if (err instanceof ApiError && err.status === 404) return { authenticated: false, auth_available: false, user: null };
+      throw err;
+    }
+  },
+  login: (username: string, password: string) => request<SessionInfo>('/auth/login', json({ username, password })),
+  signup: (username: string, password: string) => request<SessionInfo>('/auth/signup', json({ username, password })),
+  developerLogin: (username: string, password: string, developerKey: string) =>
+    request<SessionInfo>('/auth/developer/login', json({ username, password, developer_key: developerKey })),
+  logout: () => request<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
+};
+
+// ------------------------------------------------------------------ developer data (Stage 2 contract)
+
+export type DevSection = 'learners' | 'users' | 'progress' | 'mastery' | 'activities' | 'attempts' | 'placements'
+  | 'recommendations' | 'agents' | 'routing' | 'critic' | 'logs' | 'errors';
+export interface DevPage { items: Record<string, unknown>[]; total: number; next_cursor?: string | null }
+
+export const devApi = {
+  section: (section: DevSection, params: Record<string, string>) => {
+    const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '')).toString();
+    return request<DevPage>(`/dev/${section}${query ? `?${query}` : ''}`);
+  },
+};
+
+// ------------------------------------------------------------------ learning
 
 export const api = {
   health: () => request<{ status: string }>('/health'),
@@ -57,7 +111,7 @@ export const api = {
   profile: (learnerId: string) => request<LearnerProfile>(learnerPath(learnerId, '/profile')),
   progress: (learnerId: string) => request<LearnerProgress>(learnerPath(learnerId, '/progress')),
   setLevel: (learnerId: string, level: ProficiencyLevel) =>
-    request<{ level: ProficiencyLevel; level_source: string }>(learnerPath(learnerId, '/level'), { method: 'PUT', body: JSON.stringify({ level }) }),
+    request<{ level: ProficiencyLevel; level_source: string }>(learnerPath(learnerId, '/level'), json({ level }, 'PUT')),
   recommendations: (learnerId: string) =>
     request<{ recommendations: Recommendation[] }>(learnerPath(learnerId, '/recommendations')),
   learnerVocabulary: (learnerId: string) =>

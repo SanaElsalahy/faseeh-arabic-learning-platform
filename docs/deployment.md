@@ -46,3 +46,15 @@ Based on Zeabur's documentation (Python guide, Dockerfile guide, prebuilt-servic
 3. Add a second service with root directory `frontend`, build argument `VITE_API_BASE_URL`.
 4. Set `CORS_ORIGINS` on the backend to the frontend URL and redeploy.
 5. Verify `/health`, `/system/status`, a placement start, and a speaking submission.
+
+## Stage 1 notes (2026-11-26)
+
+- The frontend defaults to calling the API at `/api` on its own origin. When the frontend and
+  backend are separate Zeabur services, either build with `VITE_API_BASE_URL=<backend URL>` (works
+  for Stage 1, which has no cookies) or add an nginx `location /api/ { proxy_pass <backend>/; }`.
+  **Stage 2 sign-in cookies require the same-origin `/api` setup.** See
+  [stage-2-plan.md](stage-2-plan.md#3-frontend-integration-points-already-prepared-in-stage-1).
+- Streamlit is a local development tool and is not deployed (it is not in `requirements-deploy.txt`
+  and listens on 127.0.0.1 only).
+- `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` are reserved for Stage 2 and belong only in the
+  backend service's environment, never in frontend build variables.

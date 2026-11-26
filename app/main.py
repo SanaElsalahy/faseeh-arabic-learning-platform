@@ -13,6 +13,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
 from app.agents.graph import graph_definition
+from app.api.auth_routes import router as auth_router
+from app.api.dev_routes import router as dev_router
 from app.agents.supervisor import Supervisor, SupervisorError
 from app.config import get_settings, public_status
 from app.content.store import get_content_store
@@ -22,6 +24,7 @@ from app.schemas.requests import (ActivityRequest, LearningRequest, LevelRequest
 from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, Activity, LearnerProfile, ProgressResponse,
                                    Skill)
 from app.services import arabic_nlp
+from app.services.arabic_input import requires_arabic_answer, validate_arabic_answer
 from app.speech.stt import STTError, STTUnavailable, get_stt, preload_stt_in_background, stt_status
 from app.speech.tts import TTSError, get_tts, tts_status
 
@@ -60,10 +63,31 @@ def build_supervisor() -> Supervisor:
 
 
 supervisor = build_supervisor()
+# Stage 1: these answer honestly that accounts and the developer data API are not available yet.
+app.include_router(auth_router)
+app.include_router(dev_router)
 
 
 def public_activity(activity: Activity) -> dict:
     return activity.model_dump(exclude=HIDDEN_ACTIVITY_FIELDS)
+
+
+def checked_answer(activity_id: str, text: Optional[str]) -> Optional[str]:
+    """Arabic-only gate before grading, for answers that must be written in Arabic.
+
+    Returns the text with answer-box formatting markers removed (grading sees plain Arabic), or
+    raises 422 with a stable ``arabic_only_*`` code. Empty answers and unknown activities pass
+    through unchanged so the existing "no answer" feedback and 404 handling still apply.
+    """
+    if text is None or not text.strip():
+        return text
+    activity = supervisor.find_activity(activity_id)
+    if activity is None or not requires_arabic_answer(activity):
+        return text
+    check = validate_arabic_answer(text)
+    if not check.ok:
+        raise HTTPException(status_code=422, detail=check.as_detail())
+    return check.plain_text
 
 
 def _run(fn, *args, **kwargs):
@@ -178,8 +202,10 @@ def learning_request(learner_id: str, request: LearningRequest) -> dict:
 
 @app.post("/learners/{learner_id}/submit")
 def submit(learner_id: str, request: SubmissionRequest) -> dict:
-    return _run(supervisor.submit, learner_id, request.activity_id, request.answer,
-                request.audio_reference, request.transcript, session_id=request.session_id,
+    answer = checked_answer(request.activity_id, request.answer)
+    transcript = checked_answer(request.activity_id, request.transcript)
+    return _run(supervisor.submit, learner_id, request.activity_id, answer,
+                request.audio_reference, transcript, session_id=request.session_id,
                 submission_id=request.submission_id)
 
 
@@ -215,9 +241,13 @@ def placement_status(session_id: str) -> dict:
 
 @app.post("/placement/{session_id}/answer")
 def placement_answer(session_id: str, request: PlacementAnswer) -> dict:
+    answer, transcript = request.answer, request.transcript
+    if not request.skip:
+        answer = checked_answer(request.activity_id, answer)
+        transcript = checked_answer(request.activity_id, transcript)
     try:
-        return supervisor.placement.answer(session_id, request.activity_id, request.answer,
-                                           request.transcript, skip=request.skip)
+        return supervisor.placement.answer(session_id, request.activity_id, answer,
+                                           transcript, skip=request.skip)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:

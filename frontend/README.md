@@ -1,46 +1,55 @@
-# Faseeh (فصيح) frontend prototype
+# Faseeh (فصيح) frontend
 
-React + TypeScript + Vite client for the FastAPI Arabic learning platform. The browser only displays backend state, requests activities, submits learner answers, and presents the result returned by the backend. Activity selection, answer evaluation, Critic decisions, and mastery updates remain in FastAPI.
+React + TypeScript + Vite client for the FastAPI backend. It is the learner product: the browser
+displays backend state, requests activities and submits answers. Activity selection, grading, the
+Critic and mastery updates stay in FastAPI.
 
-## Prerequisites
+## Run
 
-- Node.js 20.19+ or 22.12+ (Vite 6 requires a supported modern Node release).
-- Python 3.11+ for the backend.
-
-## Configure and start
-
-From the repository root, create the frontend environment file:
+Backend (repository root, Terminal 1):
 
 ```bash
-cp frontend/.env.example frontend/.env
-```
-
-Edit `frontend/.env` only if the API uses another address. `VITE_API_BASE_URL` defaults in the example to `http://127.0.0.1:8000`; `VITE_DEMO_LEARNER_ID` defaults to `demo_student`. These values are local configuration, not secrets.
-
-Start the backend in Terminal 1 from the repository root:
-
-```bash
-source .venv/bin/activate
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Install and start the frontend in Terminal 2:
+Frontend (Terminal 2):
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev        # http://127.0.0.1:5173
 ```
 
-Open <http://127.0.0.1:5173>. Vite reads the `VITE_API_BASE_URL` setting and the frontend service module makes requests to the existing FastAPI endpoints. FastAPI allows the local Vite origins `http://127.0.0.1:5173` and `http://localhost:5173` through CORS.
+The app calls the API at the same origin under `/api`; the Vite dev server forwards that to
+`http://127.0.0.1:8000` (`vite.config.ts`). For another backend address:
+`FASEEH_BACKEND_URL=http://host:port npm run dev`. `VITE_API_BASE_URL` (build time, see
+`.env.example`) overrides `/api` when the frontend and backend are deployed separately. Nothing in
+`frontend/.env` is secret, and secrets must never be put there.
 
-## Production build
+## Check
 
 ```bash
-cd frontend
-npm run build
+npm test           # Arabic-only input rules, shared cases with the backend (Node test runner)
+npm run build      # TypeScript check + production build
 ```
 
-## Connected behavior and limitations
+## Structure
 
-The branded Faseeh (فصيح) Dashboard, Progress, and Profile pages read real profile/progress data. The dashboard and progress page show the backend estimated CEFR band and a six-level journey. Earlier bands are not marked complete: the backend stores no curriculum completion milestones, formal promotion requirements, or level-transition history. The backend assigns one shared estimated band from the average of the four BKT mastery values; the journey describes the next band as a target, not a guaranteed promotion. Per-skill approved activity counts and mastery come from the progress endpoint. After an approved or review-pending submission, learner state is fetched again from the backend. The Supervisor rotates through unattempted activities for the selected skill and current level, then reuses the least recently attempted activity when the small catalog is exhausted. The Learning page requests an activity from `/learners/{id}/next-task?skill=...` and submits answers to `/learners/{id}/submit`. Reading multiple-choice and Writing text activities use the current deterministic answer checks. Speaking is limited to typed transcript comparison and clearly does not assess audio or pronunciation. Listening is shown as unavailable because there is no playable audio provider/reference in the current backend. There is no login; the learner ID is a configurable demo value saved in local browser storage. Backend data is in memory and resets when FastAPI restarts.
+| Path | Purpose |
+|---|---|
+| `src/App.tsx` | sign-in gate and page routing |
+| `src/components/AuthContext.tsx` | who is using the app (server session, or Stage 1 "no account" mode) |
+| `src/pages/LoginPage.tsx` | learner / developer sign-in, sign-up, continue without an account |
+| `src/i18n/` | English and Arabic text (`en.ts`, `ar.ts`), `useI18n()`, RTL/LTR switching |
+| `src/lib/arabicInput.ts` | Arabic-only rules, formatting-marker parsing (mirrors `app/services/arabic_input.py`) |
+| `src/components/AnswerBox.tsx` | answer box with Arabic-only input and bold/list toolbar |
+| `src/pages/DevDashboardPage.tsx` | developer monitoring dashboard (reads `/dev/*`, Stage 2) |
+| `src/services/api.ts` | API client, structured errors, auth and developer API contracts |
+
+## Status
+
+Accounts are not implemented yet (Stage 2): the sign-in forms report that accounts are
+unavailable, and learners continue under a name without a password. Server-generated text
+(exercise prompts, feedback) is English in both interface languages. Details:
+[`docs/stage-1-implementation.md`](../docs/stage-1-implementation.md),
+[`docs/stage-2-plan.md`](../docs/stage-2-plan.md).

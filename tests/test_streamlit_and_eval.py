@@ -41,7 +41,7 @@ def test_live_sections_skip_without_services():
     assert "live_whisper" in report.sections  # ran or skipped, never fabricated
 
 
-def test_streamlit_app_starts_and_every_page_renders():
+def test_streamlit_app_starts_and_every_page_renders(monkeypatch):
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
@@ -55,27 +55,33 @@ def test_streamlit_app_starts_and_every_page_renders():
     for page in ("placement", "reading", "writing", "listening", "speaking", "vocab_grammar", "progress"):
         app.switch_page(f"app_pages/{page}.py").run()
         assert not app.exception, (page, [e.value for e in app.exception])
-    # Developer pages exist only in developer mode (sidebar toggle / ?dev=1).
-    app.session_state["dev_mode"] = True
+    # Developer pages exist only when the server process has FASEEH_DEVELOPER_MODE set.
+    monkeypatch.setenv("FASEEH_DEVELOPER_MODE", "true")
     app.run()
     for page in ("dev_multi_agent", "dev_datasets", "dev_benchmark", "dev_health"):
         app.switch_page(f"app_pages/{page}.py").run()
         assert not app.exception, (page, [e.value for e in app.exception])
 
 
-def test_streamlit_learners_do_not_see_developer_pages():
+def test_streamlit_learners_do_not_see_developer_pages(monkeypatch):
+    """No in-app switch or URL flag can turn developer tools on; only the server environment can."""
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
 
+    monkeypatch.delenv("FASEEH_DEVELOPER_MODE", raising=False)
     script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
     app = AppTest.from_file(str(script), default_timeout=180)
+    app.query_params["dev"] = "1"
     app.run()
-    assert app.session_state["dev_mode"] is False
-    toggle = app.toggle(key="dev_mode")
-    assert toggle.value is False
-    toggle.set_value(True).run()
-    assert not app.exception and app.session_state["dev_mode"] is True
+    assert not app.exception
+    assert not [t for t in app.toggle if t.key == "dev_mode"]  # the old sidebar switch is gone
+    try:
+        app.switch_page("app_pages/dev_multi_agent.py")
+    except ValueError:
+        pass  # developer pages are not registered for learners
+    else:
+        raise AssertionError("developer page reachable without FASEEH_DEVELOPER_MODE")
 
 
 def test_streamlit_reading_practice_round_trip():

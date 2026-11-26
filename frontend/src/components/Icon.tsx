@@ -1,7 +1,8 @@
 import type { ReactNode, SVGProps } from 'react';
 
 export type IconName = 'grid' | 'book' | 'chart' | 'user' | 'spark' | 'arrow' | 'check' | 'clock' | 'leaf' | 'menu'
-  | 'pen' | 'ear' | 'mic' | 'play' | 'stop' | 'words' | 'rules' | 'compass' | 'chat' | 'gear' | 'flag';
+  | 'pen' | 'ear' | 'mic' | 'play' | 'stop' | 'words' | 'rules' | 'compass' | 'chat' | 'gear' | 'flag'
+  | 'globe' | 'logout' | 'lock' | 'key' | 'bold' | 'listBullets' | 'listNumbers' | 'search' | 'shield' | 'database';
 
 const paths: Record<IconName, ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
@@ -25,10 +26,22 @@ const paths: Record<IconName, ReactNode> = {
   chat: <><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></>,
   gear: <><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></>,
   flag: <><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></>,
+  globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></>,
+  logout: <><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></>,
+  lock: <><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
+  key: <><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></>,
+  bold: <path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/>,
+  listBullets: <><circle cx="5" cy="7" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17" r="1"/><path d="M9 7h11M9 12h11M9 17h11"/></>,
+  listNumbers: <><path d="M4 5h1.5v4M4 9h3M4 14h3l-3 4h3"/><path d="M10 7h10M10 12h10M10 17h10"/></>,
+  search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></>,
+  shield: <><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></>,
+  database: <><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></>,
 };
+// Icons that point "forward": mirrored in right-to-left layouts (see .icon--directional in styles.css).
+const DIRECTIONAL = new Set<IconName>(['arrow', 'logout']);
 
 interface IconProps extends SVGProps<SVGSVGElement> { name: IconName; size?: number }
 
 export function Icon({ name, size = 20, ...props }: IconProps) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
+  return <svg className={DIRECTIONAL.has(name) ? 'icon icon--directional' : 'icon'} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
 }

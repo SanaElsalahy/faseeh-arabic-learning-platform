@@ -82,3 +82,12 @@ linkColor = "#A9C2A6"
 
 [client]
 toolbarMode = "minimal"
+
+# Local development tool only: listen on this machine, never on the network. The learner product
+# is the React app; Streamlit is not part of the production image and has no login.
+[server]
+address = "127.0.0.1"
+
+[browser]
+serverAddress = "localhost"
+gatherUsageStats = false

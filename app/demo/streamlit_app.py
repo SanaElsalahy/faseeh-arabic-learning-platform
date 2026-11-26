@@ -68,7 +68,8 @@ PAGES = {
     ],
 }
 # Learners only see the learning pages. The developer pages (agent traces, datasets, benchmarks,
-# system health) appear when developer mode is on: sidebar toggle, ?dev=1 or FASEEH_DEVELOPER_MODE.
+# system health) appear only when the server was started with FASEEH_DEVELOPER_MODE=true.
+# This Streamlit app is a local development tool; the learner product is the React frontend.
 visible = PAGES if developer_mode() else {"Learn": PAGES["Learn"]}
 page = st.navigation(visible, position="sidebar", expanded=True)
 
@@ -89,12 +90,11 @@ with st.sidebar:
             st.markdown(f":material/school: Level **{state.level.value}** · {source}")
         except Exception as exc:  # noqa: BLE001 - keep the sidebar usable; the page shows details
             st.caption(f"Profile unavailable: {type(exc).__name__}")
-    st.caption("Modern Standard Arabic · English guidance")
-    if st.toggle("Developer mode", key="dev_mode",
-                 help="Shows agent traces, timings, speech-recognition details, Critic checks and the "
-                      "developer pages. Learners do not need this."):
+    st.caption("Local development tool · the learner app is the React frontend")
+    if developer_mode():
         ai, (speech, _) = llm_ready(), speech_ready()
-        st.caption(("AI tutor ready" if ai else "AI tutor offline") + " · "
+        st.caption("Developer tools on (FASEEH_DEVELOPER_MODE) · "
+                   + ("AI tutor ready" if ai else "AI tutor offline") + " · "
                    + ("speech ready" if speech else "speech offline"))
 
 page.run()

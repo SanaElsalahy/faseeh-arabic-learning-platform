@@ -1,0 +1,42 @@
+{
+  "_comment": "Shared Arabic-only input cases. Checked by tests/test_arabic_input.py (backend) and frontend/tests/arabicInput.test.ts (browser) so both validators agree.",
+  "validate": [
+    {"name": "plain Arabic", "text": "أذهب إلى المدرسة كل يوم", "ok": true},
+    {"name": "Arabic with full diacritics", "text": "ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ", "ok": true},
+    {"name": "Arabic punctuation", "text": "هل أنت بخير؟ نعم، الحمد لله؛ شكراً.", "ok": true},
+    {"name": "Arabic-Indic digits", "text": "عندي ٣ كتب و٢٠ قلماً", "ok": true},
+    {"name": "Western digits", "text": "الساعة 7 صباحاً", "ok": true},
+    {"name": "tatweel and quotes", "text": "قال: «جميـــل جداً»", "ok": true},
+    {"name": "line breaks", "text": "السطر الأول\nالسطر الثاني", "ok": true},
+    {"name": "bold marker", "text": "هذا **مهم** جداً", "ok": true},
+    {"name": "bullet list", "text": "- التفاح\n- البرتقال", "ok": true},
+    {"name": "numbered list", "text": "1. أولاً\n2. ثانياً", "ok": true},
+    {"name": "Persian-form letters (Arabic script)", "text": "گل و چای", "ok": true},
+    {"name": "zero-width non-joiner", "text": "مي‌خواهم", "ok": true},
+    {"name": "English only", "text": "I go to school", "ok": false, "reason": "disallowed"},
+    {"name": "mixed Arabic and English", "text": "أذهب to المدرسة", "ok": false, "reason": "disallowed"},
+    {"name": "single Latin letter", "text": "كتابa", "ok": false, "reason": "disallowed"},
+    {"name": "Cyrillic", "text": "привет", "ok": false, "reason": "disallowed"},
+    {"name": "Hebrew", "text": "שלום", "ok": false, "reason": "disallowed"},
+    {"name": "Chinese", "text": "你好", "ok": false, "reason": "disallowed"},
+    {"name": "emoji", "text": "مرحبا 😀", "ok": false, "reason": "disallowed"},
+    {"name": "empty", "text": "", "ok": false, "reason": "empty"},
+    {"name": "only spaces", "text": "   \n ", "ok": false, "reason": "empty"},
+    {"name": "only markers", "text": "**  **\n- ", "ok": false, "reason": "empty"},
+    {"name": "only digits and punctuation", "text": "123 ؟!", "ok": false, "reason": "no_arabic"}
+  ],
+  "disallowed": [
+    {"text": "أذهب to المدرسة", "chars": ["t", "o"]},
+    {"text": "مرحبا Hello", "chars": ["H", "e", "l", "o"]},
+    {"text": "سلام", "chars": []}
+  ],
+  "strip": [
+    {"text": "هذا **مهم** جداً", "plain": "هذا مهم جداً"},
+    {"text": "- التفاح\n- البرتقال", "plain": "التفاح\nالبرتقال"},
+    {"text": "• شاي\n• قهوة", "plain": "شاي\nقهوة"},
+    {"text": "1. أولاً\n2) ثانياً", "plain": "أولاً\nثانياً"},
+    {"text": "١. واحد\n٢. اثنان", "plain": "واحد\nاثنان"},
+    {"text": "  **عنوان**  \n\nنص عادي  ", "plain": "عنوان\n\nنص عادي"},
+    {"text": "نص بلا تنسيق", "plain": "نص بلا تنسيق"}
+  ]
+}

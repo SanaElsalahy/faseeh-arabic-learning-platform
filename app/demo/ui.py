@@ -24,6 +24,7 @@ from app.content.store import get_content_store
 from app.database.repository import SqliteLearnerRepository
 from app.integrations.llm import get_llm
 from app.schemas.responses import HIDDEN_ACTIVITY_FIELDS, Activity, ProficiencyLevel, Skill
+from app.services.arabic_input import requires_arabic_answer, validate_arabic_answer
 from app.agents.writing_agent import scoring_minimum
 from app.speech.stt import STTError, stt_status
 from app.speech.tts import TTSError, get_tts
@@ -188,18 +189,14 @@ def llm_ready() -> bool:
 
 
 def developer_mode() -> bool:
-    """Learner view (default) or developer view with agent traces, timings and Critic checks.
+    """Developer view (agent traces, timings, Critic checks, developer pages) for this local tool.
 
-    Starts from FASEEH_DEVELOPER_MODE or ``?dev=1`` in the URL; the sidebar toggle changes it.
+    Controlled only by the server-side environment variable FASEEH_DEVELOPER_MODE, read when the
+    Streamlit process runs. There is no in-app switch and no URL flag: those let any visitor turn
+    developer tools on. Streamlit is a local development tool (bound to 127.0.0.1 in
+    .streamlit/config.toml, not part of the production image); the learner product is the React app.
     """
-    if "dev_mode" not in st.session_state:
-        try:
-            flag = str(st.query_params.get("dev", "")).lower()
-        except Exception:  # noqa: BLE001 - no browser context (tests)
-            flag = ""
-        env = (os.getenv("FASEEH_DEVELOPER_MODE") or "").strip().lower() in {"1", "true", "yes", "on"}
-        st.session_state.dev_mode = flag in {"1", "true", "yes"} or env
-    return bool(st.session_state.dev_mode)
+    return (os.getenv("FASEEH_DEVELOPER_MODE") or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 # ---------------------------------------------------------------------- text helpers
@@ -505,6 +502,16 @@ def live_word_count(key: str, text: str, target: Optional[int]) -> None:
 def submit_answer(activity: Activity, given: dict[str, Any]) -> Optional[dict[str, Any]]:
     sup = get_supervisor()
     spoken = bool(given.get("audio"))
+    if requires_arabic_answer(activity):
+        # Same Arabic-only gate as the API (app/services/arabic_input.py), before any grading.
+        for field in ("answer", "transcript"):
+            text = given.get(field)
+            if text and text.strip():
+                check = validate_arabic_answer(text)
+                if not check.ok:
+                    st.warning(check.as_detail()["message"], icon=":material/translate:")
+                    return None
+                given = {**given, field: check.plain_text}
     try:
         with st.spinner("Your response is being processed..." if spoken or activity.skill == Skill.speaking
                         else "Checking your answer..."):

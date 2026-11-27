@@ -6,7 +6,7 @@ export const en = {
   // ---------------------------------------------------------------- app
   'app.title': 'Faseeh · فصيح',
   'app.name': 'Faseeh',
-  'app.footer': 'Faseeh · Modern Standard Arabic',
+  'app.footer': 'With Faseeh, Arabic is easier than you think',
   'language.switchTo': 'Switch the interface to Arabic',
 
   // ---------------------------------------------------------------- common
@@ -44,6 +44,7 @@ export const en = {
   'task.recognise': 'Choose the meaning',
   'task.ar_to_en': 'Arabic → English',
   'task.en_to_ar': 'English → Arabic',
+  'task.write_word': 'Write the word',
   'task.vocabulary_entry': 'Word',
   'task.grammar_topic': 'Grammar',
   'levelSource.placement': 'From your placement test',
@@ -428,6 +429,36 @@ export const en = {
   'settings.accountEyebrow': 'ACCOUNT',
   'settings.accountBody': 'Signed in with your Faseeh account.',
   'settings.prototypeBody': 'You’re using Faseeh without an account. Progress is saved under this name, with no password.',
+  // ---------------------------------------------------------------- 27 Nov additions
+  'theme.toLight': 'Switch to light mode',
+  'theme.toDark': 'Switch to dark mode',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'theme.system': 'Same as my device',
+  'settings.themeEyebrow': 'APPEARANCE',
+  'settings.themeTitle': 'Light or dark',
+  'settings.themeBody': 'Choose how Faseeh looks. “Same as my device” follows your system setting.',
+  'skillPage.tab.practice': 'Practice',
+  'skillPage.tab.vocabulary': 'Vocabulary',
+  'skillPage.tab.grammar': 'Grammar',
+  'activity.exampleTitle': 'Example of what you could say',
+  'activity.exampleNote': 'Use your own words. This is only an example.',
+  'activity.readThis': 'Read this aloud',
+  'answer.recordHint': 'Press Record, speak, then press Stop. Your answer is sent when you stop.',
+  'placement.questions': 'Questions',
+  'placement.previous': 'Previous question',
+  'placement.backToCurrent': 'Back to the current question',
+  'placement.revisiting': 'You’re changing an earlier answer. Your new answer replaces the old one.',
+  'placement.revisitingSkipped': 'You skipped this question earlier. You can answer it now.',
+  'placement.statusSkipped': 'skipped',
+  'placement.statusAnswered': 'answered',
+  'placement.statusCurrent': 'current',
+  'placement.resultsAtEnd': 'You’ll see your results when the test is finished.',
+  'placement.skillLevel': '{skill}',
+  'placement.notAssessed': 'Not assessed',
+  'placement.howCalculated': 'How this was calculated',
+  'home.levelOf': 'Level {level} of 6',
+  'home.ringAria': 'Your level on the path from A1 to C2: {level}',
 } as const;
 
 export type MessageKey = keyof typeof en;

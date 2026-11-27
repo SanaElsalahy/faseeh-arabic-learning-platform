@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from app.agents.content_agent import CRITERION_KEYED, ContentSkillAgent
-from app.content.glosses import gloss_alternatives
+from app.content.glosses import clearly_different, gloss_alternatives
 from app.content.models import ContentRecord, VocabularyRecord
 from app.data.importers.base import stable_shuffle
 from app.schemas.responses import Activity, ActivityType, AgentResult, Skill
@@ -59,7 +59,8 @@ class VocabularyAgent(ContentSkillAgent):
 
     def _choices(self, record: VocabularyRecord) -> list[str]:
         others = [r.english_translation for r in self.store.query("vocabulary", record.level)
-                  if r.id != record.id and r.english_translation != record.english_translation]
+                  if r.id != record.id and r.english_translation != record.english_translation
+                  and clearly_different(r.english_translation, [record.english_translation, *record.glosses])]
         distractors = stable_shuffle(others, record.id)[:3]
         return sorted([record.english_translation, *distractors])
 

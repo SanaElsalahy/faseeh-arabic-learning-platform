@@ -3,5 +3,8 @@
 {"source": "common_voice", "source_id": "common_voice_cc3e8387d0", "reason": "audio_transcript_mismatch", "detail": "wer 1.0, length ratio 1.0: heard «مانتور في»"}
 {"source": "common_voice", "source_id": "common_voice_c15013b671", "reason": "audio_transcript_mismatch", "detail": "wer 1.0, length ratio 0.75: heard «لازلبي طولي سلي»"}
 {"source": "common_voice", "source_id": "common_voice_209f879e23", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 0.75: heard «حسن السؤال نسفلان»"}
-{"source": "common_voice", "source_id": "common_voice_1c0c769311", "reason": "audio_transcript_mismatch", "detail": "wer 0.75, length ratio 1.0: heard «كان المدبي سسته أجيزا»"}
-{"source": "common_voice", "source_id": "common_voice_fbe44170f4", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.67: heard «وليس متديين»"}
+{"source": "common_voice", "source_id": "common_voice_3aa8224d9e", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.67: heard «الحبوة السلامة»"}
+{"source": "common_voice", "source_id": "common_voice_b8b4673402", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 0.67: heard «ولاكسو صحيحا»"}
+{"source": "common_voice", "source_id": "common_voice_f136649470", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.0: heard «شكرا على دعوة كلي إلى الحفلة»"}
+{"source": "common_voice", "source_id": "common_voice_c0da37c760", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 0.8: heard «أقول إذهت فدعي بمصرعه»"}
+{"source": "common_voice", "source_id": "common_voice_bb3d1869bd", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.08: heard «لو لا ما عقدته الكتب من تجرب الأولين لنحلم عن نسان عقود الآخرين»"}

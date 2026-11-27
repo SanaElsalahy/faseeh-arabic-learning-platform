@@ -5,24 +5,31 @@ import { Icon, type IconName } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { errorMessage, skillName, taskName, useI18n, type MessageKey } from '../i18n';
 import { api } from '../services/api';
+import { GrammarPage, VocabularyPage } from './SupportPages';
 import { LEVELS, type Activity, type Lesson, type PrimarySkill, type ProficiencyLevel, type SubmissionResponse } from '../types/api';
 
 export const SKILL_META: Record<PrimarySkill, { arabic: string; description: MessageKey; icon: IconName; tasks: string[] }> = {
   reading: { arabic: 'القراءة', description: 'skillPage.reading.description', icon: 'book', tasks: ['word_meaning', 'read_sentence', 'comprehension'] },
-  writing: { arabic: 'الكتابة', description: 'skillPage.writing.description', icon: 'pen', tasks: ['translate_to_arabic', 'dictation', 'free_writing'] },
+  writing: { arabic: 'الكتابة', description: 'skillPage.writing.description', icon: 'pen', tasks: ['write_word', 'translate_to_arabic', 'dictation', 'free_writing'] },
   listening: { arabic: 'الاستماع', description: 'skillPage.listening.description', icon: 'ear', tasks: ['listen_and_choose'] },
   speaking: { arabic: 'المحادثة', description: 'skillPage.speaking.description', icon: 'mic', tasks: ['read_aloud', 'repeat_after_audio', 'scenario'] },
 };
 
-interface Props { learnerId: string; skill: PrimarySkill; onProgressUpdated: () => void }
+export type SkillTab = 'practice' | 'vocabulary' | 'grammar';
+// Vocabulary is practised with Reading and grammar with Writing (no separate sidebar entries).
+const TABS: Partial<Record<PrimarySkill, SkillTab[]>> = { reading: ['practice', 'vocabulary'], writing: ['practice', 'grammar'] };
+
+interface Props { learnerId: string; skill: PrimarySkill; initialTab?: SkillTab; onProgressUpdated: () => void }
 
 /**
  * One skill: choose level and task, get an exercise, answer, see feedback. The sidebar already
  * switches skills and the Progress page shows levels and history, so neither is repeated here.
  */
-export function LearningPage({ learnerId, skill, onProgressUpdated }: Props) {
+export function LearningPage({ learnerId, skill, initialTab = 'practice', onProgressUpdated }: Props) {
   const { t, lang } = useI18n();
   const meta = SKILL_META[skill];
+  const tabs = TABS[skill] ?? [];
+  const [tab, setTab] = useState<SkillTab>(tabs.includes(initialTab) ? initialTab : 'practice');
   const [myLevel, setMyLevel] = useState<ProficiencyLevel | null>(null);
   const [level, setLevel] = useState<ProficiencyLevel | 'auto'>('auto');
   const [task, setTask] = useState<string>('any');
@@ -79,7 +86,15 @@ export function LearningPage({ learnerId, skill, onProgressUpdated }: Props) {
       title={<>{title}{lang === 'en' && <span className="heading-arabic" lang="ar" dir="rtl">{meta.arabic}</span>}</>}
       description={t(meta.description)} />
 
-    <section className="practice-main practice-main--single">
+    {tabs.length > 0 && <div className="skill-tabs" role="tablist" aria-label={title}>
+      {tabs.map(id => <button key={id} type="button" role="tab" aria-selected={tab === id} className={`skill-tab ${tab === id ? 'skill-tab--active' : ''}`} onClick={() => setTab(id)}>
+        <Icon name={id === 'practice' ? meta.icon : id === 'vocabulary' ? 'words' : 'rules'} size={16} />{t(`skillPage.tab.${id}` as MessageKey)}
+      </button>)}
+    </div>}
+    {tab === 'vocabulary' && <VocabularyPage learnerId={learnerId} onProgressUpdated={onProgressUpdated} embedded />}
+    {tab === 'grammar' && <GrammarPage learnerId={learnerId} onProgressUpdated={onProgressUpdated} embedded />}
+
+    {tab === 'practice' && <section className="practice-main practice-main--single">
       <div className="practice-toolbar">
         <div className="practice-controls">
           <label>{t('common.level')} <select value={level} onChange={e => setLevel(e.target.value as ProficiencyLevel | 'auto')}><option value="auto">{myLevel ? t('common.myLevelIs', { level: myLevel }) : t('common.myLevel')}</option>{LEVELS.map(l => <option key={l} value={l}>{l}</option>)}</select></label>
@@ -104,6 +119,6 @@ export function LearningPage({ learnerId, skill, onProgressUpdated }: Props) {
         {submitting && <ProcessingState label={skill === 'speaking' ? t('common.processing') : t('answer.checking')} />}
       </article>}
       {result && <ResultCard response={result} activity={activity} onNext={() => void getActivity()} />}
-    </section>
+    </section>}
   </>;
 }

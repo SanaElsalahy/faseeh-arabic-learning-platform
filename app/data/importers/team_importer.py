@@ -76,7 +76,7 @@ class TeamImporter(BaseImporter):
                 "task": "scenario", "scenario": item["scenario"], "prompt": item["prompt"],
                 "expected_elements": item["expected_elements"], "rubric": data["rubric"],
                 "language_objectives": item.get("language_objectives", []),
-                "ideas": item.get("ideas", []),
+                "ideas": item.get("ideas", []), "example": item.get("example"),
                 "source_id": item["id"]}, dedupe_key=item["id"])
 
     def _reading(self) -> Iterable[Optional[ContentRecord]]:

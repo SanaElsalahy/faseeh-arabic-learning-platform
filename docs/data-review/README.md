@@ -14,7 +14,7 @@ religious and political topics, and cover A1–C2 (levels may come from differen
 The review pages embed audio samples. GitHub shows them as code, so download the file and open it
 in a browser to listen:
 
-- [msa-sources-round2.html](msa-sources-round2.html): neutral topics, voice-checked (current proposal)
+- [msa-sources-round2.html](msa-sources-round2.html): neutral topics, voice-checked (approved and imported, 24 Nov 2026)
 - [msa-sources-round1.html](msa-sources-round1.html): first survey, including Saudi sources
 
 ## How each recording was checked

@@ -26,9 +26,9 @@ PRONUNCIATION_NOTE = ("pronunciation (segmental/prosodic accuracy) - requires ph
                       "which is not implemented")
 READ_ALOUD_PASS_WER = 0.25
 INSTRUCTIONS = {
-    "read_aloud": "Record yourself reading the Arabic sentence aloud, or type what you said.",
+    "read_aloud": "Record yourself reading the Arabic sentence aloud.",
     "repeat_after_audio": "Play the recording, then record yourself repeating it.",
-    "scenario": "Record your spoken response to the scenario (or type a transcript).",
+    "scenario": "Look at the example, then record your own answer to the situation.",
 }
 
 
@@ -53,7 +53,7 @@ class SpeakingAgent(ContentSkillAgent):
             rubric=record.rubric,
             details={"scenario": record.scenario, "expected_elements": record.expected_elements,
                      "language_objectives": record.language_objectives,
-                     "ideas": record.ideas, "pronunciation_scored": False})]
+                     "ideas": record.ideas, "example": record.example, "pronunciation_scored": False})]
 
     def assess(self, activity: Activity, answer: str | None, audio_reference: str | None,
                transcript: str | None, learner_state: LearnerState,

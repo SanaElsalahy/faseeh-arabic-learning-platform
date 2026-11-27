@@ -273,6 +273,9 @@ def learning_request(learner_id: str, request: LearningRequest, _: Principal = D
 
 @app.post("/learners/{learner_id}/submit")
 def submit(learner_id: str, request: SubmissionRequest, _: Principal = Depends(learner_access)) -> dict:
+    if not ((request.answer or "").strip() or (request.transcript or "").strip() or request.audio_reference):
+        # An empty submission is not evidence of anything: refuse it instead of counting a wrong answer.
+        raise HTTPException(status_code=422, detail={"code": "empty_answer", "message": "Write or record an answer first."})
     answer = checked_answer(request.activity_id, request.answer)
     transcript = checked_answer(request.activity_id, request.transcript)
     return _run(supervisor.submit, learner_id, request.activity_id, answer,
@@ -304,9 +307,11 @@ def placement_latest(learner_id: str, _: Principal = Depends(learner_access)) ->
 
 
 @app.get("/placement/{session_id}")
-def placement_status(session_id: str, _: Principal = Depends(placement_access)) -> dict:
+def placement_status(session_id: str, item: Optional[str] = None,
+                     _: Principal = Depends(placement_access)) -> dict:
+    """The current item; with ``?item=<activity_id>`` an earlier item to look at again and re-answer."""
     try:
-        return supervisor.placement.status(session_id)
+        return supervisor.placement.status(session_id, item)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 

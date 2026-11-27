@@ -23,7 +23,11 @@ GEMINI_MODEL = "gemini-2.5-flash"
 # (503/429). Override with GEMINI_FALLBACK_MODELS (comma-separated).
 DEFAULT_FALLBACK_MODELS = ("gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.8-flash",
                            "gemini-3.5-flash-lite")
-DEFAULT_TIMEOUT_SECONDS = float(os.getenv("GEMINI_REQUEST_TIMEOUT") or 25)  # per HTTP request
+DEFAULT_TIMEOUT_SECONDS = float(os.getenv("GEMINI_REQUEST_TIMEOUT") or 10)  # per HTTP request
+# Grading and lessons do not need long reasoning; "low" thinking answers several times faster.
+# Models that reject the setting are retried without it. Set GEMINI_THINKING_LEVEL= to disable.
+THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low").strip().lower()
+_no_thinking_config: set[str] = set()  # models that rejected thinking_config
 _resolved_models: dict[str, str] = {}  # configured name -> model that actually answered
 _retired: set[str] = set()             # models that returned 404 for this key
 
@@ -103,6 +107,7 @@ def reset_gemini_client() -> None:
         _resolved_models.clear()
         _cooldown.clear()
         _retired.clear()
+        _no_thinking_config.clear()
         global _busy_until
         _busy_until = 0.0
 
@@ -126,12 +131,24 @@ def is_busy() -> bool:
 
 
 def is_overloaded(exc: Exception) -> bool:
-    """HTTP 503 (model overloaded) or 429 (rate limited)."""
+    """HTTP 503 (overloaded), 429 (rate limited), 504 (deadline) or a client timeout.
+
+    Retrying the same model after any of these rarely helps within seconds, so the caller moves
+    to the next model straight away instead of waiting out backoff on a busy one.
+    """
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-    if code in (429, 503):
+    if code in (429, 503, 504):
+        return True
+    if "timeout" in type(exc).__name__.lower():
         return True
     text = str(exc).upper()
-    return "503" in text and "UNAVAILABLE" in text or "RESOURCE_EXHAUSTED" in text
+    return ("503" in text and "UNAVAILABLE" in text or "RESOURCE_EXHAUSTED" in text
+            or "DEADLINE_EXCEEDED" in text or "TIMED OUT" in text)
+
+
+def _rejects_thinking(exc: Exception) -> bool:
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    return code == 400 and "thinking" in str(exc).lower()
 
 
 def is_transient(exc: Exception) -> bool:
@@ -190,11 +207,18 @@ def generate_text(prompt: str, *, system_instruction: str, client: Any = None,
         attempt += 1
         if usage is not None:
             usage["attempts"] = attempt
+        call_config = dict(config)
+        if THINKING_LEVEL and model not in _no_thinking_config:
+            call_config["thinking_config"] = {"thinking_level": THINKING_LEVEL}
         try:
-            response = client.models.generate_content(model=model, contents=prompt, config=config)
+            response = client.models.generate_content(model=model, contents=prompt, config=call_config)
         except GeminiError:
             raise
         except Exception as exc:  # SDK APIError, httpx timeouts, connection errors, ...
+            if "thinking_config" in call_config and _rejects_thinking(exc):
+                _no_thinking_config.add(model)  # this model has no such thinking level: ask without it
+                attempt -= 1
+                continue
             logger.warning("Gemini request failed (attempt %d/%d): %s", attempt, attempts,
                            type(exc).__name__)
             last_error = GeminiResponseError(

@@ -6,7 +6,7 @@ import { CefrJourney } from '../components/CefrJourney';
 import { EmptyState, ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
 import { Icon } from '../components/Icon';
 import { LanguageToggle } from '../components/LanguageToggle';
-import { storedRate } from '../components/Media';
+import { ThemeChoices } from '../components/Theme';
 import { PageHeading } from '../components/PageHeading';
 import { SkillProgressCard } from '../components/SkillProgressCard';
 import { errorMessage, priorityName, recommendationReason, skillName, useI18n } from '../i18n';
@@ -157,14 +157,11 @@ export function OnboardingPage({ learnerId, onPlacement, onDone }: { learnerId: 
 export function SettingsPage() {
   const { t, lang } = useI18n();
   const { user, signOut } = useAuth();
-  const [rate, setRate] = useState(storedRate);
   return <>
     <PageHeading eyebrow={t('settings.eyebrow')} title={t('settings.title')} />
     <section className="onboarding-grid">
       <div className="surface-card"><p className="eyebrow">{t('settings.languageEyebrow')}</p><h2>{t('settings.languageTitle')}</h2><p>{t('settings.languageBody', { current: lang === 'ar' ? 'العربية' : 'English' })}</p><LanguageToggle /></div>
-      <div className="surface-card"><p className="eyebrow">{t('settings.speechEyebrow')}</p><h2>{t('settings.speechTitle')}</h2>
-        <input type="range" min={0.5} max={1.5} step={0.1} value={rate} onChange={e => { setRate(Number(e.target.value)); try { window.localStorage.setItem('faseeh.ttsRate', e.target.value); } catch { /* ignore */ } }} aria-label={t('settings.speechTitle')} />
-        <p>{t('settings.speechValue', { n: rate.toFixed(1) })}</p></div>
+      <div className="surface-card"><p className="eyebrow">{t('settings.themeEyebrow')}</p><h2>{t('settings.themeTitle')}</h2><p>{t('settings.themeBody')}</p><ThemeChoices /></div>
       {user && <div className="surface-card"><p className="eyebrow">{t('settings.accountEyebrow')}</p><h2 dir="auto">{user.name}</h2>
         <p>{user.kind === 'prototype' ? t('settings.prototypeBody') : t('settings.accountBody')}</p>
         <button className="button button--outline" onClick={() => void signOut()}><Icon name="logout" size={16} /> {t('account.signOut')}</button></div>}

@@ -5,7 +5,7 @@ import type { Activity, Correction, Lesson, SubmissionResponse } from '../types/
 import { AnswerBox } from './AnswerBox';
 import { useAuth } from './AuthContext';
 import { Icon } from './Icon';
-import { AudioPlayer, Recorder, TtsButton } from './Media';
+import { AudioPlayer, Recorder } from './Media';
 
 // Source names are proper names and licences: shown as they are in both languages.
 export const SOURCE_LABELS: Record<string, string> = {
@@ -71,6 +71,8 @@ interface AnswerFormProps {
   busy: boolean;
   done: boolean;
   onSubmit: (input: { answer?: string; transcript?: string; blob?: Blob }) => void;
+  /** An earlier answer to show again (placement: going back to a question). */
+  initialAnswer?: string | null;
 }
 
 const ARABIC_REASON: Record<string, MessageKey> = {
@@ -82,11 +84,11 @@ const ARABIC_REASON: Record<string, MessageKey> = {
  * every activity a fresh form; the effect below is a second guard, so a choice or text from one
  * activity can never appear in the next one.
  */
-export function AnswerForm({ activity, busy, done, onSubmit }: AnswerFormProps) {
+export function AnswerForm({ activity, busy, done, onSubmit, initialAnswer }: AnswerFormProps) {
   const { t } = useI18n();
-  const [answer, setAnswer] = useState('');
+  const [answer, setAnswer] = useState(initialAnswer ?? '');
   const [problem, setProblem] = useState('');
-  useEffect(() => { setAnswer(''); setProblem(''); }, [activity.activity_id]);
+  useEffect(() => { setAnswer(initialAnswer ?? ''); setProblem(''); }, [activity.activity_id, initialAnswer]);
 
   const isSpeaking = activity.skill === 'speaking';
   const open = isOpenResponse(activity);
@@ -127,8 +129,9 @@ export function AnswerForm({ activity, busy, done, onSubmit }: AnswerFormProps) 
           <input type="radio" name={`activity-answer-${activity.activity_id}`} value={choice} checked={answer === choice} disabled={busy || done} onChange={() => setAnswer(choice)} /><span dir="auto">{choice}</span>
         </label>)}
       </fieldset>
-      : <>
-        {isSpeaking && <div className="recorder-row"><Recorder disabled={busy || done} busy={busy} onRecorded={blob => onSubmit({ blob })} /><span className="recorder-row__or">{t('common.or')}</span></div>}
+      : isSpeaking
+        ? <div className="recorder-row recorder-row--solo"><Recorder disabled={busy || done} busy={busy} onRecorded={blob => onSubmit({ blob })} /><p className="answer-input-hint">{t('answer.recordHint')}</p></div>
+        : <>
         {arabicOnly && <p className="answer-input-hint" id={hintId}>{t('answer.arabicOnlyHint')}</p>}
         <AnswerBox id={`answer-${activity.activity_id}`} value={answer} onChange={value => { setAnswer(value); setProblem(''); }} label={label}
           placeholder={placeholder} arabicOnly={arabicOnly} formatting={formatting} rows={open ? 7 : 3} disabled={busy || done}
@@ -137,9 +140,9 @@ export function AnswerForm({ activity, busy, done, onSubmit }: AnswerFormProps) 
           {t('answer.wordCount', { n: words })}{minWords ? ` · ${t('answer.minWords', { n: minWords })}` : ''}</p>}
       </>}
     {problem && <p className="form-error" role="alert">{problem}</p>}
-    <button className="button button--primary answer-submit" type="submit" disabled={!answer.trim() || busy || done || blocked}>
+    {!isSpeaking && <button className="button button--primary answer-submit" type="submit" disabled={!answer.trim() || busy || done || blocked}>
       {buttonLabel} <Icon name="arrow" size={17} />
-    </button>
+    </button>}
   </form>;
 }
 
@@ -160,7 +163,8 @@ export function ActivityBody({ activity }: { activity: Activity }) {
   const { t } = useI18n();
   const details = activity.details ?? {};
   const ideas = stringList(details.ideas);
-  const englishContent = activity.task === 'translate_to_arabic' || activity.task === 'en_to_ar';
+  const englishContent = activity.task === 'translate_to_arabic' || activity.task === 'en_to_ar' || activity.task === 'write_word';
+  const example = typeof details.example === 'string' && details.example ? details.example : null;
   return <>
     <h3 dir="auto"><BidiText>{activity.prompt}</BidiText></h3>
     <p className="activity-instructions" dir="auto"><BidiText>{activity.instructions.split(' Level focus:')[0]}</BidiText></p>
@@ -168,9 +172,9 @@ export function ActivityBody({ activity }: { activity: Activity }) {
     {Array.isArray(details.expected_elements) && details.expected_elements.length > 0 && <p className="activity-hint">{t('activity.include')} <span dir="auto">{(details.expected_elements as string[]).join(' · ')}</span></p>}
     <IdeasHelp ideas={ideas} />
     {activity.audio_reference && <AudioPlayer reference={activity.audio_reference} label={activity.audio_kind === 'human_recording' ? t('media.humanRecording') : t('media.recording')} />}
-    {activity.tts_text && <div className="tts-item"><span>{t('media.ttsSentence')}</span><TtsButton text={activity.tts_text} label={t('media.playSentence')} /></div>}
+    {activity.skill === 'speaking' && activity.content && <p className="eyebrow practice-heading">{t('activity.readThis')}</p>}
     {activity.content && <div className="arabic-content" lang={englishContent ? 'en' : 'ar'} dir={englishContent ? 'ltr' : 'rtl'}>{activity.content}</div>}
-    {activity.content && activity.skill !== 'listening' && /[؀-ۿ]/.test(activity.content) && activity.task !== 'read_aloud' && <TtsButton text={activity.content} label={t('media.hearText')} />}
+    {example && <div className="example-say"><p className="eyebrow">{t('activity.exampleTitle')}</p><p className="example-say__text" lang="ar" dir="rtl">{example}</p><small>{t('activity.exampleNote')}</small></div>}
     {activity.rubric.length > 0 && <details className="rubric"><summary>{t('activity.howAssessed')}</summary><ul dir="auto">{activity.rubric.map(item => <li key={item}>{item}</li>)}</ul></details>}
     {activity.skill === 'speaking' && <p className="capability-note capability-note--soft"><Icon name="mic" size={16} /> {t('activity.speakingNote')}</p>}
   </>;
@@ -207,22 +211,27 @@ export function GrammarLessonView({ lesson, practiceHint = true }: { lesson: Les
     : String(lesson.explanation_en ?? '').split(/(?<=\.)\s/)[0];
   const examples = [...(Array.isArray(lesson.examples) ? lesson.examples : []), ...(Array.isArray(lesson.llm_examples) ? lesson.llm_examples : [])];
   const exerciseCount = typeof lesson.exercise_count === 'number' ? lesson.exercise_count : null;
-  return <div className="lesson-card lesson-card--grammar">
+  const hasMore = typeof lesson.explanation_en === 'string' || rules.length > 0 || mistakes.length > 0 || exceptions.length > 0
+    || (typeof lesson.llm_tip === 'string' && lesson.llm_tip !== '') || (typeof lesson.explanation_ar === 'string' && lesson.explanation_ar !== '');
+  return <div className="lesson-card lesson-card--grammar lesson-card--simple">
     <div className="lesson-card__head"><Icon name="book" size={18} /><strong dir="auto">{typeof lesson.title === 'string' ? lesson.title : t('lesson.grammarLesson')}</strong>{typeof lesson.level === 'string' && <small>{t('common.level')} {lesson.level}</small>}</div>
-    <LessonSection title={t('lesson.rule')}><p className="lesson-rule"><BidiText>{summary}</BidiText></p></LessonSection>
+    <p className="lesson-rule lesson-rule--big"><BidiText>{summary}</BidiText></p>
+    {examples.length > 0 && <ExampleList examples={examples.slice(0, 3)} />}
+    {hasMore && <details className="lesson-more"><summary>{t('lesson.explanation')}</summary>
     <LessonSection title={t('lesson.explanation')}>
       {typeof lesson.explanation_en === 'string' && <p><BidiText>{lesson.explanation_en}</BidiText></p>}
       {typeof lesson.llm_summary === 'string' && lesson.llm_summary && <p><BidiText>{lesson.llm_summary}</BidiText></p>}
       {rules.length > 0 && <><p className="lesson-subhead">{t('lesson.keyPoints')}</p><ul>{rules.map(rule => <li key={rule}><BidiText>{rule}</BidiText></li>)}</ul></>}
     </LessonSection>
-    {examples.length > 0 && <LessonSection title={t('lesson.examples')}><ExampleList examples={examples} /></LessonSection>}
+    {examples.length > 3 && <LessonSection title={t('lesson.examples')}><ExampleList examples={examples.slice(3)} /></LessonSection>}
     {(mistakes.length > 0 || exceptions.length > 0) && <LessonSection title={t('lesson.mistakes')}>
       {mistakes.length > 0 && <ul className="mistake-list">{mistakes.map(item => <li key={item}><BidiText>{item}</BidiText></li>)}</ul>}
       {exceptions.length > 0 && <><p className="lesson-subhead">{t('lesson.exceptions')}</p><ul>{exceptions.map(item => <li key={item}><BidiText>{item}</BidiText></li>)}</ul></>}
     </LessonSection>}
     {typeof lesson.llm_tip === 'string' && lesson.llm_tip && <LessonSection title={t('lesson.tip')}><p><BidiText>{lesson.llm_tip}</BidiText></p></LessonSection>}
     {practiceHint && exerciseCount ? <p className="lesson-subhead">{t('lesson.exerciseCount', { n: exerciseCount })}</p> : null}
-    {typeof lesson.explanation_ar === 'string' && lesson.explanation_ar && <details className="lesson-arabic"><summary>{t('lesson.readInArabic')}</summary><p lang="ar" dir="rtl">{lesson.explanation_ar}</p></details>}
+    {typeof lesson.explanation_ar === 'string' && lesson.explanation_ar && <LessonSection title={t('lesson.readInArabic')}><p className="lesson-arabic-text" lang="ar" dir="rtl">{lesson.explanation_ar}</p></LessonSection>}
+    </details>}
     <p className="lesson-card__source">{lesson.generated_by === 'content' || lesson.generated_by === 'offline-template' || !lesson.generated_by ? t('lesson.sourceNotes') : t('lesson.sourceTutor')}</p>
   </div>;
 }

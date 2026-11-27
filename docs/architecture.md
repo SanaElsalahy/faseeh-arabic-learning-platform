@@ -48,18 +48,23 @@ The level is the **per-skill** level (from placement or practice), not the overa
 
 **Agents.** All six extend `ContentSkillAgent`: learner-aware selection (due items first, then
 unseen items balanced across task types, then least recently attempted), answer-key assessment
-(exact, then normalized, explicit alternatives only — no fuzzy matching), and LLM rubric
+(exact, then normalized, explicit alternatives), then — for free-text answers that do not match —
+an **AI meaning check** (`app/services/answer_judge.py`: same meaning, synonyms and spelling slips
+accepted, e.g. "alot" for كثير), and LLM rubric
 assessment for free production with a deterministic pre-check (enough Arabic text). Each result
 states what was `measured` and what was `not_measured`.
 
 **Critic.** Deterministic checks on every result (relevance, completeness, approved feedback /
 correction / explanation, independent answer-key re-computation, confidence, verdict–feedback
-consistency, CEFR alignment). Rubric results add: criteria coverage, score consistency, verdict
+consistency, CEFR alignment). The answer-key re-computation accepts a non-matching answer only
+when the AI meaning check confirms it (the verdict is cached, so the Critic re-uses it without a
+second call, and a "correct" verdict without that confirmation is rejected). Rubric results add: criteria coverage, score consistency, verdict
 follows from scores, feedback present, MSA-only (dialect markers), grounded corrections (every
 quoted "original" must be in the learner's text) and an independent LLM second opinion. Outcomes:
 `approved`, `requires_review`, `rejected`; rubric failures may request a revision.
 
-**Progress agent.** The only component that changes mastery, and only for approved results:
+**Progress agent.** The only component that changes mastery, and only for approved results that
+contain an answer (an empty answer is refused by the API, and "no speech heard" changes nothing):
 BKT update per skill, mistakes, vocabulary spaced repetition (interval doubles to 30 days),
 grammar topic mastery and review schedule, level refresh, recommendations, placement initialisation.
 
@@ -68,11 +73,15 @@ grammar topic mastery and review schedule, level refresh, recommendations, place
 
 **Gemini.** `gemini_client.generate_text` retries transient errors (408/429/5xx, timeouts) with
 exponential backoff, retries empty responses, and falls back to the next model in
-`GEMINI_FALLBACK_MODELS` when the configured model is retired (HTTP 404) or still overloaded.
+`GEMINI_FALLBACK_MODELS` when the configured model is retired (HTTP 404), overloaded (429/503),
+times out or returns 504 — at once, without backoff on the busy model. Requests use a low thinking
+level (`GEMINI_THINKING_LEVEL`, default `low`) and a 10 s request timeout; one call has a 45 s
+budget, after which Gemini is treated as busy for 2 minutes and answers are held for review.
 `GeminiLLM.generate_json` appends the Pydantic JSON Schema and validates the response.
 
 **Speech.** STT: `FasterWhisperSTT` (local, CPU, int8, model cached once per process), optional
-`OpenAISTT`, `MockSTT`. TTS: browser Web Speech API (server returns a synthesis request).
+`OpenAISTT`, `MockSTT`. No synthetic voices are used for learners: listening plays
+human recordings only, and the browser text-to-speech button was removed from the React app.
 Listening never uses Whisper. See [speech-architecture.md](speech-architecture.md).
 
 ## Request walkthrough: submitting a spoken answer

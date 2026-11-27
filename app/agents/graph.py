@@ -251,8 +251,10 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         approved = state.get("approved", False)
         progress = supervisor.progress.apply(learner, activity, result, approved=approved)
         answer = state.get("answer") or state.get("transcript")
+        # An attempt with no answer (or no speech heard) is kept in the history but not counted.
+        counted = approved and progress.get("reason") != "no answer given"
         learner.record_attempt({"activity_id": activity.activity_id, "skill": activity.skill.value,
-                                "answer": answer, "approved": approved,
+                                "answer": answer, "approved": counted,
                                 "correct": result.correct if approved else None,
                                 "critic": report.decision.value, "score": result.score})
         if learner.repository is not None:

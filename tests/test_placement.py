@@ -31,6 +31,21 @@ def run_mock_learner(sup: Supervisor, learner_id: str, ability: dict[str, str], 
     return view
 
 
+def item_of(sup: Supervisor, session_id: str, activity_id: str):
+    """The stored placement item (results are no longer sent to the learner item by item)."""
+    return sup.placement._find_item(sup.placement.get(session_id), activity_id)
+
+
+def reach_writing_free_text(sup: Supervisor, view: dict) -> dict:
+    """Skip to writing, pass the word and sentence steps, stop at the first free-writing item."""
+    while view["current_skill"] != "writing":
+        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
+    while view["activity"]["task"] != "free_writing":
+        full = sup.find_activity(view["activity"]["activity_id"])
+        view = sup.placement.answer(view["session_id"], full.activity_id, full.expected_answer)
+    return view
+
+
 LONG_TEXT = ("أستيقظ في الساعة السابعة ثم أتناول الفطور مع أسرتي وأذهب إلى العمل بالحافلة. "
              "في المساء أقرأ كتابًا أو أزور أصدقائي ثم أنام مبكرًا. " * 2)
 
@@ -46,8 +61,9 @@ def test_uniform_learner_is_placed_at_their_level_for_objective_skills(level):
     assert report["skill_levels"]["listening"] == level
     assert report["skill_levels"]["speaking"] == level
     assert report["overall_level"] == level
-    assert report["skill_levels"]["writing"] is None  # no LLM: held for review, honestly unassessed
-    assert report["estimates"]["writing"]["held_for_review"] == 2
+    # Writing climbs word -> sentence -> free text; without an LLM the free text is held for review
+    # and the ladder stops there.
+    assert report["estimates"]["writing"]["held_for_review"] == 1
     assert report["overall_level"] in CEFR_LEVELS and report["disclaimer"].startswith("Estimated")
     assert all(0 <= e["confidence"] <= 1 for e in report["estimates"].values())
 
@@ -95,12 +111,13 @@ def test_placement_writing_uses_the_critic_revision_loop(monkeypatch):
         return report
 
     monkeypatch.setattr(sup.critic, "review", review)
-    view = sup.placement.start("rev")
-    while view["current_skill"] != "writing":
-        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
-    view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], LONG_TEXT)
+    view = reach_writing_free_text(sup, sup.placement.start("rev"))
+    calls.clear()
+    activity_id = view["activity"]["activity_id"]
+    view = sup.placement.answer(view["session_id"], activity_id, LONG_TEXT)
     assert calls[:2] == [sup.max_revisions, sup.max_revisions - 1]
-    assert view["last"]["held_for_review"] is False and view["last"]["correct"] is True
+    item = item_of(sup, view["session_id"], activity_id)
+    assert item.held_for_review is False and item.correct is True
 
 
 def test_incomplete_assessment_gives_partial_report():
@@ -126,10 +143,14 @@ def test_incomplete_assessment_gives_partial_report():
 def test_invalid_answers_and_wrong_item():
     sup = Supervisor()
     view = sup.placement.start("invalid")
-    with pytest.raises(ValueError, match="current placement item"):
+    with pytest.raises(ValueError, match="does not belong"):
         sup.placement.answer(view["session_id"], "reading:not-the-current-one", "x")
-    skipped = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], "   ")
-    assert skipped["last"]["skipped"] is True and skipped["last"]["correct"] is False
+    first = view["activity"]["activity_id"]
+    skipped = sup.placement.answer(view["session_id"], first, "   ")
+    item = item_of(sup, view["session_id"], first)
+    assert item.skipped is True and item.correct is False
+    assert "last" not in skipped  # no result is shown before the end of the test
+    assert [i["status"] for i in skipped["items"]][:2] == ["skipped", "current"]
     with pytest.raises(KeyError):
         sup.placement.status("no-such-session")
 
@@ -179,10 +200,64 @@ def test_each_placement_session_draws_different_questions():
     assert len(set(sequences)) > 1, "every session served the same questions"
 
 
-def test_writing_starts_with_a_short_prompt():
+def test_writing_climbs_from_a_word_to_sentences():
     sup = Supervisor()
     view = sup.placement.start("short-writing")
     while view["current_skill"] != "writing":
         view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
-    first = sup.find_activity(view["activity"]["activity_id"])
-    assert first.level.value == "A2" and (first.details or {}).get("min_words", 0) <= 25
+    tasks = []
+    for _ in range(2):
+        full = sup.find_activity(view["activity"]["activity_id"])
+        tasks.append(full.task)
+        view = sup.placement.answer(view["session_id"], full.activity_id, full.expected_answer)
+    tasks.append(view["activity"]["task"])
+    assert tasks == ["write_word", "translate_to_arabic", "free_writing"]
+
+
+def test_writing_stops_at_the_first_missed_step():
+    sup = Supervisor()
+    view = sup.placement.start("writing-miss")
+    while view["current_skill"] != "writing":
+        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
+    view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], skip=True)
+    assert view["current_skill"] != "writing"
+    report = sup.placement.finish(view["session_id"])["report"]
+    assert report["skill_levels"]["writing"] == "A1"
+
+
+def test_learner_can_go_back_and_change_an_answer():
+    sup = Supervisor()
+    view = sup.placement.start("go-back")
+    first = view["activity"]["activity_id"]
+    view = sup.placement.answer(view["session_id"], first, skip=True)
+    current = view["activity"]["activity_id"]
+    again = sup.placement.status(view["session_id"], first)
+    assert again["activity"]["activity_id"] == first and again["revisiting"]["skipped"] is True
+    full = sup.find_activity(first)
+    view = sup.placement.answer(view["session_id"], first, full.expected_answer)
+    assert view["activity"]["activity_id"] == current            # back to where the learner was
+    assert item_of(sup, view["session_id"], first).correct is True
+
+
+def test_an_empty_retake_does_not_reset_the_learner():
+    sup = Supervisor()
+    view = run_mock_learner(sup, "retaker", {s: "B2" for s in PLACEMENT_SKILLS}, writing_text=LONG_TEXT)
+    state = sup.get_state("retaker")
+    level, mastery = state.level, dict(state.mastery)
+    retake = sup.placement.start("retaker")
+    finished = sup.placement.finish(retake["session_id"])
+    assert finished["report"]["overall_level"] is None
+    assert state.level == level and state.mastery == mastery
+
+
+def test_a_partial_retake_only_changes_the_skills_it_assessed():
+    sup = Supervisor()
+    run_mock_learner(sup, "partial-retake", {s: "B2" for s in PLACEMENT_SKILLS}, writing_text=LONG_TEXT)
+    state = sup.get_state("partial-retake")
+    listening_before = state.mastery[Skill.listening]
+    view = sup.placement.start("partial-retake")
+    for _ in range(3):  # three reading answers, all wrong
+        view = sup.placement.answer(view["session_id"], view["activity"]["activity_id"], "إجابة خاطئة")
+    report = sup.placement.finish(view["session_id"])["report"]
+    assert report["skill_levels"]["reading"] is not None and report["skill_levels"]["listening"] is None
+    assert state.mastery[Skill.listening] == listening_before

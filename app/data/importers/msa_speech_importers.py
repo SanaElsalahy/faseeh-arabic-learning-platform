@@ -286,7 +286,9 @@ def _parquet_rows(urls: list[str], columns: list[str]) -> Iterable[tuple[str, in
 class ArabicSpeechCorpusImporter(SpeechCorpusImporter):
     name = source = "asc"
     speaker_note = "Professional voice reading Modern Standard Arabic (studio recording)"
-    listening_quota = {"A2": 8, "B1": 14, "B2": 16, "C1": 24}   # C1 includes the long clips used for C2
+    # No A2: the corpus is formal/technical prose, and its short clips are sentence fragments
+    # ("dual- and quad-core processors") that only look easy by length. C1 includes the long C2 clips.
+    listening_quota = {"B1": 14, "B2": 16, "C1": 24}
     long_c2_seconds = 16.0
     long_c2_quota = 12
     phonetic_transcripts = True

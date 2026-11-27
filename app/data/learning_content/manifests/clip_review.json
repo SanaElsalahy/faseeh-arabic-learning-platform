@@ -16,6 +16,20 @@
    "clarity": 0.889,
    "heard": "وكان باحثون في اللجنة الدولية للتغييرات المناخية قد قالوا في العام الماضي إن وتيرة الإرتفاع في درجة حرارة صدح الأرض طباطت في الأعوام الخمسة عشر الماضية"
   },
+  "listening:asc_0369e87f00": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.906,
+   "heard": "بينما يفضل بعض الزبائني المش بين الكثباني حيث تأوي الإبلو يتابع عملية الحلب مباشرة ويشتري حليبا ما زالت تعلوه الرغوة الكثيفة"
+  },
+  "listening:asc_046c82c35b": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.906,
+   "heard": "الذي أشرف على تعليمه وتوجيهه وتسقيفه"
+  },
   "listening:asc_05d4c786d8": {
    "ok": true,
    "wer": 0.111,
@@ -72,6 +86,13 @@
    "clarity": 0.864,
    "heard": "في حي يعقوب المنصور الشعبية"
   },
+  "listening:asc_1079c3bc40": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.848,
+   "heard": "أثناء تخليدي بعثة جامعة الدول العربية بالصيني ليوم المغطر بالعربية"
+  },
   "listening:asc_12ab4806a5": {
    "ok": true,
    "wer": 0.0,
@@ -79,12 +100,26 @@
    "clarity": 0.89,
    "heard": "كما يعد الحاقه بأحدى الرياضات من الحلول الرائعة"
   },
+  "listening:asc_16b7da0d09": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.928,
+   "heard": "وستشهد الجلسة الإفتتاحية مداخلات لخمسة من كبار العلماء الحائزين على جوائز نوبلا من بينهم الدكتور أحمد زويل الحائز على جائزة نوبلا في الكيميائي"
+  },
   "listening:asc_1a26728625": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.619,
    "heard": "قيامن وقييمن"
+  },
+  "listening:asc_1bfb815d19": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.922,
+   "heard": "فهذا المنزل المتواضع أصبح محجاً لعدد كبير من النساء المريضات بالسرطان"
   },
   "listening:asc_1d464e8cc1": {
    "ok": true,
@@ -142,12 +177,26 @@
    "clarity": 0.905,
    "heard": "وعاد المركز الثاني للقاص المصري إبراهيم عبد الفتاح عن مجموعته مطر صيفي"
   },
+  "listening:asc_29c6d0714a": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.879,
+   "heard": "كما تتواصل فعاليات المهرجان حتى الثالث عشر سبتمبر أيلول الجاري"
+  },
   "listening:asc_2a63133ad2": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.878,
    "heard": "إذ تزدحم المتاجر بالجمهور لشراء هذه الحلوة المصممة على شكل حيصان وعروس"
+  },
+  "listening:asc_2bc1ea9f09": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.945,
+   "heard": "إنه عندما يكون أحد الزوجين يستخدم أحد أشكال التكنولوجيا أكثر من الآخر"
   },
   "listening:asc_2bf1a15326": {
    "ok": true,
@@ -156,12 +205,26 @@
    "clarity": 0.925,
    "heard": "تثير السيجارة الإلكترونية الكثيرة من الجدلي بين كونها وسيلة صحية للتخلص من التدخين أو بضاعة تجارية يعمل منتجوها على تحسينها باستمرار بالفوز برض الزبائني"
   },
+  "listening:asc_2ccaf64c12": {
+   "ok": true,
+   "wer": 0.048,
+   "length_ratio": 1.0,
+   "clarity": 0.911,
+   "heard": "هذه البيوت والصروح التي تبنيها تلك الحشرات البسيطة لا يمكن أن تكون قد بنيت بعد تفكر ودراسة ورسومات بيانية وبتخطيط مسبق"
+  },
   "listening:asc_2fc77046b6": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.91,
    "heard": "يوافق هذا العام وقوع أحداث هامة في تاريخ علم البصريات أبرزها مرور ألف سنة على تأليف العالم العربي ابن الهيثم كتاب المناظر الذي وضع فيه أسس هذا العلمي"
+  },
+  "listening:asc_31060046dd": {
+   "ok": true,
+   "wer": 0.231,
+   "length_ratio": 1.08,
+   "clarity": 0.834,
+   "heard": "وإذا ما أصبحت تقص حار جدا بحيث تتأثر زراعة أشجار الليمون في ليم بوبو"
   },
   "listening:asc_3163a7abe4": {
    "ok": true,
@@ -198,6 +261,13 @@
    "clarity": 0.919,
    "heard": "وذلك على الرغم من سيطرة الصبغة التقافية الكاملة على الفعاليات المصاحبة للاجتماعي طوال فترة عقاده من الرابع والعشرين إلى السابع والعشرين من نوفمبر تشرين الثاني الجاري"
   },
+  "listening:asc_39f6859194": {
+   "ok": true,
+   "wer": 0.143,
+   "length_ratio": 0.86,
+   "clarity": 0.889,
+   "heard": "ويمكن زراعة مجموعة متنوعة من الحمضيات"
+  },
   "listening:asc_3a98ec2908": {
    "ok": true,
    "wer": 0.0,
@@ -225,6 +295,13 @@
    "length_ratio": 1.0,
    "clarity": 0.899,
    "heard": "ترافقها ابتسامة عريضة"
+  },
+  "listening:asc_450ff830b2": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.901,
+   "heard": "يتمثل الإبداع الفني والحضاري الذي يكشف عنه المعرض في تحف كثيرة متنوعة شملة عشرات الأزياء التي نسجت بأنام لذهبية عكست سحر وبهاء التطريز بالحرير ومواد أخرى"
   },
   "listening:asc_4b18abefb7": {
    "ok": true,
@@ -261,12 +338,33 @@
    "clarity": 0.893,
    "heard": "وراجع الباحثون مئتي دراسة حول النوم والوظائف العقلية"
   },
+  "listening:asc_56f40e3c83": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.938,
+   "heard": "ويعرف المؤشر العبودية الحديثة بحجز الحرية والمنع من السفري ومنع الحقوق والإجبار على العمل أو الزواج أو الاستعباد الجنسي"
+  },
   "listening:asc_58d2bccbf3": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.934,
    "heard": "مما يهدر فرص عمل المرأة المحجبة في هذا المجالي"
+  },
+  "listening:asc_59d3a8656c": {
+   "ok": true,
+   "wer": 0.2,
+   "length_ratio": 0.87,
+   "clarity": 0.903,
+   "heard": "أظهرت نتائج المؤشر العربية لعام 2014 الذي يصدره المركز العربي للأبحاث ودراسة استياسات"
+  },
+  "listening:asc_59e600c41f": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.899,
+   "heard": "بعد عصر البخار والآلات المكنيكية الضخمة الذي بدأ مع نهاية القرن الثامن عشر"
   },
   "listening:asc_638a27ecd9": {
    "ok": true,
@@ -296,6 +394,20 @@
    "clarity": 0.904,
    "heard": "مما يزيد الأمر تعقيداً"
   },
+  "listening:asc_65e02048f8": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.931,
+   "heard": "حدث ذلك في حي يعقوب المنصور الشعبية"
+  },
+  "listening:asc_6620cc7b99": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.895,
+   "heard": "إذ سيحضر لقاء هذا العام خمس وثلاثون منهم"
+  },
   "listening:asc_69ab6fb953": {
    "ok": true,
    "wer": 0.0,
@@ -309,6 +421,13 @@
    "length_ratio": 1.0,
    "clarity": 0.915,
    "heard": "ومكنتها من السير بعد عدة أسابيع من زراعتها في العمود الفقري"
+  },
+  "listening:asc_6ccf26ccd7": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.896,
+   "heard": "فضلا عن تعرضهم للدغوط النفسية والاجتماعية والتحرش والاستغلال حين يتصفحون مواقع ضارة أو شبكات للتواصل الاجتماعي أصبحت هدفا لمجرمي الإنترنت"
   },
   "listening:asc_6eb90a3f48": {
    "ok": true,
@@ -324,6 +443,13 @@
    "clarity": 0.88,
    "heard": "كذلك هو الحال في المدينة المنورة لكن مع تقص غائم جزئيا"
   },
+  "listening:asc_7014566cfd": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.937,
+   "heard": "حيث تشارك فيها أكثر من مئتي مدينة في أنحاء العالم"
+  },
   "listening:asc_76b9e65a9f": {
    "ok": true,
    "wer": 0.0,
@@ -337,6 +463,13 @@
    "length_ratio": 1.0,
    "clarity": 0.816,
    "heard": "ليس في الغيناع والتمثيلي"
+  },
+  "listening:asc_787919a1d1": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.907,
+   "heard": "وهو ما قد يضع صناع القرار والعامة في خطر إغفال فوائدها الصحيحة"
   },
   "listening:asc_798872c93c": {
    "ok": true,
@@ -366,12 +499,33 @@
    "clarity": 0.919,
    "heard": "وحقق نجاحات كبيرةً خصوصًا في علاج الأمراض المزمنة"
   },
+  "listening:asc_82c36665c8": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.87,
+   "heard": "وعتبر إكرات أن تصور الناس أن شباب اليوم يتبنى كليا العسرى الرقمية هو تشخيص غير صحيح وسيؤدي إلى رد عنيف"
+  },
+  "listening:asc_863a9ebdc5": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.907,
+   "heard": "فإنه من الملحوظ أنه لا يمكن مواصلة السير في هذا النهجى حتى الآن"
+  },
   "listening:asc_865d8e4600": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.908,
    "heard": "دون الانتباه لما قد تحدثه من أثر على صحتهم وتفاعلهم مع محيطهم"
+  },
+  "listening:asc_8a788030e5": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.898,
+   "heard": "ومن بينها أربعة يتجاوز وحجمها كوكب الأرض بداعفين ونصف تقريبا"
   },
   "listening:asc_8e977f587a": {
    "ok": true,
@@ -380,6 +534,13 @@
    "clarity": 0.915,
    "heard": "وقد شرع في هذا الاتجاه بعد أن أكمل رحلاته في طرب العلم في تونوس ومصر والحجاز"
   },
+  "listening:asc_90aced2cf2": {
+   "ok": true,
+   "wer": 0.042,
+   "length_ratio": 1.04,
+   "clarity": 0.906,
+   "heard": "كشفت دراسة أمريكية أن المشاعر الأساسية الت -6 سعيد وحزين وخائف وغضبان ومندهش ومشمئز لا تغطي كل التعابير التي تظهر على الوجه كما كان يعتقد"
+  },
   "listening:asc_95d3373c89": {
    "ok": true,
    "wer": 0.069,
@@ -387,12 +548,40 @@
    "clarity": 0.902,
    "heard": "أظهرت تجربة أجريت على أسالي بنقص الوزني أن معدلا فقده لا يرتبط بنجاح الناس في الحفاظ على ما خسروه من كيلو غرامات وتجن بالزيادة خلال الأعوام الثلاثة التي عقبت ذلك"
   },
+  "listening:asc_96333164e5": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.901,
+   "heard": "عصفت بالمنطقة تقلوبات جذرية زلزلت كل شيء إلا تصميم هؤلاء القومي على انجاز مشروعهم"
+  },
   "listening:asc_96d09ac376": {
    "ok": true,
    "wer": 0.25,
    "length_ratio": 1.25,
    "clarity": 0.788,
    "heard": "وتم لحال الباقين جوائز رمزية"
+  },
+  "listening:asc_96d9a33231": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.881,
+   "heard": "وفعلا يستغرب المرء كيف تمكنت هذه السيدة؟"
+  },
+  "listening:asc_9717803b38": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.862,
+   "heard": "وقال الناطق الرسمي للحراكي إن وفد الحراكي لم ينسحب من المؤتمر"
+  },
+  "listening:asc_9a6ff15248": {
+   "ok": false,
+   "wer": 0.375,
+   "length_ratio": 0.75,
+   "clarity": 0.804,
+   "heard": "شهد عام 2014 عدة انجازات طبيت"
   },
   "listening:asc_a52641c88e": {
    "ok": true,
@@ -407,6 +596,13 @@
    "length_ratio": 1.0,
    "clarity": 0.956,
    "heard": "وتدور حول نجومها في مدار يعرف بالمنطقة القابلة للحياة"
+  },
+  "listening:asc_a7ffb98b64": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.887,
+   "heard": "وتحتضم مدينة الجديدة الكثير من الجمعيات المهتمة بتربية الخيولي"
   },
   "listening:asc_a8a4dff27b": {
    "ok": true,
@@ -429,6 +625,13 @@
    "clarity": 0.85,
    "heard": "وستمتد عمليات المسح على مساحة 4 .612 كم وستتم في منطقة عمليات الوفرة الموجودة ضمن الأراضي المقسمة مع السعودية."
   },
+  "listening:asc_addca78c89": {
+   "ok": true,
+   "wer": 0.071,
+   "length_ratio": 0.93,
+   "clarity": 0.862,
+   "heard": "يستضيف ماهد العالم العربي في باريسا معرضا بعنوان كان يامكان قطار الشرق السريع"
+  },
   "listening:asc_adf7e231ed": {
    "ok": true,
    "wer": 0.0,
@@ -436,12 +639,26 @@
    "clarity": 0.882,
    "heard": "إلا أن انتاجه أثار جدلاً عالمياً نظراً لاعتماد تصنيعه على بعض المحاصيل الزراعية كذرة وفول الصويا مما يؤثر على سلة الغذاء العالمية"
   },
+  "listening:asc_b025c57733": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.93,
+   "heard": "إنه يوم يسترجع فيه الشباب التطحيات التي بذلتها أسرهم من أجلهم"
+  },
   "listening:asc_b15f1136db": {
    "ok": true,
    "wer": 0.222,
    "length_ratio": 1.0,
    "clarity": 0.783,
    "heard": "تحتض نقاعة The Venue وسط بيروتا معرض الفن الاستثنائي"
+  },
+  "listening:asc_b17c9a21f3": {
+   "ok": true,
+   "wer": 0.2,
+   "length_ratio": 0.9,
+   "clarity": 0.868,
+   "heard": "وعاش قبل 95 مليون سنة خلال أواخر العصر الطباشيري"
   },
   "listening:asc_b53732fee2": {
    "ok": false,
@@ -477,6 +694,13 @@
    "length_ratio": 0.89,
    "clarity": 0.902,
    "heard": "وبدأت رحلة التمثيل في السنماء في وقت مبكر حين اشتركت بدور قصير في فيلم يوم سعيد الذي قام ببطولته المطرب محمد عبد الوهابي عام 1940"
+  },
+  "listening:asc_c1cf543017": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.93,
+   "heard": "خاصة إذا ما وصلت التقنية إلى مرحلة تمتلك فيها الآلات عقورا خاصة بها تمكنها من التفكير"
   },
   "listening:asc_c582f6a32c": {
    "ok": true,
@@ -520,6 +744,13 @@
    "clarity": 0.907,
    "heard": "وذلك لاختراعه وسيلة لشحن الهاتف النقال عن طريق الصوت"
   },
+  "listening:asc_cee0172784": {
+   "ok": true,
+   "wer": 0.083,
+   "length_ratio": 1.0,
+   "clarity": 0.875,
+   "heard": "وقد تحدثت للجزيرة ينت عن كيفية اختيار نوعية الدبكة في المناسبات الرسمية"
+  },
   "listening:asc_d54a70f932": {
    "ok": true,
    "wer": 0.0,
@@ -548,12 +779,47 @@
    "clarity": 0.915,
    "heard": "وصعوبة في التواصل مع الآخرين"
   },
+  "listening:asc_d8085b7c68": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.938,
+   "heard": "وأنه قد يساعد على العثور على الأشياء الضائعة مثل مفاتح السيارة التي قد يضطر الإنسان للبحث عنها بشكل يومي"
+  },
   "listening:asc_d80bc119c8": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.969,
    "heard": "ويمكنك الحصول على تطبيقات للتدريبات الأساسية مجانا"
+  },
+  "listening:asc_dd42dd5a70": {
+   "ok": true,
+   "wer": 0.071,
+   "length_ratio": 1.07,
+   "clarity": 0.934,
+   "heard": "حيث يستطيع المستخدم أن نقر على أيقونة الحادث الظاهرة على الخريطة لمعرفة المزيد من التفاصيل"
+  },
+  "listening:asc_de786eda85": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.782,
+   "heard": "فحبتان من التمريئ المغموس في الشكلات تحويان مائة وثمانين صعرة حرارية"
+  },
+  "listening:asc_deea40af34": {
+   "ok": true,
+   "wer": 0.045,
+   "length_ratio": 1.0,
+   "clarity": 0.944,
+   "heard": "بل يجب البحث فيما تمثله من إضافة حقيقية للإقتصاد المصري في مجالات التوظيف بعتبار أن مشكلة البطالة من المشكلات الرئيسية في مصر"
+  },
+  "listening:asc_df6293948e": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.937,
+   "heard": "والمشاعر النابعة من الصلاة الشخصية مما يشكل تفسيرا لأسباب تعلق المستخدمين بشبكات الطواصل إلى حد الإدمان في بعض الأحيان"
   },
   "listening:asc_e1904630fa": {
    "ok": true,
@@ -562,12 +828,40 @@
    "clarity": 0.868,
    "heard": "وهو يعد تحفة فنية وضعها عام 1904 الرحالة ومهندس التعدين كالفرد الذي فتن بإسبانيا فألف عنها وعن فنونها ستة وثلاثين كتابا"
   },
+  "listening:asc_e196a47ac1": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.894,
+   "heard": "تتبادر إلى الذهن عبقرية المهندس الذي صمم وادار المشروع لينطبع على أرض الواقع"
+  },
+  "listening:asc_e237bb133b": {
+   "ok": true,
+   "wer": 0.043,
+   "length_ratio": 1.0,
+   "clarity": 0.898,
+   "heard": "يختلف الهاتف الزكي وعن الهاتف التقليدي في أنه يقدم عددا من وظائف الحوسبة المتطورة وقدرات الإتصال المتقدمة إلى جانب وظائف الهاتف التقليدية الأخرى"
+  },
   "listening:asc_eb014d742f": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.908,
    "heard": "وأن أهم معوقات نجاحها تكمن في عدم تفرغ أصحابها لإدارتها"
+  },
+  "listening:asc_eefdac39f0": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.917,
+   "heard": "رمز الدولة التركية العلمانية التي تأسست عقبا هيار الدولة العثمانية"
+  },
+  "listening:asc_f0504f2093": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.933,
+   "heard": "مع ما يرافق العملية من توسيع للطرقات المحاذية وتزينها"
   },
   "listening:asc_f1b49827a7": {
    "ok": true,
@@ -583,6 +877,13 @@
    "clarity": 0.905,
    "heard": "يستغل الكثير من الجزائرين ما تنعم به بلادهم من ينابيع مياه طبيعية ومناطق ذات طبيعة خلابة في فصل الصيف الله في بعض الولايات"
   },
+  "listening:asc_f4522ad7f2": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.864,
+   "heard": "نزحت ألاف العوائل نتيجة هذا العنفي وبدأت تظهر وحالات التوحد على أطفالها"
+  },
   "listening:asc_f9dcf87875": {
    "ok": true,
    "wer": 0.0,
@@ -596,6 +897,13 @@
    "length_ratio": 1.0,
    "clarity": 0.916,
    "heard": "وفي الدراسة التي أجراها باحثونا من جامعة هارفردة تبين أن المتزوجين يعيشون الإنخفاض المسائي بشكل أكبر من العزاب"
+  },
+  "listening:asc_fbb782b4a5": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.922,
+   "heard": "ومنذ ذلك التاريخ والتمثال معروض هناك"
   },
   "listening:asc_fc30dca393": {
    "ok": true,
@@ -639,12 +947,47 @@
    "clarity": 0.86,
    "heard": "أن كل واحد منهم يجد سبيلا إلى نفيل إذاعة عن نفسه"
   },
+  "listening:common_voice_15056b9041": {
+   "ok": true,
+   "wer": 0.154,
+   "length_ratio": 1.0,
+   "clarity": 0.888,
+   "heard": "إن الذين لا يعرفون شيء من اللغات الأجنبية لا يعرفون شيء من اللغاتهم"
+  },
+  "listening:common_voice_1737911235": {
+   "ok": false,
+   "wer": 1.333,
+   "length_ratio": 1.33,
+   "clarity": 0.39,
+   "heard": "ها دا ساديكي طاوم"
+  },
   "listening:common_voice_17bff19c03": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.927,
    "heard": "وكان يقال"
+  },
+  "listening:common_voice_17c4c50361": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.832,
+   "heard": "الماء أخضر"
+  },
+  "listening:common_voice_18d5ec3912": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.753,
+   "heard": "عادة ما أنسى اسمه"
+  },
+  "listening:common_voice_19611fdf12": {
+   "ok": true,
+   "wer": 0.182,
+   "length_ratio": 1.09,
+   "clarity": 0.835,
+   "heard": "وقال بعض الحكماء القصد أسهل من التعسف والكف أو دع من التكلف"
   },
   "listening:common_voice_1b6329084a": {
    "ok": true,
@@ -667,6 +1010,13 @@
    "clarity": 0.697,
    "heard": "كيف علمتي مكان ستريده"
   },
+  "listening:common_voice_1fd706d8ac": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.854,
+   "heard": "أول الشهر أول الأسبوع"
+  },
   "listening:common_voice_209f879e23": {
    "ok": false,
    "wer": 0.5,
@@ -674,12 +1024,26 @@
    "clarity": 0.833,
    "heard": "حسن السؤال نسفلان"
   },
+  "listening:common_voice_211c5dbeaf": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.844,
+   "heard": "ورغبة في مؤاخاته"
+  },
   "listening:common_voice_215ebec986": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.87,
    "heard": "قموا بتجربة لمعرفة ما إذا كان الدواء قد حسنا الذاكرة"
+  },
+  "listening:common_voice_221ca5397e": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.944,
+   "heard": "تشارك فيها الشم والذوق واللمس"
   },
   "listening:common_voice_2574b77da9": {
    "ok": true,
@@ -702,12 +1066,47 @@
    "clarity": 0.814,
    "heard": "طوم على قيد الحياة"
   },
+  "listening:common_voice_2d62c965a3": {
+   "ok": false,
+   "wer": 0.5,
+   "length_ratio": 1.0,
+   "clarity": 0.808,
+   "heard": "مرسى مع هذه اللوحات"
+  },
+  "listening:common_voice_353c352adf": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.774,
+   "heard": "بيرو هي ثالث دول أمريكا الجنوبية مساحة بعد البرازيل والارجنسين"
+  },
+  "listening:common_voice_3781bda576": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.834,
+   "heard": "لماذا اشتريت موزة واحدة فقط؟"
+  },
   "listening:common_voice_380493ed48": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.789,
    "heard": "كان سامي يسكن في نفس الشارح الذي كانت تسكن فيه ليلة"
+  },
+  "listening:common_voice_3aa8224d9e": {
+   "ok": false,
+   "wer": 0.333,
+   "length_ratio": 0.67,
+   "clarity": 0.738,
+   "heard": "الحبوة السلامة"
+  },
+  "listening:common_voice_3bcee67642": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.836,
+   "heard": "أعمل أن تأتي عطلة الصيف بسرعة"
   },
   "listening:common_voice_3c69470788": {
    "ok": false,
@@ -744,6 +1143,20 @@
    "clarity": 0.735,
    "heard": "كم في الدياجير من دخل مفائدة"
   },
+  "listening:common_voice_43097f8020": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.919,
+   "heard": "كم من المال تريد؟"
+  },
+  "listening:common_voice_49f0965f6e": {
+   "ok": true,
+   "wer": 0.143,
+   "length_ratio": 1.0,
+   "clarity": 0.861,
+   "heard": "أنا جائع لذلك سأذهب لتناول بعد الطعام"
+  },
   "listening:common_voice_515c95a493": {
    "ok": false,
    "wer": 0.333,
@@ -757,6 +1170,20 @@
    "length_ratio": 1.0,
    "clarity": 0.92,
    "heard": "من يأكل لوحده كمن يموت لوحده"
+  },
+  "listening:common_voice_58c4ac6bfa": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.872,
+   "heard": "والرابع الشهوة التي يدوم بها الطلب ولا يسرع إليه المللو"
+  },
+  "listening:common_voice_5a4d41395a": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.899,
+   "heard": "بإمكانكم أن تختار أي طريق تريدونا"
   },
   "listening:common_voice_5abc79c36b": {
    "ok": true,
@@ -835,6 +1262,13 @@
    "clarity": 0.855,
    "heard": "لا يمكن لنا أن نعيش حياة سعيدة بدون كحرباء في أيامنا هذه"
   },
+  "listening:common_voice_7136bb2d48": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.867,
+   "heard": "التصل بمقدم الرعاية الصحية أو الخطة الساخن للحصول على المشورة"
+  },
   "listening:common_voice_78489e46ff": {
    "ok": true,
    "wer": 0.0,
@@ -856,12 +1290,26 @@
    "clarity": 0.921,
    "heard": "إن كان غيبك التراب الأحمر"
   },
+  "listening:common_voice_7ee0a61639": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.872,
+   "heard": "وقد تفدث المنازل والولايات لقوم أخلاقا مذمومة يظهرها سوء تباعهم"
+  },
   "listening:common_voice_8768756445": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.868,
    "heard": "تمشي إلى المدرسة دائما"
+  },
+  "listening:common_voice_88d0478c51": {
+   "ok": true,
+   "wer": 0.1,
+   "length_ratio": 1.0,
+   "clarity": 0.836,
+   "heard": "كان ذلك بعبب ظهر يوم الأحد وكانت البلدة تعجب الناس"
   },
   "listening:common_voice_89674d2fa0": {
    "ok": true,
@@ -876,6 +1324,13 @@
    "length_ratio": 1.0,
    "clarity": 0.893,
    "heard": "أبي ماهر في قيادة السيارة"
+  },
+  "listening:common_voice_8ca65abf64": {
+   "ok": true,
+   "wer": 0.2,
+   "length_ratio": 1.0,
+   "clarity": 0.738,
+   "heard": "سامي يوسايد وليلة في العيادة"
   },
   "listening:common_voice_8ff91f2b45": {
    "ok": true,
@@ -898,6 +1353,13 @@
    "clarity": 0.671,
    "heard": "سمع السامي سوت أمي"
   },
+  "listening:common_voice_974b115a69": {
+   "ok": true,
+   "wer": 0.25,
+   "length_ratio": 1.0,
+   "clarity": 0.825,
+   "heard": "كان سام ينطلر أحدا"
+  },
   "listening:common_voice_975266d36b": {
    "ok": true,
    "wer": 0.0,
@@ -905,12 +1367,33 @@
    "clarity": 0.871,
    "heard": "الباب في نهاية ممر"
   },
+  "listening:common_voice_9bcc06eddb": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.729,
+   "heard": "لندعوهم إلى العشادي"
+  },
+  "listening:common_voice_9e3788f31e": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.8,
+   "heard": "شكرا لكي"
+  },
   "listening:common_voice_a2d9692a80": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.88,
    "heard": "ويكون طارة لتعمية ومواضعة يقصد بها الكاتب اخفاء غرضه فيكثرك التراجم"
+  },
+  "listening:common_voice_a502963d53": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.851,
+   "heard": "العلم كالسراج من مر به اقتبس منها"
   },
   "listening:common_voice_a6582258cd": {
    "ok": true,
@@ -940,6 +1423,27 @@
    "clarity": 0.576,
    "heard": "انتي جميلة"
   },
+  "listening:common_voice_ab4e380f97": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.765,
+   "heard": "حياتي كانت في خطرن"
+  },
+  "listening:common_voice_afef14e982": {
+   "ok": true,
+   "wer": 0.25,
+   "length_ratio": 1.0,
+   "clarity": 0.843,
+   "heard": "هل تريد شيء آخر؟"
+  },
+  "listening:common_voice_b604389c38": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.87,
+   "heard": "تكونا الصديد في الجرحي"
+  },
   "listening:common_voice_b66151f93f": {
    "ok": true,
    "wer": 0.0,
@@ -954,6 +1458,20 @@
    "clarity": 0.921,
    "heard": "إن الأطباق الخشبية أخف من الأطباق المعدينية لكن الأطباق الورقية هي الأخف"
   },
+  "listening:common_voice_b8ab839caf": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.902,
+   "heard": "والدولة عليك"
+  },
+  "listening:common_voice_b8b4673402": {
+   "ok": false,
+   "wer": 0.667,
+   "length_ratio": 0.67,
+   "clarity": 0.814,
+   "heard": "ولاكسو صحيحا"
+  },
   "listening:common_voice_b9ad6aa5a6": {
    "ok": true,
    "wer": 0.2,
@@ -961,12 +1479,33 @@
    "clarity": 0.616,
    "heard": "أسست هذا على الستق"
   },
+  "listening:common_voice_bb3d1869bd": {
+   "ok": false,
+   "wer": 0.333,
+   "length_ratio": 1.08,
+   "clarity": 0.804,
+   "heard": "لو لا ما عقدته الكتب من تجرب الأولين لنحلم عن نسان عقود الآخرين"
+  },
   "listening:common_voice_bcf6f22c3f": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.739,
    "heard": "لا أحبه لأنه ماكل كالثعب"
+  },
+  "listening:common_voice_bd619d8cad": {
+   "ok": false,
+   "wer": 0.5,
+   "length_ratio": 0.83,
+   "clarity": 0.817,
+   "heard": "حولتهم إخباري شيئاً لكن ماري قضعته قبل أن ينتقب بانتشف"
+  },
+  "listening:common_voice_be9d3f3836": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.878,
+   "heard": "كل ما في البلاد من أموال"
   },
   "listening:common_voice_bfbeb0b397": {
    "ok": true,
@@ -982,12 +1521,26 @@
    "clarity": 0.96,
    "heard": "هل هذا الكتاب لك؟"
   },
+  "listening:common_voice_c0da37c760": {
+   "ok": false,
+   "wer": 0.6,
+   "length_ratio": 0.8,
+   "clarity": 0.715,
+   "heard": "أقول إذهت فدعي بمصرعه"
+  },
   "listening:common_voice_c15013b671": {
    "ok": false,
    "wer": 1.0,
    "length_ratio": 0.75,
    "clarity": 0.587,
    "heard": "لازلبي طولي سلي"
+  },
+  "listening:common_voice_c2e6f3035b": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.906,
+   "heard": "كنت في حفلة"
   },
   "listening:common_voice_c57e610904": {
    "ok": true,
@@ -996,12 +1549,33 @@
    "clarity": 0.823,
    "heard": "بربة قوية على العين"
   },
+  "listening:common_voice_c5a602c21f": {
+   "ok": false,
+   "wer": 0.333,
+   "length_ratio": 0.83,
+   "clarity": 0.736,
+   "heard": "أخبرتهم وماريا أنني قادم لرؤيتهما"
+  },
+  "listening:common_voice_c652d8303c": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.833,
+   "heard": "نابرة في الإنشاء والأدبي إنفلد بأسلوب نقيا في مقالاته وكتبه"
+  },
   "listening:common_voice_cc3e8387d0": {
    "ok": false,
    "wer": 1.0,
    "length_ratio": 1.0,
    "clarity": 0.446,
    "heard": "مانتور في"
+  },
+  "listening:common_voice_ccac497eb6": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.809,
+   "heard": "شرق الشمس جميل هذا الصباح"
   },
   "listening:common_voice_cf71eab979": {
    "ok": true,
@@ -1017,12 +1591,33 @@
    "clarity": 0.742,
    "heard": "أنا وطومنا تمد على بعضنا"
   },
+  "listening:common_voice_d0a06c25c2": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.617,
+   "heard": "بيت سيدي جونسون بالقرب من بيتي"
+  },
+  "listening:common_voice_d34ab27f24": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.913,
+   "heard": "إقامة الأحداث مثل التجمعات العائلية ومباراية كرة القدم للأطفال والمناسبات الأسرية"
+  },
   "listening:common_voice_d52ddcecb7": {
    "ok": true,
    "wer": 0.0,
    "length_ratio": 1.0,
    "clarity": 0.914,
    "heard": "كان عليك إخباره بالحقيقة"
+  },
+  "listening:common_voice_d5719807d1": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.744,
+   "heard": "من الواضح أنه مذنب"
   },
   "listening:common_voice_dbc58f4b18": {
    "ok": true,
@@ -1045,12 +1640,47 @@
    "clarity": 0.817,
    "heard": "تحب الفتاياة الجميلات أن تجلبنا الانتباه"
   },
+  "listening:common_voice_ea9e47180d": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.708,
+   "heard": "هل تعلم ما يعمله توم يكسبي لقمات العيش؟"
+  },
   "listening:common_voice_f033255921": {
    "ok": true,
    "wer": 0.091,
    "length_ratio": 1.0,
    "clarity": 0.854,
    "heard": "قعدت البيانات هذه ذرورية لتمكين الباحثين من تطوير تقنيات ذكاء استناعي"
+  },
+  "listening:common_voice_f136649470": {
+   "ok": false,
+   "wer": 0.333,
+   "length_ratio": 1.0,
+   "clarity": 0.878,
+   "heard": "شكرا على دعوة كلي إلى الحفلة"
+  },
+  "listening:common_voice_f35c8c2056": {
+   "ok": true,
+   "wer": 0.0,
+   "length_ratio": 1.0,
+   "clarity": 0.842,
+   "heard": "إن أردت أن يحبك الناس فأحببه"
+  },
+  "listening:common_voice_f69f1ae754": {
+   "ok": true,
+   "wer": 0.25,
+   "length_ratio": 1.0,
+   "clarity": 0.888,
+   "heard": "إنه يحب مشاهدة تدفاز"
+  },
+  "listening:common_voice_fb96cfc0cb": {
+   "ok": true,
+   "wer": 0.125,
+   "length_ratio": 1.0,
+   "clarity": 0.914,
+   "heard": "ما تفاضل في وقت لاحق من ذلك اليوم"
   },
   "listening:common_voice_fbe44170f4": {
    "ok": false,
@@ -1604,6 +2234,20 @@
    "length_ratio": 1.0,
    "clarity": 0.937,
    "heard": "النوع الثاني، وهي الخسائر الناجمة، عن توقف عدد من الاستثمارات الخليجية عن ممارسة نشاطها بالصورة المعتادة. أما النوع الثالث والأخير وهي توقعات بأن الأسواق المصرية لن تشهد استثمارات خليجية خلال الفترة المقبلة ولكن هذا مستبعد الآن. وأكد الباحث الإقتصادي إبراهيم خليل ضرورة التفريق بين نوعين من الاستثمارات الخليجية في مصر ويقول هناك استثمارات يقوم بها القطاع الخاص ورجال الأعمال الخليجيين."
+  },
+  "listening:kalila_1f6e03032a": {
+   "ok": false,
+   "wer": 1.417,
+   "length_ratio": 1.47,
+   "clarity": 0.858,
+   "heard": "الذين يستعين بهم عليها والعدة التي يعددها لهم فمن لم يكن له رأي كذلك ولا نصيحة من الوزراء العقلاء الذين يقبل منهم لا يلبث وانساقت إليه الأحوال حظى أن يضيع أمره فإن الفضل المقصومة لن يقيد الجهال ولا للحسب ولكن هو كلا بالعاقل المستمعين من ذو العقلاء وأنت أيها الملك كذلك وقد استشرتني"
+  },
+  "listening:kalila_360382a10c": {
+   "ok": false,
+   "wer": 1.529,
+   "length_ratio": 1.59,
+   "clarity": 0.875,
+   "heard": "فمعلى المكاء يحمل كل يوم سمكتين في انتلق بهم إلى بعض التلالي فيأكلهن ولا يشعر بذلك بقيتهن حتى كان ذهت يوم قال له السرطان اني قد أشفقت من مكان هذا فحملني إلى ذلك الغدير فحمل المكاء السرطان حتى أتأت بعض الأماكن التي كان يأكل السمك فيها فنظر السرطان في إذا إظام كثيرة من إظام السمك فعلم أن المكاء صاحبها وأنه يريد به مثل ما صنع بالسمك فقال في نفسه إنلاقي إذا لقي عدوه في الموت الذي يعلم أنه مقتول فيه إن"
   },
   "listening:kalila_84fe50929f": {
    "ok": false,

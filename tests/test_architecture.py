@@ -118,11 +118,14 @@ def test_vocabulary_discovered_by_reading_guides_writing_review():
 
     supervisor = Supervisor()
     state = supervisor.get_state("cross-skill")
-    state.record_vocabulary("كتاب", False)
-    state.vocabulary["كتاب"]["next_review"] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+    # A word met in reading and due for review comes back as a word-writing item.
+    word = supervisor.agents[Skill.writing].word_activities("A1")[-1].vocabulary[0]
+    state.record_vocabulary(word, False)
+    state.vocabulary[word]["next_review"] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
     activity = supervisor.select_activity("cross-skill", Skill.writing,
                                            ProficiencyLevel.a1, ActivityType.word)
-    assert "كتاب" in activity.vocabulary
+    assert word in activity.vocabulary
+    assert activity.task == "write_word"
     assert activity.skill == Skill.writing
 
 

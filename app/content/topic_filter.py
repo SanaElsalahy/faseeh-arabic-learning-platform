@@ -55,6 +55,15 @@ ENGLISH_POLITICS = re.compile(r"\b(palestin\w*|israel\w*|gaza|west bank|zionis\w
                               r"revolution\w*|coup|sanction\w*|troops|bomb\w*|missile\w*|killed)\b", re.I)
 
 
+# Other topics unsuitable for a general learning app (sexuality, alcohol, drugs, violence).
+ENGLISH_SENSITIVE = re.compile(r"\b(gay|lesbian\w*|homosexual\w*|sex\w*|naked|nude|kiss(?:ed|es|ing)?|"
+                               r"beer|wine|vodka|whisk(?:e)?y|alcohol\w*|drunken|drugs?|cocaine|"
+                               r"murder\w*|suicide|kill(?:s|ing)?|gun|guns|weapon\w*)\b", re.I)
+SENSITIVE = set("""
+مثلي مثلية مثليي مثليين خمر نبيذ سكران مخدرات قتل انتحار مسدس سلاح
+""".split())
+
+
 def _fold_set(words) -> frozenset:
     return frozenset(t for w in words for t in tokens(w))
 
@@ -120,7 +129,7 @@ def reference_loaded() -> bool:
 
 
 def sensitive_topic(text: str) -> Optional[str]:
-    """``"religion"`` or ``"politics"`` when the text touches either, else ``None``."""
+    """``"religion"``, ``"politics"`` or ``"sensitive"`` when the text touches one, else ``None``."""
     toks = tokens(text)
     joined = " " + " ".join(toks) + " "
     if toks and any(phrase in joined for phrase in _reviewed_rejections()):
@@ -141,7 +150,17 @@ def sensitive_topic(text: str) -> Optional[str]:
         return "religion"
     if ENGLISH_POLITICS.search(text):
         return "politics"
+    # Only the article prefixes are stripped here: single letters ("كبيرة" -> "بيرة") misfire.
+    if ENGLISH_SENSITIVE.search(text) or any(f in _sensitive_folded() for tok in toks
+                                             for f in {tok} | {tok[len(p):] for p in ("وال", "بال", "ال")
+                                                               if tok.startswith(p)}):
+        return "sensitive"
     return None
+
+
+@lru_cache(maxsize=1)
+def _sensitive_folded() -> frozenset:
+    return _fold_set(SENSITIVE)
 
 
 # Record fields that are metadata, not learner-facing text.

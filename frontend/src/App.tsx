@@ -3,13 +3,13 @@ import { AppShell } from './components/AppShell';
 import { AuthProvider, useAuth, type CurrentUser } from './components/AuthContext';
 import { LoadingState } from './components/FeedbackStates';
 import { I18nProvider } from './i18n';
+import { ThemeProvider } from './components/Theme';
 import { DashboardPage } from './pages/DashboardPage';
 import { DevDashboardPage } from './pages/DevDashboardPage';
 import { AgentPage, OnboardingPage, ProgressPage, SettingsPage } from './pages/InfoPages';
-import { LearningPage } from './pages/LearningPage';
+import { LearningPage, type SkillTab } from './pages/LearningPage';
 import { LoginPage } from './pages/LoginPage';
 import { PlacementPage } from './pages/PlacementPage';
-import { GrammarPage, VocabularyPage } from './pages/SupportPages';
 import { api } from './services/api';
 import type { PrimarySkill, Skill } from './types/api';
 
@@ -28,6 +28,7 @@ function canOpenDeveloperDashboard(user: CurrentUser): boolean {
 function FaseehApp({ user }: { user: CurrentUser }) {
   const learnerId = user.learnerId;
   const [page, setPage] = useState<PageName | null>(null);
+  const [tab, setTab] = useState<SkillTab>('practice');
   const [refreshKey, setRefreshKey] = useState(0);
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
 
@@ -43,17 +44,24 @@ function FaseehApp({ user }: { user: CurrentUser }) {
 
   const refreshProgress = useCallback(() => setRefreshKey(value => value + 1), []);
   const goHome = useCallback(() => { refreshProgress(); setPage('dashboard'); }, [refreshProgress]);
-  const practise = useCallback((skill: Skill | PrimarySkill) => setPage(skill as PageName), []);
+  // Vocabulary and grammar open as tabs of Reading and Writing.
+  const practise = useCallback((skill: Skill | PrimarySkill) => {
+    if (skill === 'vocabulary') { setTab('vocabulary'); setPage('reading'); }
+    else if (skill === 'grammar') { setTab('grammar'); setPage('writing'); }
+    else { setTab('practice'); setPage(skill as PageName); }
+  }, []);
+  const navigate = useCallback((next: PageName) => {
+    if (next === 'vocabulary' || next === 'grammar') { practise(next); return; }
+    setTab('practice'); setPage(next);
+  }, [practise]);
   const showDeveloper = canOpenDeveloperDashboard(user);
 
-  if (page === null) return <AppShell page="dashboard" user={user} apiOnline={apiOnline} showDeveloper={showDeveloper} onNavigate={setPage}><LoadingState /></AppShell>;
-  return <AppShell page={page} user={user} apiOnline={apiOnline} showDeveloper={showDeveloper} onNavigate={setPage}>
+  if (page === null) return <AppShell page="dashboard" user={user} apiOnline={apiOnline} showDeveloper={showDeveloper} onNavigate={navigate}><LoadingState /></AppShell>;
+  return <AppShell page={page} user={user} apiOnline={apiOnline} showDeveloper={showDeveloper} onNavigate={navigate}>
     {page === 'onboarding' && <OnboardingPage learnerId={learnerId} onPlacement={() => setPage('placement')} onDone={goHome} />}
     {page === 'dashboard' && <DashboardPage learnerId={learnerId} name={user.name} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} onProgress={() => setPage('progress')} />}
     {page === 'placement' && <PlacementPage learnerId={learnerId} onFinished={goHome} />}
-    {PRIMARY.has(page) && <LearningPage learnerId={learnerId} skill={page as PrimarySkill} onProgressUpdated={refreshProgress} />}
-    {page === 'vocabulary' && <VocabularyPage learnerId={learnerId} onProgressUpdated={refreshProgress} />}
-    {page === 'grammar' && <GrammarPage learnerId={learnerId} onProgressUpdated={refreshProgress} />}
+    {PRIMARY.has(page) && <LearningPage key={`${page}:${tab}`} learnerId={learnerId} skill={page as PrimarySkill} initialTab={tab} onProgressUpdated={refreshProgress} />}
     {page === 'progress' && <ProgressPage learnerId={learnerId} refreshKey={refreshKey} onPractice={practise} onPlacement={() => setPage('placement')} />}
     {page === 'agent' && <AgentPage learnerId={learnerId} onProgressUpdated={refreshProgress} />}
     {page === 'settings' && <SettingsPage />}
@@ -69,5 +77,5 @@ function Root() {
 }
 
 export default function App() {
-  return <I18nProvider><AuthProvider><Root /></AuthProvider></I18nProvider>;
+  return <ThemeProvider><I18nProvider><AuthProvider><Root /></AuthProvider></I18nProvider></ThemeProvider>;
 }

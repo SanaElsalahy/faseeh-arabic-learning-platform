@@ -19,6 +19,9 @@ SKILL_ORDER = [Skill.vocabulary, Skill.reading, Skill.grammar, Skill.listening, 
                Skill.speaking]
 
 
+NO_RESPONSE_TAGS = {"no_answer", "no_speech"}
+
+
 class ProgressAgent:
     def __init__(self, store: Optional[ContentStore] = None) -> None:
         self._store = store
@@ -47,12 +50,23 @@ class ProgressAgent:
                                                     state.mastery[skill], None)
 
     def apply_placement(self, state: LearnerState, report: Any) -> None:
-        """Initialise mastery from a placement report (assessed skills from their own level)."""
+        """Initialise mastery from a placement report (assessed skills from their own level).
+
+        A report with no assessed skill (e.g. a retake finished before answering) changes nothing.
+        On a retake, a skill the new report could not assess keeps the mastery the learner already
+        has; only a learner who was never placed or practised gets the overall level for it.
+        """
         from app.placement.engine import placement_to_mastery
+        if not report.overall_level:
+            state.placement = report.model_dump(mode="json")
+            return
         mastery = placement_to_mastery(report)
+        established = state.level_source != "estimated" or bool(state.history)
         for skill in Skill:
+            if report.skill_levels.get(skill.value) is None and established:
+                continue
             state.mastery[skill] = mastery[skill.value]
-        state.level = ProficiencyLevel(report.overall_level or "A1")
+        state.level = ProficiencyLevel(report.overall_level)
         state.level_source = "placement"
         state.placement = report.model_dump(mode="json")
         if state.repository is not None:
@@ -73,6 +87,10 @@ class ProgressAgent:
         if not approved or result.correct is None:
             return {"mastery_updated": False, "before": before, "after": before,
                     "reason": "not Critic-approved" if not approved else "no verdict"}
+        if NO_RESPONSE_TAGS & set(result.error_tags):
+            # Nothing was written, or no speech was heard (e.g. a silent recording): that says
+            # nothing about the learner's ability, so mastery stays as it was.
+            return {"mastery_updated": False, "before": before, "after": before, "reason": "no answer given"}
         correct = bool(result.correct)
         skill = activity.skill
         state.mastery[skill] = update_mastery(state.mastery[skill], correct)
@@ -140,6 +158,13 @@ class ProgressAgent:
             "due_reviews": state.due_reviews()[:20],
         }
 
+    def _topic_title(self, topic: str) -> str:
+        """Learner-facing name of a grammar topic id (falls back to the id made readable)."""
+        for record in self.store.query("grammar"):
+            if topic in (record.id, getattr(record, "source_id", None), getattr(record, "topic", None)):
+                return f"the grammar topic \"{getattr(record, 'title', None) or record.topic}\""
+        return "the grammar topic \"" + topic.split(":")[-1].replace("grammar_", "").replace("_", " ") + "\""
+
     def recommend(self, state: LearnerState, limit: int = 5) -> list[dict[str, Any]]:
         """Ordered next steps with reasons. Each item names a skill (and sometimes a task/topic)."""
         items: list[dict[str, Any]] = []
@@ -147,28 +172,27 @@ class ProgressAgent:
         for entry in state.due_reviews()[:3]:
             if entry["item_type"] == "vocabulary":
                 items.append({"skill": "vocabulary", "task": "recognise", "priority": "review",
-                              "reason": f"'{entry['item_id']}' is due for spaced-repetition review.",
+                              "reason": f"Time to review the word {entry['item_id']}.",
                               "item": entry["item_id"]})
             elif entry["item_type"] == "grammar":
                 items.append({"skill": "grammar", "topic": entry["item_id"], "priority": "review",
-                              "reason": f"Grammar topic '{entry['item_id']}' is due for review."})
+                              "reason": f"Time to review {self._topic_title(entry['item_id'])}."})
         for topic in state.grammar_weaknesses()[:2]:
             if not any(i.get("topic") == topic for i in items):
                 items.append({"skill": "grammar", "topic": topic, "priority": "weakness",
-                              "reason": f"Under 60% correct on '{topic}' so far."})
+                              "reason": f"{self._topic_title(topic).capitalize()} needs more practice (under 60% correct so far)."})
         for label in state.recurring_weaknesses()[:2]:
             skill, tag = label.split(":", 1)
             items.append({"skill": skill, "priority": "weakness",
-                          "reason": f"Repeated '{tag}' errors in {skill}."})
+                          "reason": f"Several recent {skill} answers had {tag.replace('_', ' ')} mistakes."})
         weakest = sorted(Skill, key=lambda s: state.mastery[s])
         for skill in weakest[:2]:
             if not any(i["skill"] == skill.value for i in items):
                 available = self.store.tasks(skill.value, level)
                 items.append({"skill": skill.value, "priority": "practice",
                               "task": available[0] if available else None,
-                              "reason": f"{skill.value.capitalize()} mastery is "
-                                        f"{state.mastery[skill]:.0%}, your lowest; "
-                                        f"{len(self.store.query(skill.value, level))} {level} item(s) available."})
+                              "reason": f"{skill.value.capitalize()} is one of your weakest skills so far "
+                                        f"(mastery {state.mastery[skill]:.0%})."})
         strongest = max(Skill, key=lambda s: state.mastery[s])
         if state.mastery[strongest] >= 0.78 and level != "C2":
             next_level = ProficiencyLevel(level)

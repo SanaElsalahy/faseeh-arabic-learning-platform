@@ -10,15 +10,28 @@ Implementation: `app/placement/engine.py`. API: `POST /learners/{id}/placement/s
 | Section | Items | Item types | Scoring |
 |---|---|---|---|
 | Reading | 6 | word meaning, sentence translation (MC), passage comprehension (MC) | answer key |
-| Writing | 2 | free-writing prompts | LLM rubric, Critic-checked (held for review without an LLM) |
-| Listening | 5 | listen and choose (human recordings A1–B2, browser TTS B2–C2) | answer key |
-| Speaking | 4 | 3 read-aloud (transcript WER ≤ 0.25) + 1 scenario (rubric) | transcript / rubric |
+| Writing | up to 5 | ladder: one word → one sentence → a couple of sentences → paragraph → longer text | answer key + AI meaning check (word, sentence); LLM rubric (free text); Critic-checked |
+| Listening | 6 | listen and choose / listen and answer (human recordings only, A1–C2) | answer key |
+| Speaking | 5 | 4 read-aloud (transcript WER ≤ 0.25) + 1 scenario (rubric) | transcript / rubric |
 
 Only objective items with multiple-choice keys are used for reading and listening, so a verdict
 never depends on a free-text judgement.
 
-**Adaptive staircase.** Each skill starts at **B1** (middle of the scale, so A1 and C2 are both
-reachable within the item budget). Correct → one level up; incorrect → one level down; an item
+**Writing ladder (since 27 Nov 2026).** Writing does not use the staircase: it starts with one
+Arabic word (A1 vocabulary, "write the Arabic word for: girl"), then one short sentence to
+translate (A2), then a couple of sentences (A2 prompt, a pass counts as B1), a short paragraph (B1
+prompt, counts as B2) and a longer text (B2 prompt, counts as C1). The first step that is not
+passed ends the section, so a beginner never meets a paragraph first. A learner who misses the
+first word is placed at A1; if the last writing answer is held for review (no AI available), writing
+is reported as *not estimated* instead of a level that would be too low.
+
+**Going back.** The question strip lets the learner reopen any earlier or skipped question and
+change the answer before finishing. The item is assessed again (agent + Critic) and the new result
+replaces the old one in the estimate; the questions chosen after it are not re-chosen. No result
+(right/wrong) is shown during the test; everything is in the final report.
+
+**Adaptive staircase (reading, listening, speaking).** Each skill starts at **B1** (middle of the
+scale, so A1 and C2 are both reachable within the item budget). Correct → one level up; incorrect → one level down; an item
 the system cannot judge (held for review) leaves the level unchanged. If no unused item exists at
 the target level, the nearest level with content is used.
 

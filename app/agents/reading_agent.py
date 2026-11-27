@@ -25,6 +25,7 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
+from app.services.answer_judge import activity_question, answer_mode, judge_meaning
 from app.agents.content_agent import ContentSkillAgent
 from app.content.models import ContentRecord, Question
 from app.content.models import ReadingRecord as ContentReadingRecord
@@ -482,6 +483,20 @@ class ReadingAgent(ContentSkillAgent):
         tags = {"no_answer_key": ["no_answer_key"], "partial": ["partial_answer"],
                 "review": ["review_needed"]}[outcome.status]
         evidence = f"{outcome.detail} Record {record.id} ({record.source})."
+        if outcome.status in ("partial", "review") and response:
+            # Different wording: the AI meaning check decides (same keys and question as the Critic).
+            keys = [activity.expected_answer, *activity.accepted_answers]
+            verdict = judge_meaning(activity_question(activity), keys, response, mode=answer_mode(keys),
+                                    llm=self._llm)
+            if verdict is not None:
+                result = self._result(activity, verdict.same_meaning, response,
+                                      f"{evidence} AI meaning check: {verdict.reason}", 0.9)
+                result.score, result.reveal = (1.0 if verdict.same_meaning else 0.0), reveal
+                result.metrics = {**result.metrics, "meaning_check": verdict.same_meaning}
+                result.measured = ["answer-key match", "meaning (AI check)"]
+                if not verdict.same_meaning:
+                    result.error_tags = ["reading_comprehension"]
+                return result
         if self.llm_assessment and outcome.status in ("partial", "review"):
             try:
                 verdict = self.llm_verdict(record, response or "")

@@ -122,7 +122,8 @@ def test_answers_that_may_be_english_are_not_blocked(client):
 def test_empty_answer_keeps_existing_no_answer_feedback(client):
     activity = _free_writing(client)
     response = client.post("/learners/arabic-gate/submit", json={"activity_id": activity["activity_id"], "answer": "   "})
-    assert response.status_code == 200
+    # An empty answer is refused before grading, so it can never count as a wrong attempt.
+    assert response.status_code == 422 and response.json()["detail"]["code"] == "empty_answer"
 
 
 def test_placement_writing_items_must_be_arabic(client):

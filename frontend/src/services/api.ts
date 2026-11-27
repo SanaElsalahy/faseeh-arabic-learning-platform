@@ -168,7 +168,7 @@ export const api = {
   grammarTopics: (level?: ProficiencyLevel) => request<{ topics: GrammarTopic[] }>(`/grammar/topics${level ? `?level=${level}` : ''}`),
   placementStart: (learnerId: string) => request<PlacementView>(learnerPath(learnerId, '/placement/start'), { method: 'POST' }),
   placementLatest: (learnerId: string) => request<{ report: PlacementReport | null }>(learnerPath(learnerId, '/placement/latest')),
-  placementStatus: (sessionId: string) => request<PlacementView>(`/placement/${sessionId}`),
+  placementStatus: (sessionId: string, itemId?: string) => request<PlacementView>(`/placement/${sessionId}${itemId ? `?item=${encodeURIComponent(itemId)}` : ''}`),
   placementAnswer: (sessionId: string, input: { activity_id: string; answer?: string; transcript?: string; skip?: boolean }) =>
     request<PlacementView>(`/placement/${sessionId}/answer`, json(input)),
   placementAnswerAudio: (sessionId: string, activityId: string, blob: Blob) => {

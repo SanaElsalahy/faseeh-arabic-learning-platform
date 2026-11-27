@@ -123,8 +123,9 @@ def eval_assessment(report: Report, supervisor: Any, cases: list[AssessmentCase]
                                            case.expected_correct, result.correct, result.evidence[:160]))
         if decision == "approved":
             per_skill[case.skill]["critic_approved"] += 1
-        # Policy: mastery changes only on approval.
-        if response["state_updated"] != (decision == "approved"):
+        # Policy: mastery changes only on approval, and never for an empty answer / no speech.
+        expected_update = decision == "approved" and not ({"no_answer", "no_speech"} & set(result.error_tags))
+        if response["state_updated"] != expected_update:
             policy_violations += 1
             report.failures.append(Failure("mastery_policy", case.activity_id, decision == "approved",
                                            response["state_updated"]))

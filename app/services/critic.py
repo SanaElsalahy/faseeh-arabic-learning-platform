@@ -20,6 +20,7 @@ from app.integrations.llm import LLMError, LLMService, get_llm
 from app.schemas.responses import (Activity, AgentResult, CriticCheck, CriticDecision,
                                    CriticReport)
 from app.services.arabic_text import comparison_text, dialect_markers, matches_any
+from app.services.answer_judge import activity_question, answer_mode, judge_meaning
 from app.services.rubric import PASS_SCORE, second_opinion
 
 SECOND_OPINION_TOLERANCE = 0.3
@@ -80,6 +81,12 @@ class Critic:
         keyed = bool(activity.expected_answer) and not result.rubric_scores
         if keyed and answer is not None and result.correct is not None:
             independent = matches_any(answer, accepted) is not None
+            if not independent and result.correct and not activity.choices:
+                # Not the key's wording: correct only if the AI meaning check confirms the meaning
+                # (the verdict is cached, so this re-check is free and cannot drift from the agent's).
+                verdict = judge_meaning(activity_question(activity), accepted, answer,
+                                        mode=answer_mode(accepted), llm=self._llm)
+                independent = bool(verdict and verdict.same_meaning)
             if independent != bool(result.correct):
                 return fail("assessment_consistency",
                             "The verdict contradicts an independent answer-key comparison.")

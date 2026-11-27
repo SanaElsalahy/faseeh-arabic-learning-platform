@@ -37,7 +37,8 @@ class TatoebaImporter(BaseImporter):
             arabic, english = self.clean(arabic_raw), (english_raw or "").strip()
             words = len(arabic_tokens(arabic))
             if (not 2 <= words <= 24 or not 3 <= len(english) <= 170 or _LATIN.search(arabic)
-                    or _OVERUSED_NAMES.search(arabic) or arabic in seen):
+                    or _OVERUSED_NAMES.search(arabic) or arabic in seen
+                    or "tatoeba" in english.lower() or "تتويبا" in arabic):
                 self.report.skipped["length_format_or_repeated_names"] += 1
                 continue
             seen.add(arabic)
@@ -45,8 +46,11 @@ class TatoebaImporter(BaseImporter):
             if estimate.known_ratio < 0.6:
                 self.report.skipped["low_lexicon_coverage"] += 1
                 continue
-            by_level[estimate.level].append({"arabic": arabic, "english": english,
-                                             "note": estimate.note})
+            # Strict band: the harder of length and vocabulary. Averaging them labelled short
+            # sentences with rare words ("What haunts this forest?") as A1.
+            level = CEFR_LEVELS[max(estimate.length_band, estimate.lexical_band)]
+            by_level[level].append({"arabic": arabic, "english": english,
+                                    "note": estimate.note + f"; strict band {level}"})
         return by_level
 
     def collect(self) -> Iterable[Optional[ContentRecord]]:

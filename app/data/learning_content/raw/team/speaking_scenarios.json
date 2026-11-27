@@ -1,17 +1,234 @@
 {
-  "rubric": ["Task completion: covers the expected elements", "Grammar (assessed from the transcript)", "Vocabulary range for the level (assessed from the transcript)", "Fluency: length and continuity of the response (approximate)"],
+  "rubric": [
+    "Task completion: covers the expected elements",
+    "Grammar (assessed from the transcript)",
+    "Vocabulary range for the level (assessed from the transcript)",
+    "Fluency: length and continuity of the response (approximate)"
+  ],
   "scenarios": [
-    {"id": "sp_a1_greet", "level": "A1", "scenario": "You meet a new classmate.", "prompt": "Greet your classmate, say your name and say where you are from.", "expected_elements": ["a greeting", "your name", "where you are from"], "language_objectives": ["greetings", "اسمي ...", "أنا من ..."]},
-    {"id": "sp_a1_order", "level": "A1", "scenario": "You are in a café.", "prompt": "Order a drink and something to eat, and say thank you.", "expected_elements": ["a drink", "something to eat", "a polite expression"], "language_objectives": ["أريد ...", "من فضلك", "شكرًا"]},
-    {"id": "sp_a2_day", "level": "A2", "scenario": "A friend asks about your day.", "prompt": "Say what you do on a normal day: in the morning, in the afternoon and in the evening.", "expected_elements": ["a morning activity", "an afternoon activity", "an evening activity"], "language_objectives": ["present tense", "time expressions"]},
-    {"id": "sp_a2_directions", "level": "A2", "scenario": "A visitor asks how to get to the nearest pharmacy.", "prompt": "Give simple directions from where you are to the pharmacy.", "expected_elements": ["a starting point", "at least two direction steps", "where the pharmacy is"], "language_objectives": ["imperatives (اذهب، انعطف)", "prepositions of place"]},
-    {"id": "sp_b1_trip", "level": "B1", "scenario": "You are telling a colleague about a recent trip.", "prompt": "Describe where you went, what you did and what you liked most.", "expected_elements": ["the destination", "what you did", "what you liked and why"], "language_objectives": ["past narration", "giving reasons with لأنّ"], "ideas": ["A city or country you visited", "Two things you did there", "The best moment of the trip, and why"]},
-    {"id": "sp_b1_appointment", "level": "B1", "scenario": "You call a clinic.", "prompt": "Explain your problem, ask for an appointment and agree on a time.", "expected_elements": ["the problem", "a request for an appointment", "a day or time"], "language_objectives": ["polite requests", "describing a problem"]},
-    {"id": "sp_b2_opinion", "level": "B2", "scenario": "A discussion about working from home.", "prompt": "Give your opinion on working from home, with two reasons and one example.", "expected_elements": ["a clear opinion", "two reasons", "an example"], "language_objectives": ["expressing opinion (أرى أنّ)", "connectors of reason and contrast"], "ideas": ["Saving time and money on travel", "Feeling isolated from colleagues", "Concentration at home compared with the office"]},
-    {"id": "sp_b2_complaint", "level": "B2", "scenario": "You bought a device that stopped working after a week.", "prompt": "Explain the problem to the shop manager and say what solution you expect.", "expected_elements": ["what you bought and when", "what went wrong", "the solution you want"], "language_objectives": ["formal register", "conditional with إذا"]},
-    {"id": "sp_c1_debate", "level": "C1", "scenario": "A university debate on social media and public opinion.", "prompt": "Argue for or against the claim that social media has improved public debate, and respond to one likely objection.", "expected_elements": ["a position", "supporting arguments", "a response to an objection"], "language_objectives": ["argumentation", "concession (على الرغم من)"], "ideas": ["Access to information and more voices being heard", "Misinformation and echo chambers", "A likely objection, such as 'people only see opinions they already agree with'"]},
-    {"id": "sp_c1_presentation", "level": "C1", "scenario": "You present a project to senior colleagues.", "prompt": "Summarise the aim of a project, its main results and what you recommend next.", "expected_elements": ["the aim", "the main results", "a recommendation"], "language_objectives": ["formal presentation language", "nominalisation"], "ideas": ["Example projects: a new mobile app, a recycling campaign, a customer survey", "One or two results with numbers", "A clear next step and why it matters"]},
-    {"id": "sp_c2_analysis", "level": "C2", "scenario": "A radio programme on language and identity.", "prompt": "Discuss the relationship between Modern Standard Arabic and the spoken dialects, weighing more than one point of view.", "expected_elements": ["more than one viewpoint", "a nuanced evaluation", "a conclusion"], "language_objectives": ["abstract discussion", "precise academic vocabulary"], "ideas": ["Modern Standard Arabic as a link between Arab countries", "Dialects as the language of daily life and identity", "Whether learners and schools should give priority to one or both"]},
-    {"id": "sp_c2_speech", "level": "C2", "scenario": "You give a short speech at a graduation ceremony.", "prompt": "Give a short, well-structured speech that congratulates the graduates and leaves them with one piece of advice.", "expected_elements": ["a congratulation", "a personal or general reflection", "a piece of advice"], "language_objectives": ["rhetorical style", "formal address"], "ideas": ["Congratulate the graduates and their families", "A short memory or reflection about studying", "One piece of advice for their future"]}
+    {
+      "id": "sp_a1_greet",
+      "level": "A1",
+      "scenario": "You meet a new classmate.",
+      "prompt": "Greet your classmate, say your name and say where you are from.",
+      "expected_elements": [
+        "a greeting",
+        "your name",
+        "where you are from"
+      ],
+      "language_objectives": [
+        "greetings",
+        "اسمي ...",
+        "أنا من ..."
+      ],
+      "example": "مَرْحَبًا! اِسْمِي سارة. أَنَا مِنَ الأُرْدُنّ. تَشَرَّفْتُ بِمَعْرِفَتِكِ."
+    },
+    {
+      "id": "sp_a1_order",
+      "level": "A1",
+      "scenario": "You are in a café.",
+      "prompt": "Order a drink and something to eat, and say thank you.",
+      "expected_elements": [
+        "a drink",
+        "something to eat",
+        "a polite expression"
+      ],
+      "language_objectives": [
+        "أريد ...",
+        "من فضلك",
+        "شكرًا"
+      ],
+      "example": "مِنْ فَضْلِكَ، أُرِيدُ كُوبَ شَايٍ وَقِطْعَةَ كَعْكٍ. شُكْرًا جَزِيلًا."
+    },
+    {
+      "id": "sp_a2_day",
+      "level": "A2",
+      "scenario": "A friend asks about your day.",
+      "prompt": "Say what you do on a normal day: in the morning, in the afternoon and in the evening.",
+      "expected_elements": [
+        "a morning activity",
+        "an afternoon activity",
+        "an evening activity"
+      ],
+      "language_objectives": [
+        "present tense",
+        "time expressions"
+      ],
+      "example": "فِي الصَّبَاحِ أَذْهَبُ إِلَى الجَامِعَةِ. بَعْدَ الظُّهْرِ أَدْرُسُ فِي المَكْتَبَةِ. وَفِي المَسَاءِ أَتَنَاوَلُ العَشَاءَ مَعَ أُسْرَتِي."
+    },
+    {
+      "id": "sp_a2_directions",
+      "level": "A2",
+      "scenario": "A visitor asks how to get to the nearest pharmacy.",
+      "prompt": "Give simple directions from where you are to the pharmacy.",
+      "expected_elements": [
+        "a starting point",
+        "at least two direction steps",
+        "where the pharmacy is"
+      ],
+      "language_objectives": [
+        "imperatives (اذهب، انعطف)",
+        "prepositions of place"
+      ],
+      "example": "نَحْنُ الآنَ أَمَامَ المَدْرَسَةِ. اِمْشِ مُسْتَقِيمًا، ثُمَّ خُذِ الشَّارِعَ الأَوَّلَ عَلَى اليَمِينِ. الصَّيْدَلِيَّةُ عَلَى اليَسَارِ بِجَانِبِ المَخْبَزِ."
+    },
+    {
+      "id": "sp_b1_trip",
+      "level": "B1",
+      "scenario": "You are telling a colleague about a recent trip.",
+      "prompt": "Describe where you went, what you did and what you liked most.",
+      "expected_elements": [
+        "the destination",
+        "what you did",
+        "what you liked and why"
+      ],
+      "language_objectives": [
+        "past narration",
+        "giving reasons with لأنّ"
+      ],
+      "ideas": [
+        "A city or country you visited",
+        "Two things you did there",
+        "The best moment of the trip, and why"
+      ],
+      "example": "سَافَرْتُ الشَّهْرَ المَاضِي إِلَى مَدِينَةٍ سَاحِلِيَّةٍ. زُرْتُ السُّوقَ القَدِيمَ وَسَبَحْتُ فِي البَحْرِ. أَعْجَبَنِي الطَّعَامُ كَثِيرًا لِأَنَّهُ كَانَ طَازَجًا وَلَذِيذًا."
+    },
+    {
+      "id": "sp_b1_appointment",
+      "level": "B1",
+      "scenario": "You call a clinic.",
+      "prompt": "Explain your problem, ask for an appointment and agree on a time.",
+      "expected_elements": [
+        "the problem",
+        "a request for an appointment",
+        "a day or time"
+      ],
+      "language_objectives": [
+        "polite requests",
+        "describing a problem"
+      ],
+      "example": "السَّلَامُ عَلَيْكُمْ، أَشْعُرُ بِأَلَمٍ فِي أُذُنِي مُنْذُ يَوْمَيْنِ. هَلْ يُمْكِنُنِي حَجْزُ مَوْعِدٍ مَعَ الطَّبِيبِ؟ يُنَاسِبُنِي يَوْمُ الأَحَدِ فِي العَاشِرَةِ صَبَاحًا."
+    },
+    {
+      "id": "sp_b2_opinion",
+      "level": "B2",
+      "scenario": "A discussion about working from home.",
+      "prompt": "Give your opinion on working from home, with two reasons and one example.",
+      "expected_elements": [
+        "a clear opinion",
+        "two reasons",
+        "an example"
+      ],
+      "language_objectives": [
+        "expressing opinion (أرى أنّ)",
+        "connectors of reason and contrast"
+      ],
+      "ideas": [
+        "Saving time and money on travel",
+        "Feeling isolated from colleagues",
+        "Concentration at home compared with the office"
+      ],
+      "example": "أَرَى أَنَّ العَمَلَ مِنَ البَيْتِ مُفِيدٌ فِي أَغْلَبِ الأَحْيَانِ. أَوَّلًا، يُوَفِّرُ وَقْتَ الطَّرِيقِ، وَثَانِيًا، يَمْنَحُ المُوَظَّفَ مُرُونَةً أَكْبَرَ. فَمَثَلًا، أُخْتِي صَارَتْ تُنْجِزُ عَمَلَهَا أَسْرَعَ بَعْدَ أَنْ بَدَأَتْ تَعْمَلُ مِنَ البَيْتِ."
+    },
+    {
+      "id": "sp_b2_complaint",
+      "level": "B2",
+      "scenario": "You bought a device that stopped working after a week.",
+      "prompt": "Explain the problem to the shop manager and say what solution you expect.",
+      "expected_elements": [
+        "what you bought and when",
+        "what went wrong",
+        "the solution you want"
+      ],
+      "language_objectives": [
+        "formal register",
+        "conditional with إذا"
+      ],
+      "example": "اِشْتَرَيْتُ هَذِهِ السَّمَّاعَةَ مِنْ مَتْجَرِكُمْ قَبْلَ أُسْبُوعٍ، لَكِنَّهَا تَوَقَّفَتْ عَنِ العَمَلِ فَجْأَةً وَلَا تَشْحَنُ أَبَدًا. أَرْجُو أَنْ تَسْتَبْدِلُوهَا بِجِهَازٍ جَدِيدٍ أَوْ تُعِيدُوا لِي المَبْلَغَ."
+    },
+    {
+      "id": "sp_c1_debate",
+      "level": "C1",
+      "scenario": "A university debate on social media and public opinion.",
+      "prompt": "Argue for or against the claim that social media has improved public debate, and respond to one likely objection.",
+      "expected_elements": [
+        "a position",
+        "supporting arguments",
+        "a response to an objection"
+      ],
+      "language_objectives": [
+        "argumentation",
+        "concession (على الرغم من)"
+      ],
+      "ideas": [
+        "Access to information and more voices being heard",
+        "Misinformation and echo chambers",
+        "A likely objection, such as 'people only see opinions they already agree with'"
+      ],
+      "example": "أَنَا أُؤَيِّدُ الرَّأْيَ القَائِلَ إِنَّ وَسَائِلَ التَّوَاصُلِ حَسَّنَتِ النِّقَاشَ العَامَّ، إِذْ أَتَاحَتْ لِلْجَمِيعِ أَنْ يُعَبِّرُوا عَنْ آرَائِهِمْ. قَدْ يَقُولُ بَعْضُهُمْ إِنَّهَا تَنْشُرُ المَعْلُومَاتِ الخَاطِئَةَ، وَهَذَا صَحِيحٌ جُزْئِيًّا، غَيْرَ أَنَّ الحَلَّ هُوَ تَعْلِيمُ النَّاسِ التَّحَقُّقَ مِنَ المَصَادِرِ لَا تَقْيِيدُ النِّقَاشِ."
+    },
+    {
+      "id": "sp_c1_presentation",
+      "level": "C1",
+      "scenario": "You present a project to senior colleagues.",
+      "prompt": "Summarise the aim of a project, its main results and what you recommend next.",
+      "expected_elements": [
+        "the aim",
+        "the main results",
+        "a recommendation"
+      ],
+      "language_objectives": [
+        "formal presentation language",
+        "nominalisation"
+      ],
+      "ideas": [
+        "Example projects: a new mobile app, a recycling campaign, a customer survey",
+        "One or two results with numbers",
+        "A clear next step and why it matters"
+      ],
+      "example": "كَانَ هَدَفُ المَشْرُوعِ تَقْلِيلَ وَقْتِ انْتِظَارِ العُمَلَاءِ. وَقَدِ انْخَفَضَ وَقْتُ الِانْتِظَارِ بِنِسْبَةِ ثَلَاثِينَ فِي المِئَةِ خِلَالَ ثَلَاثَةِ أَشْهُرٍ. لِذَلِكَ أُوصِي بِتَطْبِيقِ الطَّرِيقَةِ نَفْسِهَا فِي الفُرُوعِ الأُخْرَى العَامَ القَادِمَ."
+    },
+    {
+      "id": "sp_c2_analysis",
+      "level": "C2",
+      "scenario": "A radio programme on language and identity.",
+      "prompt": "Discuss the relationship between Modern Standard Arabic and the spoken dialects, weighing more than one point of view.",
+      "expected_elements": [
+        "more than one viewpoint",
+        "a nuanced evaluation",
+        "a conclusion"
+      ],
+      "language_objectives": [
+        "abstract discussion",
+        "precise academic vocabulary"
+      ],
+      "ideas": [
+        "Modern Standard Arabic as a link between Arab countries",
+        "Dialects as the language of daily life and identity",
+        "Whether learners and schools should give priority to one or both"
+      ],
+      "example": "يَرَى بَعْضُهُمْ أَنَّ اللَّهَجَاتِ تُهَدِّدُ الفُصْحَى، بَيْنَمَا يَرَى آخَرُونَ أَنَّهُمَا تَتَكَامَلَانِ، فَالفُصْحَى لُغَةُ الكِتَابَةِ وَالمَعْرِفَةِ، وَاللَّهَجَاتُ لُغَةُ الحَيَاةِ اليَوْمِيَّةِ. وَفِي رَأْيِي أَنَّ العَلَاقَةَ بَيْنَهُمَا عَلَاقَةُ تَأْثِيرٍ مُتَبَادَلٍ، وَأَنَّ الحِفَاظَ عَلَى الفُصْحَى لَا يَعْنِي إِلْغَاءَ اللَّهَجَاتِ، بَلْ إِتْقَانَ كُلٍّ مِنْهُمَا فِي سِيَاقِهِ."
+    },
+    {
+      "id": "sp_c2_speech",
+      "level": "C2",
+      "scenario": "You give a short speech at a graduation ceremony.",
+      "prompt": "Give a short, well-structured speech that congratulates the graduates and leaves them with one piece of advice.",
+      "expected_elements": [
+        "a congratulation",
+        "a personal or general reflection",
+        "a piece of advice"
+      ],
+      "language_objectives": [
+        "rhetorical style",
+        "formal address"
+      ],
+      "ideas": [
+        "Congratulate the graduates and their families",
+        "A short memory or reflection about studying",
+        "One piece of advice for their future"
+      ],
+      "example": "أَعِزَّائِي الخِرِّيجِينَ، أُهَنِّئُكُمْ مِنْ قَلْبِي عَلَى هَذَا اليَوْمِ الَّذِي تَعِبْتُمْ مِنْ أَجْلِهِ طَوِيلًا. لَقَدْ تَعَلَّمْتُ أَنَّ الشَّهَادَةَ بِدَايَةُ الطَّرِيقِ لَا نِهَايَتُهُ. وَنَصِيحَتِي لَكُمْ: لَا تَتَوَقَّفُوا عَنِ التَّعَلُّمِ، فَالعَالَمُ يَتَغَيَّرُ كُلَّ يَوْمٍ، وَمَنْ يَتَعَلَّمُ يَبْقَى قَادِرًا عَلَى أَنْ يَتَقَدَّمَ."
+    }
   ]
 }

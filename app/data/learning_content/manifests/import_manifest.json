@@ -1,39 +1,39 @@
 {
-  "generated_at": "2026-11-24T16:01:15+00:00",
+  "generated_at": "2026-11-27T19:00:28+00:00",
   "command": "python -m app.data.importers.cli import",
   "seed": "fixed (app.data.importers.base.SEED)",
-  "total_records": 799,
+  "total_records": 826,
   "files": {
     "reading.jsonl": {
-      "records": 180,
-      "sha256": "ba9640f79e6f2290a49f490d6528ba9d8b328d7634fda8f925207a65870aab31",
+      "records": 208,
+      "sha256": "4478c19351ceb1762f250fb205bc138493c135d8398e5e720c2126c0c8582c94",
       "per_level": {
-        "A1": 29,
+        "A1": 32,
         "A2": 34,
-        "B1": 32,
-        "B2": 37,
-        "C1": 30,
-        "C2": 18
+        "B1": 31,
+        "B2": 42,
+        "C1": 40,
+        "C2": 29
       }
     },
     "writing.jsonl": {
-      "records": 137,
-      "sha256": "d7762af1dcb1d19edcc89e74e3847f37dfe3363ab07577a07766cbd82dc3f518",
+      "records": 146,
+      "sha256": "25c8eb5c605d787dba0abbe9cdcc2e091837ff1416483a1422f23ca02b72cc23",
       "per_level": {
-        "A1": 21,
-        "A2": 41,
+        "A1": 20,
+        "A2": 37,
         "B1": 41,
-        "B2": 19,
-        "C1": 9,
-        "C2": 6
+        "B2": 21,
+        "C1": 14,
+        "C2": 13
       }
     },
     "listening.jsonl": {
-      "records": 146,
-      "sha256": "cd5cda2f159371ed4ebc18e0212895b02e866b46748b771bf01bbcb05b29922a",
+      "records": 138,
+      "sha256": "d2acf5ec32c29a8a163727099206be468c413f1c3105f5dbe6b9d936db8f46b1",
       "per_level": {
         "A1": 20,
-        "A2": 38,
+        "A2": 30,
         "B1": 42,
         "B2": 22,
         "C1": 12,
@@ -42,7 +42,7 @@
     },
     "speaking.jsonl": {
       "records": 134,
-      "sha256": "fdcc10eb635dfe11b39785beabf37367c8faedd48ba7d171a196267ff061a952",
+      "sha256": "a2ab911ee89f3a30bcf05f08807b131f26e23a47d6be0129a5bf2dafe80acdd1",
       "per_level": {
         "A1": 19,
         "A2": 37,
@@ -53,20 +53,20 @@
       }
     },
     "vocabulary.jsonl": {
-      "records": 184,
-      "sha256": "bb53af0f24b6bcd6584fea28198113271a3542472d045f45ee2fe917d0a7bad4",
+      "records": 182,
+      "sha256": "31fa49d8cd470d1e37fd950baa40c1764837981dbb78e11b834c7474ffb096fe",
       "per_level": {
         "A1": 38,
         "A2": 36,
         "B1": 35,
-        "B2": 35,
+        "B2": 34,
         "C1": 31,
-        "C2": 9
+        "C2": 8
       }
     },
     "grammar.jsonl": {
       "records": 18,
-      "sha256": "6efe0c98ca708df91e739cb262915da2b46753200f2c3e6fb06324e9cc31dc8b",
+      "sha256": "5fcf7da19eba6796f80b42b7f6cd5eabe6ba2aac9d1b1b712bdb24348f25365b",
       "per_level": {
         "A1": 3,
         "A2": 3,
@@ -82,8 +82,8 @@
     "words": 27789,
     "sha256": "e425f4ebbb62fdafd8f5e331518c0febe5f3e5c2c299fee3095486dba60cbc2a"
   },
-  "audio_files": 146,
-  "unreferenced_audio_removed": 0,
+  "audio_files": 138,
+  "unreferenced_audio_removed": 8,
   "importers": [
     {
       "importer": "barec",
@@ -114,20 +114,19 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: ymoslem/Tatoeba-EN-AR (train split)",
       "records_read": 30852,
-      "records_imported": 113,
+      "records_imported": 155,
       "quarantined": {
         "topic_religion": 12,
-        "dialect_marker": 1,
-        "topic_politics": 24,
-        "topic_reviewed": 1
+        "topic_politics": 9,
+        "topic_sensitive": 4
       },
       "skipped": {
-        "length_format_or_repeated_names": 10523,
-        "low_lexicon_coverage": 2514
+        "length_format_or_repeated_names": 10578,
+        "low_lexicon_coverage": 2511
       },
       "per_skill": {
-        "reading": 72,
-        "writing": 41
+        "reading": 101,
+        "writing": 54
       },
       "notes": []
     },
@@ -179,10 +178,10 @@
       "raw_available": true,
       "raw_location": "cached transcripts: data/raw_cache/asc/rows.jsonl",
       "records_read": 1010,
-      "records_imported": 74,
+      "records_imported": 62,
       "quarantined": {
-        "audio_transcript_mismatch": 5,
-        "audio_unusable": 5
+        "audio_transcript_mismatch": 3,
+        "audio_unusable": 6
       },
       "skipped": {
         "topic_politics": 147,
@@ -190,11 +189,12 @@
         "not_real_words": 41,
         "spelling_not_verified": 48,
         "topic_reviewed": 20,
+        "topic_sensitive": 2,
         "too_short_or_duplicate": 1
       },
       "per_skill": {
-        "listening": 62,
-        "writing": 12
+        "listening": 54,
+        "writing": 8
       },
       "notes": []
     },
@@ -208,7 +208,7 @@
       "quarantined": {
         "not_arabic_script": 1,
         "dialect_marker": 1,
-        "audio_transcript_mismatch": 5
+        "audio_transcript_mismatch": 8
       },
       "skipped": {
         "too_short_or_duplicate": 85,
@@ -216,6 +216,7 @@
         "topic_religion": 4348,
         "spelling_not_verified": 490,
         "not_real_words": 498,
+        "topic_sensitive": 11,
         "topic_reviewed": 7
       },
       "per_skill": {
@@ -229,17 +230,16 @@
       "source": "kalila",
       "raw_available": true,
       "raw_location": "LibriVox MP3 + Arabic Wikisource text (cached in data/raw_cache/kalila/)",
-      "records_read": 53,
+      "records_read": 158,
       "records_imported": 0,
       "quarantined": {
-        "audio_transcript_mismatch": 1
+        "audio_transcript_mismatch": 3
       },
       "skipped": {
-        "transcript_not_matched": 50,
+        "transcript_not_matched": 152,
         "topic_reviewed": 1,
         "topic_religion": 1,
-        "chapter_not_transcribed": 1,
-        "chapter_not_cached": 4
+        "topic_politics": 1
       },
       "per_skill": {},
       "notes": []
@@ -250,18 +250,19 @@
       "raw_available": true,
       "raw_location": "kaikki.org-dictionary-Arabic.jsonl (local raw download)",
       "records_read": 233417,
-      "records_imported": 242,
+      "records_imported": 239,
       "quarantined": {
         "topic_politics": 20,
-        "topic_religion": 8
+        "topic_religion": 8,
+        "topic_sensitive": 3
       },
       "skipped": {
         "gloss_not_supported_by_parallel_text": 864,
         "ambiguous_homograph": 816
       },
       "per_skill": {
-        "vocabulary": 184,
-        "reading": 58
+        "vocabulary": 182,
+        "reading": 57
       },
       "notes": []
     },

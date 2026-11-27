@@ -5,9 +5,9 @@ import { PageHeading } from '../components/PageHeading';
 import { SKILL_ICONS } from '../components/SkillProgressCard';
 import { errorMessage, levelSourceName, recommendationReason, skillName, useI18n } from '../i18n';
 import { api } from '../services/api';
-import { ALL_SKILLS, PRIMARY_SKILLS, type LearnerProfile, type LearnerProgress, type PrimarySkill, type Recommendation, type Skill } from '../types/api';
+import { LEVELS, PRIMARY_SKILLS, type LearnerProfile, type LearnerProgress, type PrimarySkill, type ProficiencyLevel, type Recommendation, type Skill } from '../types/api';
 
-const SKILL_ARABIC: Record<Skill, string> = { reading: 'القراءة', writing: 'الكتابة', listening: 'الاستماع', speaking: 'المحادثة', vocabulary: 'المفردات', grammar: 'القواعد' };
+export const SKILL_ARABIC: Record<Skill, string> = { reading: 'القراءة', writing: 'الكتابة', listening: 'الاستماع', speaking: 'المحادثة', vocabulary: 'المفردات', grammar: 'القواعد' };
 
 interface Props {
   learnerId: string;
@@ -18,11 +18,34 @@ interface Props {
   onProgress: () => void;
 }
 
+/** The learner's band on the six-step path A1 → C2: one arc per band, the current one marked. */
+export function LevelRing({ level, caption }: { level: ProficiencyLevel; caption: string }) {
+  const { t } = useI18n();
+  const index = LEVELS.indexOf(level);
+  const radius = 62, stroke = 9, size = 160, centre = size / 2;
+  const circumference = 2 * Math.PI * radius;
+  const gap = 7;
+  const arc = circumference / LEVELS.length - gap;
+  return <figure className="level-ring" aria-label={t('home.ringAria', { level })}>
+    <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true">
+      {LEVELS.map((band, i) => <circle key={band} cx={centre} cy={centre} r={radius} fill="none" strokeWidth={stroke}
+        strokeLinecap="round" className={i < index ? 'level-ring__arc level-ring__arc--done' : i === index ? 'level-ring__arc level-ring__arc--now' : 'level-ring__arc'}
+        strokeDasharray={`${arc} ${circumference - arc}`}
+        strokeDashoffset={-(i * (arc + gap)) + circumference / 4} />)}
+    </svg>
+    <figcaption className="level-ring__centre">
+      <strong>{level}</strong>
+      <small>{caption}</small>
+    </figcaption>
+    <ol className="level-ring__bands" aria-hidden="true">{LEVELS.map((band, i) => <li key={band} className={i === index ? 'is-now' : i < index ? 'is-done' : ''}>{band}</li>)}</ol>
+  </figure>;
+}
+
 /**
- * Home: where to practise next. Detailed levels, mastery and history live on the Progress page
- * and are not repeated here.
+ * Home: where to practise next and the four skills. Vocabulary and grammar live inside Reading
+ * and Writing; detailed levels and history are on the Progress page.
  */
-export function DashboardPage({ learnerId, name, refreshKey, onPractice, onPlacement, onProgress }: Props) {
+export function DashboardPage({ learnerId, name, refreshKey, onPractice, onPlacement }: Props) {
   const { t, lang } = useI18n();
   const [profile, setProfile] = useState<LearnerProfile | null>(null);
   const [progress, setProgress] = useState<LearnerProgress | null>(null);
@@ -44,35 +67,28 @@ export function DashboardPage({ learnerId, name, refreshKey, onPractice, onPlace
 
   const hasActivity = progress.activities_completed > 0 || progress.recent_history.length > 0;
   const noPlacement = progress.level_source !== 'placement';
-  const next = recommendations[0];
+  const next = recommendations.find(r => PRIMARY_SKILLS.includes(r.skill as PrimarySkill)) ?? recommendations[0];
   return <>
     <PageHeading eyebrow={t('home.eyebrow')} title={t('home.title', { name })} />
-    {noPlacement && !hasActivity && <div className="level-change-note" role="status"><Icon name="flag" size={18} /><span>{t('home.placementPrompt')}</span><button className="button button--light button--small" onClick={onPlacement}>{t('home.placementStart')}</button></div>}
 
-    <section className="welcome-panel">
+    <section className="welcome-panel welcome-panel--ring">
       <div className="welcome-panel__copy">
         <span className="welcome-panel__kicker">{hasActivity ? t('home.continueKicker') : t('home.startKicker')}</span>
         <h2>{next ? t('home.nextTitle', { skill: skillName(next.skill, lang) }) : t('home.startTitle')}</h2>
         <p dir="auto">{next ? recommendationReason(next, lang) : t('home.startBody')}</p>
-        <button className="button button--light" onClick={() => onPractice(next?.skill ?? 'reading')}>{hasActivity ? t('home.continue') : t('home.start')} <Icon name="arrow" size={17} /></button>
+        <div className="welcome-panel__actions">
+          <button className="button button--light" onClick={() => onPractice(next?.skill ?? 'reading')}>{hasActivity ? t('home.continue') : t('home.start')} <Icon name="arrow" size={17} /></button>
+          {noPlacement && <button className="text-link" onClick={onPlacement}>{t('home.takePlacement')} <Icon name="arrow" size={15} /></button>}
+        </div>
       </div>
-      <div className="welcome-panel__art" aria-hidden="true"><div className="art-orbit art-orbit--one"/><div className="art-orbit art-orbit--two"/><div className="art-sun"/><span className="art-arabic" dir="rtl">العربية</span><span className="art-star art-star--one">✳</span><span className="art-star art-star--two">✳</span><span className="art-dot"/></div>
-      <div className="welcome-panel__level"><span>{t('home.level')}</span><strong>{profile.level}</strong><small>{levelSourceName(progress.level_source, lang)}</small></div>
+      <LevelRing level={profile.level} caption={levelSourceName(progress.level_source, lang)} />
     </section>
 
-    <div className="section-heading"><div><p className="eyebrow">{t('home.practiseEyebrow')}</p><h2>{t('home.practiseTitle')}</h2></div><button className="text-link" onClick={onPlacement}>{progress.level_source === 'placement' ? t('home.retakePlacement') : t('home.takePlacement')} <Icon name="arrow" size={16} /></button></div>
-    <div className="skill-launch-grid">{ALL_SKILLS.map(skill => <button className={`skill-launch skill-launch--${skill}`} key={skill} onClick={() => onPractice(skill)}>
+    <div className="section-heading"><div><p className="eyebrow">{t('home.practiseEyebrow')}</p><h2>{t('home.practiseTitle')}</h2></div>{!noPlacement && <button className="text-link" onClick={onPlacement}>{t('home.retakePlacement')} <Icon name="arrow" size={16} /></button>}</div>
+    <div className="skill-launch-grid skill-launch-grid--four">{PRIMARY_SKILLS.map(skill => <button className={`skill-launch skill-launch--${skill}`} key={skill} onClick={() => onPractice(skill)}>
       <span className={`skill-icon skill-icon--${skill}`}><Icon name={SKILL_ICONS[skill]} /></span>
-      <span className="skill-launch__text"><strong>{skillName(skill, lang)}{lang === 'en' && <span lang="ar" dir="rtl"> {SKILL_ARABIC[skill]}</span>}</strong><small>{t('home.skillLine', { level: progress.skill_levels[skill], n: progress.activities_completed_by_skill[skill] ?? 0 })}{!PRIMARY_SKILLS.includes(skill as PrimarySkill) ? ` · ${t('home.support')}` : ''}</small></span>
+      <span className="skill-launch__text"><strong><span className="skill-launch__name">{skillName(skill, lang)}</span>{lang === 'en' && <span className="skill-launch__ar" lang="ar" dir="rtl">{SKILL_ARABIC[skill]}</span>}</strong><small>{t('home.skillLine', { level: progress.skill_levels[skill], n: progress.activities_completed_by_skill[skill] ?? 0 })}</small></span>
       <Icon name="arrow" size={18} />
     </button>)}</div>
-
-    {recommendations.length > 1 && <section className="surface-card summary-card home-next">
-      <div className="card-heading"><div><p className="eyebrow">{t('home.nextEyebrow')}</p><h2>{t('home.nextHeading')}</h2></div><button className="text-link" onClick={onProgress}>{t('home.seeProgress')} <Icon name="arrow" size={15} /></button></div>
-      <ul className="recommendation-list">{recommendations.slice(1, 4).map((r, i) => <li key={i}><button className="text-link" onClick={() => onPractice(r.skill)}><strong>{skillName(r.skill, lang)}</strong> — <span dir="auto">{recommendationReason(r, lang)}</span></button></li>)}</ul>
-      {(progress.due_vocabulary_reviews.length > 0 || progress.pending_review > 0) && <><div className="summary-divider"/>
-        {progress.due_vocabulary_reviews.length > 0 && <div className="summary-line"><span><span className="summary-bullet summary-bullet--sage"/>{t('home.wordsDue')}</span><strong>{progress.due_vocabulary_reviews.length}</strong></div>}
-        {progress.pending_review > 0 && <div className="summary-line"><span><span className="summary-bullet summary-bullet--terra"/>{t('home.awaitingReview')}</span><strong>{progress.pending_review}</strong></div>}</>}
-    </section>}
   </>;
 }

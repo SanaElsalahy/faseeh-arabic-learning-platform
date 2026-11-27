@@ -199,7 +199,10 @@ export interface PlacementView {
   };
   activity: Activity | null;
   report: PlacementReport | null;
-  last?: { skill: string; level: string; correct: boolean | null; held_for_review: boolean; skipped: boolean; evidence: string };
+  /** Every question served so far, in order (no results: those come with the report). */
+  items?: { number: number; activity_id: string; skill: PrimarySkill; status: 'answered' | 'skipped' | 'current' }[];
+  /** Present when an earlier question is open again to change its answer. */
+  revisiting?: { activity_id: string; answer: string | null; skipped: boolean };
 }
 
 export interface TtsRequest {

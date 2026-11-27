@@ -6,8 +6,13 @@ Method (see ``docs/placement-test.md``):
   prompts (rubric-scored by the LLM) and speaking items (read-aloud scored by transcript word
   accuracy, a scenario scored by rubric). The regular agents assess them and the Critic reviews
   every result, exactly as in normal practice, but mastery is **not** updated item by item.
-* **Adaptivity** is a one-up / one-down staircase per skill: start at B1 (writing at A2), go one level up after a
-  correct answer and one down after an incorrect one. An item the system cannot judge (no answer
+* **Adaptivity** is a one-up / one-down staircase per skill: start at B1, go one level up after a
+  correct answer and one down after an incorrect one. **Writing** climbs a ladder instead: one
+  word, then a sentence, then a couple of sentences, then longer texts; it stops at the first step
+  the learner does not pass, so beginners are never handed a paragraph first.
+* **Going back**: the learner may re-answer any earlier or skipped item before finishing. The item
+  is assessed again and its result replaces the old one in the estimate (the items that followed
+  are not re-chosen). Results are shown only in the final report, never item by item. An item the system cannot judge (no answer
   key match and no LLM) is recorded as *held for review* and leaves the level unchanged.
 * **Skill estimate**: every judged item gives one piece of *ability evidence* - the item's level
   when answered correctly, one level below it when answered incorrectly (the learner can work at
@@ -37,11 +42,16 @@ from app.services.learner_model import level_for_value, mastery_for_level
 from app.schemas.responses import ProficiencyLevel
 
 PLACEMENT_SKILLS = ("reading", "listening", "writing", "speaking")
-ITEMS_PER_SKILL = {"reading": 6, "listening": 6, "writing": 2, "speaking": 5}
+ITEMS_PER_SKILL = {"reading": 6, "listening": 6, "writing": 5, "speaking": 5}
 START_LEVEL = "B1"
-# Writing has only two items, so it starts lower: a short A2 prompt (about 25 words) rather than a
-# 50-word B1 essay as the very first writing question. Good answers still move it up.
-START_LEVELS = {"writing": "A2"}
+START_LEVELS = {"writing": "A1"}
+# Writing ladder: (task, level of the item pool, level a pass shows). A pass moves one step up;
+# the first step that is not passed ends the writing section.
+WRITING_LADDER = (("write_word", "A1", "A1"),            # one word
+                  ("translate_to_arabic", "A2", "A2"),   # one short sentence
+                  ("free_writing", "A2", "B1"),          # a couple of sentences
+                  ("free_writing", "B1", "B2"),          # a short paragraph
+                  ("free_writing", "B2", "C1"))          # a longer text
 WINDOW = 4
 MIN_ITEMS_FOR_ESTIMATE = 2
 # Task rotation per skill (an unavailable task is skipped).
@@ -180,11 +190,30 @@ class PlacementEngine:
         self._save(session)
         return self._view(session, item)
 
-    def status(self, session_id: str) -> dict[str, Any]:
+    def status(self, session_id: str, item_id: Optional[str] = None) -> dict[str, Any]:
+        """Current item, or (``item_id``) an earlier item to look at again and re-answer."""
         session = self.get(session_id)
+        if item_id and item_id != session.current_activity_id and session.status == "in_progress":
+            found = self._find_item(session, item_id)
+            activity = self.supervisor.find_activity(item_id) if found else None
+            if activity is None:
+                raise KeyError(item_id)
+            view = self._view(session, activity)
+            view["revisiting"] = {"activity_id": item_id, "answer": found.answer,
+                                  "skipped": found.skipped}
+            return view
         activity = (self.supervisor.find_activity(session.current_activity_id)
                     if session.current_activity_id else None)
         return self._view(session, activity)
+
+    @staticmethod
+    def _find_item(session: PlacementSession, activity_id: str) -> Optional[PlacementItem]:
+        for progress in session.skills.values():
+            for item in progress.items:
+                if item.activity_id == activity_id and (item.answer is not None or item.transcript is not None
+                                                        or item.skipped):
+                    return item
+        return None
 
     def answer(self, session_id: str, activity_id: str, answer: Optional[str] = None,
                transcript: Optional[str] = None, *, audio_bytes: Optional[bytes] = None,
@@ -193,13 +222,42 @@ class PlacementEngine:
         if session.status != "in_progress":
             raise ValueError("This placement session is already finished.")
         if activity_id != session.current_activity_id:
-            raise ValueError("The answer does not belong to the current placement item.")
+            earlier = self._find_item(session, activity_id)
+            if earlier is None:
+                raise ValueError("The answer does not belong to this placement test.")
+            activity = self.supervisor.find_activity(activity_id)
+            if activity is None:
+                raise KeyError(activity_id)
+            # Going back: assess the earlier item again; the staircase and next item stay as they are.
+            self._grade(session, earlier, activity, answer, transcript, audio_bytes, audio_filename, skip)
+            self._save(session)
+            return self.status(session_id)
         skill = session.current_skill
         progress = session.skills[skill]
         item = progress.items[-1]
         activity = self.supervisor.find_activity(activity_id)
         if activity is None:
             raise KeyError(activity_id)
+        self._grade(session, item, activity, answer, transcript, audio_bytes, audio_filename, skip)
+        # Staircase: one up, one down, unchanged when held. Writing: the ladder stops at a miss.
+        if item.correct is True:
+            progress.level_index = min(len(CEFR_LEVELS) - 1, progress.level_index + 1)
+        elif item.correct is False:
+            progress.level_index = max(0, progress.level_index - 1)
+        if len(progress.items) >= ITEMS_PER_SKILL[skill] or (skill == "writing" and item.correct is not True):
+            progress.done = True
+        next_item = self._serve_next(session)
+        if next_item is None:
+            session.status = "complete"
+            session.report = self._build_report(session)
+            self._apply(session)
+        self._save(session)
+        return self._view(session, next_item)
+
+    def _grade(self, session: PlacementSession, item: PlacementItem, activity: Activity,
+               answer: Optional[str], transcript: Optional[str], audio_bytes: Optional[bytes],
+               audio_filename: Optional[str], skip: bool) -> None:
+        item.correct, item.held_for_review, item.score, item.critic_decision = None, False, None, None
         asr: dict[str, Any] = {}
         if audio_bytes:
             stt = self.supervisor.stt_service()
@@ -218,7 +276,7 @@ class PlacementEngine:
             item.correct, item.evidence = False, "No answer was given (counted as incorrect)."
         else:
             state = self.supervisor.get_state(session.learner_id)
-            agent = self.supervisor.agents[Skill(skill)]
+            agent = self.supervisor.agents[activity.skill]
             # Same bounded Critic revision loop as the practice graph: when the Critic asks for a
             # revision (e.g. the two AI opinions disagree), the agent reassesses with its notes.
             revisions, note = 0, None
@@ -241,25 +299,6 @@ class PlacementEngine:
                 item.correct = bool(result.correct)
             else:
                 item.correct, item.held_for_review = None, True
-        # Staircase: one up, one down, unchanged when held.
-        if item.correct is True:
-            progress.level_index = min(len(CEFR_LEVELS) - 1, progress.level_index + 1)
-        elif item.correct is False:
-            progress.level_index = max(0, progress.level_index - 1)
-        if len(progress.items) >= ITEMS_PER_SKILL[skill]:
-            progress.done = True
-        feedback = {"activity_id": activity_id, "skill": skill, "level": item.level,
-                    "correct": item.correct, "held_for_review": item.held_for_review,
-                    "skipped": item.skipped, "evidence": item.evidence}
-        next_item = self._serve_next(session)
-        if next_item is None:
-            session.status = "complete"
-            session.report = self._build_report(session)
-            self._apply(session)
-        self._save(session)
-        view = self._view(session, next_item)
-        view["last"] = feedback
-        return view
 
     def finish(self, session_id: str) -> dict[str, Any]:
         """Finish early: skills with too few answers get no estimate."""
@@ -290,8 +329,11 @@ class PlacementEngine:
                 progress.done = True
                 skill = session.next_skill()
                 continue
+            level = activity.level.value
+            if skill == "writing" and len(progress.items) < len(WRITING_LADDER):
+                level = WRITING_LADDER[len(progress.items)][2]
             progress.items.append(PlacementItem(activity_id=activity.activity_id, skill=skill,
-                                                level=activity.level.value, task=activity.task or "",
+                                                level=level, task=activity.task or "",
                                                 served_at=_now()))
             session.current_skill, session.current_activity_id = skill, activity.activity_id
             return activity
@@ -304,6 +346,8 @@ class PlacementEngine:
         session stays consistent). Falls back to other tasks, then neighbouring levels."""
         agent = self.supervisor.agents[Skill(skill)]
         served = {i.activity_id for i in progress.items}
+        if skill == "writing":
+            return self._pick_writing(agent, progress, served, session_id)
         order = TASK_ORDER[skill]
         preferred = order[len(progress.items) % len(order)]
         level = CEFR_LEVELS[progress.level_index]
@@ -316,6 +360,20 @@ class PlacementEngine:
                 if pool:
                     rng = random.Random(f"{session_id}:{skill}:{len(progress.items)}")
                     return rng.choice(pool)
+        return None
+
+    def _pick_writing(self, agent: Any, progress: SkillProgress, served: set[str],
+                      session_id: str) -> Optional[Activity]:
+        step = len(progress.items)
+        if step >= len(WRITING_LADDER) or (progress.items and progress.items[-1].correct is not True):
+            return None
+        task, pool_level, _ = WRITING_LADDER[step]
+        start = CEFR_LEVELS.index(pool_level)
+        for level_index in self._level_search(start):
+            pool = [a for a in agent.pool(CEFR_LEVELS[level_index], task=task)
+                    if a.activity_id not in served]
+            if pool:
+                return random.Random(f"{session_id}:writing:{step}").choice(pool)
         return None
 
     @staticmethod
@@ -342,6 +400,18 @@ class PlacementEngine:
         held = sum(1 for i in answered if i.held_for_review)
         visited = [CEFR_LEVELS.index(i.level) for i in answered]
         judged = [i for i in answered if i.correct is not None]
+        if progress.skill == "writing" and answered and answered[-1].held_for_review:
+            # The ladder stopped at an item nobody could score: the passes before it are only a
+            # lower bound, so no estimate rather than one that is too low.
+            return SkillEstimate(skill=progress.skill, level=None, confidence=0.0, items=len(answered),
+                                 correct=correct, held_for_review=held,
+                                 note="the last writing answer is held for review (no AI available to score it)",
+                                 levels_visited=[CEFR_LEVELS[v] for v in visited])
+        if len(judged) == 1 and judged[0].correct is False and judged[0].level == CEFR_LEVELS[0]:
+            return SkillEstimate(skill=progress.skill, level=CEFR_LEVELS[0], confidence=0.6,
+                                 items=len(answered), correct=correct, held_for_review=held,
+                                 note="the first, easiest item was not passed",
+                                 levels_visited=[CEFR_LEVELS[v] for v in visited])
         if len(judged) < MIN_ITEMS_FOR_ESTIMATE:
             note = ("not enough judged items" if answered else "no items answered")
             if held and len(judged) < MIN_ITEMS_FOR_ESTIMATE:
@@ -430,6 +500,12 @@ class PlacementEngine:
                          "by_skill": {s: {"answered": len(p.answered), "planned": ITEMS_PER_SKILL[s],
                                           "done": p.done, "current_level": CEFR_LEVELS[p.level_index]}
                                       for s, p in session.skills.items()}},
+            "items": [{"number": n, "activity_id": i.activity_id, "skill": i.skill,
+                       "status": ("current" if i.activity_id == session.current_activity_id
+                                  and i.answer is None and i.transcript is None and not i.skipped
+                                  else "skipped" if i.skipped else "answered")}
+                      for n, i in enumerate(sorted((i for p in session.skills.values() for i in p.items),
+                                                   key=lambda i: i.served_at), start=1)],
             "activity": activity.model_dump(exclude=HIDDEN_ACTIVITY_FIELDS) if activity else None,
             "report": session.report.model_dump(mode="json") if session.report else None,
         }

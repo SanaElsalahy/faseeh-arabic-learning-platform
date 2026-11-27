@@ -36,7 +36,8 @@ def test_submit_returns_critic_feedback_and_updates_state(client):
 def test_unknown_activity_and_invalid_input(client):
     assert client.post("/learners/u/submit", json={"activity_id": "unknown", "answer": "x"}).status_code == 404
     assert client.post("/learners/u/activities", json={"skill": "dancing"}).status_code == 422
-    assert client.post("/learners/u/submit", json={"activity_id": "x", "answer": ""}).status_code == 404
+    empty = client.post("/learners/u/submit", json={"activity_id": "x", "answer": ""})
+    assert empty.status_code == 422 and empty.json()["detail"]["code"] == "empty_answer"
 
 
 def test_audio_related_submission_fields_are_accepted(client):

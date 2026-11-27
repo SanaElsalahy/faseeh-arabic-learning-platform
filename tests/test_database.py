@@ -88,8 +88,8 @@ def test_rejected_results_never_change_mastery():
     prior = sup.get_state("rej").mastery[Skill.speaking]
     response = sup.submit("rej", activity.activity_id, None, transcript=None)  # no speech at all
     assert response["result"].correct is False and response["critic"].decision.value == "approved"
-    # An honest "no speech" verdict is approved; now force a review state and check the policy.
-    assert sup.get_state("rej").mastery[Skill.speaking] != prior
+    # An honest "no speech" verdict is approved but says nothing about ability: mastery stays.
+    assert sup.get_state("rej").mastery[Skill.speaking] == prior and not response["state_updated"]
     before = sup.get_state("rej").mastery[Skill.writing]
     writing = next(a for a in sup.agents[Skill.writing].pool("A1") if a.task == "free_writing")
     held = sup.submit("rej", writing.activity_id, "اسمي سامي وأنا من المغرب وأنا طالب في الجامعة وأحب القراءة كثيرا")

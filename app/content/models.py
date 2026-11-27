@@ -171,6 +171,7 @@ class SpeakingRecord(ContentRecord):
     language_objectives: list[str] = Field(default_factory=list)
     reference_audio: Optional[str] = None
     ideas: list[str] = Field(default_factory=list)   # "Need some ideas?" points (scenarios)
+    example: Optional[str] = None                    # model answer shown before recording (scenarios)
 
     @model_validator(mode="after")
     def _task_requirements(self) -> "SpeakingRecord":

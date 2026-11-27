@@ -236,6 +236,18 @@
       },
       "title": "Ideas",
       "type": "array"
+    },
+    "example": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Example"
     }
   },
   "required": [

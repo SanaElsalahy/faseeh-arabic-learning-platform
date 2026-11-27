@@ -18,7 +18,7 @@ function Title({ skill, arabic }: { skill: 'vocabulary' | 'grammar'; arabic: str
   return <>{skillName(skill, lang)}{lang === 'en' && <span className="heading-arabic" lang="ar" dir="rtl">{arabic}</span>}</>;
 }
 
-export function VocabularyPage({ learnerId, onProgressUpdated }: { learnerId: string; onProgressUpdated: () => void }) {
+export function VocabularyPage({ learnerId, onProgressUpdated, embedded = false }: { learnerId: string; onProgressUpdated: () => void; embedded?: boolean }) {
   const { t, lang } = useI18n();
   const myLevel = useProficiency(learnerId, 'vocabulary');
   const [query, setQuery] = useState('');
@@ -63,7 +63,7 @@ export function VocabularyPage({ learnerId, onProgressUpdated }: { learnerId: st
   }
 
   return <>
-    <PageHeading eyebrow={t('support.eyebrow')} title={<Title skill="vocabulary" arabic="المفردات" />} description={t('vocab.description')} />
+    {!embedded && <PageHeading eyebrow={t('support.eyebrow')} title={<Title skill="vocabulary" arabic="المفردات" />} description={t('vocab.description')} />}
     <section className="practice-layout">
       <div className="practice-main">
         <div className="surface-card">
@@ -92,7 +92,7 @@ export function VocabularyPage({ learnerId, onProgressUpdated }: { learnerId: st
   </>;
 }
 
-export function GrammarPage({ learnerId, onProgressUpdated }: { learnerId: string; onProgressUpdated: () => void }) {
+export function GrammarPage({ learnerId, onProgressUpdated, embedded = false }: { learnerId: string; onProgressUpdated: () => void; embedded?: boolean }) {
   const { t, lang } = useI18n();
   const myLevel = useProficiency(learnerId, 'grammar');
   const [topics, setTopics] = useState<GrammarTopic[]>([]);
@@ -127,7 +127,7 @@ export function GrammarPage({ learnerId, onProgressUpdated }: { learnerId: strin
 
   const details = activity?.details ?? {};
   return <>
-    <PageHeading eyebrow={t('support.eyebrow')} title={<Title skill="grammar" arabic="القواعد" />} description={t('grammar.description')} />
+    {!embedded && <PageHeading eyebrow={t('support.eyebrow')} title={<Title skill="grammar" arabic="القواعد" />} description={t('grammar.description')} />}
     <section className="practice-layout">
       <div className="practice-main">
         <div className="practice-toolbar">

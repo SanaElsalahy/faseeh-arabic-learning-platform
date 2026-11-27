@@ -16,6 +16,7 @@ from app.content.models import ContentRecord
 from app.content.store import ContentStore, get_content_store
 from app.integrations.llm import LLMError, LLMService, get_llm
 from app.schemas.responses import Activity, ActivityType, AgentResult, ProficiencyLevel
+from app.services.answer_judge import activity_question, answer_mode, judge_meaning
 from app.services.arabic_text import arabic_ratio, matches_any, tokenize
 from app.services.rubric import PASS_SCORE, RubricEvaluation, evaluate_with_rubric
 from app.services.shared_memory import LearnerState
@@ -201,12 +202,25 @@ class ContentSkillAgent(SkillAgent):
             result = self._result(activity, False, answer, f"No answer was given. {source_note}", 0.95)
             result.error_tags = ["no_answer"]
         else:
-            result = self._result(activity, False, answer,
-                                  f"The answer does not equal any accepted answer. {source_note}", 0.95)
-            if tags_when_wrong:
-                result.error_tags = list(tags_when_wrong)
+            verdict = None
+            if not activity.choices and activity.task != "dictation":
+                # Free text: the answer may be right in other words or with a typo ("alot" = "many").
+                verdict = judge_meaning(activity_question(activity), keys, answer, mode=answer_mode(keys),
+                                        llm=self._llm)
+            if verdict is not None and verdict.same_meaning:
+                result = self._result(activity, True, answer,
+                                      f"Same meaning as the answer key (AI meaning check: {verdict.reason}). "
+                                      f"{source_note}", 0.9)
+            else:
+                detail = (f" AI meaning check: {verdict.reason}" if verdict is not None else "")
+                result = self._result(activity, False, answer,
+                                      f"The answer does not equal any accepted answer.{detail} {source_note}", 0.95)
+                if tags_when_wrong:
+                    result.error_tags = list(tags_when_wrong)
+            if verdict is not None:
+                result.metrics = {**result.metrics, "meaning_check": verdict.same_meaning}
         result.score = 1.0 if result.correct else 0.0
-        result.measured = ["answer-key match"]
+        result.measured = ["answer-key match"] + (["meaning (AI check)"] if "meaning_check" in result.metrics else [])
         result.reveal = {"reference_answer": activity.expected_answer, **(reveal or {})}
         return result
 

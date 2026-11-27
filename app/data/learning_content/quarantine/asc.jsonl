@@ -1,10 +1,9 @@
 {"source": "asc", "source_id": "asc_b53732fee2", "reason": "audio_transcript_mismatch", "detail": "wer 0.375, length ratio 1.25: heard «وتضاف إلى ذلك مناجم الفحم وصناعة الأخشاب والألو من يوم»"}
 {"source": "asc", "source_id": "asc_430539a3ba", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.5: heard «و يهدئ الأعصابة»"}
-{"source": "asc", "source_id": "asc_0c5aeb97f7", "reason": "audio_transcript_mismatch", "detail": "wer 0.545, length ratio 0.64: heard «لكن بعض حصولهم على الإذن عام 1989»"}
-{"source": "asc", "source_id": "asc_1a94e09a23", "reason": "audio_unusable", "detail": "duration 31.41"}
+{"source": "asc", "source_id": "asc_498619eb7e", "reason": "audio_unusable", "detail": "duration 26.08"}
 {"source": "asc", "source_id": "asc_85a6ea1032", "reason": "audio_unusable", "detail": "duration 20.1"}
-{"source": "asc", "source_id": "asc_ac5645e0cf", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.79: heard «وستمتد عمليات المسح على مساحة 4 .612 كم وستتم في منطقة عمليات الوفرة الموجودة ضمن الأراضي المقسمة مع السعودية.»"}
 {"source": "asc", "source_id": "asc_62d1cbdbde", "reason": "audio_unusable", "detail": "duration 20.85"}
+{"source": "asc", "source_id": "asc_1a94e09a23", "reason": "audio_unusable", "detail": "duration 31.41"}
 {"source": "asc", "source_id": "asc_f4d45f454d", "reason": "audio_unusable", "detail": "duration 20.22"}
 {"source": "asc", "source_id": "asc_e5248f8441", "reason": "audio_unusable", "detail": "duration 20.87"}
 {"source": "asc", "source_id": "asc_31c5c5ec56", "reason": "audio_transcript_mismatch", "detail": "wer 0.318, length ratio 1.18: heard «كيف تتصرف لتوقف تصاق تشعركة وتحافظ على ما تبقى منه أو رد موقع جيزا دي هايت تيبس الألماني الإلكتروني المختص بالصحة نصائح »"}

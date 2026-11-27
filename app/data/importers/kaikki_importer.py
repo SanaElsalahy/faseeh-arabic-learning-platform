@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
-from app.content.glosses import gloss_alternatives
+from app.content.glosses import clearly_different, gloss_alternatives
 from app.content.leveling import CEFR_LEVELS, LEXICON_FILENAME, arabic_tokens
 from app.content.models import ContentRecord, LevelBasis
 from app.data.importers.base import (BaseImporter, RawSourceUnavailable, load_hf_dataset,
@@ -161,7 +161,7 @@ class KaikkiImporter(BaseImporter):
             for index, item in enumerate(stable_shuffle(chosen, f"kaikki:{level}")):
                 yield self.accept(self._vocabulary(item, level, item["example"], tatoeba))
                 if index < WORD_MEANING_PER_LEVEL:
-                    others = [g for g in gloss_pool if g not in item["glosses"]]
+                    others = [g for g in gloss_pool if g not in item["glosses"] and clearly_different(g, item["glosses"])]
                     distractors = stable_shuffle(others, item["word"])[:2]
                     yield self.accept(self._word_meaning(item, level, distractors))
 

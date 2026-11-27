@@ -12,6 +12,8 @@
 {"source": "kaikki", "source_id": "رَسُول", "reason": "topic_religion", "detail": "religious or political content", "text": "رسول"}
 {"source": "kaikki", "source_id": "حُكُومَة", "reason": "topic_politics", "detail": "religious or political content", "text": "حكومة"}
 {"source": "kaikki", "source_id": "حُكُومَة", "reason": "topic_politics", "detail": "religious or political content", "text": "حُكُومَة"}
+{"source": "kaikki", "source_id": "كَأْس", "reason": "topic_sensitive", "detail": "religious or political content", "text": "كأس"}
+{"source": "kaikki", "source_id": "كَأْس", "reason": "topic_sensitive", "detail": "religious or political content", "text": "كَأْس"}
 {"source": "kaikki", "source_id": "مُنَظَّمَة", "reason": "topic_politics", "detail": "religious or political content", "text": "منظمة"}
 {"source": "kaikki", "source_id": "مَشْرُوع", "reason": "topic_politics", "detail": "religious or political content", "text": "مشروع"}
 {"source": "kaikki", "source_id": "ثَوْرَة", "reason": "topic_politics", "detail": "religious or political content", "text": "ثورة"}
@@ -26,3 +28,4 @@
 {"source": "kaikki", "source_id": "حَلَاوَة", "reason": "topic_religion", "detail": "religious or political content", "text": "حلاوة"}
 {"source": "kaikki", "source_id": "دِيمُقْرَاطِيَّة", "reason": "topic_politics", "detail": "religious or political content", "text": "ديمقراطية"}
 {"source": "kaikki", "source_id": "أَغْلَبِيَّة", "reason": "topic_politics", "detail": "religious or political content", "text": "أغلبية"}
+{"source": "kaikki", "source_id": "قَارُورَة", "reason": "topic_sensitive", "detail": "religious or political content", "text": "قارورة"}

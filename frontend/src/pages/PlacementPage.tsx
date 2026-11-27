@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { errorMessage, skillName, useI18n } from '../i18n';
 import { api } from '../services/api';
+import { SKILL_ICONS } from '../components/SkillProgressCard';
 import { PRIMARY_SKILLS, type PlacementReport, type PlacementView } from '../types/api';
 
 // In-progress placement session id per learner, so a reload resumes the test (not a credential).
@@ -15,9 +16,16 @@ export function PlacementReportView({ report, onRetake }: { report: PlacementRep
   return <section className="surface-card placement-report">
     <div className="card-heading"><div><p className="eyebrow">{report.status === 'partial' ? t('placement.partialResult') : t('placement.result')}</p><h2>{report.overall_level ? t('placement.overall', { level: report.overall_level }) : t('placement.noOverall')}</h2></div>
       {onRetake ? <button className="text-link" onClick={onRetake}>{t('home.retakePlacement')} <Icon name="arrow" size={15} /></button> : <span className="card-heading__icon"><Icon name="flag" size={18} /></span>}</div>
-    <div className="placement-grid">{PRIMARY_SKILLS.map(skill => { const e = report.estimates[skill]; return <div className={`placement-skill ${e.level ? '' : 'placement-skill--none'}`} key={skill}><span className="eyebrow">{skillName(skill, lang)}</span><strong>{e.level ?? '—'}</strong><small>{e.level ? t('placement.estimateLine', { confidence: Math.round(e.confidence * 100), correct: e.correct, items: e.items }) : <span dir="auto">{e.note}</span>}</small></div>; })}</div>
-    {(report.strengths.length > 0 || report.weaknesses.length > 0) && <p><strong>{t('placement.strengths')}</strong> {report.strengths.map(s => skillName(s, lang)).join(lang === 'ar' ? '، ' : ', ') || '—'} · <strong>{t('placement.toImprove')}</strong> {report.weaknesses.map(s => skillName(s, lang)).join(lang === 'ar' ? '، ' : ', ') || '—'}</p>}
-    <p className="placement-explanation" dir="auto">{report.explanation}</p>
+    <div className="placement-grid placement-grid--simple">{PRIMARY_SKILLS.map(skill => { const e = report.estimates[skill]; return <div className={`placement-skill ${e.level ? '' : 'placement-skill--none'}`} key={skill}>
+      <span className={`skill-icon skill-icon--${skill}`}><Icon name={SKILL_ICONS[skill]} size={18} /></span>
+      <span className="placement-skill__name">{skillName(skill, lang)}</span>
+      {e.level ? <strong>{e.level}</strong> : <small className="placement-skill__none">{t('placement.notAssessed')}</small>}
+    </div>; })}</div>
+    {(report.strengths.length > 0 || report.weaknesses.length > 0) && <p className="placement-summary">{report.strengths.length > 0 && <><strong>{t('placement.strengths')}</strong> {report.strengths.map(s => skillName(s, lang)).join(lang === 'ar' ? '، ' : ', ')}</>}{report.strengths.length > 0 && report.weaknesses.length > 0 && ' · '}{report.weaknesses.length > 0 && <><strong>{t('placement.toImprove')}</strong> {report.weaknesses.map(s => skillName(s, lang)).join(lang === 'ar' ? '، ' : ', ')}</>}</p>}
+    <details className="rubric"><summary>{t('placement.howCalculated')}</summary>
+      <ul className="placement-method">{PRIMARY_SKILLS.map(skill => { const e = report.estimates[skill]; return <li key={skill}><strong>{skillName(skill, lang)}:</strong> {e.level ? t('placement.estimateLine', { confidence: Math.round(e.confidence * 100), correct: e.correct, items: e.items }) : <span dir="auto">{e.note}</span>}</li>; })}</ul>
+      <p className="placement-explanation" dir="auto">{report.overall_method}</p>
+    </details>
     <p className="inline-note">{t('placement.disclaimer')}</p>
   </section>;
 }
@@ -65,6 +73,14 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
     }
   }
 
+  async function openItem(itemId: string | null) {
+    if (!view) return;
+    setBusy(true); setError('');
+    try { setView(await api.placementStatus(view.session_id, itemId ?? undefined)); }
+    catch (err) { setError(errorMessage(err, 'error.generic', lang)); }
+    finally { setBusy(false); }
+  }
+
   async function answer(input: { answer?: string; transcript?: string; blob?: Blob; skip?: boolean }) {
     if (!view?.activity) return;
     setBusy(true); setError('');
@@ -87,7 +103,11 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
 
   if (loading) return <LoadingState />;
 
-  const counts: Record<string, number> = { reading: 6, writing: 2, listening: 5, speaking: 4 };
+  const counts: Record<string, number> = { reading: 6, writing: 5, listening: 6, speaking: 5 };
+  const items = view?.items ?? [];
+  const revisiting = view?.revisiting ?? null;
+  const current = items.find(item => item.status === 'current');
+  const previous = current ? [...items].reverse().find(item => item.number < current.number) : items[items.length - 1];
   return <>
     <PageHeading eyebrow={t('placement.eyebrow')} title={t('placement.title')} description={t('placement.description')} />
     {error && <ErrorState message={error} />}
@@ -102,14 +122,26 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
         <div className="progress-track"><span className="progress-fill progress-fill--reading" style={{ width: `${Math.round(100 * view.progress.answered / view.progress.planned)}%` }} /></div>
         <small>{t('placement.progress', { answered: view.progress.answered, planned: view.progress.planned })}{view.current_skill ? ` · ${skillName(view.current_skill, lang)} ${view.progress.by_skill[view.current_skill].current_level}` : ''}</small>
       </div>
-      {view.last && <p className="inline-note">{view.last.held_for_review ? t('placement.lastHeld') : view.last.correct ? t('placement.lastCorrect') : t('placement.lastWrong')}</p>}
+      {items.length > 1 && <nav className="placement-nav" aria-label={t('placement.questions')}>
+        <span className="placement-nav__label">{t('placement.questions')}</span>
+        <ol>{items.map(item => { const open = item.activity_id === view.activity?.activity_id; return <li key={item.activity_id}>
+          <button type="button" className={`placement-dot placement-dot--${item.status} ${open ? 'placement-dot--open' : ''}`} disabled={busy || open}
+            onClick={() => void openItem(item.status === 'current' ? null : item.activity_id)}
+            aria-current={open ? 'step' : undefined}
+            title={`${item.number} · ${skillName(item.skill, lang)} · ${item.status === 'skipped' ? t('placement.statusSkipped') : item.status === 'current' ? t('placement.statusCurrent') : t('placement.statusAnswered')}`}>{item.number}</button>
+        </li>; })}</ol>
+        {revisiting ? <button type="button" className="text-link" onClick={() => void openItem(null)} disabled={busy}>{t('placement.backToCurrent')} <Icon name="arrow" size={15} /></button>
+          : previous && <button type="button" className="text-link" onClick={() => void openItem(previous.activity_id)} disabled={busy}><Icon name="back" size={15} /> {t('placement.previous')}</button>}
+      </nav>}
+      {revisiting && <p className="inline-note">{revisiting.skipped ? t('placement.revisitingSkipped') : t('placement.revisiting')}</p>}
       <article className="activity-card">
         <ContentBadges activity={view.activity} />
         <ActivityBody activity={view.activity} />
         {/* key: each question gets a fresh form, so the previous answer is never carried over */}
-        <AnswerForm key={view.activity.activity_id} activity={view.activity} busy={busy} done={false} onSubmit={answer} />
+        <AnswerForm key={view.activity.activity_id} activity={view.activity} busy={busy} done={false} onSubmit={answer} initialAnswer={revisiting?.answer} />
         {busy && <ProcessingState label={t('placement.saving')} />}
-        <div className="result-card__actions"><button className="text-link" onClick={() => void answer({ skip: true })} disabled={busy}>{t('placement.skip')}</button><button className="text-link" onClick={() => void finishEarly()} disabled={busy}>{t('placement.finishEarly')}</button></div>
+        <div className="result-card__actions">{!revisiting && <button className="text-link" onClick={() => void answer({ skip: true })} disabled={busy}>{t('placement.skip')}</button>}<button className="text-link" onClick={() => void finishEarly()} disabled={busy}>{t('placement.finishEarly')}</button></div>
+        <p className="inline-note">{t('placement.resultsAtEnd')}</p>
       </article>
     </section>}
     {view && view.report && <><PlacementReportView report={view.report} /><div className="result-card__actions"><button className="button button--primary" onClick={onFinished}>{t('placement.toHome')} <Icon name="arrow" size={17} /></button><button className="button button--outline" onClick={() => void start()}>{t('placement.again')}</button></div></>}

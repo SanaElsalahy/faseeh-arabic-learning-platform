@@ -25,7 +25,7 @@ from fastapi import Depends, HTTPException, Request
 from app.auth import context
 from app.auth.sessions import (COOKIES, DEVELOPER_COOKIE, LEARNER_COOKIE, key_fingerprint, session_state,
                                should_touch, token_hash)
-from app.config import developer_key, get_auth_settings
+from app.config import developer_key, get_auth_settings, developer_key_for
 
 
 @dataclass(frozen=True)
@@ -60,9 +60,9 @@ def _unauthorized(code: str, message: str) -> HTTPException:
 def developer_authorised(row: dict[str, Any]) -> bool:
     """Every condition a developer session must still meet, re-checked on each request."""
     settings = get_auth_settings()
-    key = developer_key()
+    key = developer_key_for(row["username"])
     return (row["kind"] == "developer" and row["role"] == "developer" and not row["disabled"]
-            and settings.developer_key_configured
+            and settings.developer_key_configured and len(key) >= 32
             and row["username"].lower() in settings.developer_usernames
             and bool(row.get("key_fingerprint"))
             and hmac.compare_digest(row["key_fingerprint"], key_fingerprint(key)))

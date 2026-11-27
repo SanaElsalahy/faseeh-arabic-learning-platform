@@ -39,7 +39,8 @@ Edit `.env` yourself; never commit it or paste keys into chat or tickets.
 | `GEMINI_API_KEY` | free writing/speaking rubrics, meaning checks, second opinions | Without it those answers are held for review; everything else works |
 | `DEFAULT_MODEL`, `GEMINI_FALLBACK_MODELS` | model choice | e.g. `gemini-3.5-flash` with `gemini-3.5-flash-lite,...` as fallbacks |
 | `GEMINI_THINKING_LEVEL` | speed | default `low`; set empty to disable |
-| `DEVELOPER_KEY` (≥ 32 chars), `DEVELOPER_USERNAMES` | developer dashboard sign-in | generate: `.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `DEVELOPERS` | developer sign-in | `DEVELOPERS=sana:<key>,remaz:<key>`: each developer signs in with their username + their own key (32+ characters, no password); accounts are created at start-up. Generate a key: `.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"` |
+| `DEVELOPER_KEY`, `DEVELOPER_USERNAMES` | older shared-key mode | still supported (needs password + developer role); prefer `DEVELOPERS` |
 | `FASEEH_DEVELOPER_MODE` | Streamlit developer pages | `true` shows them; note that one Streamlit test expects `false` |
 | `PRONUNCIATION_ENABLED` | read-aloud pronunciation feedback | default `true`; the phoneme model (~1.3 GB) downloads on the first spoken answer and needs ~1.3 GB RAM |
 | `LEARNER_DB_PATH` | database location | default `var/faseeh_learners.sqlite3` |
@@ -69,10 +70,10 @@ streamlit run app/demo/streamlit_app.py
 Restart the backend after changing `.env` or re-importing content (content is loaded at start-up;
 `--reload` only watches Python files).
 
-**Developer account:** sign up in the app, put the username in `DEVELOPER_USERNAMES`, then
-`python -m app.auth.admin grant-developer <username>`; check with
-`python -m app.auth.admin check-developer-setup`. Change a password from the developer dashboard
-(Users → reset password).
+**Developer account:** add `DEVELOPERS=yourname:<your key>` to `.env` and restart the backend; on the
+Developer tab sign in with that username and key. Check with
+`python -m app.auth.admin check-developer-setup`. **Learners** sign up / sign in with a username and
+password; developers can reset a learner's password from the dashboard (Users → reset password).
 
 ## 6. Verify it works
 

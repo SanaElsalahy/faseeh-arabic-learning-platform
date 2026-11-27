@@ -119,26 +119,25 @@ function DeveloperForm({ onNotice }: { onNotice: (message: string) => void }) {
   const { t } = useI18n();
   const { acceptSession } = useAuth();
   const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
   const [key, setKey] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  // Developers sign in with their username and their own personal key (no password).
   async function submit(event: FormEvent) {
     event.preventDefault();
     const next: FieldErrors = { username: username.trim() ? undefined : 'auth.err.usernameRequired' };
-    if (!password) next.password = 'auth.err.passwordRequired';
     if (!key) next.key = 'auth.err.keyRequired';
     setErrors(next); setFormError('');
     if (Object.values(next).some(Boolean)) return;
     setBusy(true);
     try {
-      acceptSession(await authApi.developerLogin(username.trim(), password, key));
+      acceptSession(await authApi.developerLogin(username.trim(), key));
     } catch (err) {
       const text = signInError(err, 'developer', 'signin', t);
       if (err instanceof ApiError && err.code === 'auth_not_available') onNotice(text); else setFormError(text);
-    } finally { setBusy(false); setPassword(''); setKey(''); }
+    } finally { setBusy(false); setKey(''); }
   }
 
   return <form className="auth-form" onSubmit={submit} noValidate>
@@ -146,9 +145,6 @@ function DeveloperForm({ onNotice }: { onNotice: (message: string) => void }) {
     <Field id="dev-username" label={t('auth.username')} error={errors.username && t(errors.username)}>
       <input id="dev-username" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" dir="ltr" spellCheck={false}
         maxLength={32} aria-invalid={Boolean(errors.username)} aria-describedby={errors.username ? 'dev-username-error' : undefined} />
-    </Field>
-    <Field id="dev-password" label={t('auth.password')} error={errors.password && t(errors.password)}>
-      <PasswordInput id="dev-password" value={password} onChange={setPassword} autoComplete="current-password" invalid={Boolean(errors.password)} describedBy={errors.password ? 'dev-password-error' : undefined} />
     </Field>
     <Field id="dev-key" label={t('auth.developerKey')} error={errors.key && t(errors.key)}>
       <input id="dev-key" type="password" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" dir="ltr" spellCheck={false}

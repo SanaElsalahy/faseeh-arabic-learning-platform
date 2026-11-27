@@ -27,7 +27,8 @@ from app.auth.deps import Principal, get_repository, optional_user
 from app.auth.security import check_lockout, enforce_csrf, ip_hash, purge_old_failures, too_many_attempts
 from app.auth.sessions import (COOKIES, clear_session_cookies, expiry_for, key_fingerprint, new_token,
                                set_session_cookie, token_hash)
-from app.config import developer_key, get_auth_settings
+from app.auth.bootstrap import ensure_developer_account
+from app.config import MIN_DEVELOPER_KEY, developer_key, developer_key_for, developer_keys, get_auth_settings
 from app.database.auth_store import UsernameTakenError
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -59,7 +60,10 @@ class SignupRequest(Credentials):
         return value
 
 
-class DeveloperCredentials(Credentials):
+class DeveloperCredentials(BaseModel):
+    """Personal-key developers send username + key; the shared-key (legacy) mode also needs a password."""
+    username: str = Field(min_length=3, max_length=32)
+    password: Optional[str] = Field(default=None, max_length=128)
     developer_key: str = Field(min_length=1, max_length=512)
 
 
@@ -85,7 +89,8 @@ def _start_session(request: Request, response: Response, repo: Any, user: dict[s
     token = new_token()
     repo.create_auth_session(token_hash=token_hash(token), user_id=user["id"], kind=kind,
                              expires_at=expiry_for(kind),
-                             key_fingerprint=key_fingerprint() if kind == "developer" else None,
+                             key_fingerprint=key_fingerprint(developer_key_for(user["username"]))
+                             if kind == "developer" else None,
                              user_agent=request.headers.get("user-agent"), ip_hash=ip_hash(request))
     set_session_cookie(response, request, kind, token)
     repo.touch_user(user["id"])
@@ -166,14 +171,24 @@ def developer_login(body: DeveloperCredentials, request: Request, response: Resp
     if lock.locked:
         raise too_many_attempts(lock.retry_after)
     settings = get_auth_settings()
-    # Evaluate every condition (password hashing included) before deciding, so all failures take
-    # similar time and return the same response.
-    configured_key = developer_key()
-    key_ok = settings.developer_key_configured and hmac.compare_digest(
-        body.developer_key.encode("utf-8"), configured_key.encode("utf-8"))
-    user = _verify(repo, username, body.password)
-    listed = username in settings.developer_usernames
-    if not (key_ok and listed and user is not None and user["role"] == "developer"):
+    own_key = developer_keys().get(username)
+    if own_key is not None:
+        # Personal key (DEVELOPERS=name:key): username + this developer's own key, no password.
+        key_ok = hmac.compare_digest(body.developer_key.encode("utf-8"), own_key.encode("utf-8"))
+        user = ensure_developer_account(repo, username) if key_ok else None
+        if user is not None and user.get("disabled"):
+            user = None
+        allowed = key_ok and user is not None
+    else:
+        # Shared key (legacy): account with the developer role + listed username + password + key.
+        # Evaluate every condition (password hashing included) so failures take similar time.
+        configured_key = developer_key()
+        key_ok = len(configured_key) >= MIN_DEVELOPER_KEY and hmac.compare_digest(
+            body.developer_key.encode("utf-8"), configured_key.encode("utf-8"))
+        user = _verify(repo, username, body.password or "")
+        listed = username in settings.developer_usernames
+        allowed = key_ok and listed and user is not None and user["role"] == "developer"
+    if not allowed:
         repo.record_auth_failure("developer", username, address)
         purge_old_failures(repo)
         repo.audit(actor=username or "unknown", action="developer_login_failed", target_type="user",

@@ -156,14 +156,37 @@ class AuthSettings:
 
 
 def developer_key() -> str:
-    """The configured developer key ('' when unset). Compare it with hmac.compare_digest only."""
+    """The shared (legacy) developer key ('' when unset). Compare it with hmac.compare_digest only."""
     return (os.getenv("DEVELOPER_KEY") or "").strip()
+
+
+MIN_DEVELOPER_KEY = 32
+
+
+def developer_keys() -> dict[str, str]:
+    """Personal developer keys from ``DEVELOPERS=name:key,name2:key2`` (keys of 32+ characters).
+
+    A developer listed here signs in with their username and their own key only (no password);
+    a key works only with its own username. Read at call time, never stored in a settings object.
+    """
+    keys: dict[str, str] = {}
+    for entry in _csv("DEVELOPERS"):
+        name, _, key = entry.partition(":")
+        name, key = name.strip().lower(), key.strip()
+        if name and len(key) >= MIN_DEVELOPER_KEY:
+            keys[name] = key
+    return keys
+
+
+def developer_key_for(username: str) -> str:
+    """The key that admits this developer: their personal key, else the shared legacy key."""
+    return developer_keys().get(username.strip().lower()) or developer_key()
 
 
 def get_auth_settings() -> AuthSettings:
     return AuthSettings(
-        developer_usernames=frozenset(u.lower() for u in _csv("DEVELOPER_USERNAMES")),
-        developer_key_configured=len(developer_key()) >= 32,
+        developer_usernames=frozenset([*(u.lower() for u in _csv("DEVELOPER_USERNAMES")), *developer_keys()]),
+        developer_key_configured=len(developer_key()) >= MIN_DEVELOPER_KEY or bool(developer_keys()),
         learner_idle_seconds=_int("LEARNER_SESSION_IDLE_DAYS", 7, 1) * 86400,
         learner_max_seconds=_int("LEARNER_SESSION_MAX_DAYS", 30, 1) * 86400,
         developer_idle_seconds=_int("DEVELOPER_SESSION_IDLE_MINUTES", 30, 1) * 60,

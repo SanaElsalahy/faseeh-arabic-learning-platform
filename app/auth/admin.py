@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from app.config import get_auth_settings, get_settings
+from app.config import developer_key, developer_keys, get_auth_settings, get_settings
 from app.database.repository import SqliteLearnerRepository
 
 
@@ -48,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "check-developer-setup":
         s = get_auth_settings()
-        print(f"DEVELOPER_KEY: {'configured' if s.developer_key_configured else 'missing or shorter than 32 characters'}")
+        personal = developer_keys()
+        print(f"DEVELOPERS (personal keys, sign in with username + key): {', '.join(sorted(personal)) or 'none'}")
+        print(f"DEVELOPER_KEY (shared key, needs password + role): {'configured' if len(developer_key()) >= 32 else 'not set'}")
         print(f"DEVELOPER_USERNAMES: {len(s.developer_usernames)} name(s)")
         repo = _repo()
         for name in sorted(s.developer_usernames):

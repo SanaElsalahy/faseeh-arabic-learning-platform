@@ -3,39 +3,30 @@
 Goal: let real learners use Faseeh for a week, collect their feedback, and use their answers to
 calibrate item levels (`python -m app.content.level_review learners`).
 
-## Option A — quick pilot from one laptop (free, HTTPS, ~10 minutes)
+## Option A — quick pilot from one laptop (free, HTTPS)
 
-The app keeps running on your laptop; testers open a public HTTPS link. HTTPS is required for the
-microphone (speaking). The laptop must stay on and online during the pilot.
+The app runs on your laptop; testers open a public HTTPS link (HTTPS is needed for the microphone).
+The laptop must stay on and online during the pilot.
 
-1. Install Cloudflare's tunnel tool once: `winget install --id Cloudflare.cloudflared`
-   (reopen VS Code afterwards).
-2. Terminal 1 — backend that trusts the tunnel's forwarded headers:
+1. Once: `winget install --id Cloudflare.cloudflared`
+2. Stop any backend/app you already have running (Ctrl+C in those terminals).
+3. Run, from the project folder:
    ```powershell
-   .\.venv\Scripts\Activate.ps1
-   $env:TRUST_PROXY_HEADERS="true"
-   uvicorn app.main:app --host 127.0.0.1 --port 8000
+   powershell -ExecutionPolicy Bypass -File scripts\share.ps1
    ```
-3. Terminal 2 — production build of the learner app, allowing tunnel host names:
-   ```powershell
-   cd frontend
-   npm run build
-   $env:FASEEH_ALLOWED_HOSTS=".trycloudflare.com"
-   npx vite preview --port 4173
-   ```
-4. Terminal 3 — the tunnel:
-   ```powershell
-   cloudflared tunnel --url http://127.0.0.1:4173
-   ```
-   It prints a link like `https://random-words.trycloudflare.com`. Send that link to testers.
-   The link changes every time you restart the tunnel.
+   It opens two windows (backend and app) and then prints a link like
+   `https://random-words.trycloudflare.com`. Send that link to testers.
+4. Keep the window open. Ctrl+C stops sharing; close the two other windows to stop the app.
+   The link changes every time you run the script.
+
+What the script does (if you prefer three terminals): backend with `TRUST_PROXY_HEADERS=true` on
+port 8000; `npm run build` then `vite preview --port 4173` with `FASEEH_ALLOWED_HOSTS=.trycloudflare.com`;
+`cloudflared tunnel --url http://127.0.0.1:4173` (full path
+`C:\Program Files (x86)\cloudflared\cloudflared.exe` if `cloudflared` is not recognised).
 
 Checked locally (27 Nov 2026): pages load for `*.trycloudflare.com`, unknown host names are refused,
-sign-up works with a Secure, HttpOnly cookie, and requests from other sites are refused.
-
-Notes: the backend stays bound to 127.0.0.1 (only the tunnel reaches it). Each tester creates their
-own account; progress is separate. Stop the pilot by closing terminal 3. Don't share the developer
-key or make testers developers.
+sign-up works with a Secure, HttpOnly cookie, and requests from other sites are refused. Each tester
+creates their own account; don't give testers a developer key.
 
 ## Option B — hosted pilot on Zeabur (longer pilots, no laptop needed)
 

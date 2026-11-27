@@ -110,7 +110,7 @@ export const en = {
   'auth.hide': 'Hide',
   'auth.developerKey': 'Developer key',
   'auth.developerSignIn': 'Sign in as developer',
-  'auth.developerIntro': 'For the Faseeh team. Your account must be approved for developer access.',
+  'auth.developerIntro': 'For the Faseeh team: sign in with your username and your personal developer key.',
   'auth.stage1.learner': 'Accounts are coming in the next update. Until then, you can continue without an account below.',
   'auth.stage1.developer': 'Developer sign-in is coming in the next update.',
   'auth.unavailable.learner': 'Accounts aren’t switched on yet, so you can’t sign in or sign up. Continue without an account for now.',

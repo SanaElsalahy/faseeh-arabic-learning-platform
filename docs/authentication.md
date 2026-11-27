@@ -239,3 +239,13 @@ python -m pytest -q        # everything
 The functional API tests (`tests/test_api*.py` and others using the `client` fixture) replace only
 *who the caller is* with FastAPI dependency overrides, so they keep testing learning behaviour by
 learner name. The security tests above use no overrides.
+
+## Personal developer keys (since 27 Nov 2026, recommended)
+
+`DEVELOPERS=sana:<key>,remaz:<key>` in `.env` gives each developer their own key (32+ characters).
+On the *Developer* tab a developer enters **username + their own key** — no password. A key works only
+with its own username; the account is created with the developer role when the backend starts (or at
+the first sign-in). Each developer session stores a fingerprint of that developer's key, so changing
+one key signs out only that developer. The shared-key mode above (`DEVELOPER_KEY` +
+`DEVELOPER_USERNAMES` + password + `grant-developer`) still works for usernames not in `DEVELOPERS`.
+Learners are unchanged: username + password.

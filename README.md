@@ -83,11 +83,11 @@ $env:FASEEH_DEVELOPER_MODE="true"; streamlit run app/demo/streamlit_app.py   # h
 API docs: <http://127.0.0.1:8000/docs>. Without a Gemini key everything runs except rubric
 scoring of free writing / speaking scenarios, which is then held for teacher review.
 
-**Accounts.** Open <http://127.0.0.1:5173> and choose *Create account*. Each account has its own
-progress. To use the developer dashboard, follow
-[Set up developer access locally](docs/authentication.md#set-up-developer-access-locally-step-by-step):
-put `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` in `.env`, restart the backend, sign up, then run
-`python -m app.auth.admin grant-developer <username>`.
+**Accounts.** Learners open <http://127.0.0.1:5173>, choose *Create account* and sign in with their
+username and password; each account has its own progress. **Developers** get a personal key: add
+`DEVELOPERS=name:<32+ character key>,name2:<key>` to `.env`, restart the backend, and sign in on the
+*Developer* tab with username + key (no password). Share with testers:
+`powershell -ExecutionPolicy Bypass -File scripts\share.ps1` ([docs/pilot-testing.md](docs/pilot-testing.md)).
 
 ## Tests and benchmarks
 

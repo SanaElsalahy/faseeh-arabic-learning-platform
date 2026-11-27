@@ -101,8 +101,8 @@ export const authApi = {
   },
   login: (username: string, password: string) => request<SessionInfo>('/auth/login', json({ username, password })),
   signup: (username: string, password: string) => request<SessionInfo>('/auth/signup', json({ username, password })),
-  developerLogin: (username: string, password: string, developerKey: string) =>
-    request<SessionInfo>('/auth/developer/login', json({ username, password, developer_key: developerKey })),
+  developerLogin: (username: string, developerKey: string) =>
+    request<SessionInfo>('/auth/developer/login', json({ username, developer_key: developerKey })),
   logout: () => request<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
 };
 

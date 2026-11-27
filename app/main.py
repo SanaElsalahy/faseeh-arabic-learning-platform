@@ -24,6 +24,7 @@ from app.api.auth_routes import router as auth_router
 from app.api.dev_routes import router as dev_router
 from app.agents.supervisor import Supervisor, SupervisorError
 from app.auth.context import RequestContextMiddleware
+from app.auth.bootstrap import ensure_developers_from_env
 from app.auth.deps import Principal, learner_access, placement_access, require_developer, require_user
 from app.auth.security import CSRF_HEADER, enforce_csrf
 from app.config import get_auth_settings, get_settings, public_status
@@ -47,6 +48,12 @@ async def lifespan(_: FastAPI):
     preload_stt_in_background()
     # Apply monitoring retention once at start-up (it also runs every few hundred writes).
     monitoring.maybe_purge(current_repository(), force=True)
+    # Developer accounts from .env (DEVELOPERS=name:key,...), if configured.
+    try:
+        if current_repository() is not None:
+            ensure_developers_from_env(current_repository())
+    except Exception as exc:  # noqa: BLE001 - never block start-up on this convenience
+        logger.warning("Developer account from .env not set up: %s", type(exc).__name__)
     yield
 
 

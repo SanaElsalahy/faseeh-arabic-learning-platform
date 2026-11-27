@@ -13,7 +13,6 @@ END instead of crashing. A checkpointer keyed by session id persists graph state
 
 from __future__ import annotations
 
-import json
 import operator
 import threading
 import time
@@ -23,8 +22,7 @@ from typing import Annotated, Any, Optional, TypedDict
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from app.speech import pronunciation
-from app.speech.pronunciation import PRONUNCIATION_TASKS
+from app.speech.recognition import recognise_recording
 
 from app.agents.content_agent import NoContentError
 from app.agents.intent import understand
@@ -180,21 +178,11 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         data = state.get("audio_bytes")
         if not data:
             return {"trace": _step("transcribe", started, skipped="no audio uploaded")}
-        stt = supervisor.stt_service()
-        usable, reason = stt.available()
-        if not usable:
-            raise STTUnavailable(f"Speech recognition is not available: {reason}")
-        transcription = stt.transcribe(data, state.get("audio_filename"))
-        asr = transcription.as_dict()
-        asr.pop("segments", None)
         activity = state.get("activity")
-        if activity is not None and activity.task in PRONUNCIATION_TASKS:
-            # Sounds heard by the phoneme model (no language model), for pronunciation feedback.
-            phonemes = pronunciation.recognise(data)
-            if phonemes is not None:
-                asr["phonemes"] = phonemes
-        # Plain JSON types only: the checkpointer cannot serialise numpy scalars from speech models.
-        asr = json.loads(json.dumps(asr, default=lambda value: value.item() if hasattr(value, "item") else str(value)))
+        # Whisper and (for read-aloud / repeat) the phoneme model run in parallel; the transcript
+        # is announced to the streaming API as soon as Whisper finishes.
+        transcription, asr = recognise_recording(supervisor.stt_service(), data, state.get("audio_filename"),
+                                                 activity.task if activity is not None else None)
         return {"transcript": transcription.text, "asr": asr, "audio_bytes": None,
                 "audio_reference": state.get("audio_reference") or f"upload:{uuid.uuid4().hex[:8]}",
                 "trace": _step("transcribe", started, provider=transcription.provider,

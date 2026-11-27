@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
+import type { RecordingStage } from '../services/api';
 import { Icon } from './Icon';
 
 export function LoadingState({ label }: { label?: string }) {
@@ -17,6 +18,22 @@ export function ProcessingState({ label }: { label?: string }) {
   }, []);
   return <div className="state-card state-card--loading" role="status" aria-live="polite"><span className="spinner" aria-hidden="true" />
     <span>{label ?? t('common.processing')}{seconds >= 2 && <small className="state-card__elapsed"> {t('common.seconds', { n: seconds })}</small>}</span></div>;
+}
+
+/**
+ * Progress of a recorded answer: the current stage (sending → recognising → checking) with the
+ * elapsed time, and what was heard as soon as speech recognition finishes, before grading ends.
+ */
+export function RecordingProgress({ stage, heard }: { stage: RecordingStage; heard: string | null }) {
+  const { t } = useI18n();
+  return <div className="recording-progress">
+    <ProcessingState label={t(`recording.${stage}`)} />
+    {heard !== null && <div className="heard-card" role="status" aria-live="polite">
+      <span className="heard-card__label">{t('recording.heard')}</span>
+      {heard.trim() ? <p className="heard-card__text" lang="ar" dir="rtl">{heard}</p>
+        : <p className="heard-card__empty">{t('recording.heardNothing')}</p>}
+    </div>}
+  </div>;
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {

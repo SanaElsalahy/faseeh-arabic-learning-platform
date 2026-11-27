@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityBody, AnswerForm, ContentBadges, LessonView, ResultCard } from '../components/ActivityView';
-import { ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
+import { ErrorState, LoadingState, ProcessingState, RecordingProgress } from '../components/FeedbackStates';
 import { Icon, type IconName } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { errorMessage, skillName, taskName, useI18n, type MessageKey } from '../i18n';
-import { api } from '../services/api';
+import { api, type RecordingStage } from '../services/api';
 import { GrammarPage, VocabularyPage } from './SupportPages';
 import { LEVELS, type Activity, type Lesson, type PrimarySkill, type ProficiencyLevel, type SubmissionResponse } from '../types/api';
 
@@ -39,6 +39,9 @@ export function LearningPage({ learnerId, skill, initialTab = 'practice', onProg
   const [result, setResult] = useState<SubmissionResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  // Recorded answers: the processing stage and what was heard (shown before grading finishes).
+  const [stage, setStage] = useState<RecordingStage | null>(null);
+  const [heard, setHeard] = useState<string | null>(null);
   const [error, setError] = useState('');
 
   const refreshLevel = useCallback(async () => {
@@ -68,16 +71,19 @@ export function LearningPage({ learnerId, skill, initialTab = 'practice', onProg
 
   async function submit(input: { answer?: string; transcript?: string; blob?: Blob }) {
     if (!activity || submitting) return;
-    setSubmitting(true); setError('');
+    setSubmitting(true); setError(''); setHeard(null);
+    if (input.blob) setStage('uploading');
     try {
       const response = input.blob
-        ? await api.submitAudio(learnerId, activity.activity_id, input.blob)
+        ? await api.submitAudio(learnerId, activity.activity_id, input.blob, { onStage: setStage, onTranscript: setHeard })
         : await api.submit(learnerId, { activity_id: activity.activity_id, answer: input.answer, transcript: input.transcript });
       setResult(response);
-      await refreshLevel();
+      setStage(null);
+      // The result is on screen; refresh the level label afterwards without holding the learner up.
+      void refreshLevel();
       onProgressUpdated();
-    } catch (err) { setError(errorMessage(err, 'error.submit', lang)); }
-    finally { setSubmitting(false); }
+    } catch (err) { setError(errorMessage(err, 'error.submit', lang)); setHeard(null); }
+    finally { setSubmitting(false); setStage(null); }
   }
 
   const title = skillName(skill, lang);
@@ -116,7 +122,9 @@ export function LearningPage({ learnerId, skill, initialTab = 'practice', onProg
         {(skill === 'reading' || skill === 'writing') && !lesson && <button className="text-link" onClick={() => void showLesson()} disabled={lessonBusy}>{lessonBusy ? t('skillPage.preparingLesson') : t('skillPage.showLesson')}</button>}
         {lesson && <LessonView lesson={lesson} />}
         <AnswerForm key={activity.activity_id} activity={activity} busy={submitting} done={Boolean(result)} onSubmit={submit} />
-        {submitting && <ProcessingState label={skill === 'speaking' ? t('common.processing') : t('answer.checking')} />}
+        {submitting && (stage
+          ? <RecordingProgress stage={stage} heard={heard} />
+          : <ProcessingState label={skill === 'speaking' ? t('common.processing') : t('answer.checking')} />)}
       </article>}
       {result && <ResultCard response={result} activity={activity} onNext={() => void getActivity()} />}
     </section>}

@@ -2837,3 +2837,31 @@ html[lang="ar"] .welcome-panel h2, html[lang="ar"] .page-heading h1 { font-famil
 
 .pronunciation-detail .overall-score { margin:.2rem 0 }
 .pronunciation-findings { margin:.3rem 0 0; padding-inline-start:1.2rem; line-height:1.8 }
+
+/* ==== 28 Nov: placement instructions as short points; recorded-answer progress ==== */
+.placement-intro { display:flex; flex-direction:column; gap:14px }
+.placement-facts { display:flex; flex-wrap:wrap; gap:8px }
+.placement-fact { display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:13px }
+.placement-fact--time { background:var(--sage-dark); border-color:var(--sage-dark); color:var(--c17); font-size:14px }
+.placement-intro .placement-steps { margin-bottom:0 }
+.placement-how__title { margin:4px 0 0; font-size:16px }
+.placement-how { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.placement-how__item { display:flex; gap:12px; align-items:flex-start; padding:13px 14px; border-radius:14px; border:1px solid var(--line); background:var(--paper) }
+.placement-how__item--wide { grid-column:1 / -1 }
+.placement-how__item strong { display:block; font-size:14px; margin-bottom:2px }
+.placement-how__item p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; max-width:none }
+.placement-how__icon { flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--sage-soft); color:var(--sage-dark) }
+.adaptive-rule { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px }
+.adaptive-rule__chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:12.5px; font-weight:600 }
+.adaptive-rule__chip--up { background:var(--sage-soft); color:var(--sage-dark) }
+.adaptive-rule__chip--down { background:var(--terra-soft); color:var(--terra) }
+@media (max-width: 640px) {
+  .placement-how { grid-template-columns:1fr }
+  .placement-how__item { padding:12px }
+}
+
+.recording-progress { display:flex; flex-direction:column; gap:8px; margin-top:10px }
+.heard-card { padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:var(--sage-soft) }
+.heard-card__label { display:block; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--sage-dark) }
+.heard-card__text { margin:4px 0 0; font:500 1.15rem/1.7 var(--font-ar); color:var(--ink); text-align:right }
+.heard-card__empty { margin:4px 0 0; color:var(--muted); font-size:13.5px }

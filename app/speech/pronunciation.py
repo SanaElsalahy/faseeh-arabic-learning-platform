@@ -30,7 +30,9 @@ import logging
 import os
 import re
 import threading
+import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
@@ -395,16 +397,36 @@ def assess(text: str, heard_tokens: list[str]) -> PronunciationResult:
 
 # ------------------------------------------------------------------ acoustic model
 
+def cpu_threads() -> int:
+    """CPU threads for the phoneme model (PRONUNCIATION_CPU_THREADS, or what Whisper leaves free).
+
+    It runs at the same time as Whisper (app/speech/recognition.py). By default torch would take
+    every core and both models would slow each other down; measured on a 20-core machine with a
+    17 s recording: 14 threads 4.65 s, 10 threads 4.25 s, 4 threads 4.69 s for both together.
+    """
+    configured = int(os.getenv("PRONUNCIATION_CPU_THREADS") or 0)
+    if configured > 0:
+        return configured
+    cores = os.cpu_count() or 4
+    whisper = int(os.getenv("WHISPER_CPU_THREADS") or 0) or max(1, min(8, cores - 1))
+    return max(2, cores - whisper - 2)
+
+
 class PhonemeRecognizer:
     """Lazy, process-wide wav2vec2 phoneme recogniser (CPU)."""
 
     _lock = threading.Lock()
     _instance: Optional["PhonemeRecognizer"] = None
+    # After a failed load (missing weights, no network) requests skip the model for a while instead
+    # of each one retrying a slow load or download and making the learner wait for it.
+    _failed_until: float = 0.0
+    RETRY_AFTER_SECONDS = 600
 
     def __init__(self) -> None:
         import torch
         from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
         self.torch = torch
+        torch.set_num_threads(cpu_threads())
         self.processor = Wav2Vec2Processor.from_pretrained(MODEL_ID)
         self.model = Wav2Vec2ForCTC.from_pretrained(MODEL_ID).eval()
         self.id2tok = {i: t for t, i in self.processor.tokenizer.get_vocab().items()}
@@ -413,8 +435,18 @@ class PhonemeRecognizer:
     def get(cls) -> "PhonemeRecognizer":
         with cls._lock:
             if cls._instance is None:
-                cls._instance = cls()
+                if time.monotonic() < cls._failed_until:
+                    raise RuntimeError("phoneme model failed to load recently; skipped")
+                try:
+                    cls._instance = cls()
+                except Exception:
+                    cls._failed_until = time.monotonic() + cls.RETRY_AFTER_SECONDS
+                    raise
             return cls._instance
+
+    @classmethod
+    def is_loaded(cls) -> bool:
+        return cls._instance is not None
 
     def phonemes(self, audio: bytes) -> list[str]:
         samples = decode_16k(audio)
@@ -455,6 +487,35 @@ def model_available() -> tuple[bool, str]:
     except ImportError as exc:
         return False, f"missing library: {exc.name}"
     return True, MODEL_ID
+
+
+def model_is_cached() -> bool:
+    """True when the phoneme model's weights are already on disk (loading needs no download)."""
+    root = Path(os.getenv("HF_HOME") or Path.home() / ".cache" / "huggingface") / "hub"
+    return (root / ("models--" + MODEL_ID.replace("/", "--"))).is_dir()
+
+
+def preload_in_background() -> Optional[threading.Thread]:
+    """Load the phoneme model on a daemon thread at start-up (about 10 s on CPU).
+
+    Without this the first read-aloud answer of every server run waits for the load. Only cached
+    weights are loaded, so start-up never triggers a download; PRONUNCIATION_PRELOAD=false skips it.
+    """
+    if os.getenv("PRONUNCIATION_PRELOAD", "true").strip().lower() in ("0", "false", "no", "off"):
+        return None
+    if PhonemeRecognizer.is_loaded() or not model_available()[0] or not model_is_cached():
+        return None
+
+    def load() -> None:
+        try:
+            PhonemeRecognizer.get()
+            logger.info("Pronunciation model %s preloaded", MODEL_ID)
+        except Exception as exc:  # noqa: BLE001 - optional feature; requests fall back to words only
+            logger.warning("Pronunciation model preload failed: %s", type(exc).__name__)
+
+    thread = threading.Thread(target=load, name="pronunciation-preload", daemon=True)
+    thread.start()
+    return thread
 
 
 def recognise(audio: bytes) -> Optional[list[str]]:

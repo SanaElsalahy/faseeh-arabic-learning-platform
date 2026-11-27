@@ -10,6 +10,9 @@ from an allowed origin (``csrf_guard``). See docs/authentication.md.
 
 from __future__ import annotations
 
+import asyncio
+import contextvars
+import json
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,7 +20,9 @@ from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import FileResponse, StreamingResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.agents.graph import graph_definition
 from app.api.auth_routes import router as auth_router
@@ -36,6 +41,8 @@ from app.schemas.responses import (HIDDEN_ACTIVITY_FIELDS, Activity, LearnerProf
                                    Skill)
 from app.services import arabic_nlp, monitoring
 from app.services.arabic_input import requires_arabic_answer, validate_arabic_answer
+from app.speech import pronunciation
+from app.speech.recognition import transcript_listener
 from app.speech.stt import STTError, STTUnavailable, get_stt, preload_stt_in_background, stt_status
 from app.speech.tts import TTSError, get_tts, tts_status
 
@@ -44,8 +51,10 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Load the Whisper model in the background so the first spoken answer is not delayed by it.
+    # Load the Whisper and phoneme models in the background so the first spoken answer is not
+    # delayed by them (the phoneme model alone takes about 10 s to load on CPU).
     preload_stt_in_background()
+    pronunciation.preload_in_background()
     # Apply monitoring retention once at start-up (it also runs every few hundred writes).
     monitoring.maybe_purge(current_repository(), force=True)
     # Developer accounts from .env (DEVELOPERS=name:key,...), if configured.
@@ -182,6 +191,53 @@ def _run(fn, *args, **kwargs):
         raise HTTPException(status_code=status, detail=str(exc)) from exc
 
 
+def _ndjson(event: dict) -> bytes:
+    return (json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _stream_recording_job(job) -> StreamingResponse:
+    """Run a recorded-answer job on a worker thread and stream its progress as NDJSON lines.
+
+    Events, one JSON object per line:
+      {"event": "received"}                   - the upload arrived; recognition is starting
+      {"event": "transcript", "text": "..."}  - what was heard, as soon as Whisper finishes
+      {"event": "result", "data": {...}}      - the same body the non-streaming route returns
+      {"event": "error", "status": 4xx/5xx, "detail": ...}
+    The learner sees what they said a few seconds before grading (and any AI scoring) finishes.
+    """
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue = asyncio.Queue()
+
+    def emit(event: Optional[dict]) -> None:
+        loop.call_soon_threadsafe(queue.put_nowait, event)
+
+    def work() -> None:
+        token = transcript_listener.set(lambda text: emit({"event": "transcript", "text": text}))
+        try:
+            emit({"event": "result", "data": jsonable_encoder(job())})
+        except HTTPException as exc:
+            emit({"event": "error", "status": exc.status_code, "detail": jsonable_encoder(exc.detail)})
+        except Exception as exc:  # noqa: BLE001 - reported to the client instead of a broken stream
+            logger.error("Recorded answer failed: %s: %s", type(exc).__name__, exc)
+            emit({"event": "error", "status": 500,
+                  "detail": "Something went wrong while processing your recording."})
+        finally:
+            transcript_listener.reset(token)
+            emit(None)
+
+    async def body():
+        yield _ndjson({"event": "received"})
+        # copy_context keeps the request context (request id, route) for logs written by the job.
+        task = loop.run_in_executor(None, contextvars.copy_context().run, work)
+        while (event := await queue.get()) is not None:
+            yield _ndjson(event)
+        await task
+
+    # X-Accel-Buffering: nginx must pass each line on immediately instead of buffering the response.
+    return StreamingResponse(body(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
 # ---------------------------------------------------------------------- system
 
 @app.get("/health")
@@ -294,10 +350,20 @@ def submit(learner_id: str, request: SubmissionRequest, _: Principal = Depends(l
 async def submit_audio(learner_id: str, activity_id: str = Form(...), file: UploadFile = File(...),
                        session_id: Optional[str] = Form(None),
                        submission_id: Optional[str] = Form(None),
-                       _: Principal = Depends(learner_access)) -> dict:
+                       stream: bool = Query(False),
+                       _: Principal = Depends(learner_access)) -> Any:
+    """Grade a recorded answer. ``?stream=true`` streams progress (see ``_stream_recording_job``)."""
     data = await file.read()
-    return _run(supervisor.submit, learner_id, activity_id, None, None, None, audio_bytes=data,
-                audio_filename=file.filename, session_id=session_id, submission_id=submission_id)
+
+    def job() -> dict:
+        return _run(supervisor.submit, learner_id, activity_id, None, None, None, audio_bytes=data,
+                    audio_filename=file.filename, session_id=session_id, submission_id=submission_id)
+
+    if stream:
+        return _stream_recording_job(job)
+    # Whisper, the phoneme model and Gemini block for seconds: keep them off the event loop so
+    # other requests (and other learners) are not stalled meanwhile.
+    return await run_in_threadpool(job)
 
 
 # ---------------------------------------------------------------------- placement test
@@ -341,19 +407,26 @@ def placement_answer(session_id: str, request: PlacementAnswer, _: Principal = D
 @app.post("/placement/{session_id}/answer-audio")
 async def placement_answer_audio(session_id: str, activity_id: str = Form(...),
                                  file: UploadFile = File(...),
-                                 _: Principal = Depends(placement_access)) -> dict:
+                                 stream: bool = Query(False),
+                                 _: Principal = Depends(placement_access)) -> Any:
     data = await file.read()
-    try:
-        return supervisor.placement.answer(session_id, activity_id, None, None, audio_bytes=data,
-                                           audio_filename=file.filename)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except STTUnavailable as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except STTError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    def job() -> dict:
+        try:
+            return supervisor.placement.answer(session_id, activity_id, None, None, audio_bytes=data,
+                                               audio_filename=file.filename)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except STTUnavailable as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except STTError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    if stream:
+        return _stream_recording_job(job)
+    return await run_in_threadpool(job)
 
 
 @app.post("/placement/{session_id}/finish")
@@ -416,7 +489,9 @@ async def transcribe(file: UploadFile = File(...), _: Principal = Depends(requir
     if not usable:
         raise HTTPException(status_code=503, detail=f"Speech recognition is not available: {reason}")
     try:
-        return stt.transcribe(data, file.filename).as_dict()
+        # Off the event loop: transcription takes seconds and would stall every other request.
+        transcription = await run_in_threadpool(stt.transcribe, data, file.filename)
+        return transcription.as_dict()
     except STTUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except STTError as exc:

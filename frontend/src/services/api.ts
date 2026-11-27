@@ -1,3 +1,4 @@
+import { createNdjsonReader } from '../lib/ndjson';
 import type {
   Activity, ActivityType, GrammarTopic, LearnerProfile, LearnerProgress, LearningRequestResponse, Lesson,
   PlacementReport, PlacementView, ProficiencyLevel, Recommendation, Skill, SubmissionResponse, SystemStatus,
@@ -58,26 +59,103 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError('network', 'network', 0);
   }
   if (!response.ok) {
-    let message = `Request failed (${response.status})`;
-    let code = `http_${response.status}`;
-    let detail: unknown;
-    try {
-      const body = await response.json() as { detail?: unknown };
-      detail = body.detail;
-      if (typeof body.detail === 'string') message = body.detail;
-      else if (Array.isArray(body.detail)) message = body.detail.map(d => (d as { msg?: string }).msg ?? '').join('; ');
-      else if (body.detail && typeof body.detail === 'object') {
-        const d = body.detail as { code?: string; message?: string };
-        if (d.code) code = d.code;
-        if (d.message) message = d.message;
-      }
-    } catch { /* keep the status message */ }
-    if (response.status === 401 && SESSION_CODES.has(code) && !path.startsWith('/auth/')) {
-      window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: code }));
-    }
-    throw new ApiError(message, code, response.status, detail);
+    let body: { detail?: unknown } = {};
+    try { body = await response.json() as { detail?: unknown }; } catch { /* keep the status message */ }
+    throw apiErrorFrom(response.status, body.detail, path);
   }
   return response.json() as Promise<T>;
+}
+
+/** ApiError from an HTTP status and FastAPI's `detail` (string, validation list or {code, message}). */
+function apiErrorFrom(status: number, detail: unknown, path: string): ApiError {
+  let message = `Request failed (${status})`;
+  let code = `http_${status}`;
+  if (typeof detail === 'string') message = detail;
+  else if (Array.isArray(detail)) message = detail.map(d => (d as { msg?: string }).msg ?? '').join('; ');
+  else if (detail && typeof detail === 'object') {
+    const d = detail as { code?: string; message?: string };
+    if (d.code) code = d.code;
+    if (d.message) message = d.message;
+  }
+  if (status === 401 && SESSION_CODES.has(code) && !path.startsWith('/auth/')) {
+    window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: code }));
+  }
+  return new ApiError(message, code, status, detail);
+}
+
+/** Progress of a recorded answer, as the server reports it. */
+export type RecordingStage = 'uploading' | 'recognising' | 'checking';
+export interface RecordingCallbacks {
+  /** The upload arrived (`recognising`) or the transcript is known (`checking`). */
+  onStage?: (stage: RecordingStage) => void;
+  /** What the learner said, as soon as speech recognition finishes (before grading). */
+  onTranscript?: (text: string) => void;
+}
+
+/** Longest a learner waits for a recorded answer before being asked to try again. */
+export const RECORDING_TIMEOUT_MS = Number(import.meta.env.VITE_RECORDING_TIMEOUT_MS) || 90_000;
+
+/**
+ * Upload a recording to a `?stream=true` route and follow its NDJSON events
+ * (`received` → `transcript` → `result` | `error`). Throws ApiError with code `timeout` when the
+ * server takes longer than RECORDING_TIMEOUT_MS, and `network` when it cannot be reached.
+ */
+async function postRecording<T>(path: string, form: FormData, callbacks: RecordingCallbacks = {}): Promise<T> {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = window.setTimeout(() => { timedOut = true; controller.abort(); }, RECORDING_TIMEOUT_MS);
+  const fail = (err: unknown): never => {
+    if (err instanceof ApiError) throw err;
+    throw timedOut ? new ApiError('timeout', 'timeout', 0) : new ApiError('network', 'network', 0);
+  };
+  try {
+    callbacks.onStage?.('uploading');
+    let response: Response;
+    try {
+      response = await fetch(`${BASE}${path}${path.includes('?') ? '&' : '?'}stream=true`, {
+        method: 'POST', body: form, credentials: 'same-origin', signal: controller.signal,
+        headers: { 'X-Faseeh-Request': '1' },
+      });
+    } catch (err) { return fail(err); }
+    if (!response.ok) {
+      // Refused before processing started (sign-in, ownership, upload size): a plain JSON error.
+      let body: { detail?: unknown } = {};
+      try { body = await response.json() as { detail?: unknown }; } catch { /* keep the status message */ }
+      throw apiErrorFrom(response.status, body.detail, path);
+    }
+    if (!response.body || !(response.headers.get('content-type') ?? '').includes('ndjson')) {
+      // A server without streaming support answers with the plain JSON body.
+      return await response.json() as T;
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    const lines = createNdjsonReader<{ event: string; text?: string; data?: unknown; status?: number; detail?: unknown }>();
+    for (;;) {
+      let chunk: ReadableStreamReadResult<Uint8Array>;
+      try { chunk = await reader.read(); } catch (err) { return fail(err); }
+      for (const event of lines.push(decoder.decode(chunk.value ?? new Uint8Array(), { stream: !chunk.done }))) {
+        if (event.event === 'received') callbacks.onStage?.('recognising');
+        else if (event.event === 'transcript') { callbacks.onTranscript?.(event.text ?? ''); callbacks.onStage?.('checking'); }
+        else if (event.event === 'result') return event.data as T;
+        else if (event.event === 'error') throw apiErrorFrom(event.status ?? 500, event.detail, path);
+      }
+      if (chunk.done) throw new ApiError('The connection closed before a result arrived.', 'network', 0);
+    }
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+/** Safari records MP4/AAC, other browsers WebM or Ogg Opus: name the upload after what it really is. */
+function recordingFilename(blob: Blob): string {
+  const type = blob.type.toLowerCase();
+  return type.includes('mp4') ? 'recording.m4a' : type.includes('ogg') ? 'recording.ogg' : 'recording.webm';
+}
+
+/** One id per recording, so a repeated upload of the same answer is never graded twice. */
+function newSubmissionId(): string {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
 const learnerPath = (learnerId: string, suffix: string) => `/learners/${encodeURIComponent(learnerId)}${suffix}`;
@@ -150,11 +228,12 @@ export const api = {
     request<LearningRequestResponse>(learnerPath(learnerId, '/request'), json({ message })),
   submit: (learnerId: string, input: { activity_id: string; answer?: string; transcript?: string; audio_reference?: string; submission_id?: string }) =>
     request<SubmissionResponse>(learnerPath(learnerId, '/submit'), json(input)),
-  submitAudio: (learnerId: string, activityId: string, blob: Blob, filename = 'recording.webm') => {
+  submitAudio: (learnerId: string, activityId: string, blob: Blob, callbacks?: RecordingCallbacks) => {
     const form = new FormData();
     form.append('activity_id', activityId);
-    form.append('file', blob, filename);
-    return request<SubmissionResponse>(learnerPath(learnerId, '/submit-audio'), { method: 'POST', body: form });
+    form.append('submission_id', newSubmissionId());
+    form.append('file', blob, recordingFilename(blob));
+    return postRecording<SubmissionResponse>(learnerPath(learnerId, '/submit-audio'), form, callbacks);
   },
   lesson: (activityId: string, useLlm = false) =>
     request<{ activity_id: string; lesson: Lesson | null }>(`/activities/${encodeURIComponent(activityId)}/lesson?use_llm=${useLlm}`),
@@ -171,11 +250,11 @@ export const api = {
   placementStatus: (sessionId: string, itemId?: string) => request<PlacementView>(`/placement/${sessionId}${itemId ? `?item=${encodeURIComponent(itemId)}` : ''}`),
   placementAnswer: (sessionId: string, input: { activity_id: string; answer?: string; transcript?: string; skip?: boolean }) =>
     request<PlacementView>(`/placement/${sessionId}/answer`, json(input)),
-  placementAnswerAudio: (sessionId: string, activityId: string, blob: Blob) => {
+  placementAnswerAudio: (sessionId: string, activityId: string, blob: Blob, callbacks?: RecordingCallbacks) => {
     const form = new FormData();
     form.append('activity_id', activityId);
-    form.append('file', blob, 'recording.webm');
-    return request<PlacementView>(`/placement/${sessionId}/answer-audio`, { method: 'POST', body: form });
+    form.append('file', blob, recordingFilename(blob));
+    return postRecording<PlacementView>(`/placement/${sessionId}/answer-audio`, form, callbacks);
   },
   placementFinish: (sessionId: string) => request<PlacementView>(`/placement/${sessionId}/finish`, { method: 'POST' }),
 };

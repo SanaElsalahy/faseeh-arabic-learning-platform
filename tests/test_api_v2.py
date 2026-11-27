@@ -74,6 +74,65 @@ def test_speech_transcribe_and_submit_audio(client):
     assert bad.status_code == 400
 
 
+def _ndjson_events(response) -> list[dict]:
+    import json
+    return [json.loads(line) for line in response.text.splitlines() if line.strip()]
+
+
+def test_submit_audio_streams_transcript_before_result(client):
+    """?stream=true: the learner gets 'received', then what was heard, then the graded result."""
+    import app.main as main_module
+    activity = client.post("/learners/u/activities", json={"skill": "speaking", "level": "A1", "activity_type": "sentence"}).json()["activity"]
+    target = main_module.supervisor.find_activity(activity["activity_id"]).expected_answer
+    set_stt(MockSTT(target))
+    response = client.post("/learners/u/submit-audio?stream=true", data={"activity_id": activity["activity_id"]},
+                           files={"file": ("a.wav", io.BytesIO(WAV), "audio/wav")})
+    assert response.status_code == 200 and response.headers["content-type"].startswith("application/x-ndjson")
+    events = _ndjson_events(response)
+    assert [e["event"] for e in events] == ["received", "transcript", "result"]
+    assert events[1]["text"] == target
+    result = events[2]["data"]
+    # Same body as the non-streaming route, still reviewed by the Critic and applied by Progress.
+    assert result["result"]["correct"] is True and result["transcript"] == target
+    assert result["critic"]["decision"] == "approved" and result["state_updated"] is True
+
+
+def test_submit_audio_stream_reports_errors_as_events(client):
+    response = client.post("/learners/u/submit-audio?stream=true", data={"activity_id": "no_such_activity"},
+                           files={"file": ("a.wav", io.BytesIO(WAV), "audio/wav")})
+    events = _ndjson_events(response)
+    assert events[0]["event"] == "received" and events[-1]["event"] == "error"
+    assert events[-1]["status"] == 404
+
+
+def test_submit_audio_stream_reports_bad_audio(client):
+    activity = client.post("/learners/u/activities", json={"skill": "speaking", "level": "A1", "activity_type": "sentence"}).json()["activity"]
+    set_stt(MockSTT("مرحبا"))
+    response = client.post("/learners/u/submit-audio?stream=true", data={"activity_id": activity["activity_id"]},
+                           files={"file": ("a.txt", io.BytesIO(b"x" * 3000), "text/plain")})
+    events = _ndjson_events(response)
+    assert events[-1]["event"] == "error" and events[-1]["status"] == 400
+    assert not any(e["event"] == "transcript" for e in events)
+
+
+def test_submit_audio_duplicate_submission_is_not_processed_twice(client):
+    import app.main as main_module
+    activity = client.post("/learners/u/activities", json={"skill": "speaking", "level": "A1", "activity_type": "sentence"}).json()["activity"]
+    target = main_module.supervisor.find_activity(activity["activity_id"]).expected_answer
+    calls = []
+
+    class CountingSTT(MockSTT):
+        def transcribe(self, data, filename=None):
+            calls.append(1)
+            return super().transcribe(data, filename)
+
+    set_stt(CountingSTT(target))
+    form = {"activity_id": activity["activity_id"], "submission_id": "rec-1"}
+    first = client.post("/learners/u/submit-audio", data=form, files={"file": ("a.wav", io.BytesIO(WAV), "audio/wav")}).json()
+    again = client.post("/learners/u/submit-audio", data=form, files={"file": ("a.wav", io.BytesIO(WAV), "audio/wav")}).json()
+    assert first["duplicate"] is False and again["duplicate"] is True and len(calls) == 1
+
+
 def test_submission_idempotency_and_level_endpoint(client):
     import app.main as main_module
     activity = client.post("/learners/u/activities", json={"skill": "grammar", "level": "A1"}).json()["activity"]

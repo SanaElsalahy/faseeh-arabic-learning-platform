@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ActivityBody, AnswerForm, ContentBadges } from '../components/ActivityView';
-import { ErrorState, LoadingState, ProcessingState } from '../components/FeedbackStates';
+import { ErrorState, LoadingState, ProcessingState, RecordingProgress } from '../components/FeedbackStates';
 import { Icon } from '../components/Icon';
 import { PageHeading } from '../components/PageHeading';
 import { errorMessage, skillName, useI18n } from '../i18n';
-import { api } from '../services/api';
+import { api, type RecordingStage } from '../services/api';
 import { SKILL_ICONS } from '../components/SkillProgressCard';
 import { PRIMARY_SKILLS, type PlacementReport, type PlacementView } from '../types/api';
 
@@ -35,6 +35,8 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
   const [view, setView] = useState<PlacementView | null>(null);
   const [latest, setLatest] = useState<PlacementReport | null>(null);
   const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState<RecordingStage | null>(null);
+  const [heard, setHeard] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -83,14 +85,15 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
 
   async function answer(input: { answer?: string; transcript?: string; blob?: Blob; skip?: boolean }) {
     if (!view?.activity) return;
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setHeard(null);
+    if (input.blob) setStage('uploading');
     try {
       const next = input.blob
-        ? await api.placementAnswerAudio(view.session_id, view.activity.activity_id, input.blob)
+        ? await api.placementAnswerAudio(view.session_id, view.activity.activity_id, input.blob, { onStage: setStage, onTranscript: setHeard })
         : await api.placementAnswer(view.session_id, { activity_id: view.activity.activity_id, answer: input.answer, transcript: input.transcript, skip: input.skip });
       applyView(next);
     } catch (err) { setError(errorMessage(err, 'error.submit', lang)); }
-    finally { setBusy(false); }
+    finally { setBusy(false); setStage(null); setHeard(null); }
   }
 
   async function finishEarly() {
@@ -104,6 +107,7 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
   if (loading) return <LoadingState />;
 
   const counts: Record<string, number> = { reading: 6, writing: 5, listening: 6, speaking: 5 };
+  const totalQuestions = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const items = view?.items ?? [];
   const revisiting = view?.revisiting ?? null;
   const current = items.find(item => item.status === 'current');
@@ -112,8 +116,34 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
     <PageHeading eyebrow={t('placement.eyebrow')} title={t('placement.title')} description={t('placement.description')} />
     {error && <ErrorState message={error} />}
     {!view && <section className="surface-card placement-intro">
+      <div className="placement-facts">
+        <span className="placement-fact placement-fact--time"><Icon name="clock" size={17} /><strong>{t('placement.duration')}</strong></span>
+        <span className="placement-fact"><Icon name="flag" size={16} />{t('placement.questionCount', { n: totalQuestions })}</span>
+      </div>
       <div className="placement-steps">{PRIMARY_SKILLS.map((skill, i) => <div className="placement-step" key={skill}><span>{i + 1}</span><strong>{skillName(skill, lang)}</strong><small>{t('placement.items', { n: counts[skill] })}</small></div>)}</div>
-      <p>{t('placement.intro')}</p>
+      <h3 className="placement-how__title">{t('placement.howTitle')}</h3>
+      <ul className="placement-how">
+        <li className="placement-how__item placement-how__item--wide">
+          <span className="placement-how__icon"><Icon name="compass" size={18} /></span>
+          <div><strong>{t('placement.adaptiveTitle')}</strong><p>{t('placement.adaptiveBody')}</p>
+            <div className="adaptive-rule">
+              <span className="adaptive-rule__chip adaptive-rule__chip--up"><Icon name="check" size={14} /> {t('placement.adaptiveRight')}</span>
+              <span className="adaptive-rule__chip adaptive-rule__chip--down"><span aria-hidden="true">✕</span> {t('placement.adaptiveWrong')}</span>
+            </div></div>
+        </li>
+        <li className="placement-how__item">
+          <span className="placement-how__icon"><Icon name="book" size={18} /></span>
+          <div><strong>{t('placement.checkedTitle')}</strong><p>{t('placement.checkedBody')}</p></div>
+        </li>
+        <li className="placement-how__item">
+          <span className="placement-how__icon"><Icon name="spark" size={18} /></span>
+          <div><strong>{t('placement.scoredTitle')}</strong><p>{t('placement.scoredBody')}</p></div>
+        </li>
+        <li className="placement-how__item placement-how__item--wide">
+          <span className="placement-how__icon"><Icon name="leaf" size={18} /></span>
+          <div><strong>{t('placement.relaxTitle')}</strong><p>{t('placement.relaxBody')}</p></div>
+        </li>
+      </ul>
       <div className="result-card__actions"><button className="button button--primary" onClick={() => void start()} disabled={busy}><Icon name="flag" size={17} /> {latest ? t('home.retakePlacement') : t('onboarding.placementStart')}</button></div>
       {latest && <PlacementReportView report={latest} />}
     </section>}
@@ -139,7 +169,7 @@ export function PlacementPage({ learnerId, onFinished }: { learnerId: string; on
         <ActivityBody activity={view.activity} />
         {/* key: each question gets a fresh form, so the previous answer is never carried over */}
         <AnswerForm key={view.activity.activity_id} activity={view.activity} busy={busy} done={false} onSubmit={answer} initialAnswer={revisiting?.answer} />
-        {busy && <ProcessingState label={t('placement.saving')} />}
+        {busy && (stage ? <RecordingProgress stage={stage} heard={heard} /> : <ProcessingState label={t('placement.saving')} />)}
         <div className="result-card__actions">{!revisiting && <button className="text-link" onClick={() => void answer({ skip: true })} disabled={busy}>{t('placement.skip')}</button>}<button className="text-link" onClick={() => void finishEarly()} disabled={busy}>{t('placement.finishEarly')}</button></div>
         <p className="inline-note">{t('placement.resultsAtEnd')}</p>
       </article>

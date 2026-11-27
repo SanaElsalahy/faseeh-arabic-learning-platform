@@ -37,8 +37,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from app.content.models import CEFR_LEVELS
-from app.speech import pronunciation
-from app.speech.pronunciation import PRONUNCIATION_TASKS
+from app.speech.recognition import recognise_recording
 from app.schemas.responses import Activity, HIDDEN_ACTIVITY_FIELDS, Skill
 from app.services.learner_model import level_for_value, mastery_for_level
 from app.schemas.responses import ProficiencyLevel
@@ -262,19 +261,10 @@ class PlacementEngine:
         item.correct, item.held_for_review, item.score, item.critic_decision = None, False, None, None
         asr: dict[str, Any] = {}
         if audio_bytes:
-            stt = self.supervisor.stt_service()
-            usable, reason = stt.available()
-            if not usable:
-                from app.speech.stt import STTUnavailable
-                raise STTUnavailable(f"Speech recognition is not available: {reason}")
-            transcription = stt.transcribe(audio_bytes, audio_filename)
+            # Same path as practice: Whisper and the phoneme model in parallel, transcript announced early.
+            transcription, asr = recognise_recording(self.supervisor.stt_service(), audio_bytes,
+                                                     audio_filename, activity.task)
             transcript = transcription.text
-            asr = transcription.as_dict()
-            asr.pop("segments", None)
-            if activity.task in PRONUNCIATION_TASKS:
-                phonemes = pronunciation.recognise(audio_bytes)
-                if phonemes is not None:
-                    asr["phonemes"] = phonemes
         item.answer = answer
         item.transcript = transcript
         item.skipped = bool(skip) or not ((answer or "").strip() or (transcript or "").strip())

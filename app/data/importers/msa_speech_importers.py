@@ -288,9 +288,9 @@ class ArabicSpeechCorpusImporter(SpeechCorpusImporter):
     speaker_note = "Professional voice reading Modern Standard Arabic (studio recording)"
     # No A2: the corpus is formal/technical prose, and its short clips are sentence fragments
     # ("dual- and quad-core processors") that only look easy by length. C1 includes the long C2 clips.
-    listening_quota = {"B1": 14, "B2": 16, "C1": 24}
+    listening_quota = {"B1": 14, "B2": 16, "C1": 36}
     long_c2_seconds = 16.0
-    long_c2_quota = 12
+    long_c2_quota = 20
     phonetic_transcripts = True
     DATASET = "tunis-ai/arabic_speech_corpus"
 

@@ -1,9 +1,19 @@
-{"source": "asc", "source_id": "asc_b53732fee2", "reason": "audio_transcript_mismatch", "detail": "wer 0.375, length ratio 1.25: heard «وتضاف إلى ذلك مناجم الفحم وصناعة الأخشاب والألو من يوم»"}
-{"source": "asc", "source_id": "asc_430539a3ba", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.5: heard «و يهدئ الأعصابة»"}
-{"source": "asc", "source_id": "asc_498619eb7e", "reason": "audio_unusable", "detail": "duration 26.08"}
-{"source": "asc", "source_id": "asc_85a6ea1032", "reason": "audio_unusable", "detail": "duration 20.1"}
-{"source": "asc", "source_id": "asc_62d1cbdbde", "reason": "audio_unusable", "detail": "duration 20.85"}
+{"source": "asc", "source_id": "asc_f136499961", "reason": "audio_transcript_mismatch", "detail": "wer 0.286, length ratio 1.0: heard «و يلعب غداً أيضاً لنسمع سانت اتيان»"}
+{"source": "asc", "source_id": "asc_b953d1ad32", "reason": "audio_transcript_mismatch", "detail": "wer 0.286, length ratio 0.86: heard «الافئة تحت الضوء لديها مقابر خاصة»"}
+{"source": "asc", "source_id": "asc_f2330099db", "reason": "audio_unusable", "detail": "duration 27.17"}
+{"source": "asc", "source_id": "asc_b042ee94ea", "reason": "audio_unusable", "detail": "duration 22.09"}
 {"source": "asc", "source_id": "asc_1a94e09a23", "reason": "audio_unusable", "detail": "duration 31.41"}
-{"source": "asc", "source_id": "asc_f4d45f454d", "reason": "audio_unusable", "detail": "duration 20.22"}
-{"source": "asc", "source_id": "asc_e5248f8441", "reason": "audio_unusable", "detail": "duration 20.87"}
+{"source": "asc", "source_id": "asc_ac5645e0cf", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.79: heard «وستمتد عمليات المسح على مساحة 4 .612 كم وستتم في منطقة عمليات الوفرة الموجودة ضمن الأراضي المقسمة مع السعودية.»"}
+{"source": "asc", "source_id": "asc_498619eb7e", "reason": "audio_unusable", "detail": "duration 26.08"}
+{"source": "asc", "source_id": "asc_1943f9bcef", "reason": "audio_unusable", "detail": "duration 21.16"}
 {"source": "asc", "source_id": "asc_31c5c5ec56", "reason": "audio_transcript_mismatch", "detail": "wer 0.318, length ratio 1.18: heard «كيف تتصرف لتوقف تصاق تشعركة وتحافظ على ما تبقى منه أو رد موقع جيزا دي هايت تيبس الألماني الإلكتروني المختص بالصحة نصائح »"}
+{"source": "asc", "source_id": "asc_2392121eac", "reason": "audio_unusable", "detail": "duration 21.84"}
+{"source": "asc", "source_id": "asc_e7e198e50e", "reason": "audio_unusable", "detail": "duration 28.78"}
+{"source": "asc", "source_id": "asc_85a6ea1032", "reason": "audio_unusable", "detail": "duration 20.1"}
+{"source": "asc", "source_id": "asc_6d73addd08", "reason": "audio_unusable", "detail": "duration 21.3"}
+{"source": "asc", "source_id": "asc_a83d630e6e", "reason": "audio_unusable", "detail": "duration 22.33"}
+{"source": "asc", "source_id": "asc_2c8a36ead9", "reason": "audio_unusable", "detail": "duration 25.92"}
+{"source": "asc", "source_id": "asc_5ac21e860f", "reason": "audio_unusable", "detail": "duration 22.55"}
+{"source": "asc", "source_id": "asc_62d1cbdbde", "reason": "audio_unusable", "detail": "duration 20.85"}
+{"source": "asc", "source_id": "asc_5500ef984a", "reason": "audio_unusable", "detail": "duration 20.01"}
+{"source": "asc", "source_id": "asc_f4d45f454d", "reason": "audio_unusable", "detail": "duration 20.22"}

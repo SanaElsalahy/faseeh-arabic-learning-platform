@@ -41,6 +41,7 @@ Edit `.env` yourself; never commit it or paste keys into chat or tickets.
 | `GEMINI_THINKING_LEVEL` | speed | default `low`; set empty to disable |
 | `DEVELOPER_KEY` (≥ 32 chars), `DEVELOPER_USERNAMES` | developer dashboard sign-in | generate: `.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"` |
 | `FASEEH_DEVELOPER_MODE` | Streamlit developer pages | `true` shows them; note that one Streamlit test expects `false` |
+| `PRONUNCIATION_ENABLED` | read-aloud pronunciation feedback | default `true`; the phoneme model (~1.3 GB) downloads on the first spoken answer and needs ~1.3 GB RAM |
 | `LEARNER_DB_PATH` | database location | default `var/faseeh_learners.sqlite3` |
 
 ## 4. Database
@@ -86,7 +87,7 @@ In the browser: create an account → take the placement test → open Reading �
 ## 7. Tests
 
 ```powershell
-$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q        # 746 tests, offline, ~2 min
+$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q        # 847 tests, offline, ~2 min
 python -m app.data.importers.cli validate                      # content and audio integrity
 python -m app.evaluation.run --offline                         # benchmark -> docs/reports/
 cd frontend; npm test; npm run build                           # 36 tests + type check + build
@@ -99,7 +100,11 @@ python -m app.data.importers.cli import            # rebuild from local caches (
 python -m app.data.importers.cli import --online   # also download missing audio and check new clips (~15–30 min)
 ```
 
-Run the full import, not `--only`, so other sources' quarantine files are kept. Raw caches live in
+Run the full import, not `--only`, so other sources' quarantine files are kept.
+
+Level review: `python -m app.content.level_review ai` (rates new corpus items with Gemini, cached),
+`python -m app.content.level_review learners` (after a pilot, from real answers), then re-import.
+Pilot with real users: `docs/pilot-testing.md`. Raw caches live in
 `data/raw_cache/` (git-ignored); reviewed decisions are committed in
 `app/data/learning_content/manifests/` (`clip_review.json`, `topic_review.json`,
 `speaker_screening.json`).

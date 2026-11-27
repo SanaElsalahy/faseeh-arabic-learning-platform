@@ -23,6 +23,9 @@ from typing import Annotated, Any, Optional, TypedDict
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from app.speech import pronunciation
+from app.speech.pronunciation import PRONUNCIATION_TASKS
+
 from app.agents.content_agent import NoContentError
 from app.agents.intent import understand
 from app.data.exercises import ACTIVITIES_BY_ID, ACTIVITY_CATALOG
@@ -184,6 +187,12 @@ def build_graph(supervisor: Any, *, checkpointer: Any = None):
         transcription = stt.transcribe(data, state.get("audio_filename"))
         asr = transcription.as_dict()
         asr.pop("segments", None)
+        activity = state.get("activity")
+        if activity is not None and activity.task in PRONUNCIATION_TASKS:
+            # Sounds heard by the phoneme model (no language model), for pronunciation feedback.
+            phonemes = pronunciation.recognise(data)
+            if phonemes is not None:
+                asr["phonemes"] = phonemes
         # Plain JSON types only: the checkpointer cannot serialise numpy scalars from speech models.
         asr = json.loads(json.dumps(asr, default=lambda value: value.item() if hasattr(value, "item") else str(value)))
         return {"transcript": transcription.text, "asr": asr, "audio_bytes": None,

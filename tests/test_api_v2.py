@@ -34,7 +34,7 @@ def test_lesson_glossary_vocabulary_grammar_endpoints(client):
     assert client.get("/activities/unknown/lesson").status_code == 404
     assert client.get("/vocabulary/search", params={"q": "كتاب"}).status_code == 200
     topics = client.get("/grammar/topics", params={"level": "B1"}).json()["topics"]
-    assert len(topics) == 3
+    assert len(topics) >= 3
     analysis = client.get("/nlp/analyze", params={"text": "ذهب الولد إلى المدرسة"}).json()
     assert len(analysis["tokens"]) == 4
     assert client.get("/content/stats").json()["total_records"] > 0

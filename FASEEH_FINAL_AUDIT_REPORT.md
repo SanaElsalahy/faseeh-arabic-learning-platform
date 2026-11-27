@@ -128,9 +128,8 @@ and/or live run listed in section 9.
 
 | Issue | Why not fixed now | Recommendation |
 |---|---|---|
-| No pronunciation or fluency scoring | Needs phoneme-level alignment and a reference model; a transcript cannot show it | Keep the UI statement; future: forced alignment (e.g. MMS/wav2vec2 Arabic) |
-| CEFR levels are estimated, not validated | Requires calibration with real learners | Keep the "estimate" wording everywhere (done) |
-| Content bank small at some levels (e.g. 3 grammar topics per level, 12 C1/C2 listening clips) | Licence-cleared, human-recorded content is the bottleneck | Team-authored items reviewed by an Arabic teacher |
+| Pronunciation of scenarios (free speech) and prosody | Phoneme comparison needs a known target text; stress/intonation need a different model | Read-aloud pronunciation is now scored (section 13); scenarios stay word-based |
+| CEFR levels not yet calibrated on real learners | Needs the pilot's answers | Calibration tool and pilot guide added (section 13); run after the pilot |
 | Streamlit duplicates part of the React app | It is the team's local testing tool; removing it would lose working features | Keep as developer tool (stated in README) |
 | Dormant TTS code (`/speech/tts`, Streamlit `browser_voice`) | No learner item uses it; removing it touches teammates' files | Remove after the demo |
 | `pip-audit` not run | Not installed; adding tools was out of scope | Run `pip install pip-audit; pip-audit` before submission |
@@ -237,8 +236,71 @@ done or verified** in this audit. Steps are in `FASEEH_FINAL_HANDOVER.md`.
 ## 12. Remaining risks
 
 1. Free writing and speaking scenarios depend on Gemini; when it is down they are held for review.
-2. Placement and CEFR labels are estimates from corpus statistics, not a validated test.
-3. Pronunciation is not assessed.
-4. Content volume at higher levels is limited; a teacher review of team drafts is still pending.
+2. CEFR labels are corpus estimates cross-checked by an AI rater; learner calibration needs the pilot.
+3. Pronunciation feedback is automatic (validated on 30 native recordings, not yet on learners);
+   prosody is not assessed.
+4. Team drafts (107 items) still need a teacher's approval; C2 reading and writing remain small.
 5. The meaning check depends on the LLM's judgement; it is constrained (same meaning only) and the
    Critic re-checks it, but it can still be wrong on edge cases.
+
+---
+
+## 13. Follow-up (27 Nov 2026, evening): the three weaknesses
+
+### Pronunciation scoring — now implemented for read-aloud items
+
+- **How:** a separate acoustic model writes down the *sounds* it hears (no language model, so it
+  does not "correct" mispronunciations the way Whisper does):
+  `MostafaMaroof/wav2vec2-arabic-phoneme-asr` (Apache-2.0, wav2vec2-XLSR-53 fine-tuned on the Arabic
+  Speech Corpus and IqraEval; 3–9 % phoneme error on its test sets). A new phonetiser
+  (`app/speech/pronunciation.py`, written for this project) turns the vowelled target sentence into
+  the expected sounds (sun/moon letters, hamzat al-wasl, tanween, long vowels, silent alifs; final
+  case endings optional). Weighted alignment gives a 0–1 score and word-level feedback such as
+  "In «الحَدِيقَةِ», ح sounded like ه".
+- **Verdict:** a read-aloud passes when the words are recognised (WER ≤ 0.25) **and** pronunciation
+  ≥ 0.6. The Critic recomputes both independently from the stored transcript and phonemes.
+- **Validation on 30 human recordings (Nahw.ai, Arabic Speech Corpus, Common Voice):** correct
+  readings 0.87–1.00 (median 0.97); a recording of a different sentence ≤ 0.27 (median 0.09);
+  planted consonant errors found in the right word 28/28; planted vowel errors noticed 21/29;
+  false consonant findings on correct readings 4 in 30 clips. Not yet validated on learner speech.
+- **Live:** full pipeline (Whisper + phoneme model + agent + Critic) 3.8 s per answer after a
+  one-time 25 s model load; a wrong recording scored 0.0 with specific feedback.
+- **Limits (shown in the app):** sounds only — no stress, rhythm or intonation; scenarios are
+  judged on words; automatic feedback can occasionally be wrong. Switch off with
+  `PRONUNCIATION_ENABLED=false`.
+
+### CEFR levels — independent second opinion now, learner calibration ready for the pilot
+
+- **AI rater** (`python -m app.content.level_review ai`): Gemini rated all 596 corpus items without
+  seeing the corpus estimate. Agreement: 35 % exact, 74 % within one band. Where they differ by two
+  bands or more the item moves to the midpoint (rounded towards harder): **135 items moved**, mostly
+  easier (e.g. «صوت بتي جميل» "Betty's voice is beautiful" had been C1 because the name was not in
+  the word list). Listening levels set by clip length/speed are kept (the rater reads text only).
+  Both opinions are recorded in each item's `level_note` and in `manifests/level_review.json`.
+- **Learner calibration** (`python -m app.content.level_review learners`): from real answers
+  (practice + placement) it moves an item one level when ≥ 8 placed learners answered it and the
+  evidence is clear. Ready to run after the pilot (`docs/pilot-testing.md`). Tested with synthetic
+  data; **no real learner data exists yet**, so levels are still estimates.
+
+### Content volume
+
+- **+25 team items** (Gemini-reviewed, labelled Team draft): 8 reading passages (A1–B1, C2) with 3
+  questions each, 5 writing prompts (A1–B1), 6 speaking scenarios with vowelled example answers
+  (A1–C2), 6 grammar topics (one per level, 4 exercises each).
+- **Topic filter bug fixed:** «له» / «لهم» ("for him/them") were read as «الله» / «اللهم», wrongly
+  rejecting ordinary sentences; 34 records came back. Six political/religious listening clips found
+  in a second manual read were rejected.
+- **More human audio:** C1/C2 listening 12/12 → 16/20 clips (Arabic Speech Corpus, Whisper-checked).
+- **Result:** 885 records (was 826). Reading comprehension A1–B1: 4 → 10 questions per level; grammar
+  3 → 4 topics per level; speaking scenarios 2 → 3 per level; C2 reading 9 items after the review.
+
+### Sharing with real users
+
+`docs/pilot-testing.md`: HTTPS tunnel from one laptop (verified locally: tunnel host allowed,
+unknown hosts refused, sign-up with a Secure cookie, foreign origins refused) or a Zeabur deployment;
+what to tell testers; how to calibrate levels afterwards.
+
+### Tests
+
+847 backend tests pass (+101 since the first audit commit: pronunciation, level review, retakes,
+meaning check). Frontend 36 tests, type check and build pass.

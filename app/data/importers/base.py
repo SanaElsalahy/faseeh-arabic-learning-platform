@@ -21,6 +21,7 @@ from typing import Any, Iterable, Optional
 from pydantic import ValidationError
 
 from app.config import CONTENT_ROOT, get_settings
+from app.content.level_review import adjusted_level
 from app.content.leveling import LevelEstimator
 from app.content.models import ContentRecord, ReviewStatus, parse_record
 from app.content.topic_filter import record_topic
@@ -178,6 +179,12 @@ class BaseImporter(ABC):
             self.reject(raw.get("source_id") or raw.get("id", "?"), f"topic_{topic}",
                         "religious or political content", raw.get("content") or raw.get("prompt"))
             return None
+        if raw.get("id") and raw.get("level") and "at natural speed" not in (raw.get("level_note") or ""):
+            # (Listening levels set by clip length and speed are kept: the AI rater reads text only.)
+            # Reviewed levels: learner calibration first, then the independent AI rater (see level_review).
+            level, note = adjusted_level(raw["id"], raw["level"])
+            if note:
+                raw = {**raw, "level": level, "level_note": f"{raw.get('level_note') or ''}; {note}".lstrip("; ")}
         key = (raw.get("skill", ""), raw.get("task", "") + "|" +
                comparison_text(dedupe_key if dedupe_key is not None else raw.get("content", "")))
         if key in self._seen:

@@ -37,6 +37,8 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from app.content.models import CEFR_LEVELS
+from app.speech import pronunciation
+from app.speech.pronunciation import PRONUNCIATION_TASKS
 from app.schemas.responses import Activity, HIDDEN_ACTIVITY_FIELDS, Skill
 from app.services.learner_model import level_for_value, mastery_for_level
 from app.schemas.responses import ProficiencyLevel
@@ -269,6 +271,10 @@ class PlacementEngine:
             transcript = transcription.text
             asr = transcription.as_dict()
             asr.pop("segments", None)
+            if activity.task in PRONUNCIATION_TASKS:
+                phonemes = pronunciation.recognise(audio_bytes)
+                if phonemes is not None:
+                    asr["phonemes"] = phonemes
         item.answer = answer
         item.transcript = transcript
         item.skipped = bool(skip) or not ((answer or "").strip() or (transcript or "").strip())
@@ -294,7 +300,7 @@ class PlacementEngine:
             item.score = result.score
             item.evidence = result.evidence[:300]
             item.metrics = {k: v for k, v in result.metrics.items() if k in
-                            ("wer", "word_accuracy", "task_completed", "words", "topic")}
+                            ("wer", "word_accuracy", "task_completed", "words", "topic", "pronunciation_score")}
             if approved and result.correct is not None:
                 item.correct = bool(result.correct)
             else:

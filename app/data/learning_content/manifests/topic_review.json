@@ -1,5 +1,5 @@
 {
- "reviewed_by": "Claude (manual read of every audio transcript in the app), 24 Nov 2026",
+ "reviewed_by": "Claude (manual read of every audio transcript in the app), 24 Nov 2026; second manual read of all speech-corpus listening texts, 27 Nov 2026",
  "note": "Phrases (matched as a word sequence, spelling-folded) whose sentences carry a political or religious undertone that the vocabulary check misses. Add a line to exclude more.",
  "rejected": [
   {
@@ -105,6 +105,30 @@
   {
    "text": "استثمارات مباشرة من الدول الخليجية",
    "reason": "political/economic dispute"
+  },
+  {
+   "text": "شهد حالات تعذيب حسب منظمات حقوقية",
+   "reason": "political (torture, human-rights organisations)"
+  },
+  {
+   "text": "الانخراط في معسكرات تدريب",
+   "reason": "political/military undertone (training camps)"
+  },
+  {
+   "text": "اتفاقية دايتون",
+   "reason": "political (Dayton peace agreement, Bosnian war)"
+  },
+  {
+   "text": "نصحوا عائلة مانديلا",
+   "reason": "political figure (Mandela)"
+  },
+  {
+   "text": "عرش الملكة بلقيس",
+   "reason": "religious association (Queen of Sheba)"
+  },
+  {
+   "text": "قد بنيت بعد تفكر ودراسة",
+   "reason": "religious argument from design"
   }
  ]
 }

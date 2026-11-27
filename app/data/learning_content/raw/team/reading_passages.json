@@ -1,56 +1,466 @@
 [
   {
-    "id": "rd_a1_family", "level": "A1", "title": "أسرتي", "topic": "family",
+    "id": "rd_a1_family",
+    "level": "A1",
+    "title": "أسرتي",
+    "topic": "family",
     "arabic": "اسمي سامي. أنا طالب. أسكن في بيت صغير مع أسرتي. أبي معلّم وأمّي طبيبة. عندي أخت واحدة، اسمها ليلى.",
     "english": "My name is Sami. I am a student. I live in a small house with my family. My father is a teacher and my mother is a doctor. I have one sister; her name is Layla.",
     "questions": [
-      {"question": "ما مهنة الأب؟", "answer": "معلّم", "choices": ["معلّم", "طبيب", "طالب"]},
-      {"question": "ما اسم أخت سامي؟", "answer": "ليلى", "choices": ["ليلى", "سلمى", "مريم"]}
+      {
+        "question": "ما مهنة الأب؟",
+        "answer": "معلّم",
+        "choices": [
+          "معلّم",
+          "طبيب",
+          "طالب"
+        ]
+      },
+      {
+        "question": "ما اسم أخت سامي؟",
+        "answer": "ليلى",
+        "choices": [
+          "ليلى",
+          "سلمى",
+          "مريم"
+        ]
+      }
     ]
   },
   {
-    "id": "rd_a1_school", "level": "A1", "title": "مدرستي", "topic": "school",
+    "id": "rd_a1_school",
+    "level": "A1",
+    "title": "مدرستي",
+    "topic": "school",
     "arabic": "هذه مدرستي. المدرسة كبيرة وجميلة. في الصفّ عشرون طالبًا. أحبّ درس اللغة العربية. المعلّمة لطيفة.",
     "english": "This is my school. The school is big and beautiful. There are twenty students in the class. I like the Arabic lesson. The teacher is kind.",
     "questions": [
-      {"question": "كم طالبًا في الصفّ؟", "answer": "عشرون", "choices": ["عشرون", "عشرة", "ثلاثون"]},
-      {"question": "أيّ درس يحبّ الكاتب؟", "answer": "درس اللغة العربية", "choices": ["درس اللغة العربية", "درس الرياضيات", "درس الرسم"]}
+      {
+        "question": "كم طالبًا في الصفّ؟",
+        "answer": "عشرون",
+        "choices": [
+          "عشرون",
+          "عشرة",
+          "ثلاثون"
+        ]
+      },
+      {
+        "question": "أيّ درس يحبّ الكاتب؟",
+        "answer": "درس اللغة العربية",
+        "choices": [
+          "درس اللغة العربية",
+          "درس الرياضيات",
+          "درس الرسم"
+        ]
+      }
     ]
   },
   {
-    "id": "rd_a2_friday", "level": "A2", "title": "يوم الجمعة", "topic": "daily life",
+    "id": "rd_a2_friday",
+    "level": "A2",
+    "title": "يوم الجمعة",
+    "topic": "daily life",
     "arabic": "في يوم الجمعة أستيقظ في الساعة الثامنة. أتناول الفطور مع أسرتي ثمّ نذهب إلى الحديقة. نلعب كرة القدم ونأكل الغداء هناك. في المساء أزور جدّي وجدّتي.",
     "english": "On Friday I wake up at eight o'clock. I have breakfast with my family, then we go to the park. We play football and eat lunch there. In the evening I visit my grandfather and grandmother.",
     "questions": [
-      {"question": "متى يستيقظ الكاتب يوم الجمعة؟", "answer": "في الساعة الثامنة", "choices": ["في الساعة الثامنة", "في الساعة السادسة", "في الساعة العاشرة"]},
-      {"question": "من يزور الكاتب في المساء؟", "answer": "جدّه وجدّته", "choices": ["جدّه وجدّته", "صديقه", "معلّمه"]}
+      {
+        "question": "متى يستيقظ الكاتب يوم الجمعة؟",
+        "answer": "في الساعة الثامنة",
+        "choices": [
+          "في الساعة الثامنة",
+          "في الساعة السادسة",
+          "في الساعة العاشرة"
+        ]
+      },
+      {
+        "question": "من يزور الكاتب في المساء؟",
+        "answer": "جدّه وجدّته",
+        "choices": [
+          "جدّه وجدّته",
+          "صديقه",
+          "معلّمه"
+        ]
+      }
     ]
   },
   {
-    "id": "rd_a2_market", "level": "A2", "title": "في السوق", "topic": "shopping",
+    "id": "rd_a2_market",
+    "level": "A2",
+    "title": "في السوق",
+    "topic": "shopping",
     "arabic": "ذهبت مريم إلى السوق صباحًا. اشترت خبزًا وحليبًا وبعض الفواكه. كان التفّاح رخيصًا لكنّ العنب كان غاليًا. دفعت مريم عشرين دينارًا ثمّ رجعت إلى البيت.",
     "english": "Maryam went to the market in the morning. She bought bread, milk and some fruit. The apples were cheap but the grapes were expensive. Maryam paid twenty dinars and then went back home.",
     "questions": [
-      {"question": "ماذا كان غاليًا؟", "answer": "العنب", "choices": ["العنب", "التفّاح", "الخبز"]},
-      {"question": "كم دفعت مريم؟", "answer": "عشرين دينارًا", "choices": ["عشرين دينارًا", "عشرة دنانير", "خمسين دينارًا"]}
+      {
+        "question": "ماذا كان غاليًا؟",
+        "answer": "العنب",
+        "choices": [
+          "العنب",
+          "التفّاح",
+          "الخبز"
+        ]
+      },
+      {
+        "question": "كم دفعت مريم؟",
+        "answer": "عشرين دينارًا",
+        "choices": [
+          "عشرين دينارًا",
+          "عشرة دنانير",
+          "خمسين دينارًا"
+        ]
+      }
     ]
   },
   {
-    "id": "rd_b1_remote_work", "level": "B1", "title": "العمل عن بُعد", "topic": "work",
+    "id": "rd_b1_remote_work",
+    "level": "B1",
+    "title": "العمل عن بُعد",
+    "topic": "work",
     "arabic": "في السنوات الأخيرة صار كثير من الموظفين يعملون من بيوتهم. يقول بعضهم إنّ العمل عن بُعد يوفّر الوقت والمال لأنهم لا يحتاجون إلى المواصلات. لكنّ آخرين يشعرون بالوحدة ويفضّلون لقاء زملائهم في المكتب. لذلك اختارت بعض الشركات نظامًا يجمع بين الطريقتين.",
     "english": "In recent years many employees have started working from home. Some of them say that remote work saves time and money because they do not need transport. Others, however, feel lonely and prefer meeting their colleagues in the office. For this reason some companies have chosen a system that combines the two ways.",
     "questions": [
-      {"question": "لماذا يوفّر العمل عن بُعد الوقت والمال؟", "answer": "لأنّ الموظفين لا يحتاجون إلى المواصلات", "choices": ["لأنّ الموظفين لا يحتاجون إلى المواصلات", "لأنّ الرواتب أعلى", "لأنّ ساعات العمل أقلّ"]},
-      {"question": "ماذا اختارت بعض الشركات؟", "answer": "نظامًا يجمع بين الطريقتين", "choices": ["نظامًا يجمع بين الطريقتين", "العمل في المكتب فقط", "إغلاق المكاتب"]}
+      {
+        "question": "لماذا يوفّر العمل عن بُعد الوقت والمال؟",
+        "answer": "لأنّ الموظفين لا يحتاجون إلى المواصلات",
+        "choices": [
+          "لأنّ الموظفين لا يحتاجون إلى المواصلات",
+          "لأنّ الرواتب أعلى",
+          "لأنّ ساعات العمل أقلّ"
+        ]
+      },
+      {
+        "question": "ماذا اختارت بعض الشركات؟",
+        "answer": "نظامًا يجمع بين الطريقتين",
+        "choices": [
+          "نظامًا يجمع بين الطريقتين",
+          "العمل في المكتب فقط",
+          "إغلاق المكاتب"
+        ]
+      }
     ]
   },
   {
-    "id": "rd_b1_reading_habit", "level": "B1", "title": "القراءة قبل النوم", "topic": "habits",
+    "id": "rd_b1_reading_habit",
+    "level": "B1",
+    "title": "القراءة قبل النوم",
+    "topic": "habits",
     "arabic": "تعوّد خالد أن يقرأ نصف ساعة قبل النوم كلّ ليلة. بدأ بهذه العادة عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف. بعد شهر واحد شعر بأنّ نومه أصبح أفضل وأنّ مفرداته ازدادت. وهو الآن ينصح أصدقاءه بأن يجرّبوا الشيء نفسه.",
     "english": "Khalid got used to reading for half an hour before sleeping every night. He started this habit when he noticed that he was spending a long time on his phone. After one month he felt that his sleep had improved and that his vocabulary had grown. He now advises his friends to try the same thing.",
     "questions": [
-      {"question": "متى بدأ خالد هذه العادة؟", "answer": "عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف", "choices": ["عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف", "عندما اشترى كتابًا جديدًا", "عندما نصحه الطبيب"]},
-      {"question": "ما الذي تغيّر بعد شهر واحد؟", "answer": "أصبح نومه أفضل وازدادت مفرداته", "choices": ["أصبح نومه أفضل وازدادت مفرداته", "ترك القراءة", "اشترى هاتفًا جديدًا"]}
+      {
+        "question": "متى بدأ خالد هذه العادة؟",
+        "answer": "عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف",
+        "choices": [
+          "عندما لاحظ أنه يقضي وقتًا طويلًا أمام الهاتف",
+          "عندما اشترى كتابًا جديدًا",
+          "عندما نصحه الطبيب"
+        ]
+      },
+      {
+        "question": "ما الذي تغيّر بعد شهر واحد؟",
+        "answer": "أصبح نومه أفضل وازدادت مفرداته",
+        "choices": [
+          "أصبح نومه أفضل وازدادت مفرداته",
+          "ترك القراءة",
+          "اشترى هاتفًا جديدًا"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_a1_breakfast",
+    "level": "A1",
+    "title": "الفطور",
+    "topic": "food",
+    "arabic": "أستيقظ في الصباح. أشرب الحليب وآكل الخبز مع الجبن. أمّي تشرب الشاي. الفطور في بيتنا لذيذ.",
+    "english": "I wake up in the morning. I drink milk and eat bread with cheese. My mother drinks tea. Breakfast in our house is delicious.",
+    "questions": [
+      {
+        "question": "ماذا تشرب الأم؟",
+        "answer": "الشاي",
+        "choices": [
+          "الشاي",
+          "الحليب",
+          "القهوة"
+        ]
+      },
+      {
+        "question": "ماذا يأكل الكاتب مع الخبز؟",
+        "answer": "الجبن",
+        "choices": [
+          "الجبن",
+          "العسل",
+          "البيض"
+        ]
+      },
+      {
+        "question": "كيف الفطور في البيت؟",
+        "answer": "لذيذ",
+        "choices": [
+          "لذيذ",
+          "بارد",
+          "صغير"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_a1_friend",
+    "level": "A1",
+    "title": "صديقي",
+    "topic": "people",
+    "arabic": "هذا صديقي خالد. هو من مصر. خالد طويل وشعره أسود. يحبّ كرة القدم. نلعب معًا يوم السبت.",
+    "english": "This is my friend Khalid. He is from Egypt. Khalid is tall and his hair is black. He loves football. We play together on Saturday.",
+    "questions": [
+      {
+        "question": "من أين خالد؟",
+        "answer": "من مصر",
+        "choices": [
+          "من مصر",
+          "من المغرب",
+          "من لبنان"
+        ]
+      },
+      {
+        "question": "ماذا يحبّ خالد؟",
+        "answer": "كرة القدم",
+        "choices": [
+          "كرة القدم",
+          "الرسم",
+          "السباحة"
+        ]
+      },
+      {
+        "question": "متى يلعبان معًا؟",
+        "answer": "يوم السبت",
+        "choices": [
+          "يوم السبت",
+          "يوم الأحد",
+          "كل يوم"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_a2_winter",
+    "level": "A2",
+    "title": "الشتاء في مدينتي",
+    "topic": "weather",
+    "arabic": "في الشتاء يكون الجوّ باردًا في مدينتي، وأحيانًا تمطر كثيرًا. ألبس معطفًا ثقيلًا عندما أخرج إلى العمل. في المساء أجلس مع عائلتي ونشرب الشاي الساخن. أحبّ الشتاء لأنّه هادئ.",
+    "english": "In winter the weather is cold in my city, and sometimes it rains a lot. I wear a heavy coat when I go out to work. In the evening I sit with my family and we drink hot tea. I love winter because it is calm.",
+    "questions": [
+      {
+        "question": "كيف يكون الجوّ في الشتاء؟",
+        "answer": "باردًا",
+        "choices": [
+          "باردًا",
+          "حارًّا",
+          "معتدلًا"
+        ]
+      },
+      {
+        "question": "ماذا يلبس الكاتب عندما يخرج إلى العمل؟",
+        "answer": "معطفًا ثقيلًا",
+        "choices": [
+          "معطفًا ثقيلًا",
+          "قميصًا خفيفًا",
+          "قبّعة صغيرة"
+        ]
+      },
+      {
+        "question": "لماذا يحبّ الكاتب الشتاء؟",
+        "answer": "لأنّه هادئ",
+        "choices": [
+          "لأنّه هادئ",
+          "لأنّه حارّ",
+          "لأنّه طويل"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_a2_library",
+    "level": "A2",
+    "title": "في المكتبة",
+    "topic": "study",
+    "arabic": "ذهبتُ أمس إلى مكتبة الجامعة لأدرس للامتحان. كانت المكتبة هادئة وفيها طلاب كثيرون. استعرتُ كتابين عن التاريخ وقرأتُ ثلاث ساعات. بعد ذلك شربتُ القهوة مع صديقتي هدى.",
+    "english": "Yesterday I went to the university library to study for the exam. The library was quiet and there were many students in it. I borrowed two books about history and read for three hours. After that I had coffee with my friend Huda.",
+    "questions": [
+      {
+        "question": "لماذا ذهب الكاتب إلى المكتبة؟",
+        "answer": "ليدرس للامتحان",
+        "choices": [
+          "ليدرس للامتحان",
+          "ليقابل أستاذه",
+          "ليشتري كتابًا"
+        ]
+      },
+      {
+        "question": "كم كتابًا استعار؟",
+        "answer": "كتابين",
+        "choices": [
+          "كتابين",
+          "كتابًا واحدًا",
+          "ثلاثة كتب"
+        ]
+      },
+      {
+        "question": "كم ساعة قرأ؟",
+        "answer": "ثلاث ساعات",
+        "choices": [
+          "ثلاث ساعات",
+          "ساعتين",
+          "خمس ساعات"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_b1_volunteering",
+    "level": "B1",
+    "title": "التطوّع",
+    "topic": "community",
+    "arabic": "قرّرت سلمى أن تتطوّع في جمعية تساعد كبار السنّ في حيّها. تزورهم مرّتين في الأسبوع، فتقرأ لهم الصحف وتساعدهم في شراء ما يحتاجون إليه. تقول سلمى إنّ التطوّع علّمها الصبر، وإنّها تشعر بالسعادة عندما ترى ابتسامتهم. وتتمنّى أن يشارك مزيد من الشباب في مثل هذه الأعمال.",
+    "english": "Salma decided to volunteer with an association that helps elderly people in her neighbourhood. She visits them twice a week, reads the newspapers to them and helps them buy what they need. Salma says volunteering has taught her patience and that she feels happy when she sees them smile. She hopes more young people will take part in work like this.",
+    "questions": [
+      {
+        "question": "من تساعد الجمعية؟",
+        "answer": "كبار السنّ",
+        "choices": [
+          "كبار السنّ",
+          "الأطفال",
+          "الطلاب"
+        ]
+      },
+      {
+        "question": "كم مرّة تزورهم سلمى؟",
+        "answer": "مرّتين في الأسبوع",
+        "choices": [
+          "مرّتين في الأسبوع",
+          "كل يوم",
+          "مرّة في الشهر"
+        ]
+      },
+      {
+        "question": "ماذا علّم التطوّعُ سلمى؟",
+        "answer": "الصبر",
+        "choices": [
+          "الصبر",
+          "الطبخ",
+          "قيادة السيارة"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_b1_cooking",
+    "level": "B1",
+    "title": "تعلّم الطبخ",
+    "topic": "daily life",
+    "arabic": "لم يكن عمر يعرف الطبخ عندما بدأ الدراسة في مدينة بعيدة عن أهله. في البداية كان يأكل في المطاعم كل يوم، لكنّه لاحظ أنّ ذلك مكلف وغير صحّي. لذلك بدأ يشاهد دروسًا قصيرة على الإنترنت، وجرّب أطباقًا بسيطة مثل الأرز بالخضار. واليوم يطبخ لأصدقائه في نهاية كل أسبوع.",
+    "english": "Omar did not know how to cook when he started studying in a city far from his family. At first he ate in restaurants every day, but he noticed that this was expensive and unhealthy. So he started watching short lessons online and tried simple dishes such as rice with vegetables. Today he cooks for his friends every weekend.",
+    "questions": [
+      {
+        "question": "لماذا توقّف عمر عن الأكل في المطاعم كل يوم؟",
+        "answer": "لأنّ ذلك مكلف وغير صحّي",
+        "choices": [
+          "لأنّ ذلك مكلف وغير صحّي",
+          "لأنّ المطاعم بعيدة",
+          "لأنّ أهله طلبوا ذلك"
+        ]
+      },
+      {
+        "question": "كيف تعلّم عمر الطبخ؟",
+        "answer": "من دروس على الإنترنت",
+        "choices": [
+          "من دروس على الإنترنت",
+          "من أمّه",
+          "في مدرسة للطبخ"
+        ]
+      },
+      {
+        "question": "متى يطبخ عمر لأصدقائه؟",
+        "answer": "في نهاية كل أسبوع",
+        "choices": [
+          "في نهاية كل أسبوع",
+          "كل يوم",
+          "في الصيف فقط"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_c2_memory",
+    "level": "C2",
+    "title": "الذاكرة والنسيان",
+    "topic": "ideas",
+    "arabic": "ليس النسيان عيبًا في الذاكرة كما يتوهّم كثيرون، بل هو شرطٌ من شروط عملها؛ فالعقل الذي يحتفظ بكل شيء يغرق في التفاصيل حتى يعجز عن التمييز بين المهمّ والعابر. ومن هنا ذهب بعض الباحثين إلى أنّ النسيان ضربٌ من الانتقاء الصامت، يُبقي ما يتكرّر استعماله ويطوي ما سواه، لا محوًا نهائيًّا، بل إرجاءً إلى أن تستدعيه حاجةٌ أو رائحةٌ أو لحن قديم. غير أنّ هذا التفسير، على وجاهته، لا يجيب عن سؤال أعمق: إذا كنّا نعيد بناء ذكرياتنا في كل مرّة نستعيدها، فإلى أيّ حدٍّ يبقى ماضينا ملكًا لنا، لا رواية نكتبها من جديد كلّما تذكّرنا؟",
+    "english": "Forgetting is not a flaw of memory, as many imagine, but one of the conditions of its working: a mind that kept everything would drown in detail until it could no longer tell the important from the passing. Hence some researchers have argued that forgetting is a kind of silent selection that keeps what is used often and folds away the rest, not as final erasure but as postponement until a need, a smell or an old tune calls it back. Yet this explanation, plausible as it is, does not answer a deeper question: if we rebuild our memories every time we recall them, to what extent does our past remain ours, rather than a story we rewrite each time we remember?",
+    "questions": [
+      {
+        "question": "ما الفكرة الرئيسة في الفقرة؟",
+        "answer": "أنّ النسيان جزءٌ من عمل الذاكرة لا خللٌ فيها",
+        "choices": [
+          "أنّ النسيان جزءٌ من عمل الذاكرة لا خللٌ فيها",
+          "أنّ الذاكرة تحتفظ بكل التفاصيل",
+          "أنّ النسيان يمحو الماضي محوًا نهائيًّا"
+        ]
+      },
+      {
+        "question": "ماذا يقصد الكاتب بعبارة «إرجاءً إلى أن تستدعيه حاجة»؟",
+        "answer": "أنّ الذكرى تُؤجَّل ويمكن أن تعود",
+        "choices": [
+          "أنّ الذكرى تُؤجَّل ويمكن أن تعود",
+          "أنّ الذكرى تختفي إلى الأبد",
+          "أنّ الإنسان يتعمّد النسيان"
+        ]
+      },
+      {
+        "question": "ما موقف الكاتب من تفسير الباحثين؟",
+        "answer": "يراه مقنعًا لكنّه غير كافٍ",
+        "choices": [
+          "يراه مقنعًا لكنّه غير كافٍ",
+          "يرفضه تمامًا",
+          "يراه الجواب النهائي"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rd_c2_translation",
+    "level": "C2",
+    "title": "في الترجمة",
+    "topic": "language",
+    "arabic": "يُقال إنّ الترجمة خيانة، وهي عبارةٌ تختزل قلقًا قديمًا أكثر ممّا تصف حقيقة. فالمترجم لا ينقل كلماتٍ من معجمٍ إلى معجم، وإنّما ينقل عالَمًا بأكمله: إيقاعًا، وظلالًا للمعنى، وإحالاتٍ ثقافيةً قد لا يكون لها في اللغة الأخرى مقابلٌ مباشر. ولعلّ أصدق الترجمات تلك التي تعترف بحدودها، فلا تدّعي التطابق التامّ، بل تفتح بين اللغتين جسرًا يعبر عليه القارئ وهو يدرك أنّ الضفة الأخرى تشبه ضفّته ولا تطابقها. ومن هذا المنظور تصبح الترجمة ضربًا من الحوار لا من النسخ، وتغدو أمانة المترجم في وفائه للأثر الذي يتركه النصّ، لا لحروفه وحدها.",
+    "english": "It is said that translation is betrayal, a phrase that sums up an old anxiety more than it describes a truth. The translator does not move words from one dictionary to another but carries a whole world: rhythm, shades of meaning and cultural references that may have no direct equivalent in the other language. Perhaps the most honest translations are those that admit their limits: they do not claim a perfect match but build a bridge between the two languages that the reader crosses knowing that the other bank resembles their own without being identical to it. From this point of view translation becomes a kind of dialogue rather than copying, and the translator's fidelity lies in being faithful to the effect the text leaves, not to its letters alone.",
+    "questions": [
+      {
+        "question": "كيف ينظر الكاتب إلى عبارة «الترجمة خيانة»؟",
+        "answer": "يراها تعبيرًا عن قلقٍ أكثر منها وصفًا للحقيقة",
+        "choices": [
+          "يراها تعبيرًا عن قلقٍ أكثر منها وصفًا للحقيقة",
+          "يراها وصفًا دقيقًا للترجمة",
+          "يراها نصيحةً للمترجمين"
+        ]
+      },
+      {
+        "question": "ما الذي يجعل الترجمة صادقة في رأي الكاتب؟",
+        "answer": "أن تعترف بحدودها ولا تدّعي التطابق التامّ",
+        "choices": [
+          "أن تعترف بحدودها ولا تدّعي التطابق التامّ",
+          "أن تنقل الكلمات حرفيًّا",
+          "أن تحذف الإحالات الثقافية"
+        ]
+      },
+      {
+        "question": "علامَ تقوم أمانة المترجم بحسب الفقرة؟",
+        "answer": "على الوفاء للأثر الذي يتركه النصّ",
+        "choices": [
+          "على الوفاء للأثر الذي يتركه النصّ",
+          "على عدد الكلمات المترجمة",
+          "على سرعة الترجمة"
+        ]
+      }
     ]
   }
 ]

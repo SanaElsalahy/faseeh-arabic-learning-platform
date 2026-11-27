@@ -130,11 +130,13 @@ corrections). The Grammar tab offers topic lessons (rule + three examples first)
 voice, allow-listed Common Voice speakers), A1–C2. The question is answered before the transcript
 and translation are shown. No synthetic voices.
 
-**Speaking (Partial).** Read-aloud and repeat-after-audio: Whisper transcribes the recording and the
-words are compared with the target (accepted at ≤ 25 % word error, with lenient matching for
-spelling variants). Scenarios: the learner sees the situation, the points to include and a model
-answer, records an answer, and the transcript is scored with a rubric. **Pronunciation and fluency
-are not measured** — the interface says so.
+**Speaking (Complete for read-aloud, partial for scenarios).** Read-aloud and repeat-after-audio:
+Whisper transcribes the words (accepted at ≤ 25 % word error) **and** a phoneme model checks every
+sound against the vowelled target (pass ≥ 0.6), naming typical confusions such as ح/ه, ع/ء, ق/ك,
+ص/س and wrong or missing vowels when vowels are clearly off. Scenarios: the learner sees the
+situation, the points to include and a model answer, records an answer, and the transcript is
+scored with a rubric. **Stress, rhythm and intonation are not measured**, and scenario answers are
+not checked sound by sound — the interface says so.
 
 **How Vocabulary and Grammar support them.** They are tabs inside Reading and Writing instead of
 separate destinations. Words met in reading become due for review and come back as word items in
@@ -181,6 +183,13 @@ Verdicts are cached so the Critic re-uses them.
 **Speech recognition** (`app/speech/stt.py`): faster-whisper (local, CPU, int8), Arabic, decoded from
 memory, voice-activity trimming; recordings are never stored.
 
+**Pronunciation** (`app/speech/pronunciation.py`): `MostafaMaroof/wav2vec2-arabic-phoneme-asr`
+(Apache-2.0) writes down the sounds heard; a phonetiser written for Faseeh turns the vowelled target
+into the expected sounds (article and sun letters, hamzat al-wasl, tanween, long vowels, silent
+letters; final case endings optional). A weighted alignment gives the score and word-level findings.
+Validated on 30 native recordings (correct 0.87–1.00, wrong sentence ≤ 0.27, planted consonant errors
+28/28). Runs locally on CPU (~1.3 GB, downloaded on first use).
+
 **Arabic text processing** (`app/services/arabic_text.py`): normalisation profiles (hamza forms, alif
 maqsura, taa marbuta, tatweel, diacritics) used for comparison only; word-error metrics.
 **CAMeL Tools** (`app/services/arabic_nlp.py`): morphology database (MSA) used for analysis, lemma
@@ -202,14 +211,19 @@ politics and other sensitive topics out of all content.
 | Nahw.ai tashkeel speech | CC BY 4.0 | Listening, dictation, repeat-after-audio | 132 |
 | Arabic Speech Corpus | CC BY 4.0 | Listening B1–C2 (studio voice), dictation | 62 |
 | Common Voice (allow-listed speakers) | CC0 | Listening A1–B2, dictation | 56 |
-| Faseeh team | team-authored drafts | Grammar topics, scenarios with examples, beginner passages, writing prompts | 66 |
+| Faseeh team | team-authored drafts (Gemini-reviewed) | Grammar topics, scenarios with examples, reading passages, writing prompts | 107 |
 
 Processing: importers (`app/data/importers/`) clean text, estimate the level (word bands from BAREC
 + length, the harder of the two for Tatoeba), filter topics, check every recording against its
 transcript with Whisper, apply speaker allow-lists and write one validated JSONL file per skill
 with source, licence and attribution. Rejected records go to `quarantine/` with a reason.
 ArabiaWikiReading (unverified licence) and UD Arabic-PADT (non-commercial) are never written.
-Total: **826 records** + 54 word-writing items generated at runtime from vocabulary. Content shown to
+Total: **885 records** + 54 word-writing items generated at runtime from vocabulary.
+
+**Level review.** Corpus levels are cross-checked by an independent AI rater
+(`python -m app.content.level_review ai`; 596 items, 74 % within one band; 135 items moved where the
+two differed by ≥ 2 bands) and can be calibrated from real learners' answers after a pilot
+(`python -m app.content.level_review learners`). Team items keep their curriculum level. Content shown to
 learners is labelled "Reviewed content" (dataset) or "Team draft".
 
 ---
@@ -224,7 +238,7 @@ rubric coverage and score consistency, MSA-only text, grounded corrections (ever
 must be in the learner's text), an independent second opinion and confidence. Outcomes: approved,
 requires review, rejected (with an optional revision request). Only approved results change progress.
 
-**System quality.** 746 backend tests, 36 frontend tests, an offline benchmark
+**System quality.** 847 backend tests, 36 frontend tests, an offline benchmark
 (`python -m app.evaluation.run --offline`), a live benchmark with Gemini and Whisper, content
 validation, and end-to-end learner scenarios (see the audit report).
 
@@ -254,7 +268,8 @@ validation, and end-to-end learner scenarios (see the audit report).
 | Tests | pytest, Node test runner, Playwright (manual screenshots in this audit) |
 | Deployment files | `Dockerfile`, `frontend/Dockerfile` + nginx, `zbpack.json` (Zeabur) — not deployed in this audit |
 
-Status summary: **Complete** — accounts, placement, four skills, Critic, progress, recommendations,
-bilingual and dark UI, monitoring. **Partial** — speaking (no pronunciation scoring), content volume
-at higher levels, team drafts awaiting teacher review. **Planned** — pronunciation assessment,
-alphabet track, calibrated item difficulty, verified deployment.
+Status summary: **Complete** — accounts, placement, four skills, read-aloud pronunciation scoring,
+Critic, progress, recommendations, AI level review, bilingual and dark UI, monitoring.
+**Partial** — scenario pronunciation and prosody, learner-calibrated levels (tool ready, needs pilot
+data), team drafts awaiting teacher review, small C2 reading/writing bank. **Planned** — alphabet
+track, IRT-calibrated adaptive test, verified public deployment.

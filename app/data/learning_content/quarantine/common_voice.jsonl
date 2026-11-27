@@ -1,10 +1,27 @@
 {"source": "common_voice", "source_id": "common_voice_3279d1e341", "reason": "not_arabic_script", "detail": "arabic ratio 0.88", "text": "ما معنى كلمة \" get \" في هذه الجملة ؟"}
 {"source": "common_voice", "source_id": "common_voice_5b7d1770ec", "reason": "dialect_marker", "detail": "واش", "text": "هجرتني ظلما لتحميل واش"}
-{"source": "common_voice", "source_id": "common_voice_cc3e8387d0", "reason": "audio_transcript_mismatch", "detail": "wer 1.0, length ratio 1.0: heard «مانتور في»"}
+{"source": "common_voice", "source_id": "common_voice_fffab13729", "reason": "audio_transcript_mismatch", "detail": "wer 1.5, length ratio 1.5: heard «وروا يا قورو»"}
+{"source": "common_voice", "source_id": "common_voice_ffae631857", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 0.67: heard «لاشي اكامل»"}
+{"source": "common_voice", "source_id": "common_voice_b03d39e5d9", "reason": "audio_unusable", "detail": "duration 1.13"}
+{"source": "common_voice", "source_id": "common_voice_ee6c645292", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.0: heard «قافة ذهب من الشجرة»"}
+{"source": "common_voice", "source_id": "common_voice_5054319914", "reason": "audio_transcript_mismatch", "detail": "wer 0.75, length ratio 1.0: heard «تفهمها ذا مين فالليك»"}
 {"source": "common_voice", "source_id": "common_voice_c15013b671", "reason": "audio_transcript_mismatch", "detail": "wer 1.0, length ratio 0.75: heard «لازلبي طولي سلي»"}
-{"source": "common_voice", "source_id": "common_voice_209f879e23", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 0.75: heard «حسن السؤال نسفلان»"}
-{"source": "common_voice", "source_id": "common_voice_3aa8224d9e", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.67: heard «الحبوة السلامة»"}
-{"source": "common_voice", "source_id": "common_voice_b8b4673402", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 0.67: heard «ولاكسو صحيحا»"}
-{"source": "common_voice", "source_id": "common_voice_f136649470", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.0: heard «شكرا على دعوة كلي إلى الحفلة»"}
+{"source": "common_voice", "source_id": "common_voice_61d61eabde", "reason": "audio_transcript_mismatch", "detail": "wer 0.75, length ratio 1.25: heard «اشي يتورق في سنة الجديدة»"}
+{"source": "common_voice", "source_id": "common_voice_56e0500ed9", "reason": "audio_unusable", "detail": "duration 1.16"}
+{"source": "common_voice", "source_id": "common_voice_03700cbd9e", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 0.75: heard «توقف حضر بأخيك»"}
+{"source": "common_voice", "source_id": "common_voice_e7b781925b", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 1.0: heard «إلى اي نفحب»"}
+{"source": "common_voice", "source_id": "common_voice_8239b0701b", "reason": "audio_unusable", "detail": "duration 1.03"}
+{"source": "common_voice", "source_id": "common_voice_b8e37b48ba", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 0.67: heard «سوف أتكلم»"}
+{"source": "common_voice", "source_id": "common_voice_583c8d525e", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.0: heard «خلع الثاني ملابسة»"}
+{"source": "common_voice", "source_id": "common_voice_63875bdd76", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 0.75: heard «عاد إليها بشترانج»"}
+{"source": "common_voice", "source_id": "common_voice_89abb8a753", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 1.0: heard «أيوا ابن رزيته»"}
+{"source": "common_voice", "source_id": "common_voice_82e050af42", "reason": "audio_unusable", "detail": "duration 1.16"}
+{"source": "common_voice", "source_id": "common_voice_3a599508c9", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 0.6: heard «للهم تصميم جميل»"}
+{"source": "common_voice", "source_id": "common_voice_b323ecb287", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.67: heard «شانت صديقنا»"}
+{"source": "common_voice", "source_id": "common_voice_355259a734", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 1.4: heard «ذا ننتك على فرطة على شخص أخر.»"}
+{"source": "common_voice", "source_id": "common_voice_261393427f", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 1.0: heard «لماذا لم تقصص الوبي مسبقاً؟»"}
+{"source": "common_voice", "source_id": "common_voice_5b5264bf9a", "reason": "audio_transcript_mismatch", "detail": "wer 0.286, length ratio 1.14: heard «جمع كل قواه في يسحف خارج السيارة المحطمة»"}
+{"source": "common_voice", "source_id": "common_voice_bd68ad4569", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.0: heard «ويتوقع أتراه»"}
 {"source": "common_voice", "source_id": "common_voice_c0da37c760", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 0.8: heard «أقول إذهت فدعي بمصرعه»"}
-{"source": "common_voice", "source_id": "common_voice_bb3d1869bd", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.08: heard «لو لا ما عقدته الكتب من تجرب الأولين لنحلم عن نسان عقود الآخرين»"}
+{"source": "common_voice", "source_id": "common_voice_94d7f8b288", "reason": "audio_transcript_mismatch", "detail": "wer 0.0, length ratio 1.0: heard «لوية دراعي»"}
+{"source": "common_voice", "source_id": "common_voice_20d8e0ee6f", "reason": "audio_transcript_mismatch", "detail": "wer 0.286, length ratio 1.0: heard «هي مجادة على تسمرني قبل فطور السباح»"}

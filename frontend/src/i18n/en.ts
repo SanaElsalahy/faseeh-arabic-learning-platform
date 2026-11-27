@@ -202,7 +202,7 @@ export const en = {
   'activity.ideas': 'Need some ideas?',
   'activity.ideasNote': 'Only suggestions. Use your own ideas and words.',
   'activity.howAssessed': 'How this is assessed',
-  'activity.speakingNote': 'Speak clearly at a natural pace. We check which words come through; pronunciation itself isn’t graded yet.',
+  'activity.speakingNote': 'Speak clearly at a natural pace. For read-aloud items each sound is checked automatically against the vowelled text; stress and intonation are not graded.',
   'answer.yourAnswer': 'Your answer',
   'answer.yourText': 'Your text',
   'answer.yourFeedback': 'Your feedback',
@@ -263,7 +263,10 @@ export const en = {
   'result.tryAgainWords': 'try these again:',
   'result.sayClearly': 'SAY THESE MORE CLEARLY',
   'result.exampleAnswer': 'See an example answer',
-  'result.pronunciationNote': 'Pronunciation itself isn’t graded yet.',
+  'result.pronunciationNote': 'Automatic pronunciation feedback: it checks sounds, not stress or intonation, and can occasionally be wrong.',
+  'result.pronunciation': 'PRONUNCIATION',
+  'result.pronunciationScore': '{n}% of the sounds matched',
+  'result.pronunciationGood': 'Every sound came through clearly.',
 
   // ---------------------------------------------------------------- lessons
   'lesson.grammarLesson': 'Grammar lesson',

@@ -1,10 +1,7 @@
 {"source": "nahwai", "source_id": "nahwai_ef0a6d80a3", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.0"}
-{"source": "nahwai", "source_id": "nahwai_80432c6639", "reason": "audio_transcript_mismatch", "detail": "wer 0.4, length ratio 1.0"}
-{"source": "nahwai", "source_id": "nahwai_6b992f9803", "reason": "audio_transcript_mismatch", "detail": "wer 0.4, length ratio 1.2"}
 {"source": "nahwai", "source_id": "nahwai_841695d679", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 1.0"}
-{"source": "nahwai", "source_id": "nahwai_c9cc0433b4", "reason": "audio_transcript_mismatch", "detail": "wer 0.667, length ratio 0.67"}
-{"source": "nahwai", "source_id": "nahwai_2f6b35d1f4", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.5"}
 {"source": "nahwai", "source_id": "nahwai_2133b686f6", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.25"}
+{"source": "nahwai", "source_id": "nahwai_2f6b35d1f4", "reason": "audio_transcript_mismatch", "detail": "wer 0.5, length ratio 1.5"}
 {"source": "nahwai", "source_id": "nahwai_61762d65b6", "reason": "audio_transcript_mismatch", "detail": "wer 0.4, length ratio 0.6"}
 {"source": "nahwai", "source_id": "nahwai_eb5ecc76bc", "reason": "audio_transcript_mismatch", "detail": "wer 0.333, length ratio 0.83"}
 {"source": "nahwai", "source_id": "nahwai_f824d17f52", "reason": "audio_transcript_mismatch", "detail": "wer 0.6, length ratio 0.8"}

@@ -1,0 +1,3581 @@
+{
+ "note": "Independent AI CEFR ratings (Gemini). Applied when they differ from the corpus estimate by two bands or more (midpoint, rounded towards harder).",
+ "items": {
+  "reading:tt_0550f121a3": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic self-introduction vocabulary and simple Nominal sentence structure.",
+   "skill": "reading"
+  },
+  "reading:tt_324bdce267": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple subject pronoun and adjective sentence.",
+   "skill": "reading"
+  },
+  "reading:tt_39fbd0d84d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic noun and adjective combination describing world.",
+   "skill": "reading"
+  },
+  "reading:tt_4bb559dd01": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Very simple pronoun and noun predicate sentence.",
+   "skill": "reading"
+  },
+  "reading:tt_4d86e83186": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic alternative question using am and familiar nouns.",
+   "skill": "reading"
+  },
+  "reading:tt_53766f1764": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Elementary question formula asking for a name.",
+   "skill": "reading"
+  },
+  "reading:tt_5561c3919d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Standard high-frequency formulaic greeting.",
+   "skill": "reading"
+  },
+  "reading:tt_743c1fb217": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Contains abstract comparisons and advanced noun relationships.",
+   "skill": "reading"
+  },
+  "reading:tt_9d606dfe35": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic question structure inquiring about ownership.",
+   "skill": "reading"
+  },
+  "reading:tt_c15296332c": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Extremely simple personal statement expressing feeling.",
+   "skill": "reading"
+  },
+  "reading:tt_c311509587": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic two-word identity sentence using familiar vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_cd3f50fdc5": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Short, basic interjection and personal pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_d1604a55fa": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple present tense verb with basic object.",
+   "skill": "reading"
+  },
+  "reading:tt_d1f6e56e7e": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic sentence using prepositions and simple adjectives.",
+   "skill": "reading"
+  },
+  "reading:tt_e2dc81df28": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic possessive question structure with simple noun.",
+   "skill": "reading"
+  },
+  "reading:tt_e6d35addb8": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Very basic self-identification sentence for beginners.",
+   "skill": "reading"
+  },
+  "reading:tt_ee49b63c45": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic prepositional phrase indicating location.",
+   "skill": "reading"
+  },
+  "reading:tt_f8b896e60f": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple pronoun and possessive noun combination.",
+   "skill": "reading"
+  },
+  "reading:kk_1b78792ee7": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Fundamental personal pronoun taught at absolute entry level.",
+   "skill": "reading"
+  },
+  "reading:kk_1d14ccbca7": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Elementary level concrete vocabulary item.",
+   "skill": "reading"
+  },
+  "reading:kk_ac8e650734": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Common prepositional phrase, frequent vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_c28a7db3b2": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Derived verbal noun, standard vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_e63a6a58f2": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Basic conjunction used in daily communication.",
+   "skill": "reading"
+  },
+  "reading:kk_f8bc297672": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Common plural noun, fundamental vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_fb15653f01": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Common negative adverb.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_160e173544": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Geographical text with complex spatial descriptions.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_1a78e08761": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Scientific text with numbers and specialized terminology.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_353836d6fe": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Biographical text with standard historical vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_39fabcef59": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Informational text about history with clear structure.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_579cbd3781": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Geographical description with dense measurements and numbers.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_689cd46710": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Descriptive encyclopedia text about a city.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_78e0a7ba04": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Simple historical sports text with dates.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_97414d6062": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Advanced scientific and technical vocabulary about physics.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_b5d3481c6a": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Biographical character description with descriptive adjectives.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_b9b24f6c25": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple children show description with basic colors and numbers.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_bcbb771ba8": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Botanical description with specific measurements and terminology.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_be17d0ba63": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Family and personal background biographical text.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_da960fa907": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple media and animation introductory background text.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_e206b4c704": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Medical and physiological text with health terminology.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_f0d7f4e75d": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Geographical overview with directional and dimensional vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_eb4f7fa82e": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex literary text with relative clauses and cultural vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_eded808ae1": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Advanced scientific and medical terminology requiring high proficiency.",
+   "skill": "reading"
+  },
+  "reading:tt_1c953c1c8e": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Simple sentence about everyday food and restaurants.",
+   "skill": "reading"
+  },
+  "reading:tt_202364c86e": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Very basic noun-adjective phrase with a proper name.",
+   "skill": "reading"
+  },
+  "reading:tt_20a3ad36c5": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Short past tense verb-object phrase.",
+   "skill": "reading"
+  },
+  "reading:tt_256cf94184": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Compound instruction sentence involving vocabulary learning.",
+   "skill": "reading"
+  },
+  "reading:tt_5afb5ffb4d": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Business-related vocabulary with modal verbs.",
+   "skill": "reading"
+  },
+  "reading:tt_91687f013b": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Contains relative clauses and adverbial repetition.",
+   "skill": "reading"
+  },
+  "reading:tt_9f04eea0b4": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Simple passive/state construction with common vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_a4cbbdf757": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Common idiomatic phrase often used in conversation.",
+   "skill": "reading"
+  },
+  "reading:tt_a4d51f52df": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Simple narrative sentence with action and manner.",
+   "skill": "reading"
+  },
+  "reading:tt_c23a1b1e57": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Direct imperative request with polite vocative.",
+   "skill": "reading"
+  },
+  "reading:tt_c2f565b35a": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Basic compound verb structure showing past intent.",
+   "skill": "reading"
+  },
+  "reading:tt_cdd934dcdf": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Narrative with complex time clauses and exclamation.",
+   "skill": "reading"
+  },
+  "reading:tt_d6520994c7": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Simple subject-verb-object sentence with basic vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_e826410326": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Basic hortative structure for suggesting plans.",
+   "skill": "reading"
+  },
+  "reading:tt_f459b7e47e": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Negative structure with verbal noun subject.",
+   "skill": "reading"
+  },
+  "reading:kk_ac9ae1efb0": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Common political and military vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_b42657b6aa": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Basic verb meaning to defeat.",
+   "skill": "reading"
+  },
+  "reading:kk_b77b9d686b": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Very common verb meaning to visit.",
+   "skill": "reading"
+  },
+  "reading:kk_c721facd02": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Formal administrative noun meaning permit.",
+   "skill": "reading"
+  },
+  "reading:kk_dd7793ab7a": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Standard nisba adjective meaning local.",
+   "skill": "reading"
+  },
+  "reading:kk_e4e5fac780": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Adjective often used in emergency contexts.",
+   "skill": "reading"
+  },
+  "reading:kk_ef3f983ba1": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Common Form VIII verb meaning to agree.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_027c7d7c4f": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Scientific text about physics requiring advanced comprehension.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_16d58d79ef": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Historical text with complex background information.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_2280a18138": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Informative text with clear technical vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_493691481f": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Formal institutional text with specialized terminology.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_c711b8d0bb": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Scientific explanation of atomic elements and physics.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_da1648c6d9": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Highly technical physics text about antimatter.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_e55d93b450": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Scientific definitions regarding electromagnetic waves.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_f0d405c7ba": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Psychological and social terms describing behaviors.",
+   "skill": "reading"
+  },
+  "reading:tt_29e0fba5f8": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Complex literary sentence with subordinate clauses.",
+   "skill": "reading"
+  },
+  "reading:tt_2c6cb9f563": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Simple negative question with standard pronouns.",
+   "skill": "reading"
+  },
+  "reading:tt_3d84268df2": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Formal human rights text with abstract vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_4d09b2710a": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Conversational narrative with direct quotes.",
+   "skill": "reading"
+  },
+  "reading:tt_51273dd31a": {
+   "ai_level": "A2",
+   "corpus_level": "C2",
+   "reason": "Simple emotional statement using possessive suffix.",
+   "skill": "reading"
+  },
+  "listening:common_voice_42b16e7e00": {
+   "ai_level": "B1",
+   "corpus_level": "A1",
+   "reason": "Uses idiomatic cultural expression requiring moderate comprehension.",
+   "skill": "listening"
+  },
+  "listening:common_voice_43fe22dda4": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Common interrogative structure with basic daily vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_4c15c3c5bb": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple subject-verb-object sentence with very basic vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_55ec2d8f93": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Very short, high-frequency phrase useful for beginners.",
+   "skill": "listening"
+  },
+  "listening:common_voice_6fd627bdd4": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Basic question structure about location or section.",
+   "skill": "listening"
+  },
+  "listening:common_voice_8768756445": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Simple present tense sentence about daily routines.",
+   "skill": "listening"
+  },
+  "listening:common_voice_8de8351381": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Simple past tense verb and subject combination.",
+   "skill": "listening"
+  },
+  "listening:common_voice_ba14be3943": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Direct question using high-frequency pronouns and adverbs.",
+   "skill": "listening"
+  },
+  "listening:common_voice_eef35b8332": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Basic descriptive sentence regarding numbers and sports/scores.",
+   "skill": "listening"
+  },
+  "listening:common_voice_f3282f4cae": {
+   "ai_level": "B1",
+   "corpus_level": "A1",
+   "reason": "Polite request using prepositional idiom 'هل لي'.",
+   "skill": "listening"
+  },
+  "listening:common_voice_f6ca5853db": {
+   "ai_level": "B2",
+   "corpus_level": "A1",
+   "reason": "Advanced idiomatic expression meaning 'things returned to normal'.",
+   "skill": "listening"
+  },
+  "listening:common_voice_fd3035fef2": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic noun-adjective phrase with elementary vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_12f6fb1a1c": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Simple narrative clause with conjunction and verb.",
+   "skill": "listening"
+  },
+  "listening:nahwai_1b2428422f": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Future tense marker with basic directional preposition.",
+   "skill": "listening"
+  },
+  "listening:nahwai_4efcdd37ad": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic time phrase commonly taught in beginner lessons.",
+   "skill": "listening"
+  },
+  "listening:nahwai_8aac2ab917": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Indefinite noun phrase with adjective agreement.",
+   "skill": "listening"
+  },
+  "listening:nahwai_92963c5463": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Simple nominal sentence with emphatic adverb and adjective.",
+   "skill": "listening"
+  },
+  "listening:common_voice_1ac3031042": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Essential polite request formula for beginners.",
+   "skill": "listening"
+  },
+  "listening:common_voice_2fe7b0a359": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Imperative verb with an attached object pronoun.",
+   "skill": "listening"
+  },
+  "listening:common_voice_3ed6d75d4a": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Future tense with prepositional phrase and location noun.",
+   "skill": "listening"
+  },
+  "listening:common_voice_43cd72882d": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple interrogative sentence about insects and stinging.",
+   "skill": "listening"
+  },
+  "listening:common_voice_5fa022376c": {
+   "ai_level": "B2",
+   "corpus_level": "A2",
+   "reason": "Classical phrasing with less common vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_63b4a4498e": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Passive voice simple sentence describing an event.",
+   "skill": "listening"
+  },
+  "listening:common_voice_744e522a84": {
+   "ai_level": "C1",
+   "corpus_level": "A2",
+   "reason": "Classical poetic syntax and abstract vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_943541e5f7": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic SVO structure with everyday family vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_ce99e468c8": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Common copular sentence structure with clear meaning.",
+   "skill": "listening"
+  },
+  "listening:common_voice_fe6d564119": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past tense narrative with a common verb.",
+   "skill": "listening"
+  },
+  "listening:nahwai_0e25255916": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic descriptive sentence suitable for beginners.",
+   "skill": "listening"
+  },
+  "listening:nahwai_0e26c98d6f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple action sentence with common plural nouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_1ec43363ef": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Conditional time marker with future verb prefix.",
+   "skill": "listening"
+  },
+  "listening:nahwai_32204b34cf": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Subordinate purpose clause with descriptive adjectives.",
+   "skill": "listening"
+  },
+  "listening:nahwai_36a81b710f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Standard past tense structure about hobbies.",
+   "skill": "listening"
+  },
+  "listening:nahwai_3ae9a003ec": {
+   "ai_level": "B2",
+   "corpus_level": "A2",
+   "reason": "Complex relative clause requiring solid grammar understanding.",
+   "skill": "listening"
+  },
+  "listening:nahwai_43b586c567": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Passive voice past tense in a simple story context.",
+   "skill": "listening"
+  },
+  "listening:nahwai_5940e6f034": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Negative past tense with pronoun suffix.",
+   "skill": "listening"
+  },
+  "listening:nahwai_599bf1dd55": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple negative past tense with feminine pronoun.",
+   "skill": "listening"
+  },
+  "listening:nahwai_6043afadab": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Very basic nominal sentence about sharing.",
+   "skill": "listening"
+  },
+  "listening:nahwai_6bcfafc34d": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Uses continuous time clause with past tense.",
+   "skill": "listening"
+  },
+  "listening:nahwai_a7580d4912": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple narrative sentence with prepositional phrase.",
+   "skill": "listening"
+  },
+  "listening:nahwai_ac2bec0a60": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic prepositional phrase with an adjective.",
+   "skill": "listening"
+  },
+  "listening:nahwai_b04850b509": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple noun phrases and familiar vocabulary about winter.",
+   "skill": "listening"
+  },
+  "listening:nahwai_b77d8f9c7d": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic past continuous structure with simple everyday vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_c343ad41bd": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple sentence structure with common directional vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_c8139d1bd6": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Requires understanding of narrative connectors and slightly less common verbs.",
+   "skill": "listening"
+  },
+  "listening:nahwai_cad3292f5b": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple subject-verb sentence about city inhabitants.",
+   "skill": "listening"
+  },
+  "listening:nahwai_d57c0ea560": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic prepositional phrase and everyday nouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_de77e82aba": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "List of common nouns connected by conjunctions.",
+   "skill": "listening"
+  },
+  "listening:asc_05d4c786d8": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Complex prepositional phrases and formal vocabulary regarding activities.",
+   "skill": "listening"
+  },
+  "listening:asc_066ae7b794": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Modern technological vocabulary combined with standard conjunctions.",
+   "skill": "listening"
+  },
+  "listening:asc_12ab4806a5": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Passive structures and formal educational or lifestyle vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_3390502982": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Exceptive clause with an abstract adjective.",
+   "skill": "listening"
+  },
+  "listening:asc_51f7dd9377": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Academic phrasing involving research and cognitive functions.",
+   "skill": "listening"
+  },
+  "listening:asc_7bbfeb425a": {
+   "ai_level": "C1",
+   "corpus_level": "B1",
+   "reason": "Advanced journalistic language involving human rights terminology.",
+   "skill": "listening"
+  },
+  "listening:asc_7e4bf69dca": {
+   "ai_level": "C1",
+   "corpus_level": "B1",
+   "reason": "Complex participial phrases and intensive rehabilitation vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_a5f0d90048": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Astronomy terminology and relative clause structures.",
+   "skill": "listening"
+  },
+  "listening:asc_a8a4dff27b": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Nutritional terminology and complex genitive constructions.",
+   "skill": "listening"
+  },
+  "listening:asc_b15f1136db": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Cultural event announcement with complex locative phrasing.",
+   "skill": "listening"
+  },
+  "listening:asc_d54a70f932": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Relative clause and formal conclusion vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_d80bc119c8": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Practical digital technology vocabulary with conditional undertones.",
+   "skill": "listening"
+  },
+  "listening:asc_fc30dca393": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Historical reference and clarifying clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_ff9f93f4ee": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Relative clause and introductory particles used in descriptive context.",
+   "skill": "listening"
+  },
+  "listening:common_voice_11e540bf47": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Common everyday vocabulary and continuous tense construction.",
+   "skill": "listening"
+  },
+  "listening:common_voice_3b1bbc7497": {
+   "ai_level": "C1",
+   "corpus_level": "B1",
+   "reason": "Archaic and poetic phrasing, difficult syntax for learners.",
+   "skill": "listening"
+  },
+  "listening:common_voice_5f111adf31": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Poetic vocabulary and inverted sentence structure.",
+   "skill": "listening"
+  },
+  "listening:common_voice_621287d48f": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple wish clause with negative verb.",
+   "skill": "listening"
+  },
+  "listening:common_voice_64c3ea4f65": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Common idiomatic phrase regarding concern.",
+   "skill": "listening"
+  },
+  "listening:common_voice_7f1107196a": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple past tense action with clear vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_91f094f968": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Classical poetic exclamation and vocabulary.",
+   "skill": "listening"
+  },
+  "listening:common_voice_c170332949": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Clear narrative structure with intermediate profession vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_0375ca9927": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic relative clause and high-frequency emotional vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_04cb9207ec": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Past tense negation with plural nouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_0c00aff21c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Narrative structure with verbal noun and proper names.",
+   "skill": "listening"
+  },
+  "listening:nahwai_23fb2fd617": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Purpose lam-prefix with common health-related terms.",
+   "skill": "listening"
+  },
+  "listening:nahwai_25e8dc4e2f": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Feminine relative pronoun with abstract noun.",
+   "skill": "listening"
+  },
+  "listening:nahwai_4146c1b2c8": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic VSO word order with animal vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_4b5b9809fd": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Very simple negated past verb with attached pronoun.",
+   "skill": "listening"
+  },
+  "listening:nahwai_83bc2f7b23": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Continuous past action description with compound objects.",
+   "skill": "listening"
+  },
+  "listening:nahwai_8495af0a0b": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Intermediate descriptive phrasing with derived nouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_a0887e52d7": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Relative clause with basic health and emotion vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_a13396121a": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Subordinate clause with verbal noun and plural context.",
+   "skill": "listening"
+  },
+  "listening:nahwai_a9abc71306": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses jussive verb and literary vocabulary.",
+   "skill": "listening"
+  },
+  "listening:nahwai_aa3029d6ca": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Abstract concepts like freedom, strength, and joy.",
+   "skill": "listening"
+  },
+  "listening:nahwai_ac82cc0ba7": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Complex sentence structure with passive/active participle forms.",
+   "skill": "listening"
+  },
+  "listening:nahwai_af70f9a183": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple narrative structure with basic past tense.",
+   "skill": "listening"
+  },
+  "listening:nahwai_b93759b42e": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic negation with past tense and plural nouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_c2045d8776": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple plural verb form and verbal noun.",
+   "skill": "listening"
+  },
+  "listening:nahwai_c512060d7c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Future particle with relative clause and pronouns.",
+   "skill": "listening"
+  },
+  "listening:nahwai_d4f99acdc8": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Elative form with abstract noun of state.",
+   "skill": "listening"
+  },
+  "listening:nahwai_d9921e2151": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Embedded clause with negated verb and dependent structure.",
+   "skill": "listening"
+  },
+  "listening:asc_03afd5c272": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Advanced psychological terminology and complex subordinate clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_248b45d043": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Passive voice, ordinal numbers, and cultural event context.",
+   "skill": "listening"
+  },
+  "listening:asc_30153f1aed": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Conditional clauses and large numbers with currency.",
+   "skill": "listening"
+  },
+  "listening:asc_4d6e4a6d55": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Complex medical and nutritional terminology with coordination.",
+   "skill": "listening"
+  },
+  "listening:asc_4fac923075": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Passive constructions and urban planning vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_59e600c41f": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Historical terminology, relative clauses, and temporal markers.",
+   "skill": "listening"
+  },
+  "listening:asc_6507ee3844": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Formal administrative language and organizational phrasing.",
+   "skill": "listening"
+  },
+  "listening:asc_6a06bc8ef3": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Medical context with pronoun suffixes and temporal phrases.",
+   "skill": "listening"
+  },
+  "listening:asc_863a9ebdc5": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Impersonal passive structures and formal discourse markers.",
+   "skill": "listening"
+  },
+  "listening:asc_865d8e4600": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Negative particle with verbal noun and nested clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_a828e355a3": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Medical condition terminology and passive adjectival phrases.",
+   "skill": "listening"
+  },
+  "listening:asc_b751e92c60": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "List of varied materials and objects, standard vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_ea54e7dd48": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Formal news style reporting literary awards and titles.",
+   "skill": "listening"
+  },
+  "listening:asc_eb014d742f": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Complex sentence structure discussing obstacles to project success.",
+   "skill": "listening"
+  },
+  "listening:asc_fc45262384": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Historical reference and political agreement vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_fd38c031a0": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Relative clause and psychological state description.",
+   "skill": "listening"
+  },
+  "listening:common_voice_215ebec986": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple conditional sentence about a medical experiment.",
+   "skill": "listening"
+  },
+  "listening:common_voice_608b8bf3d9": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Conditional sentence with everyday household objects.",
+   "skill": "listening"
+  },
+  "listening:common_voice_78489e46ff": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Conversational greeting and simple question.",
+   "skill": "listening"
+  },
+  "listening:common_voice_b8a99d0201": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Comparisons of everyday materials like wood and paper.",
+   "skill": "listening"
+  },
+  "listening:common_voice_bf99a27078": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Legal-financial obligation vocabulary in a simple sentence.",
+   "skill": "listening"
+  },
+  "listening:common_voice_dd8e1687a3": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Classical Arabic conditional jurisprudence idiom and passive verbs.",
+   "skill": "listening"
+  },
+  "listening:asc_0369e87f00": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Descriptive desert tourism vocabulary with multiple relative clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_0926044ba3": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Advanced environmental and sustainability terminology and syntax.",
+   "skill": "listening"
+  },
+  "listening:asc_213a0fbee4": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "News broadcast style with numbers and event hosting.",
+   "skill": "listening"
+  },
+  "listening:asc_255db274db": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Complex historical narrative with extensive numerical and geographical details.",
+   "skill": "listening"
+  },
+  "listening:asc_2ccaf64c12": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Philosophical rhetorical question with complex coordination.",
+   "skill": "listening"
+  },
+  "listening:asc_330109eb27": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Economic and environmental project goals described formally.",
+   "skill": "listening"
+  },
+  "listening:asc_450ff830b2": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Highly embellished literary and cultural exhibition description.",
+   "skill": "listening"
+  },
+  "listening:asc_47cbc1a7e3": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Scientific report with complex attribution and future projections.",
+   "skill": "listening"
+  },
+  "listening:asc_6f2195e38b": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Official statement regarding renewable energy project milestones.",
+   "skill": "listening"
+  },
+  "speaking:nahwai_12f6fb1a1c": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple pronoun and verb structure for beginners.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_1b2428422f": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Future particle with verb and prepositional phrase.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_4efcdd37ad": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic time expression with definite noun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_8aac2ab917": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple prepositional phrase with indefinite adjectives.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_92963c5463": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Basic predicate adjectives with emphatic adverb.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_0e25255916": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic subject-predicate sentence with simple everyday vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_0e26c98d6f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past tense verb with coordination and prepositional phrase.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_1ec43363ef": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Conditional time clause with object pronoun suffix.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_32204b34cf": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Subjunctive purpose clause with object apposition.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_36a81b710f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Standard past tense structure with verbal noun complement.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_3ae9a003ec": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Relative clause structure with definite object.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_43b586c567": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Passive voice past tense with simple plural noun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_5940e6f034": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple negated past tense with attached object pronouns.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_599bf1dd55": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Negated past verb with feminine object pronoun suffix.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_6043afadab": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic possessive noun phrase structure.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_6bcfafc34d": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Compound continuous past clause using temporal conjunction.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_a7580d4912": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic narrative sentence with proper noun and preposition.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_ac2bec0a60": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple prepositional phrase with indefinite adjective modifier.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_b04850b509": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Genitive construct with descriptive adjective.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_b77d8f9c7d": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Imperfect continuous past action with adverbial time phrase.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_c343ad41bd": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Past tense verb with emphasizing state/condition noun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_c8139d1bd6": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Narrative clause with derived verb form and idafa.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_cad3292f5b": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple definite idafa construct following past verb.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_d57c0ea560": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Standard narrative sentence with proper noun and preposition.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_de77e82aba": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Series of coordinated prepositional phrases with abstract nouns.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100300041": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple sentence about weather changes using common vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100330062": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic future tense and time expression.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100360069": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple narrative sentence introducing a story and hotel.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101020068": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Negative imperative with basic descriptive vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101180006": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple negative command with a prepositional phrase.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101180010": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic imperative verb with pronoun suffix and location.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101930023": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Compound modal structure expressing impossibility of combat.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102830010": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple negative statement with verb and object pronoun.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400030182": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Basic present tense sentence about school routine.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400260070": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Simple heading with a preposition and verbal noun.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10500060034": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Future and negative past tense expressing personal resolve.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10500480057": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Form VIII verb expressing increasing emotional state.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20300430045": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Literary phrasing with advanced vocabulary like weeping and devotion.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30500230044": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Present tense with subjunctive purpose clause for learning.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_4b5b9809fd": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple negative past tense sentence with object pronoun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_83bc2f7b23": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Compound sentence with imperfect verb and plural nouns.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_8495af0a0b": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses relative vocabulary and construct state structures.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_a0887e52d7": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Relative clause with complex emotional vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_a13396121a": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Masdar usage with embedded object clause.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_a9abc71306": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Less common verb 'ta'aba' with proper name subject.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_aa3029d6ca": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Abstract noun subject with emphatic particle.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_ac82cc0ba7": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Verbs of perception taking double objects.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_af70f9a183": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple emphatic past tense construction.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_b93759b42e": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Negative past with sound plural object.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_c2045d8776": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Imperfect masculine plural verb with verbal noun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_c512060d7c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Future particle with relative clause and coordination.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_d4f99acdc8": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Inchoative verb with elative adjective and noun.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_d9921e2151": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Embedded indirect question with negative imperfect.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20300470048": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple negative structure, common everyday vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20400250006": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Academic vocabulary related to textual analysis.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30101580016": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Scientific terminology regarding the atmosphere and pollution.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30300460060": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Poetic and metaphorical language with complex imagery.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30300570049": {
+   "ai_level": "C2",
+   "corpus_level": "B2",
+   "reason": "Advanced literary narrative with mythological references and rare vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30500030034": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Informational text about writing development, standard syntactic structures.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20100480030": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex historical sentence structure with subordinate clauses.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20100870006": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Clear scientific statement with specific technical terms.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20101040026": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Standard physics terminology and introductory definition structure.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20101610008": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Lists scientific disciplines with familiar connective phrases.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20300570020": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Advanced literary vocabulary describing historical social status.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20400210030": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Abstract civic concepts expressed in formal Modern Standard Arabic.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20400210067": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Formal civic and moral definitions requiring abstract comprehension.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20400380025": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Classical poetic meter, rhyme, and archaic vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20500210020": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Highly technical biological and medical terminology.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30100170025": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Nuanced psychological description with complex conditional clauses.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30101200072": {
+   "ai_level": "C2",
+   "corpus_level": "C1",
+   "reason": "Classical poetic verse with metaphorical and archaic phrasing.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30101210022": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Traditional proverb requiring cultural and literary context.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30300120017": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Historical narrative containing proper names and geographical terms.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30300360039": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Academic discourse introducing sociological and cultural concepts.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20100910011": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Advanced academic vocabulary regarding statistical methods and logic.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20100910024": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Complex philosophical terminology and abstract syntactic structures.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20101010016": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Specialized socio-political concept requiring intermediate-high knowledge.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20101190020": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Long technical sentence about artificial intelligence and cognitive abilities.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20101540035": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Dense academic text detailing metaphysical philosophy and sciences.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20300170053": {
+   "ai_level": "C2",
+   "corpus_level": "C2",
+   "reason": "Literary and historical prose with rare vocabulary and metaphors.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30100470001": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Formal heading related to self-descriptions and personal traits.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30100780027": {
+   "ai_level": "C2",
+   "corpus_level": "C2",
+   "reason": "Classical Arabic poetry with archaic diction and complex imagery.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30100910027": {
+   "ai_level": "C2",
+   "corpus_level": "C2",
+   "reason": "Classical poetic verse requiring advanced literary comprehension.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30100910077": {
+   "ai_level": "C2",
+   "corpus_level": "C2",
+   "reason": "Advanced classical poetry with complex syntax and vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30500010014": {
+   "ai_level": "C2",
+   "corpus_level": "C2",
+   "reason": "Pre-Islamic or classical classical verse with rare archaic lexicon.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30500020012": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Complex literary criticism discussing historical epistolary prose.",
+   "skill": "speaking"
+  },
+  "writing:nahwai_92963c5463": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic personal state and common vocabulary.",
+   "skill": "writing"
+  },
+  "writing:tt_27f2c5961d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple introductions and demonstrative pronouns.",
+   "skill": "writing"
+  },
+  "writing:tt_4986d4ae1f": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic profession and pronoun usage.",
+   "skill": "writing"
+  },
+  "writing:tt_516fd38441": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple noun-adjective phrase with demonstrative.",
+   "skill": "writing"
+  },
+  "writing:tt_5f87d1bcd8": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic descriptive sentence structure.",
+   "skill": "writing"
+  },
+  "writing:tt_84e9f8c0bf": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple pronoun and feeling adjective.",
+   "skill": "writing"
+  },
+  "writing:tt_971423985c": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Present tense verb with prepositional phrase.",
+   "skill": "writing"
+  },
+  "writing:tt_d642d0776f": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic subject-predicate nominal sentence.",
+   "skill": "writing"
+  },
+  "writing:tt_f4be4205b8": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Descriptive sentence with intensifier.",
+   "skill": "writing"
+  },
+  "writing:tt_fa2c8e5fff": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic profession vocabulary and pronoun.",
+   "skill": "writing"
+  },
+  "writing:common_voice_1ac3031042": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Common polite daily request formula.",
+   "skill": "writing"
+  },
+  "writing:common_voice_2fe7b0a359": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple imperative verb with pronoun suffix.",
+   "skill": "writing"
+  },
+  "writing:common_voice_5fa022376c": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Literary verb and less common idiom.",
+   "skill": "writing"
+  },
+  "writing:common_voice_943541e5f7": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic family vocabulary and verb.",
+   "skill": "writing"
+  },
+  "writing:nahwai_0e25255916": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple descriptive sentence for beginners.",
+   "skill": "writing"
+  },
+  "writing:nahwai_0e26c98d6f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple narrative past tense sentence.",
+   "skill": "writing"
+  },
+  "writing:nahwai_1ec43363ef": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Complex time conjunction and future marker.",
+   "skill": "writing"
+  },
+  "writing:nahwai_32204b34cf": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Subordinate purpose clause with plural nouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_36a81b710f": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Past tense narrative about daily activities.",
+   "skill": "writing"
+  },
+  "writing:nahwai_3ae9a003ec": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Subordinate clause with relative pronoun.",
+   "skill": "writing"
+  },
+  "writing:nahwai_43b586c567": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic verb with object pronoun and conjunction.",
+   "skill": "writing"
+  },
+  "writing:nahwai_5940e6f034": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past negation with jussive.",
+   "skill": "writing"
+  },
+  "writing:nahwai_599bf1dd55": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past negation with object pronoun.",
+   "skill": "writing"
+  },
+  "writing:nahwai_6043afadab": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic nominal sentence with possessive suffix.",
+   "skill": "writing"
+  },
+  "writing:nahwai_6bcfafc34d": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Conditional time clause with imperfect continuous.",
+   "skill": "writing"
+  },
+  "writing:nahwai_a7580d4912": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple narrative sentence with proper noun.",
+   "skill": "writing"
+  },
+  "writing:nahwai_ac2bec0a60": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic prepositional phrase and adjective.",
+   "skill": "writing"
+  },
+  "writing:nahwai_b04850b509": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Definite noun phrase with descriptive modifier.",
+   "skill": "writing"
+  },
+  "writing:nahwai_b77d8f9c7d": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Past continuous structure with time adverbial.",
+   "skill": "writing"
+  },
+  "writing:nahwai_c343ad41bd": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past verb with state of subject.",
+   "skill": "writing"
+  },
+  "writing:nahwai_c8139d1bd6": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Narrative sentence with derived verb form.",
+   "skill": "writing"
+  },
+  "writing:nahwai_cad3292f5b": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past verb with compound subject.",
+   "skill": "writing"
+  },
+  "writing:nahwai_d57c0ea560": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic narrative with preposition and definite noun.",
+   "skill": "writing"
+  },
+  "writing:nahwai_de77e82aba": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Conjoined prepositional phrases describing qualities.",
+   "skill": "writing"
+  },
+  "writing:tt_094bce6757": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple present tense with demonstrative pronoun.",
+   "skill": "writing"
+  },
+  "writing:tt_1543b993c7": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Interrogative with alternatives and pronouns.",
+   "skill": "writing"
+  },
+  "writing:tt_155c45db3e": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Modal expression of desire with verb.",
+   "skill": "writing"
+  },
+  "writing:tt_1b41c84368": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past verb with construct phrase.",
+   "skill": "writing"
+  },
+  "writing:tt_8426788813": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Idiomatic imperative with vocative particle.",
+   "skill": "writing"
+  },
+  "writing:tt_8ac468c630": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Question with interrogative adverb and verb.",
+   "skill": "writing"
+  },
+  "writing:tt_8e1bb08586": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic phrase expressing feelings with simple pronouns.",
+   "skill": "writing"
+  },
+  "writing:tt_a016d72215": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple imperative negative command with a demonstrative.",
+   "skill": "writing"
+  },
+  "writing:tt_dbf6af631c": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple past tense question with basic family vocabulary.",
+   "skill": "writing"
+  },
+  "writing:tt_f937d64caa": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic negation with a present tense verb.",
+   "skill": "writing"
+  },
+  "writing:asc_066ae7b794": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Compound nouns and plural forms related to technology.",
+   "skill": "writing"
+  },
+  "writing:asc_3390502982": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses 'illa anna' exception structure with abstract noun.",
+   "skill": "writing"
+  },
+  "writing:asc_7bbfeb425a": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Advanced relative clause and human rights terminology.",
+   "skill": "writing"
+  },
+  "writing:asc_d54a70f932": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Complex relative clause with passive participle construction.",
+   "skill": "writing"
+  },
+  "writing:common_voice_5f111adf31": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Poetic vocabulary and literary phrasing.",
+   "skill": "writing"
+  },
+  "writing:common_voice_621287d48f": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Negative wish clause with common time nouns.",
+   "skill": "writing"
+  },
+  "writing:common_voice_7f1107196a": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple past action sentence with animal vocabulary.",
+   "skill": "writing"
+  },
+  "writing:common_voice_91f094f968": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Classic poetic structure with advanced grammatical particles.",
+   "skill": "writing"
+  },
+  "writing:nahwai_0375ca9927": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Relative clause describing emotional and physical state.",
+   "skill": "writing"
+  },
+  "writing:nahwai_04cb9207ec": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Past tense negation with plural nouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_0c00aff21c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Narrative sentence with derived verb forms.",
+   "skill": "writing"
+  },
+  "writing:nahwai_23fb2fd617": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Purpose clause with laam al-ta'lil.",
+   "skill": "writing"
+  },
+  "writing:nahwai_25e8dc4e2f": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Relative clause modifying a preceding concept.",
+   "skill": "writing"
+  },
+  "writing:nahwai_4146c1b2c8": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Interrogative past verb with plural objects.",
+   "skill": "writing"
+  },
+  "writing:nahwai_4b5b9809fd": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Simple conjunction with negated past verb and pronoun.",
+   "skill": "writing"
+  },
+  "writing:nahwai_83bc2f7b23": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Continuous past action with descriptive nouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_8495af0a0b": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses narrative past tense and less common vocabulary.",
+   "skill": "writing"
+  },
+  "writing:nahwai_a0887e52d7": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Contains relative clauses and emotional vocabulary.",
+   "skill": "writing"
+  },
+  "writing:nahwai_a13396121a": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Includes embedded clauses and abstract nouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_a9abc71306": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Uses advanced verb forms and literary negation.",
+   "skill": "writing"
+  },
+  "writing:nahwai_aa3029d6ca": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Expresses abstract ideas with standard sentence structures.",
+   "skill": "writing"
+  },
+  "writing:nahwai_ac82cc0ba7": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Simple narrative structure with plural agreement.",
+   "skill": "writing"
+  },
+  "writing:nahwai_af70f9a183": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic past tense with emphasis particle.",
+   "skill": "writing"
+  },
+  "writing:nahwai_b93759b42e": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Standard negation with plural nouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_c2045d8776": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic present plural verb phrase.",
+   "skill": "writing"
+  },
+  "writing:nahwai_c512060d7c": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Future particle with object pronouns.",
+   "skill": "writing"
+  },
+  "writing:nahwai_d4f99acdc8": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Elative adjective construction with narrative past.",
+   "skill": "writing"
+  },
+  "writing:nahwai_d9921e2151": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Embedded interrogative clause within past tense.",
+   "skill": "writing"
+  },
+  "writing:tt_a96d450b2e": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple imperative with basic adjective.",
+   "skill": "writing"
+  },
+  "writing:tt_cc2fb4211d": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Abstract idiomatic translation requiring nuanced vocabulary.",
+   "skill": "writing"
+  },
+  "writing:asc_30153f1aed": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Complex temporal clause with passive and large numbers.",
+   "skill": "writing"
+  },
+  "writing:asc_b751e92c60": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Lists various material types with coordinating conjunctions.",
+   "skill": "writing"
+  },
+  "writing:asc_eb014d742f": {
+   "ai_level": "C1",
+   "corpus_level": "B2",
+   "reason": "Advanced nominal sentence structure with embedded modifiers.",
+   "skill": "writing"
+  },
+  "writing:asc_fd38c031a0": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Relative clause with psychological vocabulary and culture reference.",
+   "skill": "writing"
+  },
+  "writing:common_voice_215ebec986": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Conditional clause testing past tense and subordinate structures.",
+   "skill": "writing"
+  },
+  "writing:common_voice_608b8bf3d9": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Conditional sentence with passive verb and time adverbial.",
+   "skill": "writing"
+  },
+  "writing:common_voice_78489e46ff": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Conversational greeting with a simple conditional tag question.",
+   "skill": "writing"
+  },
+  "writing:common_voice_bf99a27078": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Legal terminology (tenant/landlord) within a modal obligation structure.",
+   "skill": "writing"
+  },
+  "writing:tt_0e35d92cec": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Negative interrogative with simple present tense verb.",
+   "skill": "writing"
+  },
+  "writing:tt_2c8c0af497": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Passive voice structure with proper noun quotation.",
+   "skill": "writing"
+  },
+  "writing:tt_2e5d070c76": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Basic demonstrative pronoun and noun question.",
+   "skill": "writing"
+  },
+  "writing:tt_54fd0a8183": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Negative past tense with verbal noun complement.",
+   "skill": "writing"
+  },
+  "writing:tt_5b067afa73": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple wish construction with subjunctive verb.",
+   "skill": "writing"
+  },
+  "writing:tt_5fe41ec677": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Basic past tense verb with object pronoun.",
+   "skill": "writing"
+  },
+  "writing:tt_c512d0025e": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Compound sentence using contrast conjunction and negation.",
+   "skill": "writing"
+  },
+  "writing:tt_cdc1c1ba01": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple past tense statement with compound object.",
+   "skill": "writing"
+  },
+  "writing:tt_ee107655ef": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Basic equational sentence with superlative modifier.",
+   "skill": "writing"
+  },
+  "writing:tt_0c7efb043a": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Simple noun and adjective descriptive sentence.",
+   "skill": "writing"
+  },
+  "reading:kk_00fea372a3": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Advanced vocabulary item meaning 'highest' or 'supreme'.",
+   "skill": "reading"
+  },
+  "reading:kk_031e98151c": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Common academic noun meaning 'lecture'.",
+   "skill": "reading"
+  },
+  "reading:kk_47ea6cd693": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Standard vocabulary item meaning 'alternative'.",
+   "skill": "reading"
+  },
+  "reading:tt_82a124ceed": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Complex sentence structure with descriptive narrative elements.",
+   "skill": "reading"
+  },
+  "reading:tt_9ba70add5b": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Contains idiomatic expressions and proverb-like phrasing.",
+   "skill": "reading"
+  },
+  "reading:tt_d17fa51135": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Very basic, short interrogative sentence.",
+   "skill": "reading"
+  },
+  "reading:tt_d699dc0c51": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Abstract scientific topic with complex relative clauses.",
+   "skill": "reading"
+  },
+  "reading:tt_ea09edfc7b": {
+   "ai_level": "A2",
+   "corpus_level": "C2",
+   "reason": "Simple future tense sentence with basic vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_eb59efdc1f": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Simple demonstrative question suitable for beginners.",
+   "skill": "reading"
+  },
+  "reading:kk_059b653e5b": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Adjective meaning 'vital' or 'lifelike'.",
+   "skill": "reading"
+  },
+  "reading:kk_09943a57b6": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Standard vocabulary word meaning 'orphan'.",
+   "skill": "reading"
+  },
+  "reading:kk_205273d041": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Adjective meaning 'strict' or 'rigorous'.",
+   "skill": "reading"
+  },
+  "reading:kk_2ae4e273fa": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Noun meaning 'bottle' or 'flask'.",
+   "skill": "reading"
+  },
+  "reading:kk_54c5b73ba9": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Specialized vocabulary word meaning 'philosopher'.",
+   "skill": "reading"
+  },
+  "reading:kk_674fb7b646": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Active participle meaning 'related' or 'connected'.",
+   "skill": "reading"
+  },
+  "reading:kk_6b3e238b52": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Adverb meaning 'intentionally' or 'on purpose'.",
+   "skill": "reading"
+  },
+  "reading:kk_774b77a7bf": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Noun meaning 'majority'.",
+   "skill": "reading"
+  },
+  "reading:kk_be853c775b": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Adjective meaning 'civil' or 'civilian'.",
+   "skill": "reading"
+  },
+  "reading:kk_e0bf34b8a3": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Adjective meaning 'mysterious' or 'ambiguous'.",
+   "skill": "reading"
+  },
+  "listening:common_voice_1ada89da5c": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Simple conversational question about knowledge.",
+   "skill": "listening"
+  },
+  "listening:common_voice_239239825d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Very basic, short question about location.",
+   "skill": "listening"
+  },
+  "listening:common_voice_2a7abf65d3": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Short, simple sentence about a past event.",
+   "skill": "listening"
+  },
+  "listening:common_voice_3ff5904f1d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple holiday greeting phrase.",
+   "skill": "listening"
+  },
+  "listening:asc_adf7e231ed": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex sentence with passive and scientific vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_b6356c054d": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Long sentence explaining psychological concepts.",
+   "skill": "listening"
+  },
+  "listening:asc_d821dfe280": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "News excerpt about medical decisions with moderate complexity.",
+   "skill": "listening"
+  },
+  "listening:asc_df6293948e": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Advanced psychological terminology and complex relative clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_e237bb133b": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Comparative structure discussing technology features.",
+   "skill": "listening"
+  },
+  "listening:asc_eac3c18287": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "News report involving future projections and solar energy.",
+   "skill": "listening"
+  },
+  "listening:asc_f2feb11cca": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Descriptive sentence with rich vocabulary and geographical context.",
+   "skill": "listening"
+  },
+  "listening:asc_030761d3b6": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Scientific report on climate change trends.",
+   "skill": "listening"
+  },
+  "listening:asc_1f10230f88": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Detailed sports results with complex numbers and fractions.",
+   "skill": "listening"
+  },
+  "listening:asc_2bf1a15326": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Debate on e-cigarettes with nuanced economic and health terms.",
+   "skill": "listening"
+  },
+  "listening:asc_32d80d3818": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Biographical sentence with dates and literary references.",
+   "skill": "listening"
+  },
+  "listening:asc_37899c7765": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Highly formal administrative language with complex date ranges.",
+   "skill": "listening"
+  },
+  "listening:asc_46c2cabbb0": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Detailed athletic achievements with precise timing statistics.",
+   "skill": "listening"
+  },
+  "listening:asc_600f6252e8": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Public health discussion on epidemic impacts.",
+   "skill": "listening"
+  },
+  "listening:asc_638a27ecd9": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Sports news about international football preparations.",
+   "skill": "listening"
+  },
+  "listening:asc_90aced2cf2": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Psychological study findings with multiple adjectives.",
+   "skill": "listening"
+  },
+  "listening:asc_ab74ba05d5": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Medical warning with specialized respiratory vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_b5510047c9": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Complex sports reporting with numbers and compound phrases.",
+   "skill": "listening"
+  },
+  "listening:asc_c1b1136d4a": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Narrative biographical sentence with dates and relative clauses.",
+   "skill": "listening"
+  },
+  "listening:asc_c868025b28": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Economic report with complex numbers and market terminology.",
+   "skill": "listening"
+  },
+  "listening:asc_c9de7be9dd": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Advanced meteorological terminology and passive structures.",
+   "skill": "listening"
+  },
+  "listening:asc_cc5b1e2547": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Scientific medical discourse involving bacterial resistance and treatments.",
+   "skill": "listening"
+  },
+  "listening:asc_d60ab7ef58": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Advanced medical warning with complex anatomical vocabulary.",
+   "skill": "listening"
+  },
+  "listening:asc_ded01cecc1": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Academic study report involving technology and education.",
+   "skill": "listening"
+  },
+  "listening:asc_deea40af34": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Formal economic and social commentary on unemployment.",
+   "skill": "listening"
+  },
+  "listening:asc_e1904630fa": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Detailed historical description with biographical elements.",
+   "skill": "listening"
+  },
+  "listening:asc_e5a75b8c32": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Detailed sports commentary with complex action sequences.",
+   "skill": "listening"
+  },
+  "speaking:barec_10100430001": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple proper names.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100560070": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic two-word phrase about dates.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100700002": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple descriptive noun phrase.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100710030": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Short headline with definite noun and adjective.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100760022": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Full Arabic personal name.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101040052": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple personal name and profession.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101330034": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple onomatopoeic or abbreviation fragment.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101520150": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple place name.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101630006": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Short poetic or narrative description of a horse.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102050039": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic subject pronoun and adjective statement.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400010164": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic alphabet letter naming task.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400060043": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple classroom instruction for observation.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20400140005": {
+   "ai_level": "B1",
+   "corpus_level": "A1",
+   "reason": "Literary reading header, slightly abstract.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100330076": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple direct question about desires.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100390002": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic book credits, author and illustrator.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100400015": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple narrative sentence about a journey.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100770008": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic dialogue introduction with reported speech.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100930031": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Travel card title, highly practical.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10101030048": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Short multiple choice question option.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102070072": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic compound noun phrase, locations.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102190002": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple food item ordering phrase.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102840038": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple statement with plural pronouns.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400090043": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Direct parental speech, basic vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400090121": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Sequential craft instructions with verbs.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400360136": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple past tense sentence about feelings.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10400450114": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Analytical classroom instruction involving data.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30101180003": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic textbook chapter heading.",
+   "skill": "speaking"
+  },
+  "speaking:barec_30500280016": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Standard ordinal number and noun phrase.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_0c00aff21c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Moderate sentence length with narrative vocabulary and diacritics.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_23fb2fd617": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses subjunctive verb form with relative purpose clause.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_25e8dc4e2f": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Relative clause structure with abstract vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_4146c1b2c8": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple past tense verb with concrete animal vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100410073": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Complex compound sentences with advanced narrative verbs.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10100810022": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common idiomatic expression for emotional states.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102050009": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple medical vocabulary and passive participle usage.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10102700042": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Very short imperative sentence with basic vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:barec_10500260057": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Complex compound sentence expressing wishes and traits.",
+   "skill": "speaking"
+  },
+  "speaking:barec_20300280036": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Two-word construct state with abstract noun.",
+   "skill": "speaking"
+  },
+  "writing:common_voice_55ec2d8f93": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Extremely short phrase with high-frequency adverb.",
+   "skill": "writing"
+  },
+  "writing:common_voice_8de8351381": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple two-word past tense sentence.",
+   "skill": "writing"
+  },
+  "writing:common_voice_ba14be3943": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic question structure with common interrogative.",
+   "skill": "writing"
+  },
+  "writing:common_voice_fd3035fef2": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic demonstrative pronoun and adjective agreement.",
+   "skill": "writing"
+  },
+  "writing:nahwai_12f6fb1a1c": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple introductory speech clause.",
+   "skill": "writing"
+  },
+  "writing:nahwai_1b2428422f": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Future particle with simple verb and preposition.",
+   "skill": "writing"
+  },
+  "writing:nahwai_4efcdd37ad": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic prepositional phrase of time.",
+   "skill": "writing"
+  },
+  "writing:nahwai_8aac2ab917": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Simple prepositional phrase with basic adjective.",
+   "skill": "writing"
+  },
+  "writing:tt_842adbacdb": {
+   "ai_level": "B1",
+   "corpus_level": "C2",
+   "reason": "Uses complex sentence structures and connectors like 'بما أنّني'.",
+   "skill": "writing"
+  },
+  "writing:tt_d545fce8b2": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Basic negative question with simple vocabulary suitable for beginners.",
+   "skill": "writing"
+  },
+  "speaking:nahwai_0375ca9927": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Relative clause and intermediate vocabulary.",
+   "skill": "speaking"
+  },
+  "speaking:nahwai_04cb9207ec": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Jussive past negative with basic plural noun.",
+   "skill": "speaking"
+  },
+  "writing:tt_4c1131c40b": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Basic imperative verb with direct object pronoun.",
+   "skill": "writing"
+  },
+  "writing:tt_51bb4d3f09": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Simple existential phrase with common noun.",
+   "skill": "writing"
+  },
+  "writing:tt_6017417f85": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Passive voice past tense and time phrase.",
+   "skill": "writing"
+  },
+  "writing:tt_788726e7bb": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Modal particle of possibility with negation.",
+   "skill": "writing"
+  },
+  "writing:tt_8a16c8a181": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Demonstrative pronoun with broken plural and adjective.",
+   "skill": "writing"
+  },
+  "writing:tt_97ae770097": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Conditional perfect structure with abstract noun.",
+   "skill": "writing"
+  },
+  "writing:tt_a819b09fbc": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Time clause with imperfect verb and object.",
+   "skill": "writing"
+  },
+  "writing:tt_a8b0b093b6": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Negative past tense with dual pronoun.",
+   "skill": "writing"
+  },
+  "writing:tt_12b6124320": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex sentence with embedded clauses and emotions.",
+   "skill": "writing"
+  },
+  "writing:tt_787328a95e": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Simple equational sentence with country and noun.",
+   "skill": "writing"
+  },
+  "writing:tt_8379b47f4d": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Active participle predicate with prepositional phrase.",
+   "skill": "writing"
+  },
+  "writing:tt_8b46be1f3b": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex conditional time clause with technical vocabulary.",
+   "skill": "writing"
+  },
+  "writing:tt_9d3ec8c36d": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Basic questions with conjunctions and everyday food.",
+   "skill": "writing"
+  },
+  "writing:tt_aac272f278": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Present tense verb with verbal noun object.",
+   "skill": "writing"
+  },
+  "writing:tt_acb281b8c1": {
+   "ai_level": "A1",
+   "corpus_level": "C1",
+   "reason": "Simple noun and adjective predicate.",
+   "skill": "writing"
+  },
+  "writing:tt_d77705c9ac": {
+   "ai_level": "A2",
+   "corpus_level": "C1",
+   "reason": "Negative interrogative verb with second person pronoun.",
+   "skill": "writing"
+  },
+  "writing:tt_02ac4d341a": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Simple past tense verb with time adverb.",
+   "skill": "writing"
+  },
+  "writing:tt_1ec5b8e6bf": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Presentative particle with attached possessive pronoun.",
+   "skill": "writing"
+  },
+  "reading:kk_2bff8fd69d": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic family vocabulary taught in beginner courses.",
+   "skill": "reading"
+  },
+  "reading:kk_2c2cfd523a": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Common noun for activity, introduced in elementary MSA.",
+   "skill": "reading"
+  },
+  "reading:kk_31cd01db02": {
+   "ai_level": "B1",
+   "corpus_level": "A1",
+   "reason": "Less frequent noun related to hunting or fishing.",
+   "skill": "reading"
+  },
+  "reading:kk_67da2a960e": {
+   "ai_level": "A2",
+   "corpus_level": "A1",
+   "reason": "Common adjective meaning strange or foreigner.",
+   "skill": "reading"
+  },
+  "reading:kk_98d448a1d1": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Standard introductory greeting for absolute beginners.",
+   "skill": "reading"
+  },
+  "reading:kk_b1a93b0027": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Basic vocabulary word taught at the very beginning.",
+   "skill": "reading"
+  },
+  "reading:kk_e7b1cbf33b": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Common basic adjective for beginners.",
+   "skill": "reading"
+  },
+  "reading:kk_f6eec62a9e": {
+   "ai_level": "A1",
+   "corpus_level": "A1",
+   "reason": "Fundamental noun introduced in early lessons.",
+   "skill": "reading"
+  },
+  "reading:tt_0139c4c924": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple negative sentence with everyday vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_1e6fecd444": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Very common high-frequency survival phrase.",
+   "skill": "reading"
+  },
+  "reading:tt_255f773270": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple personal question using basic terms.",
+   "skill": "reading"
+  },
+  "reading:tt_3a627a900f": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Idiomatic phrasing for asking about money.",
+   "skill": "reading"
+  },
+  "reading:tt_4d71b436af": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Simple negated verb with a verbal noun.",
+   "skill": "reading"
+  },
+  "reading:tt_4db85a14b5": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Standard question about education and travel.",
+   "skill": "reading"
+  },
+  "reading:tt_683e4017cc": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Common phrase using demonstrative and simple noun.",
+   "skill": "reading"
+  },
+  "reading:tt_687215473c": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic desire expression with family noun.",
+   "skill": "reading"
+  },
+  "reading:tt_7b33b66c9b": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Past tense 'to be' with possessive structure.",
+   "skill": "reading"
+  },
+  "reading:tt_7cc42c2781": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Basic descriptive question about living arrangements.",
+   "skill": "reading"
+  },
+  "reading:tt_abeb97ec7b": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Past tense question with indefinite pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_b5d0d1058d": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple statement of immediate personal need.",
+   "skill": "reading"
+  },
+  "reading:tt_b98bad7d47": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic question structure with common interrogative and pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_bcf81d6ca5": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Common everyday phrase including an adverb like 'almost'.",
+   "skill": "reading"
+  },
+  "reading:tt_bed898c849": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Uses obligation structure 'what must I do' with vocative.",
+   "skill": "reading"
+  },
+  "reading:tt_c56baadb0d": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Expresses obligation with relative pronoun and verbal noun.",
+   "skill": "reading"
+  },
+  "reading:tt_e6ea1354a6": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Simple present tense sentence with high-frequency vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_f1eb4b9a8e": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Very common question with basic present tense verb.",
+   "skill": "reading"
+  },
+  "reading:tt_f48a76559e": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Interrogative why with present verb and direct object pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_fab786239b": {
+   "ai_level": "B1",
+   "corpus_level": "A2",
+   "reason": "Abstract noun phrase requiring knowledge of idaafa and adjectives.",
+   "skill": "reading"
+  },
+  "reading:kk_0ec5f1af51": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "High-frequency location adverb taught at beginner level.",
+   "skill": "reading"
+  },
+  "reading:kk_1693f664d5": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Core vocabulary word for 'thing' used universally.",
+   "skill": "reading"
+  },
+  "reading:kk_5042ea0aa4": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Common quantifier word taught in elementary Arabic.",
+   "skill": "reading"
+  },
+  "reading:kk_54b10dff41": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Standard frequency adverb meaning 'always'.",
+   "skill": "reading"
+  },
+  "reading:kk_7ae53e0cdc": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Common noun meaning 'end' or 'finish'.",
+   "skill": "reading"
+  },
+  "reading:kk_7de07dded6": {
+   "ai_level": "A2",
+   "corpus_level": "A2",
+   "reason": "Multi-function preposition/conjunction common in elementary texts.",
+   "skill": "reading"
+  },
+  "reading:kk_af8c81f655": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic foundational noun meaning 'word'.",
+   "skill": "reading"
+  },
+  "reading:kk_e2d053fec3": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common frequency word meaning most or majority.",
+   "skill": "reading"
+  },
+  "reading:kk_fdd116404e": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Abstract noun meaning discrimination or distinction.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_01bc33ac78": {
+   "ai_level": "C1",
+   "corpus_level": "C1",
+   "reason": "Technical medical text requiring specialized anatomical vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_0409d48d5c": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Standard informational text about a national historical day.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_10d4e1a7ea": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Complex linguistic and historical text with relative clauses.",
+   "skill": "reading"
+  },
+  "reading:tt_da77c85fca": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Very basic sentence with common vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_dfeeac19f1": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Advanced structure with concessive clause and fluently.",
+   "skill": "reading"
+  },
+  "reading:tt_f72ebc3b46": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple everyday sentence with plural and quantity.",
+   "skill": "reading"
+  },
+  "reading:tt_f9429b9e87": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple past tense action with direct object.",
+   "skill": "reading"
+  },
+  "reading:kk_1098746b79": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common time conjunction vocabulary item.",
+   "skill": "reading"
+  },
+  "reading:kk_158c325cb6": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Standard high-frequency noun meaning death.",
+   "skill": "reading"
+  },
+  "reading:kk_399fbbac7c": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Adverb meaning currently, intermediate level.",
+   "skill": "reading"
+  },
+  "reading:kk_3a38162fae": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Number vocabulary for billion.",
+   "skill": "reading"
+  },
+  "reading:kk_5a53fc715d": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common institutional noun meaning organization.",
+   "skill": "reading"
+  },
+  "reading:kk_d9738f68a6": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Basic adjective meaning old.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_424a4cb3fd": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Informational biographical text requiring good reading comprehension.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_532275d45b": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Film description with complex relative clauses.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_5385793a50": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Geographical text with directional and descriptive terminology.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_5c8859a4d9": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Encyclopedic overview of a country with clear statistics.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_80814906d8": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Detailed biographical narrative with multiple relative clauses.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_9be65aac0b": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Literary review text discussing historical and intellectual themes.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_a140f52a2c": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Factual explanatory text about biological subjects.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_a146adc92e": {
+   "ai_level": "B1",
+   "corpus_level": "C1",
+   "reason": "Geographical descriptions containing distances and measurements.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_ae4a55e650": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Literary synopsis featuring abstract concepts and descriptions.",
+   "skill": "reading"
+  },
+  "reading:tydi_ar_e0d8e62ed6": {
+   "ai_level": "B2",
+   "corpus_level": "C1",
+   "reason": "Medical explanatory text with conditional and comparative structures.",
+   "skill": "reading"
+  },
+  "reading:kk_b941956874": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Basic concrete noun, typically taught in early beginner lessons.",
+   "skill": "reading"
+  },
+  "reading:kk_c9749f6330": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Common verb expressing a basic sentiment, essential vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_dca6d999de": {
+   "ai_level": "A1",
+   "corpus_level": "A2",
+   "reason": "Fundamental high-frequency verb used in everyday narrative contexts.",
+   "skill": "reading"
+  },
+  "reading:tt_0610bf566c": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Involves negation and auxiliary structures like 'never wanted'.",
+   "skill": "reading"
+  },
+  "reading:tt_2f5615475c": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Uses subordinate clauses and less common vocabulary like 'huttol'.",
+   "skill": "reading"
+  },
+  "reading:tt_3e32b9350c": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Everyday phrasing dealing with personal possessions and location.",
+   "skill": "reading"
+  },
+  "reading:tt_4fcbc0b0c7": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Requires understanding of causative sentence structures.",
+   "skill": "reading"
+  },
+  "reading:tt_5394e8b59c": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Simple possessive and basic family vocabulary in a short sentence.",
+   "skill": "reading"
+  },
+  "reading:tt_59e538a70d": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Presents a general factual statement using present tense verbs.",
+   "skill": "reading"
+  },
+  "reading:tt_5f03b705f4": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Simple past tense narrative describing a tragic personal event.",
+   "skill": "reading"
+  },
+  "reading:tt_7085670daf": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Polite invitation phrasing common in elementary social interactions.",
+   "skill": "reading"
+  },
+  "reading:tt_82ea189797": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Idiomatic expression of gratitude exceeding literal translation.",
+   "skill": "reading"
+  },
+  "reading:tt_8dce328ec9": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Straightforward future negative construction with a time marker.",
+   "skill": "reading"
+  },
+  "reading:tt_9cb9b05803": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Indirect speech structure involving medical advice.",
+   "skill": "reading"
+  },
+  "reading:tt_a369158985": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic negative past tense with a foreign proper noun.",
+   "skill": "reading"
+  },
+  "reading:tt_a38d1e4b31": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Abstract thought process and suitability vocabulary.",
+   "skill": "reading"
+  },
+  "reading:tt_a54cbf32fd": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Spatial prepositions and descriptive locative phrasing.",
+   "skill": "reading"
+  },
+  "reading:tt_d22a924ca1": {
+   "ai_level": "B2",
+   "corpus_level": "B1",
+   "reason": "Comparative structure involving complex attributes and abstract contrast.",
+   "skill": "reading"
+  },
+  "reading:tt_d695d28c57": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Colloquial present particle usage for immediate events.",
+   "skill": "reading"
+  },
+  "reading:tt_ecfdebc28a": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Basic interrogative clause with a past tense verb.",
+   "skill": "reading"
+  },
+  "reading:tt_f25405f8bd": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Basic question structure and common household vocabulary.",
+   "skill": "reading"
+  },
+  "reading:kk_13a81f451f": {
+   "ai_level": "A1",
+   "corpus_level": "B1",
+   "reason": "Very common high-frequency introductory word.",
+   "skill": "reading"
+  },
+  "reading:kk_43dbd9d8e4": {
+   "ai_level": "A2",
+   "corpus_level": "B1",
+   "reason": "Common noun learned in early intermediate stages.",
+   "skill": "reading"
+  },
+  "reading:kk_59c198cc0f": {
+   "ai_level": "B1",
+   "corpus_level": "B1",
+   "reason": "Conjunction meaning while or whereas, intermediate grammar.",
+   "skill": "reading"
+  },
+  "reading:kk_9df13c84b2": {
+   "ai_level": "C1",
+   "corpus_level": "B1",
+   "reason": "Classical conjunction particle used in advanced literary texts.",
+   "skill": "reading"
+  },
+  "reading:tt_04b796827d": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Simple alternative question using common transport words.",
+   "skill": "reading"
+  },
+  "reading:tt_19315930d6": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Simple past tense verb with indirect object pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_226fe4df13": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Causative verb construction with object and subordinate clause.",
+   "skill": "reading"
+  },
+  "reading:tt_446cf68f25": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Reported speech structure with relative clause.",
+   "skill": "reading"
+  },
+  "reading:tt_5058dd40ef": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Basic opinion verb with standard adjective.",
+   "skill": "reading"
+  },
+  "reading:tt_5e0010d455": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Abstract concept with possessive prepositional phrase.",
+   "skill": "reading"
+  },
+  "reading:tt_5eb5cbdbf4": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common emphatic phrase with relative pronoun.",
+   "skill": "reading"
+  },
+  "reading:tt_6886220a15": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Simple geographical statement with basic adjectives.",
+   "skill": "reading"
+  },
+  "reading:tt_71d0cf004b": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Past tense verb followed by infinitive and language noun.",
+   "skill": "reading"
+  },
+  "reading:tt_7a6c903cf1": {
+   "ai_level": "B2",
+   "corpus_level": "B2",
+   "reason": "Metaphorical usage of advanced verb flow.",
+   "skill": "reading"
+  },
+  "reading:tt_84635a411b": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Continuous action with verb of longing.",
+   "skill": "reading"
+  },
+  "reading:tt_9a994e72bf": {
+   "ai_level": "B1",
+   "corpus_level": "B2",
+   "reason": "Idiomatic expression of intense emotion.",
+   "skill": "reading"
+  },
+  "reading:tt_a7f8170ab5": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Embedded clause with nominal sentence.",
+   "skill": "reading"
+  },
+  "reading:tt_bc68ca9d9b": {
+   "ai_level": "A2",
+   "corpus_level": "B2",
+   "reason": "Common phrase praising completed work.",
+   "skill": "reading"
+  },
+  "reading:tt_c068ed12a1": {
+   "ai_level": "A1",
+   "corpus_level": "B2",
+   "reason": "Standard polite hospitality idiom.",
+   "skill": "reading"
+  },
+  "writing:tt_3777c8f60f": {
+   "ai_level": "A2",
+   "corpus_level": "C2",
+   "reason": "Common idiomatic expression using basic vocabulary.",
+   "skill": "writing"
+  },
+  "writing:tt_4e7bfc1eed": {
+   "ai_level": "C1",
+   "corpus_level": "C2",
+   "reason": "Complex legal terminology and subordinate clause structures.",
+   "skill": "writing"
+  },
+  "writing:tt_660e40d902": {
+   "ai_level": "A1",
+   "corpus_level": "C2",
+   "reason": "Basic family vocabulary and simple profession noun.",
+   "skill": "writing"
+  },
+  "writing:tt_7941736e60": {
+   "ai_level": "B2",
+   "corpus_level": "C2",
+   "reason": "Conversational narrative with colloquial elements and descriptive adjectives.",
+   "skill": "writing"
+  }
+ }
+}

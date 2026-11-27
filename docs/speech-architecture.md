@@ -64,3 +64,18 @@ voice and voice-checked Common Voice speakers (FLEURS and the Iraqi corpus are r
 with path-traversal protection. Every clip was checked against its transcript with Whisper
 (`manifests/clip_review.json`). Whisper is not used. The
 transcript and translation are hidden from the activity and returned only after the answer.
+
+## Pronunciation (`app/speech/pronunciation.py`, since 27 Nov 2026)
+
+Read-aloud and repeat-after-audio answers are also run through an Arabic **phoneme** recogniser
+(`MostafaMaroof/wav2vec2-arabic-phoneme-asr`, Apache-2.0, ~1.3 GB, CPU), which writes down the sounds
+heard without a language model. The vowelled target text is converted to the expected sounds by
+Faseeh's own phonetiser (Halabi phoneme symbols), the two sequences are aligned with weights
+(consonants 1.0, long vowels 0.75, short vowels 0.5; final case endings and tanween optional), and the
+result is a score plus word-level findings. Only typical learner confusions are named
+(ح/ه، ع/ء، ق/ك، ص/س، ط/ت، ض/د، ظ/ذ/ز، ث/س، خ/ك، غ/ر …); vowel findings appear only when overall vowel
+accuracy is below 0.8. Pass mark 0.6. Texts that are not fully vowelled are compared on consonants.
+
+Validation on 30 native recordings: correct readings 0.87–1.00 (median 0.97), another sentence's
+recording ≤ 0.27, planted consonant errors found 28/28, planted vowel errors 21/29, false consonant
+findings 4 in 30 clips. Not yet validated on learner speech. Disable with `PRONUNCIATION_ENABLED=false`.

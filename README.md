@@ -16,7 +16,8 @@ mastery; a **Progress agent** owns mastery, spaced repetition and recommendation
 > [FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md](FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md) ·
 > [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md) · [FASEEH_REMAINING_WORK.md](FASEEH_REMAINING_WORK.md).
 >
-> Not claimed: pronunciation scoring, validated CEFR certification, a verified public deployment.
+> Not claimed: prosody (stress/intonation) scoring, validated CEFR certification, a verified public
+> deployment. Pilot with real users: [docs/pilot-testing.md](docs/pilot-testing.md).
 
 ## What is in the box
 
@@ -28,10 +29,10 @@ mastery; a **Progress agent** owns mastery, spaced repetition and recommendation
 | Critic, Progress agent | `app/services/critic.py`, `app/agents/progress_agent.py` | |
 | Placement test | `app/placement/engine.py` | adaptive staircase (reading, listening, speaking), writing ladder (word → sentence → paragraph), go back to any question, per-skill estimates with confidence |
 | Meaning check | `app/services/answer_judge.py` | short answers in other words / with typos judged by meaning (LLM), re-checked by the Critic |
-| Approved content (826 records) | `app/data/learning_content/` | unified schema, licence-gated importers, topic filter, Whisper clip checks, manifests, quarantine |
+| Approved content (885 records) | `app/data/learning_content/` | unified schema, licence-gated importers, topic filter, Whisper clip checks, AI level review + learner calibration (`app/content/level_review.py`), manifests, quarantine |
 | Learner database | `app/database/repository.py` | SQLite with migrations; PostgreSQL-ready contract |
 | Gemini | `app/integrations/gemini_client.py`, `app/integrations/llm.py` | retries, model fallback, schema-validated output, mock for tests |
-| Speech | `app/speech/` | local faster-whisper STT, WER/CER; listening uses human recordings only (no synthetic voices) |
+| Speech | `app/speech/` | local faster-whisper STT, WER/CER; **pronunciation scoring** of read-aloud items with an Arabic phoneme model (`pronunciation.py`); listening uses human recordings only |
 | Arabic text & NLP | `app/services/arabic_text.py`, `app/services/arabic_nlp.py` | normalization profiles; CAMeL Tools morphology with fallback |
 | React frontend (learner product) | `frontend/` | sign-in, Home (level ring + four skills), Reading (+ Vocabulary tab), Writing (+ Grammar tab), Listening, Speaking, progress, learning guide, settings, placement test, developer dashboard; English/Arabic (LTR/RTL); light/dark mode |
 | Arabic-only answer check | `app/services/arabic_input.py`, `frontend/src/lib/arabicInput.ts` | server check before grading + browser input guard, shared test cases |
@@ -91,7 +92,7 @@ put `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` in `.env`, restart the backend, si
 ## Tests and benchmarks
 
 ```powershell
-$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q   # full offline suite (746 tests, no keys, no network)
+$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q   # full offline suite (847 tests, no keys, no network)
 python -m app.evaluation.run --offline        # deterministic benchmark -> docs/reports/
 python -m app.evaluation.run --live           # adds Gemini rubric + Whisper WER checks
 python -m app.data.importers.cli validate     # content schema / licence / audio integrity

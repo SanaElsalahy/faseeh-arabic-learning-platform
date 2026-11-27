@@ -84,7 +84,8 @@ def test_wrong_options_do_not_share_a_meaning_word_with_the_answer():
     assert clearly_different("to do, to undertake", ["while"])
 
 
-@pytest.mark.parametrize("text,expected", [("هو مثليّ.", "sensitive"), ("He is gay.", "sensitive"),
+@pytest.mark.parametrize("text,expected", [("كان صديقي مثلي في الصف.", None), ("He is gay.", "sensitive"),
+                                           ("قلت لهم شكرًا", None), ("أعطيته له", None), ("ذهب إلى المسجد", "religion"),
                                            ("شرب الخمر", "sensitive"), ("الجنسية السعودية", None),
                                            ("الغرفة كبيرة", None), ("He has drunk the water.", None)])
 def test_sensitive_topics(text, expected):

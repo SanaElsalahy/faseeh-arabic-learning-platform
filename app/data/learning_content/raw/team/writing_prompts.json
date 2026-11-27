@@ -557,6 +557,123 @@
         "Key facts from their life and work",
         "Why they matter to you, written in a literary register"
       ]
+    },
+    {
+      "id": "wr_a1_food",
+      "level": "A1",
+      "topic": "food",
+      "prompt": "Write three short sentences about the food you like and don't like.",
+      "objective": "Express likes and dislikes with simple sentences.",
+      "grammar_targets": [
+        "أحبّ / لا أحبّ + noun"
+      ],
+      "vocabulary_targets": [
+        "طعام",
+        "أحبّ",
+        "لا"
+      ],
+      "min_words": 8,
+      "example": "أحبّ الأرز والسمك. أحبّ الفواكه أيضًا. لا أحبّ الحليب.",
+      "ideas": [
+        "A food you love",
+        "A drink you like",
+        "Something you don't like"
+      ]
+    },
+    {
+      "id": "wr_a1_today",
+      "level": "A1",
+      "topic": "today",
+      "prompt": "Write three short sentences about today: the day, where you are and the weather.",
+      "objective": "Give simple information about the present.",
+      "grammar_targets": [
+        "nominal sentences",
+        "في + place"
+      ],
+      "vocabulary_targets": [
+        "اليوم",
+        "الجوّ",
+        "البيت"
+      ],
+      "min_words": 8,
+      "example": "اليوم يوم الأحد. أنا في البيت. الجوّ جميل.",
+      "ideas": [
+        "The day of the week",
+        "Where you are",
+        "The weather"
+      ]
+    },
+    {
+      "id": "wr_a2_friend",
+      "level": "A2",
+      "topic": "friends",
+      "prompt": "Write a short paragraph describing your best friend: what they look like, what they like and what you do together.",
+      "objective": "Describe a person with adjectives and present-tense verbs.",
+      "grammar_targets": [
+        "noun-adjective agreement",
+        "present tense"
+      ],
+      "vocabulary_targets": [
+        "صديق",
+        "طويل",
+        "يحبّ",
+        "معًا"
+      ],
+      "min_words": 25,
+      "example": "صديقتي المفضّلة اسمها نور. هي طويلة ولها عينان بنّيّتان. تحبّ الرسم والموسيقى. نذهب معًا إلى الحديقة كل أسبوع، ونتكلّم كثيرًا عن الدراسة والكتب.",
+      "ideas": [
+        "Their name",
+        "How they look",
+        "What they like",
+        "What you do together"
+      ]
+    },
+    {
+      "id": "wr_a2_invitation",
+      "level": "A2",
+      "topic": "invitations",
+      "prompt": "Write a short message inviting a friend to dinner at your home: say the day, the time and what you will cook.",
+      "objective": "Write a simple invitation with time expressions and the future.",
+      "grammar_targets": [
+        "سـ + present verb",
+        "time expressions"
+      ],
+      "vocabulary_targets": [
+        "دعوة",
+        "العشاء",
+        "الساعة"
+      ],
+      "min_words": 25,
+      "example": "مرحبًا يا سامي، أدعوك إلى العشاء في بيتي يوم الخميس الساعة السابعة مساءً. سأطبخ الأرز بالدجاج وسلطة كبيرة. أرجو أن تأتي مع أخيك. أنتظر ردّك!",
+      "ideas": [
+        "The day and time",
+        "The food you will cook",
+        "Who else can come"
+      ]
+    },
+    {
+      "id": "wr_b1_hobby",
+      "level": "B1",
+      "topic": "hobbies",
+      "prompt": "Write about a hobby you enjoy: when you started it, why you like it and how it has helped you.",
+      "objective": "Narrate past events and give reasons in a connected paragraph.",
+      "grammar_targets": [
+        "past and present tense",
+        "لأنّ + clause",
+        "connectors"
+      ],
+      "vocabulary_targets": [
+        "هواية",
+        "بدأتُ",
+        "ساعدني"
+      ],
+      "min_words": 50,
+      "example": "هوايتي المفضّلة هي التصوير. بدأتُ التصوير قبل ثلاث سنوات عندما أهداني أبي كاميرا صغيرة. أحبّ هذه الهواية لأنّها تجعلني أنتبه إلى التفاصيل الجميلة حولي، مثل الضوء على البيوت القديمة. كما ساعدتني على التعرّف إلى أصدقاء جدد يحبّون التصوير مثلي، فنخرج معًا في نهاية الأسبوع.",
+      "ideas": [
+        "When and how you started",
+        "Why you enjoy it",
+        "What you have learned from it"
+      ]
     }
   ]
 }

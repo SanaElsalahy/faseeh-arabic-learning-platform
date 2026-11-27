@@ -325,6 +325,8 @@ export function ResultCard({ response, activity, onNext }: { response: Submissio
   const h = heading[tone];
   const message = tone === 'review' ? t('result.reviewMessage') : tone === 'retry' ? reason : response.presented_feedback;
   const notMeasured = activity?.skill === 'speaking' && tone !== 'review';
+  const pron = reveal.pronunciation && typeof reveal.pronunciation === 'object'
+    ? reveal.pronunciation as { score: number; findings: string[] } : null;
 
   return <section className={`result-card result-card--${tone === 'feedback' ? 'correct' : tone === 'retry' ? 'incorrect' : tone}`} aria-live="polite">
     <div className="result-card__title">
@@ -342,6 +344,11 @@ export function ResultCard({ response, activity, onNext }: { response: Submissio
     {typeof reveal.explanation === 'string' && <div className="result-detail"><span>{t('result.why')}</span><p dir="auto"><BidiText>{reveal.explanation}</BidiText></p></div>}
     {typeof reveal.meaning === 'string' && <div className="result-detail"><span>{t('result.meaning')}</span><p dir="auto">{reveal.meaning}</p></div>}
     {result && result.metrics && typeof result.metrics.wer === 'number' && <div className="result-detail"><span>{t('result.wordsRecognised')}</span><p>{t('result.wordsRecognisedValue', { n: Math.max(0, Math.round((1 - (result.metrics.wer as number)) * 100)) })}{Array.isArray(result.metrics.missing_words) && (result.metrics.missing_words as string[]).length > 0 && <> · {t('result.tryAgainWords')} <span lang="ar" dir="rtl">{(result.metrics.missing_words as string[]).join('، ')}</span></>}</p></div>}
+    {pron && <div className="result-detail pronunciation-detail"><span>{t('result.pronunciation')}</span>
+      <div className="overall-score"><div className="progress-track"><span className="progress-fill progress-fill--speaking" style={{ width: `${Math.round(pron.score * 100)}%` }} /></div><strong>{Math.round(pron.score * 100)}%</strong></div>
+      <p>{t('result.pronunciationScore', { n: Math.round(pron.score * 100) })}</p>
+      {pron.findings.length > 0 ? <ul className="pronunciation-findings">{pron.findings.map(f => <li key={f} dir="auto"><BidiText>{f}</BidiText></li>)}</ul> : <p>{t('result.pronunciationGood')}</p>}
+    </div>}
     {result && Array.isArray(result.metrics?.unclear_words) && (result.metrics.unclear_words as string[]).length > 0 && <div className="result-detail"><span>{t('result.sayClearly')}</span><p><span lang="ar" dir="rtl">{(result.metrics.unclear_words as string[]).join('، ')}</span></p></div>}
     {typeof reveal.example_response === 'string' && tone === 'feedback' && <details className="rubric"><summary>{t('result.exampleAnswer')}</summary><p lang="ar" dir="rtl">{reveal.example_response}</p></details>}
     {notMeasured && <p className="inline-note">{t('result.pronunciationNote')}</p>}

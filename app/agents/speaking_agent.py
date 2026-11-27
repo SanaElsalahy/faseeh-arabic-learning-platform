@@ -20,10 +20,14 @@ from app.content.models import ContentRecord, SpeakingRecord
 from app.schemas.responses import Activity, ActivityType, AgentResult, Skill
 from app.services.arabic_text import tokenize
 from app.services.shared_memory import LearnerState
+from app.speech import pronunciation
 from app.speech.metrics import compare_transcripts
 
-PRONUNCIATION_NOTE = ("pronunciation (segmental/prosodic accuracy) - requires phonetic analysis, "
-                      "which is not implemented")
+PRONUNCIATION_NOTE = ("pronunciation of individual sounds - checked only for read-aloud items when the "
+                      "phoneme model is available; scenarios are judged on the words recognised")
+PROSODY_NOTE = "stress, rhythm and intonation (prosody) - not assessed"
+PRONUNCIATION_MEASURED = ("pronunciation: every sound compared with the vowelled target text by an automatic "
+                          "phoneme model (no language model); consonant confusions such as ح/ه or ق/ك are named")
 READ_ALOUD_PASS_WER = 0.25
 INSTRUCTIONS = {
     "read_aloud": "Record yourself reading the Arabic sentence aloud.",
@@ -88,27 +92,41 @@ class SpeakingAgent(ContentSkillAgent):
     def _read_aloud(self, activity: Activity, record: SpeakingRecord, spoken: str,
                     asr: dict[str, Any], note: str) -> AgentResult:
         comparison = compare_transcripts(record.content, spoken, lenient=True)
-        correct = comparison.wer <= READ_ALOUD_PASS_WER
+        heard = asr.get("phonemes")
+        pron = pronunciation.assess(record.content, heard) if heard else None
+        correct = comparison.wer <= READ_ALOUD_PASS_WER and (pron is None or pron.score >= pronunciation.PASS_SCORE)
         source = ("Whisper transcript" if asr.get("provider") else "typed transcript")
         result = self._result(activity, correct, spoken,
                               f"{source} compared with the target text: WER {comparison.wer:.2f} "
                               f"(pass <= {READ_ALOUD_PASS_WER}). {note}",
                               0.85 if asr.get("provider") else 0.75)
         result.correction = None if correct else record.content
-        result.score = round(comparison.word_accuracy, 3)
+        result.score = round(comparison.word_accuracy, 3) if pron is None else \
+            round((comparison.word_accuracy + pron.score) / 2, 3)
         clarity = word_clarity(asr)
         result.metrics = {**comparison.as_metrics(), "transcript_source": source, **_asr_metrics(asr),
                           **clarity}
-        result.error_tags = [] if correct else ["words_not_recognised"]
+        result.error_tags = [] if correct else (
+            ["words_not_recognised"] if comparison.wer > READ_ALOUD_PASS_WER else ["pronunciation"])
         result.vocabulary_difficulties = comparison.missing_words[:5]
         result.measured = ["word accuracy of the recognised speech against the target (WER)"]
         if clarity:
             result.measured.append(CLARITY_NOTE)
-        result.not_measured = [PRONUNCIATION_NOTE]
+        result.not_measured = [PROSODY_NOTE] if pron else [PRONUNCIATION_NOTE, PROSODY_NOTE]
         result.reveal = {"target_text": record.content, "recognised_text": spoken}
+        if pron is not None:
+            result.metrics.update(pron.as_metrics())
+            result.measured.append(PRONUNCIATION_MEASURED)
+            result.evidence += (f" Pronunciation {pron.score:.2f} (pass >= {pronunciation.PASS_SCORE}; "
+                                f"{pron.mode.replace('_', ' ')}).")
+            result.reveal["pronunciation"] = {"score": pron.score, "consonant_accuracy": pron.consonant_accuracy,
+                                              "vowel_accuracy": pron.vowel_accuracy,
+                                              "findings": [f["message"] for f in pron.findings[:4]]}
         if clarity.get("unclear_words"):
             result.reveal["unclear_words"] = clarity["unclear_words"]
         tips = []
+        if pron is not None and pron.findings:
+            tips.append("Pronunciation: " + " ".join(f["message"] for f in pron.findings[:3]))
         if comparison.missing_words and not correct:
             tips.append("These target words were not recognised in your recording: "
                         + "، ".join(comparison.missing_words[:6])

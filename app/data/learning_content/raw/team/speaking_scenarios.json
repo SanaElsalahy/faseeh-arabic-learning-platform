@@ -229,6 +229,105 @@
         "One piece of advice for their future"
       ],
       "example": "أَعِزَّائِي الخِرِّيجِينَ، أُهَنِّئُكُمْ مِنْ قَلْبِي عَلَى هَذَا اليَوْمِ الَّذِي تَعِبْتُمْ مِنْ أَجْلِهِ طَوِيلًا. لَقَدْ تَعَلَّمْتُ أَنَّ الشَّهَادَةَ بِدَايَةُ الطَّرِيقِ لَا نِهَايَتُهُ. وَنَصِيحَتِي لَكُمْ: لَا تَتَوَقَّفُوا عَنِ التَّعَلُّمِ، فَالعَالَمُ يَتَغَيَّرُ كُلَّ يَوْمٍ، وَمَنْ يَتَعَلَّمُ يَبْقَى قَادِرًا عَلَى أَنْ يَتَقَدَّمَ."
+    },
+    {
+      "id": "sp_a1_shop",
+      "level": "A1",
+      "scenario": "You are in a small shop.",
+      "prompt": "Ask for a bottle of water, ask the price and say thank you.",
+      "expected_elements": [
+        "a request",
+        "a question about the price",
+        "thanks"
+      ],
+      "language_objectives": [
+        "أريد ...",
+        "بكم ...؟"
+      ],
+      "example": "مِنْ فَضْلِكَ، أُرِيدُ زُجَاجَةَ مَاءٍ. بِكَمْ هَذِهِ؟ شُكْرًا جَزِيلًا."
+    },
+    {
+      "id": "sp_a2_freetime",
+      "level": "A2",
+      "scenario": "A new friend asks about your free time.",
+      "prompt": "Say what you like doing in your free time and when you do it.",
+      "expected_elements": [
+        "one or two activities",
+        "when you do them"
+      ],
+      "language_objectives": [
+        "أحبّ + verbal noun",
+        "days and times"
+      ],
+      "example": "فِي وَقْتِ الفَرَاغِ أُحِبُّ القِرَاءَةَ وَالمَشْيَ. أَقْرَأُ فِي المَسَاءِ، وَأَمْشِي فِي الحَدِيقَةِ يَوْمَ الجُمُعَةِ."
+    },
+    {
+      "id": "sp_b1_lost_bag",
+      "level": "B1",
+      "scenario": "You lost your bag at the train station.",
+      "prompt": "Describe the bag, say where and when you lost it, and ask for help.",
+      "expected_elements": [
+        "a description of the bag",
+        "where and when",
+        "a request for help"
+      ],
+      "language_objectives": [
+        "past tense",
+        "adjectives",
+        "polite requests"
+      ],
+      "example": "لَوْ سَمَحْتَ، فَقَدْتُ حَقِيبَتِي هُنَا صَبَاحَ اليَوْمِ. هِيَ حَقِيبَةٌ زَرْقَاءُ صَغِيرَةٌ، وَفِيهَا كُتُبِي وَهَاتِفِي. هَلْ يُمْكِنُكَ أَنْ تُسَاعِدَنِي فِي البَحْثِ عَنْهَا؟"
+    },
+    {
+      "id": "sp_b2_meeting",
+      "level": "B2",
+      "scenario": "A colleague asks your opinion about moving the weekly meeting online.",
+      "prompt": "Give your opinion with two reasons and suggest a compromise.",
+      "expected_elements": [
+        "a clear opinion",
+        "two reasons",
+        "a compromise"
+      ],
+      "language_objectives": [
+        "أرى أنّ ...",
+        "connectors",
+        "suggestions"
+      ],
+      "example": "أَرَى أَنَّ الاِجْتِمَاعَ عَنْ بُعْدٍ فِكْرَةٌ جَيِّدَةٌ، لِأَنَّهُ يُوَفِّرُ وَقْتَ الطَّرِيقِ، وَيُتِيحُ لِلزُّمَلَاءِ فِي الفُرُوعِ الأُخْرَى أَنْ يُشَارِكُوا. لَكِنَّ اللِّقَاءَ وَجْهًا لِوَجْهٍ مُهِمٌّ أَيْضًا، لِذَلِكَ أَقْتَرِحُ أَنْ نَجْتَمِعَ عَنْ بُعْدٍ ثَلَاثَةَ أَسَابِيعَ، وَفِي المَكْتَبِ أُسْبُوعًا وَاحِدًا كُلَّ شَهْرٍ."
+    },
+    {
+      "id": "sp_c1_interview",
+      "level": "C1",
+      "scenario": "A job interview.",
+      "prompt": "Describe a challenge you faced at work or university, how you dealt with it and what you learned.",
+      "expected_elements": [
+        "the challenge",
+        "the actions you took",
+        "what you learned"
+      ],
+      "language_objectives": [
+        "narrative past",
+        "cause and result",
+        "reflection"
+      ],
+      "example": "فِي السَّنَةِ الأَخِيرَةِ مِنْ دِرَاسَتِي كُلِّفْتُ بِقِيَادَةِ فَرِيقٍ مِنْ خَمْسَةِ طُلَّابٍ لِإِنْجَازِ مَشْرُوعٍ فِي وَقْتٍ قَصِيرٍ، وَكَانَ بَيْنَنَا اخْتِلَافٌ كَبِيرٌ فِي طُرُقِ العَمَلِ. فَاقْتَرَحْتُ أَنْ نُقَسِّمَ المَهَامَّ بِوُضُوحٍ، وَأَنْ نَلْتَقِيَ لِقَاءً قَصِيرًا كُلَّ يَوْمٍ. وَقَدْ أَنْهَيْنَا المَشْرُوعَ فِي مَوْعِدِهِ، وَتَعَلَّمْتُ أَنَّ الاِسْتِمَاعَ إِلَى الآخَرِينَ لَا يَقِلُّ أَهَمِّيَّةً عَنِ التَّخْطِيطِ."
+    },
+    {
+      "id": "sp_c2_panel",
+      "level": "C2",
+      "scenario": "You moderate a panel discussion on the future of reading.",
+      "prompt": "Introduce the topic, present two contrasting views fairly and invite the speakers to respond.",
+      "expected_elements": [
+        "an introduction",
+        "two contrasting views",
+        "an invitation to respond"
+      ],
+      "language_objectives": [
+        "formal register",
+        "balanced argument",
+        "discourse markers"
+      ],
+      "example": "أَهْلًا بِكُمْ فِي هَذِهِ النَّدْوَةِ الَّتِي نَتَنَاوَلُ فِيهَا مُسْتَقْبَلَ القِرَاءَةِ فِي عَصْرِ الشَّاشَاتِ. يَرَى فَرِيقٌ أَنَّ الكِتَابَ الرَّقْمِيَّ وَسَّعَ دَائِرَةَ القُرَّاءِ وَجَعَلَ المَعْرِفَةَ فِي مُتَنَاوَلِ الجَمِيعِ، فِي حِينِ يَرَى فَرِيقٌ آخَرُ أَنَّ القِرَاءَةَ السَّرِيعَةَ عَلَى الشَّاشَاتِ أَضْعَفَتْ قُدْرَتَنَا عَلَى التَّأَمُّلِ وَالتَّرْكِيزِ. وَأَوَدُّ أَنْ أَبْدَأَ بِضَيْفَتِنَا الأُولَى: إِلَى أَيِّ حَدٍّ تَتَّفِقِينَ مَعَ الرَّأْيِ الثَّانِي؟"
     }
   ]
 }

@@ -1455,5 +1455,475 @@
       "Leaving it nominative. It is always accusative: نجح نجاحًا باهرًا.",
       "Confusing it with a direct object, which is a different thing that the action affects."
     ]
+  },
+  {
+    "id": "grammar_a1_demonstratives",
+    "level": "A1",
+    "topic": "demonstratives",
+    "title": "Demonstratives: هذا، هذه، ذلك، تلك",
+    "summary": "Use هذا (masculine) and هذه (feminine) for 'this', ذلك and تلك for 'that'.",
+    "explanation_en": "Arabic demonstratives agree with the noun in gender. هذا points to something near and masculine, هذه to something near and feminine. ذلك and تلك are the far forms ('that'). Before a noun with ال they mean 'this/that ...': هذا الكتاب 'this book'. Without ال they make a sentence: هذا كتاب 'This is a book'.",
+    "explanation_ar": "أسماء الإشارة تطابق الاسم في التذكير والتأنيث: هذا للمذكّر القريب، وهذه للمؤنّث القريب، وذلك للمذكّر البعيد، وتلك للمؤنّث البعيد. «هذا الكتابُ» عبارة، أمّا «هذا كتابٌ» فجملة كاملة.",
+    "rules": [
+      "هذا + masculine noun, هذه + feminine noun (most feminine nouns end in ة).",
+      "With ال the demonstrative and noun form a phrase: هذه السيارة 'this car'.",
+      "Without ال they form a complete sentence: هذه سيارة 'This is a car'."
+    ],
+    "examples": [
+      {
+        "arabic": "هذا بيتٌ كبير.",
+        "english": "This is a big house."
+      },
+      {
+        "arabic": "هذه المدرسةُ جديدة.",
+        "english": "This school is new."
+      },
+      {
+        "arabic": "تلك الحديقةُ جميلة.",
+        "english": "That garden is beautiful."
+      }
+    ],
+    "exceptions": [
+      "Some feminine nouns have no ة, e.g. شمس 'sun': هذه الشمس."
+    ],
+    "common_mistakes": [
+      "Using هذا with a feminine noun: *هذا السيارة → هذه السيارة.",
+      "Adding ال when the demonstrative should make a sentence: *هذا الكتاب (this book) when you mean هذا كتاب (This is a book)."
+    ],
+    "exercises": [
+      {
+        "question": "Choose the right word: ___ قلم. (This is a pen.)",
+        "answer": "هذا",
+        "choices": [
+          "هذا",
+          "هذه",
+          "تلك"
+        ],
+        "explanation": "قلم is masculine, so it takes هذا."
+      },
+      {
+        "question": "Choose the right word: ___ طاولة. (This is a table.)",
+        "answer": "هذه",
+        "choices": [
+          "هذه",
+          "هذا",
+          "ذلك"
+        ],
+        "explanation": "طاولة ends in ة and is feminine, so it takes هذه."
+      },
+      {
+        "question": "Which means 'that car'?",
+        "answer": "تلك السيارة",
+        "choices": [
+          "تلك السيارة",
+          "ذلك السيارة",
+          "هذا السيارة"
+        ],
+        "explanation": "سيارة is feminine and far: تلك."
+      },
+      {
+        "question": "Which is a complete sentence ('This is a book')?",
+        "answer": "هذا كتاب",
+        "choices": [
+          "هذا كتاب",
+          "هذا الكتاب",
+          "كتاب هذا الكتاب"
+        ],
+        "explanation": "Without ال, هذا + noun is a full sentence."
+      }
+    ],
+    "cefr_justification": "Pointing at people and things is one of the first communicative needs at A1."
+  },
+  {
+    "id": "grammar_a2_adjectives",
+    "level": "A2",
+    "topic": "adjective_agreement",
+    "title": "Noun–adjective agreement (الصفة)",
+    "summary": "An adjective comes after its noun and copies its gender, number and definiteness.",
+    "explanation_en": "In Arabic the adjective follows the noun and agrees with it in gender (masculine/feminine), number, definiteness (with or without ال) and case. بيت كبير 'a big house', البيت الكبير 'the big house', مدينة كبيرة 'a big city'. Plurals of things (non-human plurals) take a feminine singular adjective: كتب جديدة 'new books'.",
+    "explanation_ar": "الصفة تأتي بعد الموصوف وتطابقه في التذكير والتأنيث والإفراد والتثنية والجمع والتعريف والتنكير والإعراب. وجمع غير العاقل يوصف بالمفرد المؤنّث: كتبٌ جديدةٌ.",
+    "rules": [
+      "The adjective follows the noun.",
+      "If the noun has ال, the adjective has ال too: الطالب المجتهد.",
+      "Feminine noun → feminine adjective: سيارة سريعة.",
+      "Non-human plurals take a feminine singular adjective: بيوت قديمة."
+    ],
+    "examples": [
+      {
+        "arabic": "قرأتُ كتابًا مفيدًا.",
+        "english": "I read a useful book."
+      },
+      {
+        "arabic": "البنتُ الصغيرةُ في الحديقة.",
+        "english": "The little girl is in the garden."
+      },
+      {
+        "arabic": "في المدينة شوارعُ واسعةٌ.",
+        "english": "The city has wide streets."
+      }
+    ],
+    "exceptions": [
+      "Some adjectives for colours and defects have special feminine forms: أحمر → حمراء."
+    ],
+    "common_mistakes": [
+      "Leaving out ال on the adjective: *البيت كبير means 'The house is big' (a sentence), not 'the big house'.",
+      "Using a masculine adjective after a feminine noun: *مدينة كبير → مدينة كبيرة."
+    ],
+    "exercises": [
+      {
+        "question": "Choose the correct phrase: 'the new car'.",
+        "answer": "السيارة الجديدة",
+        "choices": [
+          "السيارة الجديدة",
+          "السيارة جديدة",
+          "سيارة الجديدة"
+        ],
+        "explanation": "Both noun and adjective need ال, and the adjective is feminine."
+      },
+      {
+        "question": "Complete: هذا طالبٌ ___ . (hard-working)",
+        "answer": "مجتهدٌ",
+        "choices": [
+          "مجتهدٌ",
+          "مجتهدةٌ",
+          "المجتهد"
+        ],
+        "explanation": "طالب is masculine and indefinite, so the adjective is too."
+      },
+      {
+        "question": "Choose the correct phrase: 'old houses'.",
+        "answer": "بيوت قديمة",
+        "choices": [
+          "بيوت قديمة",
+          "بيوت قديمون",
+          "بيوت قديم"
+        ],
+        "explanation": "Non-human plurals take a feminine singular adjective."
+      },
+      {
+        "question": "What does البيت كبير mean?",
+        "answer": "The house is big.",
+        "choices": [
+          "The house is big.",
+          "the big house",
+          "a big house"
+        ],
+        "explanation": "Definite noun + indefinite adjective makes a sentence."
+      }
+    ],
+    "cefr_justification": "Describing people, places and things with agreeing adjectives is expected at A2."
+  },
+  {
+    "id": "grammar_b1_future",
+    "level": "B1",
+    "topic": "future",
+    "title": "The future: سـ / سوف, and لن",
+    "summary": "Put سـ or سوف before a present verb for the future; use لن + subjunctive to negate it.",
+    "explanation_en": "Arabic has no separate future verb form. The future is the present verb with سـ (near future, attached) or سوف (often more distant or emphatic): سأسافر غدًا 'I will travel tomorrow'. To negate the future use لن followed by the subjunctive (the final vowel becomes a fatha, and the ن of -ون / -ين endings drops): لن أسافرَ 'I will not travel', لن يذهبوا 'they will not go'.",
+    "explanation_ar": "يدلّ المضارع على المستقبل إذا سبقته السين أو سوف: سأسافرُ غدًا، سوف أزورك. ويُنفى المستقبل بـ«لن» التي تنصب المضارع: لن أسافرَ، لن يذهبوا.",
+    "rules": [
+      "سـ is written attached to the verb: سأكتب، ستدرس.",
+      "سوف is a separate word: سوف نرى.",
+      "Negative future: لن + subjunctive (no سـ): لن أكتبَ.",
+      "لن removes the ن of the five verbs: يكتبون → لن يكتبوا."
+    ],
+    "examples": [
+      {
+        "arabic": "سأزور جدّتي يوم الجمعة.",
+        "english": "I will visit my grandmother on Friday."
+      },
+      {
+        "arabic": "سوف تتحسّن لغتك مع التدريب.",
+        "english": "Your language will improve with practice."
+      },
+      {
+        "arabic": "لن نتأخّرَ عن الموعد.",
+        "english": "We will not be late for the appointment."
+      }
+    ],
+    "exceptions": [],
+    "common_mistakes": [
+      "Combining لن with سـ: *لن سأذهب → لن أذهبَ.",
+      "Keeping the ن after لن: *لن يذهبون → لن يذهبوا."
+    ],
+    "exercises": [
+      {
+        "question": "Choose the correct future: 'I will study tonight.'",
+        "answer": "سأدرس الليلة.",
+        "choices": [
+          "سأدرس الليلة.",
+          "درستُ الليلة.",
+          "لن سأدرس الليلة."
+        ],
+        "explanation": "سـ + present verb expresses the future."
+      },
+      {
+        "question": "Negate: سأسافر غدًا.",
+        "answer": "لن أسافرَ غدًا.",
+        "choices": [
+          "لن أسافرَ غدًا.",
+          "لا سأسافر غدًا.",
+          "لن سأسافر غدًا."
+        ],
+        "explanation": "لن replaces سـ and puts the verb in the subjunctive."
+      },
+      {
+        "question": "Choose the correct form: الطلاب لن ___ . (go)",
+        "answer": "يذهبوا",
+        "choices": [
+          "يذهبوا",
+          "يذهبون",
+          "ذهبوا"
+        ],
+        "explanation": "لن drops the ن of يذهبون."
+      },
+      {
+        "question": "Which word is written as a separate word before the verb?",
+        "answer": "سوف",
+        "choices": [
+          "سوف",
+          "سـ",
+          "لم"
+        ],
+        "explanation": "سوف is separate; سـ is attached."
+      }
+    ],
+    "cefr_justification": "Talking about plans and intentions, including negative ones, is a B1 descriptor."
+  },
+  {
+    "id": "grammar_b2_verb_agreement",
+    "level": "B2",
+    "topic": "verb_subject_agreement",
+    "title": "Verb–subject agreement in the verbal sentence",
+    "summary": "A verb before its subject stays singular; after the subject it agrees fully.",
+    "explanation_en": "In a verbal sentence (verb first), the verb agrees with the subject in gender but stays singular even if the subject is dual or plural: حضر الطلابُ 'the students came', حضرت الطالباتُ 'the female students came'. When the subject comes first (nominal sentence), the verb agrees in number too: الطلابُ حضروا.",
+    "explanation_ar": "إذا تقدّم الفعل على الفاعل لزم الإفراد مع المطابقة في التذكير والتأنيث: حضر الطلابُ، حضرت الطالباتُ. وإذا تقدّم الاسم طابقه الفعل في العدد أيضًا: الطلابُ حضروا، الطالباتُ حضرنَ.",
+    "rules": [
+      "Verb before a plural subject: singular verb, matching gender (نجح اللاعبون).",
+      "Feminine subject → feminine verb with ت: سافرت المعلّمات.",
+      "Subject before the verb: full agreement (اللاعبون نجحوا)."
+    ],
+    "examples": [
+      {
+        "arabic": "وصل الضيوفُ مبكّرين.",
+        "english": "The guests arrived early."
+      },
+      {
+        "arabic": "شاركت الطالباتُ في المسابقة.",
+        "english": "The female students took part in the competition."
+      },
+      {
+        "arabic": "المهندسون أنهوا المشروع.",
+        "english": "The engineers finished the project."
+      }
+    ],
+    "exceptions": [
+      "With non-human plurals the verb is usually feminine singular: انتهت الدروسُ."
+    ],
+    "common_mistakes": [
+      "Plural verb before a plural subject: *حضروا الطلابُ → حضر الطلابُ.",
+      "Forgetting the feminine ت on a verb before a feminine subject: *حضر المعلّمات → حضرت المعلّمات."
+    ],
+    "exercises": [
+      {
+        "question": "Choose the correct sentence: 'The players won.'",
+        "answer": "فاز اللاعبون.",
+        "choices": [
+          "فاز اللاعبون.",
+          "فازوا اللاعبون.",
+          "فازت اللاعبون."
+        ],
+        "explanation": "A verb before its subject stays singular and masculine here."
+      },
+      {
+        "question": "Complete: ___ المعلّمات إلى الرحلة. (went)",
+        "answer": "ذهبت",
+        "choices": [
+          "ذهبت",
+          "ذهبن",
+          "ذهب"
+        ],
+        "explanation": "Verb first + feminine subject: feminine singular verb."
+      },
+      {
+        "question": "Complete: الطلاب ___ الامتحان. (passed)",
+        "answer": "نجحوا في",
+        "choices": [
+          "نجحوا في",
+          "نجح في",
+          "نجحت في"
+        ],
+        "explanation": "Subject first: the verb agrees in number (plural)."
+      },
+      {
+        "question": "Choose the correct sentence: 'The lessons ended.'",
+        "answer": "انتهت الدروسُ.",
+        "choices": [
+          "انتهت الدروسُ.",
+          "انتهوا الدروسُ.",
+          "انتهين الدروسُ."
+        ],
+        "explanation": "Non-human plurals usually take a feminine singular verb."
+      }
+    ],
+    "cefr_justification": "Accurate agreement in varied word orders is part of B2 grammatical control."
+  },
+  {
+    "id": "grammar_c1_masdar",
+    "level": "C1",
+    "topic": "verbal_noun",
+    "title": "The verbal noun (المصدر)",
+    "summary": "The masdar names the action itself (كتابة 'writing') and lets you build compact, formal sentences.",
+    "explanation_en": "Every verb has a verbal noun (masdar) that names the action: كتب → كتابة 'writing', درس → دراسة 'studying', استخدم → استخدام 'use'. Masdars of the derived verb forms are predictable (تفعيل، مفاعلة، إفعال، تفعّل، افتعال، استفعال). Formal Arabic often replaces أن + verb with a masdar: أريد أن أتعلّم = أريد التعلّم. A masdar can take an object like a verb: استخدامُ الهاتفِ 'using the phone'.",
+    "explanation_ar": "المصدر اسم يدلّ على الحدث مجرّدًا من الزمن: كتابة، دراسة، استخدام. ومصادر الأفعال المزيدة قياسية: تفعيل، مفاعلة، إفعال، تفعُّل، افتعال، استفعال. ويحلّ المصدر في الأسلوب الرسمي محلّ «أن والفعل»: يجب أن نحافظ على البيئة ← يجب الحفاظ على البيئة.",
+    "rules": [
+      "Form II فعّل → تفعيل (درّب → تدريب).",
+      "Form IV أفعل → إفعال (أعلن → إعلان).",
+      "Form X استفعل → استفعال (استخدم → استخدام).",
+      "أن + verb can often become a masdar: من المهمّ أن نقرأ → من المهمّ القراءة."
+    ],
+    "examples": [
+      {
+        "arabic": "يساعد التدريبُ المنتظم على التقدّم.",
+        "english": "Regular training helps progress."
+      },
+      {
+        "arabic": "تمّ إعلانُ النتائج صباح اليوم.",
+        "english": "The results were announced this morning."
+      },
+      {
+        "arabic": "يجب الحفاظُ على الموارد الطبيعية.",
+        "english": "Natural resources must be preserved."
+      }
+    ],
+    "exceptions": [
+      "Form I masdars are not predictable and must be learned: ذهب → ذهاب، نام → نوم."
+    ],
+    "common_mistakes": [
+      "Using a Form I pattern for a derived verb: *استخدامة → استخدام.",
+      "Translating 'to + verb' with a past verb instead of a masdar: *يجب حافظنا على البيئة → يجب الحفاظ على البيئة."
+    ],
+    "exercises": [
+      {
+        "question": "What is the masdar of استقبل (to receive)?",
+        "answer": "استقبال",
+        "choices": [
+          "استقبال",
+          "تقبيل",
+          "قبول"
+        ],
+        "explanation": "Form X استفعل → استفعال."
+      },
+      {
+        "question": "What is the masdar of علّم (to teach)?",
+        "answer": "تعليم",
+        "choices": [
+          "تعليم",
+          "علم",
+          "إعلام"
+        ],
+        "explanation": "Form II فعّل → تفعيل."
+      },
+      {
+        "question": "Rewrite with a masdar: من الضروري أن نحمي البيئة.",
+        "answer": "من الضروري حمايةُ البيئة.",
+        "choices": [
+          "من الضروري حمايةُ البيئة.",
+          "من الضروري يحمي البيئة.",
+          "من الضروري محمي البيئة."
+        ],
+        "explanation": "أن + verb becomes the masdar حماية followed by its object."
+      },
+      {
+        "question": "What is the masdar of أصلح (to repair)?",
+        "answer": "إصلاح",
+        "choices": [
+          "إصلاح",
+          "صلاح",
+          "تصليح"
+        ],
+        "explanation": "Form IV أفعل → إفعال (تصليح is the masdar of Form II صلّح)."
+      }
+    ],
+    "cefr_justification": "Nominal, masdar-based style is typical of the formal texts C1 learners read and write."
+  },
+  {
+    "id": "grammar_c2_tamyiz",
+    "level": "C2",
+    "topic": "specification",
+    "title": "Specification (التمييز)",
+    "summary": "The tamyiz is an indefinite accusative noun that clarifies what a number, measure or vague statement refers to.",
+    "explanation_en": "The tamyiz removes ambiguity. After numbers 11–99 it is an indefinite singular in the accusative: عشرون طالبًا. After measures and quantities: اشتريتُ كيلو تفاحًا. It also specifies the respect in which something is said, especially after comparatives and verbs of increase: هو أكثرُ منّي خبرةً 'he has more experience than me', ازداد الطالبُ علمًا.",
+    "explanation_ar": "التمييز اسم نكرة منصوب يُزيل الإبهام عن ذات أو نسبة. فتمييز الذات يأتي بعد العدد والمقادير: قرأتُ خمسةَ عشرَ كتابًا، اشتريتُ لترًا ماءً. وتمييز النسبة يوضّح جهة الحكم: محمّدٌ أحسنُ منك خُلُقًا، طاب المكانُ هواءً.",
+    "rules": [
+      "After 11–99: singular, indefinite, accusative (ثلاثون كتابًا).",
+      "After measures: اشتريتُ مترًا قماشًا، شربتُ كوبًا حليبًا.",
+      "After a comparative to say 'in what respect': أكبرُ سنًّا، أوسعُ علمًا.",
+      "The tamyiz is always indefinite."
+    ],
+    "examples": [
+      {
+        "arabic": "حضر المؤتمرَ خمسةٌ وعشرون باحثًا.",
+        "english": "Twenty-five researchers attended the conference."
+      },
+      {
+        "arabic": "هذه المدينة أكثرُ سكّانًا من العاصمة.",
+        "english": "This city has more inhabitants than the capital."
+      },
+      {
+        "arabic": "امتلأ القلبُ سرورًا.",
+        "english": "The heart filled with joy."
+      }
+    ],
+    "exceptions": [
+      "After 3–10 and after 100/1000 the counted noun is a genitive (إضافة), not a tamyiz: ثلاثةُ كتبٍ، مئةُ كتابٍ."
+    ],
+    "common_mistakes": [
+      "Using a plural after 11–99: *عشرون طلابًا → عشرون طالبًا.",
+      "Making the tamyiz definite: *أكثر منّي الخبرةَ → أكثر منّي خبرةً."
+    ],
+    "exercises": [
+      {
+        "question": "Complete: في القاعة أربعون ___ . (student)",
+        "answer": "طالبًا",
+        "choices": [
+          "طالبًا",
+          "طلابًا",
+          "طالبٍ"
+        ],
+        "explanation": "After 11–99 the tamyiz is singular, indefinite and accusative."
+      },
+      {
+        "question": "Complete: أخي أكبرُ منّي ___ . (in age)",
+        "answer": "سنًّا",
+        "choices": [
+          "سنًّا",
+          "السنَّ",
+          "سنٌّ"
+        ],
+        "explanation": "After a comparative the tamyiz is indefinite accusative."
+      },
+      {
+        "question": "Which sentence uses a tamyiz?",
+        "answer": "اشتريتُ لترًا حليبًا.",
+        "choices": [
+          "اشتريتُ لترًا حليبًا.",
+          "اشتريتُ الحليبَ.",
+          "شربتُ حليبًا باردًا."
+        ],
+        "explanation": "حليبًا specifies the measure لترًا."
+      },
+      {
+        "question": "Why is كتبٍ genitive in ثلاثةُ كتبٍ?",
+        "answer": "After 3–10 the noun is in an إضافة, not a tamyiz.",
+        "choices": [
+          "After 3–10 the noun is in an إضافة, not a tamyiz.",
+          "Because كتب is a tamyiz.",
+          "Because it is the subject."
+        ],
+        "explanation": "Numbers 3–10 are followed by a genitive plural."
+      }
+    ],
+    "cefr_justification": "Fine control of case-marked constructions like the tamyiz is characteristic of C2 written accuracy."
   }
 ]

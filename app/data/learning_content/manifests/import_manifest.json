@@ -1,55 +1,55 @@
 {
-  "generated_at": "2026-11-27T19:00:28+00:00",
+  "generated_at": "2026-11-27T20:35:10+00:00",
   "command": "python -m app.data.importers.cli import",
   "seed": "fixed (app.data.importers.base.SEED)",
-  "total_records": 826,
+  "total_records": 885,
   "files": {
     "reading.jsonl": {
-      "records": 208,
-      "sha256": "4478c19351ceb1762f250fb205bc138493c135d8398e5e720c2126c0c8582c94",
+      "records": 232,
+      "sha256": "391b33c1b7ceb918fcc729b0609856013b1ca847e90c64ded65ddc128ccbd014",
       "per_level": {
-        "A1": 32,
-        "A2": 34,
-        "B1": 31,
-        "B2": 42,
-        "C1": 40,
-        "C2": 29
+        "A1": 37,
+        "A2": 46,
+        "B1": 56,
+        "B2": 49,
+        "C1": 35,
+        "C2": 9
       }
     },
     "writing.jsonl": {
-      "records": 146,
-      "sha256": "25c8eb5c605d787dba0abbe9cdcc2e091837ff1416483a1422f23ca02b72cc23",
+      "records": 153,
+      "sha256": "0ee26a5d66c3127a2137103ac0af984c5d640d8e5d4ec8077058a4d7e778e9d9",
       "per_level": {
-        "A1": 20,
-        "A2": 37,
-        "B1": 41,
-        "B2": 21,
-        "C1": 14,
-        "C2": 13
+        "A1": 23,
+        "A2": 42,
+        "B1": 52,
+        "B2": 20,
+        "C1": 9,
+        "C2": 7
       }
     },
     "listening.jsonl": {
-      "records": 138,
-      "sha256": "d2acf5ec32c29a8a163727099206be468c413f1c3105f5dbe6b9d936db8f46b1",
+      "records": 151,
+      "sha256": "7c85859a5a533fb9b137e5cc9a78bb62fca4d84d7c23a4f4b0246a3351c4c642",
       "per_level": {
-        "A1": 20,
+        "A1": 18,
         "A2": 30,
-        "B1": 42,
-        "B2": 22,
-        "C1": 12,
-        "C2": 12
+        "B1": 48,
+        "B2": 19,
+        "C1": 16,
+        "C2": 20
       }
     },
     "speaking.jsonl": {
-      "records": 134,
-      "sha256": "a2ab911ee89f3a30bcf05f08807b131f26e23a47d6be0129a5bf2dafe80acdd1",
+      "records": 143,
+      "sha256": "21a3e2e6548915ed034bde2d6bf89a205f1e752d9d3efc5c49250c8538b94026",
       "per_level": {
-        "A1": 19,
-        "A2": 37,
-        "B1": 34,
-        "B2": 14,
-        "C1": 16,
-        "C2": 14
+        "A1": 20,
+        "A2": 41,
+        "B1": 40,
+        "B2": 12,
+        "C1": 18,
+        "C2": 12
       }
     },
     "vocabulary.jsonl": {
@@ -65,15 +65,15 @@
       }
     },
     "grammar.jsonl": {
-      "records": 18,
-      "sha256": "5fcf7da19eba6796f80b42b7f6cd5eabe6ba2aac9d1b1b712bdb24348f25365b",
+      "records": 24,
+      "sha256": "ae34b3eda4d87c8a93504a523372726cab666b43d1a9bea535c8caec3cb8fb1e",
       "per_level": {
-        "A1": 3,
-        "A2": 3,
-        "B1": 3,
-        "B2": 3,
-        "C1": 3,
-        "C2": 3
+        "A1": 4,
+        "A2": 4,
+        "B1": 4,
+        "B2": 4,
+        "C1": 4,
+        "C2": 4
       }
     }
   },
@@ -82,8 +82,8 @@
     "words": 27789,
     "sha256": "e425f4ebbb62fdafd8f5e331518c0febe5f3e5c2c299fee3095486dba60cbc2a"
   },
-  "audio_files": 138,
-  "unreferenced_audio_removed": 8,
+  "audio_files": 151,
+  "unreferenced_audio_removed": 0,
   "importers": [
     {
       "importer": "barec",
@@ -91,9 +91,9 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: CAMeL-Lab/BAREC-Shared-Task-2025-sent (train split)",
       "records_read": 54845,
-      "records_imported": 78,
+      "records_imported": 80,
       "quarantined": {
-        "topic_religion": 8,
+        "topic_religion": 6,
         "topic_politics": 4,
         "not_arabic_script": 1
       },
@@ -102,7 +102,7 @@
         "source_not_selected": 14090
       },
       "per_skill": {
-        "speaking": 78
+        "speaking": 80
       },
       "notes": [
         "lexicon_bands.tsv: 27789 words with >= 3 sentence occurrences"
@@ -114,9 +114,9 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: ymoslem/Tatoeba-EN-AR (train split)",
       "records_read": 30852,
-      "records_imported": 155,
+      "records_imported": 156,
       "quarantined": {
-        "topic_religion": 12,
+        "topic_religion": 11,
         "topic_politics": 9,
         "topic_sensitive": 4
       },
@@ -126,7 +126,7 @@
       },
       "per_skill": {
         "reading": 101,
-        "writing": 54
+        "writing": 55
       },
       "notes": []
     },
@@ -155,20 +155,19 @@
       "raw_available": true,
       "raw_location": "Hugging Face cache: NahwAI/arabic-tashkeel-speech (train split)",
       "records_read": 1093,
-      "records_imported": 132,
+      "records_imported": 135,
       "quarantined": {
-        "audio_transcript_mismatch": 10
+        "audio_transcript_mismatch": 7
       },
       "skipped": {
         "speaker_not_approved": 550,
-        "too_short_or_duplicate": 383,
-        "topic_religion": 8,
+        "too_short_or_duplicate": 389,
         "topic_politics": 9
       },
       "per_skill": {
-        "listening": 44,
-        "writing": 44,
-        "speaking": 44
+        "listening": 45,
+        "writing": 45,
+        "speaking": 45
       },
       "notes": []
     },
@@ -178,22 +177,23 @@
       "raw_available": true,
       "raw_location": "cached transcripts: data/raw_cache/asc/rows.jsonl",
       "records_read": 1010,
-      "records_imported": 62,
+      "records_imported": 74,
       "quarantined": {
-        "audio_transcript_mismatch": 3,
-        "audio_unusable": 6
+        "audio_transcript_mismatch": 4,
+        "audio_unusable": 15
       },
       "skipped": {
         "topic_politics": 147,
-        "topic_religion": 74,
+        "topic_religion": 68,
         "not_real_words": 41,
         "spelling_not_verified": 48,
-        "topic_reviewed": 20,
+        "topic_reviewed": 26,
         "topic_sensitive": 2,
-        "too_short_or_duplicate": 1
+        "too_short_or_duplicate": 1,
+        "audio_not_available": 17
       },
       "per_skill": {
-        "listening": 54,
+        "listening": 66,
         "writing": 8
       },
       "notes": []
@@ -208,15 +208,16 @@
       "quarantined": {
         "not_arabic_script": 1,
         "dialect_marker": 1,
-        "audio_transcript_mismatch": 8
+        "audio_transcript_mismatch": 21,
+        "audio_unusable": 4
       },
       "skipped": {
         "too_short_or_duplicate": 85,
         "topic_politics": 125,
-        "topic_religion": 4348,
+        "topic_sensitive": 10,
+        "topic_religion": 4285,
         "spelling_not_verified": 490,
         "not_real_words": 498,
-        "topic_sensitive": 11,
         "topic_reviewed": 7
       },
       "per_skill": {
@@ -233,12 +234,11 @@
       "records_read": 158,
       "records_imported": 0,
       "quarantined": {
-        "audio_transcript_mismatch": 3
+        "audio_transcript_mismatch": 4
       },
       "skipped": {
         "transcript_not_matched": 152,
         "topic_reviewed": 1,
-        "topic_religion": 1,
         "topic_politics": 1
       },
       "per_skill": {},
@@ -271,15 +271,15 @@
       "source": "faseeh_team",
       "raw_available": true,
       "raw_location": "app/data/learning_content/raw/team/",
-      "records_read": 66,
-      "records_imported": 66,
+      "records_read": 107,
+      "records_imported": 107,
       "quarantined": {},
       "skipped": {},
       "per_skill": {
-        "grammar": 18,
-        "writing": 24,
-        "speaking": 12,
-        "reading": 12
+        "grammar": 24,
+        "writing": 29,
+        "speaking": 18,
+        "reading": 36
       },
       "notes": []
     },

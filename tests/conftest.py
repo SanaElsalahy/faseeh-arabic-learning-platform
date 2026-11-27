@@ -5,6 +5,7 @@ import tempfile
 # the Supervisor (and runs migrations) immediately, so the real var/faseeh_learners.sqlite3 must
 # never be opened by the test suite.
 os.environ["LEARNER_DB_PATH"] = os.path.join(tempfile.mkdtemp(prefix="faseeh-tests-"), "import.sqlite3")
+os.environ["PRONUNCIATION_ENABLED"] = "false"  # tests never load the 1.3 GB phoneme model (see test_pronunciation.py)
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

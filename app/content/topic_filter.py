@@ -60,7 +60,7 @@ ENGLISH_SENSITIVE = re.compile(r"\b(gay|lesbian\w*|homosexual\w*|sex\w*|naked|nu
                                r"beer|wine|vodka|whisk(?:e)?y|alcohol\w*|drunken|drugs?|cocaine|"
                                r"murder\w*|suicide|kill(?:s|ing)?|gun|guns|weapon\w*)\b", re.I)
 SENSITIVE = set("""
-مثلي مثلية مثليي مثليين خمر نبيذ سكران مخدرات قتل انتحار مسدس سلاح
+مثلية مثليين خمر نبيذ سكران مخدرات قتل انتحار مسدس سلاح
 """.split())
 
 
@@ -141,7 +141,9 @@ def sensitive_topic(text: str) -> Optional[str]:
     religion, politics, religion_stems, politics_stems = _folded_lists()
     for tok in toks:
         forms = {tok} | {tok[len(p):] for p in PREFIXES if tok.startswith(p) and len(tok) - len(p) >= 2}
-        forms |= {"ال" + f for f in list(forms)}
+        # Add the article to catch e.g. "سياسة" via "السياسة" -- but never in front of a lam: "له"/"لهم"
+        # ("for him/them") would become "الله"/"اللهم" and ordinary sentences would be rejected.
+        forms |= {"ال" + f for f in list(forms) if not f.startswith("ل")}
         if forms & religion or any(f.startswith(st) for f in forms for st in religion_stems):
             return "religion"
         if forms & politics or any(f.startswith(st) for f in forms for st in politics_stems):

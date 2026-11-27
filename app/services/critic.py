@@ -20,6 +20,9 @@ from app.integrations.llm import LLMError, LLMService, get_llm
 from app.schemas.responses import (Activity, AgentResult, CriticCheck, CriticDecision,
                                    CriticReport)
 from app.services.arabic_text import comparison_text, dialect_markers, matches_any
+from app.speech import pronunciation
+from app.speech.metrics import compare_transcripts
+from app.speech.pronunciation import PRONUNCIATION_TASKS
 from app.services.answer_judge import activity_question, answer_mode, judge_meaning
 from app.services.rubric import PASS_SCORE, second_opinion
 
@@ -79,7 +82,17 @@ class Critic:
 
         # 4. Keyed assessments must agree with the answer key (recomputed independently).
         keyed = bool(activity.expected_answer) and not result.rubric_scores
-        if keyed and answer is not None and result.correct is not None:
+        if keyed and answer is not None and result.correct is not None and activity.task in PRONUNCIATION_TASKS:
+            # Read-aloud: recompute word accuracy and (when sounds were recorded) pronunciation.
+            words_ok = compare_transcripts(activity.expected_answer, answer, lenient=True).wer <= 0.25
+            heard = str(result.metrics.get("phonemes_heard") or "").split()
+            sounds_ok = (pronunciation.assess(activity.expected_answer, heard).score >= pronunciation.PASS_SCORE
+                         if heard else True)
+            if (words_ok and sounds_ok) != bool(result.correct):
+                return fail("assessment_consistency",
+                            "The verdict contradicts an independent word and pronunciation comparison.")
+            ok("assessment_consistency", "independent word and pronunciation comparison agrees")
+        elif keyed and answer is not None and result.correct is not None:
             independent = matches_any(answer, accepted) is not None
             if not independent and result.correct and not activity.choices:
                 # Not the key's wording: correct only if the AI meaning check confirms the meaning

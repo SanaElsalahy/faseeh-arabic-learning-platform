@@ -204,7 +204,7 @@ export const ar: Record<MessageKey, string> = {
   'activity.ideas': 'تحتاج إلى أفكار؟',
   'activity.ideasNote': 'مجرد اقتراحات. استخدم أفكارك وكلماتك الخاصة.',
   'activity.howAssessed': 'كيف تُقيَّم الإجابة',
-  'activity.speakingNote': 'تحدّث بوضوح وبسرعة طبيعية. نتحقّق من الكلمات التي وصلت بوضوح، ولا يُقيَّم النطق نفسه بعد.',
+  'activity.speakingNote': 'تحدّث بوضوح وبسرعة طبيعية. في تمارين القراءة الجهرية يُقارَن كل صوت آليًّا بالنص المشكول، ولا يُقيَّم النبر والتنغيم.',
   'answer.yourAnswer': 'إجابتك',
   'answer.yourText': 'نصّك',
   'answer.yourFeedback': 'ملاحظاتك',
@@ -265,7 +265,10 @@ export const ar: Record<MessageKey, string> = {
   'result.tryAgainWords': 'أعد محاولة هذه الكلمات:',
   'result.sayClearly': 'انطق هذه الكلمات بوضوح أكبر',
   'result.exampleAnswer': 'اطّلع على إجابة نموذجية',
-  'result.pronunciationNote': 'لا يُقيَّم النطق نفسه بعد.',
+  'result.pronunciationNote': 'ملاحظات نطق آلية: تفحص الأصوات لا النبر والتنغيم، وقد تخطئ أحيانًا.',
+  'result.pronunciation': 'النطق',
+  'result.pronunciationScore': 'الأصوات المطابقة: {n}٪',
+  'result.pronunciationGood': 'وصلت كل الأصوات بوضوح.',
 
   // ---------------------------------------------------------------- lessons
   'lesson.grammarLesson': 'درس قواعد',

@@ -2834,3 +2834,6 @@ html[lang="ar"] .welcome-panel h2, html[lang="ar"] .page-heading h1 { font-famil
 .lesson-arabic-text { font:17px/1.9 var(--font-ar); text-align:right }
 .arabic-content, .example-list__arabic, .inline-ar { font-family:var(--font-ar) }
 .placement-skill__none { margin-inline-start:auto; color:var(--muted); font-size:12px }
+
+.pronunciation-detail .overall-score { margin:.2rem 0 }
+.pronunciation-findings { margin:.3rem 0 0; padding-inline-start:1.2rem; line-height:1.8 }

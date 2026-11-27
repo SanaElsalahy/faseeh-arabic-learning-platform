@@ -28,8 +28,17 @@ if (-not (Test-Path $python)) { Write-Host "No .venv found. Run the setup in FAS
 
 $busy = Get-NetTCPConnection -State Listen -LocalPort 8000, 4173 -ErrorAction SilentlyContinue
 if ($busy) {
-    Write-Host "Port 8000 or 4173 is already in use. Stop the backend/app you started in other terminals (Ctrl+C there), then run this again." -ForegroundColor Yellow
-    exit 1
+    # Closing a terminal does not always stop the programs it started (e.g. node/uvicorn child processes).
+    Write-Host "These programs are still using port 8000 or 4173:" -ForegroundColor Yellow
+    $pids = $busy.OwningProcess | Sort-Object -Unique
+    foreach ($id in $pids) {
+        $proc = Get-Process -Id $id -ErrorAction SilentlyContinue
+        Write-Host ("   PID {0}  {1}" -f $id, $(if ($proc) { $proc.ProcessName } else { "?" }))
+    }
+    $answer = Read-Host "Stop them now? (y/n)"
+    if ($answer -notmatch '^[yY]') { Write-Host "Not started. Stop them yourself and run this again."; exit 1 }
+    Stop-Process -Id $pids -Force
+    Start-Sleep -Seconds 1
 }
 
 Write-Host "1/3 Starting the backend (new window)..." -ForegroundColor Cyan

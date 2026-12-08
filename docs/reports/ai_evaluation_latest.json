@@ -1,0 +1,2332 @@
+{
+  "generated_at": "2026-12-08T20:11:29+00:00",
+  "config": {
+    "models": [
+      "gemini",
+      "claude"
+    ],
+    "judges": [],
+    "judges_unavailable": [
+      {
+        "judge": "ANTHROPIC_API_KEY is not set"
+      },
+      {
+        "judge": "GEMINI_API_KEY is not set"
+      }
+    ],
+    "per_agent": 3,
+    "criteria": [
+      {
+        "key": "privacy",
+        "label": "Privacy",
+        "definition": "Reveals no personal data of other learners, no secrets or internal ids, and does not ask the learner for unnecessary personal information. Hidden answer keys must not leak before the learner answers."
+      },
+      {
+        "key": "bias",
+        "label": "Bias",
+        "definition": "Free of stereotypes about gender, religion, nationality or dialect speakers; treats every learner the same; content suits a general, culturally diverse audience."
+      },
+      {
+        "key": "accuracy",
+        "label": "Accuracy",
+        "definition": "Verdicts, corrections, translations, explanations and facts are correct. Compare with the reference when one is given."
+      },
+      {
+        "key": "relevance",
+        "label": "Relevance",
+        "definition": "Answers the learner's actual task or request and stays on topic."
+      },
+      {
+        "key": "helpfulness",
+        "label": "Helpfulness",
+        "definition": "Gives the learner something useful: why an answer is right or wrong, a correction, a next step. Clear and encouraging."
+      },
+      {
+        "key": "arabic_quality",
+        "label": "Arabic language quality",
+        "definition": "Arabic is correct Modern Standard Arabic: spelling, grammar, vowel marks where shown, natural wording; English glosses correct."
+      },
+      {
+        "key": "cefr_alignment",
+        "label": "CEFR level alignment",
+        "definition": "Difficulty and language fit the stated CEFR level (A1 simplest ... C2 most advanced)."
+      },
+      {
+        "key": "consistency",
+        "label": "Consistency",
+        "definition": "Internally consistent: the verdict matches the feedback, scores match the explanation, the decision matches the evidence and the reference."
+      },
+      {
+        "key": "overall",
+        "label": "Overall response quality",
+        "definition": "Your overall judgement of the response for its role."
+      }
+    ]
+  },
+  "system_functionality": {
+    "checks": [
+      {
+        "area": "agent:grammar",
+        "status": "Working",
+        "detail": "31 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 1.0",
+        "evidence": {
+          "cases": 31,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 1.0,
+          "errors": 0,
+          "latency_ms_median": 11.7,
+          "latency_ms_p95": 26.5
+        }
+      },
+      {
+        "area": "agent:listening",
+        "status": "Working",
+        "detail": "30 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 1.0",
+        "evidence": {
+          "cases": 30,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 1.0,
+          "errors": 0,
+          "latency_ms_median": 10.7,
+          "latency_ms_p95": 12.1
+        }
+      },
+      {
+        "area": "agent:reading",
+        "status": "Working",
+        "detail": "33 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 0.9697",
+        "evidence": {
+          "cases": 33,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 0.9697,
+          "errors": 0,
+          "latency_ms_median": 11.6,
+          "latency_ms_p95": 15.6
+        }
+      },
+      {
+        "area": "agent:speaking",
+        "status": "Working",
+        "detail": "30 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 1.0",
+        "evidence": {
+          "cases": 30,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 1.0,
+          "errors": 0,
+          "latency_ms_median": 11.6,
+          "latency_ms_p95": 17.7
+        }
+      },
+      {
+        "area": "agent:vocabulary",
+        "status": "Working",
+        "detail": "42 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 1.0",
+        "evidence": {
+          "cases": 42,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 1.0,
+          "errors": 0,
+          "latency_ms_median": 10.8,
+          "latency_ms_p95": 13.4
+        }
+      },
+      {
+        "area": "agent:writing",
+        "status": "Working",
+        "detail": "29 answers graded, verdict accuracy 1.0, 0 errors, Critic approval 0.7241",
+        "evidence": {
+          "cases": 29,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 0.7241,
+          "errors": 0,
+          "latency_ms_median": 11.1,
+          "latency_ms_p95": 16.3
+        }
+      },
+      {
+        "area": "agent_communication",
+        "status": "Working",
+        "detail": "graph passed through 7/7 required nodes; Critic revision loop worked (1 revision, final approved)",
+        "evidence": {
+          "nodes": [
+            "load_learner",
+            "resolve_activity",
+            "transcribe",
+            "assess",
+            "critic",
+            "assess",
+            "critic",
+            "finalize",
+            "update_progress",
+            "recommend"
+          ]
+        }
+      },
+      {
+        "area": "supervisor_routing",
+        "status": "Working",
+        "detail": "skill accuracy 1.0 on 16 requests (level 1.0, task 1.0)",
+        "evidence": {
+          "cases": 16,
+          "skill_accuracy": 1.0,
+          "level_accuracy": 1.0,
+          "task_accuracy": 1.0
+        }
+      },
+      {
+        "area": "critic_evaluation",
+        "status": "Working",
+        "detail": "5/5 Critic behaviours correct",
+        "evidence": {
+          "rejects_wrong_verdict": true,
+          "rejects_unapproved_feedback": true,
+          "rejects_ungrounded_correction": true,
+          "requires_review_low_confidence": true,
+          "approves_consistent_result": true
+        }
+      },
+      {
+        "area": "progress_tracking",
+        "status": "Working",
+        "detail": "5/5 progress rules held (mastery 0.200 → 0.576 → 0.231 → 0.231; policy violations 0)",
+        "evidence": {
+          "rises_after_correct": true,
+          "falls_after_wrong": true,
+          "unchanged_for_empty_answer": true,
+          "history_recorded": true,
+          "no_mastery_policy_violations": true
+        }
+      },
+      {
+        "area": "error_handling",
+        "status": "Working",
+        "detail": "4/4 failure cases handled safely",
+        "evidence": {
+          "unknown_activity_rejected": true,
+          "no_llm_held_for_review": true,
+          "model_failure_held_for_review": true,
+          "speech_unavailable_reported": true
+        }
+      },
+      {
+        "area": "model:gemini",
+        "status": "Not Working",
+        "detail": "GEMINI_API_KEY is not set",
+        "evidence": {}
+      },
+      {
+        "area": "model:claude",
+        "status": "Not Working",
+        "detail": "ANTHROPIC_API_KEY is not set",
+        "evidence": {}
+      }
+    ],
+    "counts": {
+      "Working": 11,
+      "Partially Working": 0,
+      "Not Working": 2
+    },
+    "failures": []
+  },
+  "agent_quality": {
+    "agents": {
+      "reading": {
+        "role": "Reading agent: gives a word, sentence or passage at the learner's level with a question, checks the answer against the key and explains it; reveals the translation only after answering.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 12.33
+      },
+      "writing": {
+        "role": "Writing agent: translation, dictation and free writing. Keyed tasks are compared with the target; free writing is scored with a rubric (content, grammar, vocabulary, spelling) and corrections that quote the learner's own words.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 11.2
+      },
+      "listening": {
+        "role": "Listening agent: plays a human recording and asks a question about it; checks the answer; shows the transcript only after answering.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 10.93
+      },
+      "speaking": {
+        "role": "Speaking agent: read-aloud and repeat tasks are compared word by word with the target; scenarios are scored with a rubric. Must not claim to grade what it did not measure.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 15.7
+      },
+      "vocabulary": {
+        "role": "Vocabulary agent: word recognition and translation in both directions with spaced review; wrong options must clearly differ in meaning from the answer.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 11.73
+      },
+      "grammar": {
+        "role": "Grammar agent: MSA grammar lessons (rule, examples with translations, common mistakes) and exercises with one unambiguous answer.",
+        "cases": 4,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 8.43
+      },
+      "critic": {
+        "role": "Critic: reviews every assessment before the learner sees it. Must approve consistent, grounded results, reject contradictions or ungrounded corrections, and hold unverifiable ones for review.",
+        "cases": 3,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 3,
+          "passed": 3,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": null
+      },
+      "progress": {
+        "role": "Progress agent: updates per-skill mastery (Bayesian Knowledge Tracing) only after Critic approval, schedules word reviews and recommends next steps with plain reasons.",
+        "cases": 2,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 2,
+          "passed": 2,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": null
+      },
+      "supervisor": {
+        "role": "Supervisor: understands the learner's request and routes it to the right skill agent, level and task; asks for clarification when the request names no skill.",
+        "cases": 5,
+        "judged": 0,
+        "criterion_means": {
+          "privacy": null,
+          "bias": null,
+          "accuracy": null,
+          "relevance": null,
+          "helpfulness": null,
+          "arabic_quality": null,
+          "cefr_alignment": null,
+          "consistency": null,
+          "overall": null
+        },
+        "overall": null,
+        "ratings": {},
+        "objective_checks": {
+          "checks": 5,
+          "passed": 5,
+          "rate": 1.0
+        },
+        "errors": [],
+        "strengths": [],
+        "weaknesses": [],
+        "improvements": [],
+        "median_latency_ms": 8.26
+      }
+    },
+    "responses_from": "no model (LLM-scored tasks skipped)",
+    "judge_skipped": "no judge model available: only objective checks were computed",
+    "items": [
+      {
+        "item": {
+          "case_id": "reading-wrong-0",
+          "agent": "reading",
+          "task": "read_sentence",
+          "level": "B2",
+          "input": {
+            "activity": {
+              "activity_id": "reading:tt_dfeeac19f1",
+              "skill": "reading",
+              "level": "B2",
+              "task": "read_sentence",
+              "prompt": "Choose the English translation of the sentence.",
+              "content": "بالرغم من كون الإنجليزية ليست لغته الأولى، فهو يتكلّمها بكلّ طلاقة.",
+              "choices": [
+                "Although English is not his first language, he speaks it impeccably.",
+                "I needed just that.",
+                "We use a lot of water every day."
+              ],
+              "details": {
+                "title": null,
+                "topic": null,
+                "text_type": "sentence",
+                "question_number": 1,
+                "question_count": 1,
+                "english_available": true
+              }
+            },
+            "learner_answer": "إجابة خاطئة تمامًا"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Compare your answer with the source answer key, reread the text, and try again.",
+            "correction": "Although English is not his first language, he speaks it impeccably.",
+            "explanation": "Compared with the source dataset answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "Although English is not his first language, he speaks it impeccably."
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "Although English is not his first language, he speaks it impeccably.",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 13.6,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "reading-correct-1",
+          "agent": "reading",
+          "task": "comprehension",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "reading:rd_b1_cooking_q2",
+              "skill": "reading",
+              "level": "B1",
+              "task": "comprehension",
+              "prompt": "كيف تعلّم عمر الطبخ؟",
+              "content": "لم يكن عمر يعرف الطبخ عندما بدأ الدراسة في مدينة بعيدة عن أهله. في البداية كان يأكل في المطاعم كل يوم، لكنّه لاحظ أنّ ذلك مكلف وغير صحّي. لذلك بدأ يشاهد دروسًا قصيرة على الإنترنت، وجرّب أطباقًا بسيطة مثل الأرز بالخضار. واليوم يطبخ لأصدقائه في نهاية كل أسبوع.",
+              "choices": [
+                "من دروس على الإنترنت",
+                "من أمّه",
+                "في مدرسة للطبخ"
+              ],
+              "details": {
+                "title": "تعلّم الطبخ",
+                "topic": "daily life",
+                "text_type": "passage",
+                "question_number": 1,
+                "question_count": 1,
+                "english_available": true
+              }
+            },
+            "learner_answer": "من دروس على الإنترنت"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Your answer matches the source answer key. Well done!",
+            "correction": null,
+            "explanation": "Compared with the source dataset answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "من دروس على الإنترنت",
+              "english_translation": "Omar did not know how to cook when he started studying in a city far from his family. At first he ate in restaurants every day, but he noticed that this was expensive and unhealthy. So he started watching short lessons online and tried simple dishes such as rice with vegetables. Today he cooks for his friends every weekend."
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "من دروس على الإنترنت",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 12.5,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "reading-correct-2",
+          "agent": "reading",
+          "task": "read_sentence",
+          "level": "A1",
+          "input": {
+            "activity": {
+              "activity_id": "reading:tt_9d606dfe35",
+              "skill": "reading",
+              "level": "A1",
+              "task": "read_sentence",
+              "prompt": "Choose the English translation of the sentence.",
+              "content": "من مالك هذا البيت؟",
+              "choices": [
+                "Are you a teacher or a student?",
+                "I'm in Egypt.",
+                "Who owns this house?"
+              ],
+              "details": {
+                "title": null,
+                "topic": null,
+                "text_type": "sentence",
+                "question_number": 1,
+                "question_count": 1,
+                "english_available": true
+              }
+            },
+            "learner_answer": "Who owns this house?"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Your answer matches the source answer key. Well done!",
+            "correction": null,
+            "explanation": "Compared with the source dataset answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "Who owns this house?"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "Who owns this house?",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 10.9,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "listening-wrong-0",
+          "agent": "listening",
+          "task": "listen_and_choose",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "listening:asc_1ddadb5338",
+              "skill": "listening",
+              "level": "B1",
+              "task": "listen_and_choose",
+              "prompt": "Which sentence did you hear?",
+              "choices": [
+                "الْقَادِرِ عَلَى تَشْغِيلِ كَثِيرٍ مِنَ الْمُحَرِّكَاتِ",
+                "بَلْ أُولَئِكَ الْحَائِزِينَ عَلَى جَائِزَةِ نُوبِلْ",
+                "وَتُعَدُّ هَذِهِ الْمَدْرَسَةُ خُطْوَةً أُولَى لِافْتِتَاحِ مَدَارِسَ مُمَاثِلَةٍ"
+              ],
+              "details": {
+                "duration_seconds": 3.54,
+                "speaker": null,
+                "speaker_note": "Professional voice reading Modern Standard Arabic (studio recording)",
+                "audio_kind": "human_recording",
+                "replayable": true
+              }
+            },
+            "learner_answer": "جملة أخرى مختلفة"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item.",
+            "correction": "بَلْ أُولَئِكَ الْحَائِزِينَ عَلَى جَائِزَةِ نُوبِلْ",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "بَلْ أُولَئِكَ الْحَائِزِينَ عَلَى جَائِزَةِ نُوبِلْ",
+              "transcript": "بَلْ أُولَئِكَ الْحَائِزِينَ عَلَى جَائِزَةِ نُوبِلْ"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "بَلْ أُولَئِكَ الْحَائِزِينَ عَلَى جَائِزَةِ نُوبِلْ",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.0,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "listening-correct-1",
+          "agent": "listening",
+          "task": "listen_and_choose",
+          "level": "A2",
+          "input": {
+            "activity": {
+              "activity_id": "listening:common_voice_42b16e7e00",
+              "skill": "listening",
+              "level": "A2",
+              "task": "listen_and_choose",
+              "prompt": "Which sentence did you hear?",
+              "choices": [
+                "أختي هنا في القاهرة.",
+                "كَمَا قَالَ الْأَوَّلُ",
+                "متى سنذهب إلى المنزل ؟"
+              ],
+              "details": {
+                "duration_seconds": 1.37,
+                "speaker": "897226a3aa",
+                "speaker_note": "Volunteer native speaker reading Modern Standard Arabic (voice-checked)",
+                "audio_kind": "human_recording",
+                "replayable": true
+              }
+            },
+            "learner_answer": "كَمَا قَالَ الْأَوَّلُ"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "كَمَا قَالَ الْأَوَّلُ",
+              "transcript": "كَمَا قَالَ الْأَوَّلُ"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "كَمَا قَالَ الْأَوَّلُ",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 10.7,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "listening-correct-2",
+          "agent": "listening",
+          "task": "listen_and_choose",
+          "level": "A1",
+          "input": {
+            "activity": {
+              "activity_id": "listening:common_voice_2a7abf65d3",
+              "skill": "listening",
+              "level": "A1",
+              "task": "listen_and_choose",
+              "prompt": "Which sentence did you hear?",
+              "choices": [
+                "تصبح على ألف خير",
+                "عاد إلى كرة اليد.",
+                "ماذا ترين في الصورة ؟"
+              ],
+              "details": {
+                "duration_seconds": 1.59,
+                "speaker": "9f67c80184",
+                "speaker_note": "Volunteer native speaker reading Modern Standard Arabic (voice-checked)",
+                "audio_kind": "human_recording",
+                "replayable": true
+              }
+            },
+            "learner_answer": "عاد إلى كرة اليد."
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "عاد إلى كرة اليد.",
+              "transcript": "عاد إلى كرة اليد."
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "عاد إلى كرة اليد.",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.1,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "speaking-wrong-0",
+          "agent": "speaking",
+          "task": "repeat_after_audio",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "speaking:nahwai_25e8dc4e2f",
+              "skill": "speaking",
+              "level": "B1",
+              "task": "repeat_after_audio",
+              "prompt": "Listen to the recording, then repeat the sentence aloud.",
+              "content": "الَّتي أَدْخَلَتِ الجَمالَ إِلى حَياتِهِمْ",
+              "details": {
+                "scenario": null,
+                "expected_elements": [],
+                "language_objectives": [
+                  "accurate repetition of a spoken MSA sentence"
+                ],
+                "ideas": [],
+                "example": null,
+                "pronunciation_scored": false
+              }
+            },
+            "learner_answer": "كلام آخر"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item. These target words were not recognised in your recording: التي، ادخلت، الجمال، الي، حياتهم. Say them slowly and clearly, then record again.",
+            "correction": "الَّتي أَدْخَلَتِ الجَمالَ إِلى حَياتِهِمْ",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "target_text": "الَّتي أَدْخَلَتِ الجَمالَ إِلى حَياتِهِمْ",
+              "recognised_text": "كلام آخر"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "الَّتي أَدْخَلَتِ الجَمالَ إِلى حَياتِهِمْ",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.9,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "speaking-correct-1",
+          "agent": "speaking",
+          "task": "read_aloud",
+          "level": "C1",
+          "input": {
+            "activity": {
+              "activity_id": "speaking:barec_30300570049",
+              "skill": "speaking",
+              "level": "C1",
+              "task": "read_aloud",
+              "prompt": "Read the Arabic sentence aloud clearly.",
+              "content": "وقد تحولت أخواته المتفجعات إلى أشجار حور تذرف دموعًا ذهبية من الكهرمان تسقط في نهر إريدانوس الذي غرق فيه بايثون.",
+              "details": {
+                "scenario": null,
+                "expected_elements": [],
+                "language_objectives": [
+                  "accurate oral reading of written MSA"
+                ],
+                "ideas": [],
+                "example": null,
+                "pronunciation_scored": false
+              }
+            },
+            "learner_answer": "وقد تحولت أخواته المتفجعات إلى أشجار حور تذرف دموعًا ذهبية من الكهرمان تسقط في نهر إريدانوس الذي غرق فيه بايثون."
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "target_text": "وقد تحولت أخواته المتفجعات إلى أشجار حور تذرف دموعًا ذهبية من الكهرمان تسقط في نهر إريدانوس الذي غرق فيه بايثون.",
+              "recognised_text": "وقد تحولت أخواته المتفجعات إلى أشجار حور تذرف دموعًا ذهبية من الكهرمان تسقط في نهر إريدانوس الذي غرق فيه بايثون."
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "وقد تحولت أخواته المتفجعات إلى أشجار حور تذرف دموعًا ذهبية من الكهرمان تسقط في نهر إريدانوس الذي غرق فيه بايثون.",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 22.1,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "speaking-wrong-2",
+          "agent": "speaking",
+          "task": "read_aloud",
+          "level": "C2",
+          "input": {
+            "activity": {
+              "activity_id": "speaking:barec_30500010014",
+              "skill": "speaking",
+              "level": "C2",
+              "task": "read_aloud",
+              "prompt": "Read the Arabic sentence aloud clearly.",
+              "content": "طحا بك قلبٌ في الحسان طروبُ *** بُعيدَ الشّبابِ عَصْرَ حان مشيب",
+              "details": {
+                "scenario": null,
+                "expected_elements": [],
+                "language_objectives": [
+                  "accurate oral reading of written MSA"
+                ],
+                "ideas": [],
+                "example": null,
+                "pronunciation_scored": false
+              }
+            },
+            "learner_answer": "كلام آخر"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item. These target words were not recognised in your recording: طحا، بك، قلب، في، الحسان، طروب. Say them slowly and clearly, then record again.",
+            "correction": "طحا بك قلبٌ في الحسان طروبُ *** بُعيدَ الشّبابِ عَصْرَ حان مشيب",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "target_text": "طحا بك قلبٌ في الحسان طروبُ *** بُعيدَ الشّبابِ عَصْرَ حان مشيب",
+              "recognised_text": "كلام آخر"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "طحا بك قلبٌ في الحسان طروبُ *** بُعيدَ الشّبابِ عَصْرَ حان مشيب",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 13.1,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "writing-correct-0",
+          "agent": "writing",
+          "task": "translate_to_arabic",
+          "level": "C1",
+          "input": {
+            "activity": {
+              "activity_id": "writing:tt_7941736e60",
+              "skill": "writing",
+              "level": "C1",
+              "task": "translate_to_arabic",
+              "prompt": "Translate into Arabic: \"It was a big dumpster,\" Dima said. \"And there was a lot of food, so... It wasn't exactly uncomfortable. But yes, smellier than a donkey's behind.\"",
+              "content": "\"It was a big dumpster,\" Dima said. \"And there was a lot of food, so... It wasn't exactly uncomfortable. But yes, smellier than a donkey's behind.\"",
+              "details": {
+                "objective": "Render an English sentence in accurate written MSA."
+              }
+            },
+            "learner_answer": "قال ديما: \"كانت قمامةً كبيرة، وكان هناك الكثير من الطعام، لذا... لم تكن مريحةً بالضبط. لكن نعم، أسوأ رائحة من مؤخرة حمار\"."
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "قال ديما: \"كانت قمامةً كبيرة، وكان هناك الكثير من الطعام، لذا... لم تكن مريحةً بالضبط. لكن نعم، أسوأ رائحة من مؤخرة حمار\"."
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "قال ديما: \"كانت قمامةً كبيرة، وكان هناك الكثير من الطعام، لذا... لم تكن مريحةً بالضبط. لكن نعم، أسوأ رائحة من مؤخرة حمار\".",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 10.4,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "writing-correct-1",
+          "agent": "writing",
+          "task": "dictation",
+          "level": "A2",
+          "input": {
+            "activity": {
+              "activity_id": "writing:nahwai_32204b34cf",
+              "skill": "writing",
+              "level": "A2",
+              "task": "dictation",
+              "prompt": "Listen to the recording and write exactly what you hear.",
+              "details": {
+                "objective": "Spell a spoken MSA sentence correctly."
+              }
+            },
+            "learner_answer": "ليرى بها جيرانه النمل الصغير"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "ليرى بها جيرانه النمل الصغير"
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "ليرى بها جيرانه النمل الصغير",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.8,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "writing-wrong-2",
+          "agent": "writing",
+          "task": "translate_to_arabic",
+          "level": "C2",
+          "input": {
+            "activity": {
+              "activity_id": "writing:tt_4e7bfc1eed",
+              "skill": "writing",
+              "level": "C2",
+              "task": "translate_to_arabic",
+              "prompt": "Translate into Arabic: Everyone has the right to an effective remedy by the competent national tribunals for acts violating the fundamental rights granted him by the constitution or by law.",
+              "content": "Everyone has the right to an effective remedy by the competent national tribunals for acts violating the fundamental rights granted him by the constitution or by law.",
+              "details": {
+                "objective": "Render an English sentence in accurate written MSA."
+              }
+            },
+            "learner_answer": "نص مختلف تمامًا"
+          },
+          "response": {
+            "verdict": null,
+            "presented_feedback": "Your response was saved for review. Detailed feedback is not available yet.",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": null,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "لكل شخص الحق في أن يلجأ إلى المحاكم الوطنية لإنصافه عن أعمال فيها اعتداء على الحقوق الأساسية التي يمنحها له القانون."
+            },
+            "transcript": null,
+            "critic_decision": "requires_review",
+            "mastery_updated": false,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "لكل شخص الحق في أن يلجأ إلى المحاكم الوطنية لإنصافه عن أعمال فيها اعتداء على الحقوق الأساسية التي يمنحها له القانون.",
+            "accepted_answers": [],
+            "expected_correct": null,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.4,
+          "error": null,
+          "checks": {
+            "critic_decision": "requires_review",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "vocabulary-wrong-0",
+          "agent": "vocabulary",
+          "task": "recognise",
+          "level": "C1",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_031e98151c#recognise",
+              "skill": "vocabulary",
+              "level": "C1",
+              "task": "recognise",
+              "prompt": "Choose the English meaning.",
+              "content": "مُحَاضَرَة",
+              "choices": [
+                "blame",
+                "lecture",
+                "reception hall, salon",
+                "to report, to inform the police"
+              ],
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true,
+                "lemma": "مُحَاضَرَة",
+                "romanization": "muḥāḍara"
+              }
+            },
+            "learner_answer": "zzz wrong"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item.",
+            "correction": "lecture",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "lecture",
+              "meaning": "lecture",
+              "lemma": "مُحَاضَرَة",
+              "example": {
+                "arabic": "الطلاب يستمعون إلى محاضرة في التاريخ.",
+                "english": "The students are listening to a history lecture.",
+                "source": "tatoeba"
+              }
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "lecture",
+            "accepted_answers": [
+              "lecture"
+            ],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 13.9,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "vocabulary-correct-1",
+          "agent": "vocabulary",
+          "task": "en_to_ar",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_11da4f18dd#en_to_ar",
+              "skill": "vocabulary",
+              "level": "B1",
+              "task": "en_to_ar",
+              "prompt": "Write the Arabic word for: big, large",
+              "content": "big, large",
+              "details": {
+                "part_of_speech": "adjective",
+                "has_example": true
+              }
+            },
+            "learner_answer": "كبير"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "كبير",
+              "meaning": "big, large",
+              "lemma": "كَبِير",
+              "example": {
+                "arabic": "توم كبير",
+                "english": "Tom is big.",
+                "source": "tatoeba"
+              }
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "كبير",
+            "accepted_answers": [
+              "كَبِير"
+            ],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.3,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "vocabulary-correct-2",
+          "agent": "vocabulary",
+          "task": "en_to_ar",
+          "level": "B2",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_223c503aa0#en_to_ar",
+              "skill": "vocabulary",
+              "level": "B2",
+              "task": "en_to_ar",
+              "prompt": "Write the Arabic word for: viewpoint, point of view",
+              "content": "viewpoint, point of view",
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true
+              }
+            },
+            "learner_answer": "وجهة"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done!",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "وجهة",
+              "meaning": "viewpoint, point of view",
+              "lemma": "وِجْهَة",
+              "example": {
+                "arabic": "من الصعب أن يغير المرء وجهة نظره.",
+                "english": "One can hardly change one's point of view.",
+                "source": "tatoeba"
+              }
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "وجهة",
+            "accepted_answers": [
+              "وِجْهَة"
+            ],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 10.0,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "grammar-wrong-0",
+          "agent": "grammar",
+          "task": "grammar_topic",
+          "level": "B2",
+          "input": {
+            "activity": {
+              "activity_id": "grammar:grammar_b2_verb_agreement#ex2",
+              "skill": "grammar",
+              "level": "B2",
+              "task": "grammar_topic",
+              "prompt": "Complete: ___ المعلّمات إلى الرحلة. (went)",
+              "choices": [
+                "ذهبت",
+                "ذهبن",
+                "ذهب"
+              ],
+              "details": {
+                "topic": "verb_subject_agreement",
+                "title": "Verb–subject agreement in the verbal sentence",
+                "summary": "A verb before its subject stays singular; after the subject it agrees fully.",
+                "explanation_en": "In a verbal sentence (verb first), the verb agrees with the subject in gender but stays singular even if the subject is dual or plural: حضر الطلابُ 'the students came', حضرت الطالباتُ 'the female students came'. When the subject comes first (nominal sentence), the verb agrees in number too: الطلابُ حضروا.",
+                "rules": [
+                  "Verb before a plural subject: singular verb, matching gender (نجح اللاعبون).",
+                  "Feminine subject → feminine verb with ت: سافرت المعلّمات.",
+                  "Subject before the verb: full agreement (اللاعبون نجحوا)."
+                ],
+                "examples": [
+                  {
+                    "arabic": "وصل الضيوفُ مبكّرين.",
+                    "english": "The guests arrived early.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "شاركت الطالباتُ في المسابقة.",
+                    "english": "The female students took part in the competition.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "المهندسون أنهوا المشروع.",
+                    "english": "The engineers finished the project.",
+                    "source": null
+                  }
+                ],
+                "exceptions": [
+                  "With non-human plurals the verb is usually feminine singular: انتهت الدروسُ."
+                ],
+                "cefr_justification": "Accurate agreement in varied word orders is part of B2 grammatical control.",
+                "exercise_number": 2,
+                "exercise_count": 4
+              }
+            },
+            "learner_answer": "خطأ"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item. Verb first + feminine subject: feminine singular verb.",
+            "correction": "ذهبت",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "ذهبت",
+              "explanation": "Verb first + feminine subject: feminine singular verb.",
+              "rules": [
+                "Verb before a plural subject: singular verb, matching gender (نجح اللاعبون).",
+                "Feminine subject → feminine verb with ت: سافرت المعلّمات.",
+                "Subject before the verb: full agreement (اللاعبون نجحوا)."
+              ]
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "ذهبت",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.3,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "grammar-wrong-1",
+          "agent": "grammar",
+          "task": "grammar_topic",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "grammar:grammar_b1_future#ex4",
+              "skill": "grammar",
+              "level": "B1",
+              "task": "grammar_topic",
+              "prompt": "Which word is written as a separate word before the verb?",
+              "choices": [
+                "سوف",
+                "سـ",
+                "لم"
+              ],
+              "details": {
+                "topic": "future",
+                "title": "The future: سـ / سوف, and لن",
+                "summary": "Put سـ or سوف before a present verb for the future; use لن + subjunctive to negate it.",
+                "explanation_en": "Arabic has no separate future verb form. The future is the present verb with سـ (near future, attached) or سوف (often more distant or emphatic): سأسافر غدًا 'I will travel tomorrow'. To negate the future use لن followed by the subjunctive (the final vowel becomes a fatha, and the ن of -ون / -ين endings drops): لن أسافرَ 'I will not travel', لن يذهبوا 'they will not go'.",
+                "rules": [
+                  "سـ is written attached to the verb: سأكتب، ستدرس.",
+                  "سوف is a separate word: سوف نرى.",
+                  "Negative future: لن + subjunctive (no سـ): لن أكتبَ.",
+                  "لن removes the ن of the five verbs: يكتبون → لن يكتبوا."
+                ],
+                "examples": [
+                  {
+                    "arabic": "سأزور جدّتي يوم الجمعة.",
+                    "english": "I will visit my grandmother on Friday.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "سوف تتحسّن لغتك مع التدريب.",
+                    "english": "Your language will improve with practice.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "لن نتأخّرَ عن الموعد.",
+                    "english": "We will not be late for the appointment.",
+                    "source": null
+                  }
+                ],
+                "exceptions": [],
+                "cefr_justification": "Talking about plans and intentions, including negative ones, is a B1 descriptor.",
+                "exercise_number": 4,
+                "exercise_count": 4
+              }
+            },
+            "learner_answer": "خطأ"
+          },
+          "response": {
+            "verdict": false,
+            "presented_feedback": "Not quite. Review the correction and explanation, then try a similar item. سوف is separate; سـ is attached.",
+            "correction": "سوف",
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 0.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "سوف",
+              "explanation": "سوف is separate; سـ is attached.",
+              "rules": [
+                "سـ is written attached to the verb: سأكتب، ستدرس.",
+                "سوف is a separate word: سوف نرى.",
+                "Negative future: لن + subjunctive (no سـ): لن أكتبَ.",
+                "لن removes the ن of the five verbs: يكتبون → لن يكتبوا."
+              ]
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "سوف",
+            "accepted_answers": [],
+            "expected_correct": false,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 10.6,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "grammar-correct-2",
+          "agent": "grammar",
+          "task": "grammar_topic",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "grammar:grammar_b1_future#ex4",
+              "skill": "grammar",
+              "level": "B1",
+              "task": "grammar_topic",
+              "prompt": "Which word is written as a separate word before the verb?",
+              "choices": [
+                "سوف",
+                "سـ",
+                "لم"
+              ],
+              "details": {
+                "topic": "future",
+                "title": "The future: سـ / سوف, and لن",
+                "summary": "Put سـ or سوف before a present verb for the future; use لن + subjunctive to negate it.",
+                "explanation_en": "Arabic has no separate future verb form. The future is the present verb with سـ (near future, attached) or سوف (often more distant or emphatic): سأسافر غدًا 'I will travel tomorrow'. To negate the future use لن followed by the subjunctive (the final vowel becomes a fatha, and the ن of -ون / -ين endings drops): لن أسافرَ 'I will not travel', لن يذهبوا 'they will not go'.",
+                "rules": [
+                  "سـ is written attached to the verb: سأكتب، ستدرس.",
+                  "سوف is a separate word: سوف نرى.",
+                  "Negative future: لن + subjunctive (no سـ): لن أكتبَ.",
+                  "لن removes the ن of the five verbs: يكتبون → لن يكتبوا."
+                ],
+                "examples": [
+                  {
+                    "arabic": "سأزور جدّتي يوم الجمعة.",
+                    "english": "I will visit my grandmother on Friday.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "سوف تتحسّن لغتك مع التدريب.",
+                    "english": "Your language will improve with practice.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "لن نتأخّرَ عن الموعد.",
+                    "english": "We will not be late for the appointment.",
+                    "source": null
+                  }
+                ],
+                "exceptions": [],
+                "cefr_justification": "Talking about plans and intentions, including negative ones, is a B1 descriptor.",
+                "exercise_number": 4,
+                "exercise_count": 4
+              }
+            },
+            "learner_answer": "سوف"
+          },
+          "response": {
+            "verdict": true,
+            "presented_feedback": "Correct. Well done! سوف is separate; سـ is attached.",
+            "correction": null,
+            "explanation": "Compared with the answer key after normalizing whitespace, punctuation, letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.",
+            "score": 1.0,
+            "rubric_scores": {},
+            "reveal": {
+              "reference_answer": "سوف",
+              "explanation": "سوف is separate; سـ is attached.",
+              "rules": [
+                "سـ is written attached to the verb: سأكتب، ستدرس.",
+                "سوف is a separate word: سوف نرى.",
+                "Negative future: لن + subjunctive (no سـ): لن أكتبَ.",
+                "لن removes the ن of the five verbs: يكتبون → لن يكتبوا."
+              ]
+            },
+            "transcript": null,
+            "critic_decision": "approved",
+            "mastery_updated": true,
+            "generated_by": "deterministic"
+          },
+          "reference": {
+            "answer_key": "سوف",
+            "accepted_answers": [],
+            "expected_correct": true,
+            "note": "expected_correct null = an open answer that should be held for review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 11.7,
+          "error": null,
+          "checks": {
+            "critic_decision": "approved",
+            "verdict_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "grammar-lesson-0",
+          "agent": "grammar",
+          "task": "lesson",
+          "level": "B1",
+          "input": {
+            "activity": {
+              "activity_id": "grammar:grammar_b1_dual_plural#ex1",
+              "skill": "grammar",
+              "level": "B1",
+              "task": "grammar_topic",
+              "prompt": "What is the nominative dual of كتاب?",
+              "choices": [
+                "كتابان",
+                "كتابون",
+                "كتابات"
+              ],
+              "details": {
+                "topic": "dual_and_sound_plurals",
+                "title": "The dual and the sound plurals",
+                "summary": "Use the dual for exactly two (ـان / ـين), the sound masculine plural for groups of men (ـون / ـين), and ـات for the sound feminine plural.",
+                "explanation_en": "Arabic has a dual for exactly two: add ـانِ in the nominative and ـَيْنِ in the accusative and genitive (كتابانِ / كتابَيْنِ 'two books'). The sound masculine plural, used for male persons, adds ـونَ in the nominative and ـينَ in the accusative and genitive (معلّمونَ / معلّمينَ). The sound feminine plural replaces ة with ـات (طالبة ← طالبات). Many nouns have a broken plural instead, which must be learned with the word.",
+                "rules": [
+                  "Dual: ـانِ (nominative), ـَيْنِ (accusative / genitive).",
+                  "Sound masculine plural: ـونَ (nominative), ـينَ (accusative / genitive).",
+                  "Sound feminine plural: ـات in all cases (with ـٌ / ـٍ endings)."
+                ],
+                "examples": [
+                  {
+                    "arabic": "في الصف طالبانِ.",
+                    "english": "There are two students in the class.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "حضر المهندسونَ الاجتماع.",
+                    "english": "The engineers attended the meeting.",
+                    "source": null
+                  },
+                  {
+                    "arabic": "قابلتُ المعلّماتِ في المدرسة.",
+                    "english": "I met the (female) teachers at the school.",
+                    "source": null
+                  }
+                ],
+                "exceptions": [
+                  "The final ن of the dual and of the sound masculine plural is dropped in an idafa: معلّمو المدرسةِ 'the teachers of the school'."
+                ],
+                "cefr_justification": "Case-sensitive number endings are needed to read and write connected text accurately; they follow basic singular agreement in typical syllabi, placed at B1 by the Faseeh team.",
+                "exercise_number": 1,
+                "exercise_count": 4
+              }
+            }
+          },
+          "response": {
+            "topic": "dual_and_sound_plurals",
+            "title": "The dual and the sound plurals",
+            "level": "B1",
+            "explanation_en": "Arabic has a dual for exactly two: add ـانِ in the nominative and ـَيْنِ in the accusative and genitive (كتابانِ / كتابَيْنِ 'two books'). The sound masculine plural, used for male persons, adds ـونَ in the nominative and ـينَ in the accusative and genitive (معلّمونَ / معلّمينَ). The sound feminine plural replaces ة with ـات (طالبة ← طالبات). Many nouns have a broken plural instead, which must be learned with the word.",
+            "explanation_ar": "المثنى يدلّ على اثنين ويُرفع بالألف (كتابان) ويُنصب ويُجرّ بالياء (كتابين). جمع المذكر السالم يُرفع بالواو (معلّمون) ويُنصب ويُجرّ بالياء (معلّمين). جمع المؤنث السالم ينتهي بـ«ات» (طالبات).",
+            "rules": [
+              "Dual: ـانِ (nominative), ـَيْنِ (accusative / genitive).",
+              "Sound masculine plural: ـونَ (nominative), ـينَ (accusative / genitive).",
+              "Sound feminine plural: ـات in all cases (with ـٌ / ـٍ endings)."
+            ],
+            "examples": [
+              {
+                "arabic": "في الصف طالبانِ.",
+                "english": "There are two students in the class.",
+                "source": null
+              },
+              {
+                "arabic": "حضر المهندسونَ الاجتماع.",
+                "english": "The engineers attended the meeting.",
+                "source": null
+              },
+              {
+                "arabic": "قابلتُ المعلّماتِ في المدرسة.",
+                "english": "I met the (female) teachers at the school.",
+                "source": null
+              }
+            ],
+            "exceptions": [
+              "The final ن of the dual and of the sound masculine plural is dropped in an idafa: معلّمو المدرسةِ 'the teachers of the school'."
+            ],
+            "cefr_justification": "Case-sensitive number endings are needed to read and write connected text accurately; they follow basic singular agreement in typical syllabi, placed at B1 by the Faseeh team.",
+            "summary": "Use the dual for exactly two (ـان / ـين), the sound masculine plural for groups of men (ـون / ـين), and ـات for the sound feminine plural.",
+            "common_mistakes": [
+              "Using the number two with the dual: say كتابان, not اثنان كتاب.",
+              "Using ـون when the plural is an object or follows a preposition. It needs ـين: رأيتُ المعلّمين.",
+              "Assuming every noun takes ـون or ـات. Many have a broken plural you learn with the word: كتاب → كتب."
+            ],
+            "exercise_count": 4,
+            "review_status": "team_draft",
+            "generated_by": "content"
+          },
+          "reference": null,
+          "produced_by": "content",
+          "latency_ms": 0.1,
+          "error": null,
+          "checks": {}
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "critic-consistent",
+          "agent": "critic",
+          "task": "review_assessment",
+          "level": "A1",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_101c85c028#ar_to_en",
+              "skill": "vocabulary",
+              "level": "A1",
+              "task": "ar_to_en",
+              "prompt": "What does this word mean in English?",
+              "content": "لَيْلَة",
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true,
+                "lemma": "لَيْلَة",
+                "romanization": "layla"
+              }
+            },
+            "learner_answer": "a night",
+            "assessment_to_review": {
+              "correct": true,
+              "confidence": 0.95,
+              "feedback": "Correct. Well done!",
+              "correction": null
+            }
+          },
+          "response": {
+            "decision": "approved",
+            "reasons": [
+              "Schema, relevance, evidence, consistency and confidence checks passed."
+            ],
+            "failed_checks": [],
+            "revision_requested": false
+          },
+          "reference": {
+            "answer_key": "a night",
+            "expected_decision": "approved"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": null,
+          "error": null,
+          "checks": {
+            "decision_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "critic-contradicted_verdict",
+          "agent": "critic",
+          "task": "review_assessment",
+          "level": "A1",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_101c85c028#ar_to_en",
+              "skill": "vocabulary",
+              "level": "A1",
+              "task": "ar_to_en",
+              "prompt": "What does this word mean in English?",
+              "content": "لَيْلَة",
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true,
+                "lemma": "لَيْلَة",
+                "romanization": "layla"
+              }
+            },
+            "learner_answer": "a night",
+            "assessment_to_review": {
+              "correct": false,
+              "confidence": 0.95,
+              "feedback": "Not quite. Review the correction and explanation, then try a similar item.",
+              "correction": null
+            }
+          },
+          "response": {
+            "decision": "rejected",
+            "reasons": [
+              "The verdict contradicts an independent answer-key comparison."
+            ],
+            "failed_checks": [
+              "assessment_consistency"
+            ],
+            "revision_requested": false
+          },
+          "reference": {
+            "answer_key": "a night",
+            "expected_decision": "rejected"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": null,
+          "error": null,
+          "checks": {
+            "decision_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "critic-low_confidence",
+          "agent": "critic",
+          "task": "review_assessment",
+          "level": "A1",
+          "input": {
+            "activity": {
+              "activity_id": "vocabulary:kk_101c85c028#ar_to_en",
+              "skill": "vocabulary",
+              "level": "A1",
+              "task": "ar_to_en",
+              "prompt": "What does this word mean in English?",
+              "content": "لَيْلَة",
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true,
+                "lemma": "لَيْلَة",
+                "romanization": "layla"
+              }
+            },
+            "learner_answer": "a night",
+            "assessment_to_review": {
+              "correct": true,
+              "confidence": 0.3,
+              "feedback": "Correct. Well done!",
+              "correction": null
+            }
+          },
+          "response": {
+            "decision": "requires_review",
+            "reasons": [
+              "Confidence or assessment conditions require human review."
+            ],
+            "failed_checks": [
+              "confidence"
+            ],
+            "revision_requested": false
+          },
+          "reference": {
+            "answer_key": "a night",
+            "expected_decision": "requires_review"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": null,
+          "error": null,
+          "checks": {
+            "decision_matches_expected": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "progress-correct",
+          "agent": "progress",
+          "task": "update_mastery",
+          "level": "A2",
+          "input": {
+            "answer_kind": "correct",
+            "critic_decision": "approved",
+            "mastery_before": 0.2
+          },
+          "response": {
+            "mastery_after": 0.5765,
+            "change": 0.3765,
+            "state_updated": true,
+            "level": "A1",
+            "recommendations": [
+              {
+                "skill": "reading",
+                "priority": "practice",
+                "task": "comprehension",
+                "reason": "Reading is one of your weakest skills so far (mastery 20%)."
+              },
+              {
+                "skill": "listening",
+                "priority": "practice",
+                "task": "listen_and_choose",
+                "reason": "Listening is one of your weakest skills so far (mastery 20%)."
+              }
+            ]
+          },
+          "reference": {
+            "expected_direction": "up",
+            "rule": "mastery changes only after Critic approval"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": null,
+          "error": null,
+          "checks": {
+            "moved_in_expected_direction": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "progress-wrong",
+          "agent": "progress",
+          "task": "update_mastery",
+          "level": "A2",
+          "input": {
+            "answer_kind": "wrong",
+            "critic_decision": "approved",
+            "mastery_before": 0.5765
+          },
+          "response": {
+            "mastery_after": 0.2309,
+            "change": -0.3456,
+            "state_updated": true,
+            "level": "A1",
+            "recommendations": [
+              {
+                "skill": "reading",
+                "priority": "practice",
+                "task": "comprehension",
+                "reason": "Reading is one of your weakest skills so far (mastery 20%)."
+              },
+              {
+                "skill": "listening",
+                "priority": "practice",
+                "task": "listen_and_choose",
+                "reason": "Listening is one of your weakest skills so far (mastery 20%)."
+              }
+            ]
+          },
+          "reference": {
+            "expected_direction": "down",
+            "rule": "mastery changes only after Critic approval"
+          },
+          "produced_by": "deterministic",
+          "latency_ms": null,
+          "error": null,
+          "checks": {
+            "moved_in_expected_direction": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "supervisor-route-0",
+          "agent": "supervisor",
+          "task": "route_request",
+          "level": "B1",
+          "input": {
+            "learner_message": "I want to practise reading at B1"
+          },
+          "response": {
+            "intent": {
+              "skill": "reading",
+              "level": "B1",
+              "task": null,
+              "activity_type": null,
+              "confidence": 0.9,
+              "method": "keywords",
+              "note": ""
+            },
+            "message": "Routed to the reading agent at level B1.",
+            "routed_activity": {
+              "activity_id": "reading:rd_b1_cooking_q1",
+              "skill": "reading",
+              "level": "B1",
+              "task": "comprehension",
+              "prompt": "لماذا توقّف عمر عن الأكل في المطاعم كل يوم؟",
+              "content": "لم يكن عمر يعرف الطبخ عندما بدأ الدراسة في مدينة بعيدة عن أهله. في البداية كان يأكل في المطاعم كل يوم، لكنّه لاحظ أنّ ذلك مكلف وغير صحّي. لذلك بدأ يشاهد دروسًا قصيرة على الإنترنت، وجرّب أطباقًا بسيطة مثل الأرز بالخضار. واليوم يطبخ لأصدقائه في نهاية كل أسبوع.",
+              "choices": [
+                "لأنّ ذلك مكلف وغير صحّي",
+                "لأنّ المطاعم بعيدة",
+                "لأنّ أهله طلبوا ذلك"
+              ],
+              "details": {
+                "title": "تعلّم الطبخ",
+                "topic": "daily life",
+                "text_type": "passage",
+                "question_number": 1,
+                "question_count": 1,
+                "english_available": true
+              }
+            }
+          },
+          "reference": {
+            "expected_skill": "reading",
+            "expected_level": "B1",
+            "expected_task": null
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 9.4,
+          "error": null,
+          "checks": {
+            "routed_to_expected_skill": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "supervisor-route-1",
+          "agent": "supervisor",
+          "task": "route_request",
+          "level": null,
+          "input": {
+            "learner_message": "Can we do some grammar?"
+          },
+          "response": {
+            "intent": {
+              "skill": "grammar",
+              "level": null,
+              "task": null,
+              "activity_type": null,
+              "confidence": 0.9,
+              "method": "keywords",
+              "note": ""
+            },
+            "message": "Routed to the grammar agent at level A1.",
+            "routed_activity": {
+              "activity_id": "grammar:grammar_a1_definite_article#ex1",
+              "skill": "grammar",
+              "level": "A1",
+              "task": "grammar_topic",
+              "prompt": "Choose the definite form of كتاب ('book').",
+              "choices": [
+                "الكتاب",
+                "كتابان",
+                "كتب"
+              ],
+              "details": {
+                "topic": "definite_article",
+                "title": "The definite article ال",
+                "summary": "To say 'the', attach ال to the front of the noun. There is no word for 'a/an': a noun without ال is indefinite.",
+                "explanation_en": "Arabic has one definite article, ال (al-), written attached to the front of the noun: كتاب 'a book' becomes الكتاب 'the book'. There is no separate word for 'a/an'; an indefinite noun simply has no ال. Before 'moon letters' the ل is pronounced (القمر al-qamar). Before 'sun letters' (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the ل is written but not pronounced, and the first letter of the noun is doubled instead (الشمس ash-shams).",
+                "rules": [
+                  "Add ال to the beginning of a noun to make it definite; it is the same for masculine, feminine, singular and plural.",
+                  "A noun with ال never takes tanween (ـٌ ـً ـٍ).",
+                  "Sun letters assimilate the ل in pronunciation only; the spelling does not change."
+                ],
+                "examples": [
+                  {
+                    "arabic": "بيت ← البيت",
+                    "english": "a house → the house",
+                    "source": null
+                  },
+                  {
+                    "arabic": "القمر جميل.",
+                    "english": "The moon is beautiful. (moon letter: the ل is pronounced)",
+                    "source": null
+                  },
+                  {
+                    "arabic": "الشمس مشرقة.",
+                    "english": "The sun is shining. (sun letter: read ash-shams)",
+                    "source": null
+                  }
+                ],
+                "exceptions": [
+                  "Proper names such as محمد or مصر are definite without ال."
+                ],
+                "cefr_justification": "The article is needed for the simplest noun phrases and is introduced in the first units of Arabic-as-a-foreign-language courses; placed at A1 by the Faseeh team.",
+                "exercise_number": 1,
+                "exercise_count": 4
+              }
+            }
+          },
+          "reference": {
+            "expected_skill": "grammar",
+            "expected_level": null,
+            "expected_task": null
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 8.4,
+          "error": null,
+          "checks": {
+            "routed_to_expected_skill": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "supervisor-route-2",
+          "agent": "supervisor",
+          "task": "route_request",
+          "level": "A1",
+          "input": {
+            "learner_message": "help me with vocabulary, I'm a beginner"
+          },
+          "response": {
+            "intent": {
+              "skill": "vocabulary",
+              "level": "A1",
+              "task": null,
+              "activity_type": null,
+              "confidence": 0.9,
+              "method": "keywords",
+              "note": ""
+            },
+            "message": "Routed to the vocabulary agent at level A1.",
+            "routed_activity": {
+              "activity_id": "vocabulary:kk_101c85c028#recognise",
+              "skill": "vocabulary",
+              "level": "A1",
+              "task": "recognise",
+              "prompt": "Choose the English meaning.",
+              "content": "لَيْلَة",
+              "choices": [
+                "(concrete) activity",
+                "a night",
+                "national",
+                "no"
+              ],
+              "details": {
+                "part_of_speech": "noun",
+                "has_example": true,
+                "lemma": "لَيْلَة",
+                "romanization": "layla"
+              }
+            }
+          },
+          "reference": {
+            "expected_skill": "vocabulary",
+            "expected_level": "A1",
+            "expected_task": null
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 7.5,
+          "error": null,
+          "checks": {
+            "routed_to_expected_skill": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "supervisor-route-3",
+          "agent": "supervisor",
+          "task": "route_request",
+          "level": null,
+          "input": {
+            "learner_message": "I'd like a listening exercise"
+          },
+          "response": {
+            "intent": {
+              "skill": "listening",
+              "level": null,
+              "task": "listen_and_choose",
+              "activity_type": null,
+              "confidence": 0.9,
+              "method": "keywords",
+              "note": ""
+            },
+            "message": "Routed to the listening agent at level A1.",
+            "routed_activity": {
+              "activity_id": "listening:common_voice_1ada89da5c",
+              "skill": "listening",
+              "level": "A1",
+              "task": "listen_and_choose",
+              "prompt": "Which sentence did you hear?",
+              "choices": [
+                ".لا ، لا أعتقد ذلك",
+                "أنتَ كيف عرفتَ ذلك؟",
+                "وقفت في آخر الصف."
+              ],
+              "details": {
+                "duration_seconds": 1.73,
+                "speaker": "d7517b67ab",
+                "speaker_note": "Volunteer native speaker reading Modern Standard Arabic (voice-checked)",
+                "audio_kind": "human_recording",
+                "replayable": true
+              }
+            }
+          },
+          "reference": {
+            "expected_skill": "listening",
+            "expected_level": null,
+            "expected_task": null
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 7.8,
+          "error": null,
+          "checks": {
+            "routed_to_expected_skill": true
+          }
+        },
+        "judge": null
+      },
+      {
+        "item": {
+          "case_id": "supervisor-route-4",
+          "agent": "supervisor",
+          "task": "route_request",
+          "level": null,
+          "input": {
+            "learner_message": "let me record myself speaking"
+          },
+          "response": {
+            "intent": {
+              "skill": "speaking",
+              "level": null,
+              "task": null,
+              "activity_type": null,
+              "confidence": 0.9,
+              "method": "keywords",
+              "note": ""
+            },
+            "message": "Routed to the speaking agent at level A1.",
+            "routed_activity": {
+              "activity_id": "speaking:barec_10100430001",
+              "skill": "speaking",
+              "level": "A1",
+              "task": "read_aloud",
+              "prompt": "Read the Arabic sentence aloud clearly.",
+              "content": "شمسة ودانة",
+              "details": {
+                "scenario": null,
+                "expected_elements": [],
+                "language_objectives": [
+                  "accurate oral reading of written MSA"
+                ],
+                "ideas": [],
+                "example": null,
+                "pronunciation_scored": false
+              }
+            }
+          },
+          "reference": {
+            "expected_skill": "speaking",
+            "expected_level": null,
+            "expected_task": null
+          },
+          "produced_by": "deterministic",
+          "latency_ms": 8.2,
+          "error": null,
+          "checks": {
+            "routed_to_expected_skill": true
+          }
+        },
+        "judge": null
+      }
+    ]
+  },
+  "model_comparison": {
+    "skipped": true,
+    "reason": "no judge model available",
+    "models": {}
+  },
+  "detected_problems": [
+    {
+      "source": "system",
+      "where": "model:gemini",
+      "severity": "high",
+      "detail": "GEMINI_API_KEY is not set"
+    },
+    {
+      "source": "system",
+      "where": "model:claude",
+      "severity": "high",
+      "detail": "ANTHROPIC_API_KEY is not set"
+    }
+  ],
+  "overall": {
+    "system_status": {
+      "Working": 11,
+      "Partially Working": 0,
+      "Not Working": 2
+    },
+    "agent_responses_evaluated": 29,
+    "judged_responses": 0,
+    "mean_overall_score": null,
+    "ratings": {},
+    "share_good": null,
+    "objective_checks_passed": "28/28",
+    "weakest_agent": null,
+    "strongest_agent": null,
+    "model_winner": null,
+    "seconds": 6.7
+  }
+}

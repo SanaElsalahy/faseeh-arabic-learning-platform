@@ -5,12 +5,14 @@ validated against a Pydantic model. That keeps the multi-agent graph testable wi
 (:class:`MockLLM`) and makes "no LLM available" an ordinary, handled state (:class:`NullLLM`).
 
 Provider selection (``LLM_PROVIDER``): ``gemini`` (default; needs ``GEMINI_API_KEY``),
-``mock`` (deterministic canned answers) or ``off``.
+``claude`` (needs ``ANTHROPIC_API_KEY``), ``mock`` (deterministic canned answers) or ``off``.
+:func:`build_llm` builds any provider by name for the evaluation suite's model comparison.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -100,9 +102,7 @@ class GeminiLLM(LLMService):
 
     def generate_json(self, prompt: str, schema: type[T], *, system: str,
                       temperature: float = 0.2) -> T:
-        shape = json.dumps(schema.model_json_schema(), ensure_ascii=False)
-        full_prompt = (f"{prompt}\n\nReturn ONE JSON object that validates against this JSON "
-                       f"Schema. No prose, no code fences.\n{shape}")
+        full_prompt = schema_prompt(prompt, schema)
         started = time.perf_counter()
         self.usage.calls += 1
         stats: dict[str, Any] = {}
@@ -129,6 +129,125 @@ class GeminiLLM(LLMService):
         except GeminiError as exc:
             self.usage.failures += 1
             raise LLMError(str(exc)) from exc
+        except LLMError:
+            self.usage.failures += 1
+            raise
+        finally:
+            self.usage.seconds += time.perf_counter() - started
+
+
+ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_VERSION = "2023-06-01"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-5"
+
+
+def schema_prompt(prompt: str, schema: type[BaseModel]) -> str:
+    """The prompt plus the JSON Schema the answer must validate against (same text for every provider)."""
+    shape = json.dumps(schema.model_json_schema(), ensure_ascii=False)
+    return (f"{prompt}\n\nReturn ONE JSON object that validates against this JSON "
+            f"Schema. No prose, no code fences.\n{shape}")
+
+
+class ClaudeLLM(LLMService):
+    """Claude through Anthropic's Messages API (plain HTTPS with httpx; no extra dependency).
+
+    Used by the evaluation suite to compare models and as an independent judge. The key comes
+    from ``ANTHROPIC_API_KEY`` and is sent only in the request header: it is never logged,
+    stored or included in error messages.
+    """
+
+    RETRY_STATUS = {408, 429, 500, 502, 503, 504, 529}
+
+    def __init__(self, model: Optional[str] = None, *, client: Any = None, max_attempts: int = 3,
+                 timeout: float = 60.0, max_tokens: int = 2048) -> None:
+        get_settings()  # loads .env
+        self.model = model or os.getenv("CLAUDE_MODEL") or DEFAULT_CLAUDE_MODEL
+        self._client = client          # an httpx.Client in tests (MockTransport)
+        self._max_attempts = max(1, max_attempts)
+        self._timeout = timeout
+        self._max_tokens = max_tokens
+        self.usage = LLMUsage()
+
+    @property
+    def name(self) -> str:  # type: ignore[override]
+        return self.model
+
+    @staticmethod
+    def _key() -> str:
+        return (os.getenv("ANTHROPIC_API_KEY") or "").strip()
+
+    def available(self) -> bool:
+        return self._client is not None or bool(self._key())
+
+    def _post(self, body: dict[str, Any]) -> Any:
+        import httpx
+        headers = {"x-api-key": self._key(), "anthropic-version": ANTHROPIC_VERSION,
+                   "content-type": "application/json"}
+        if self._client is not None:
+            return self._client.post(ANTHROPIC_URL, headers=headers, json=body, timeout=self._timeout)
+        return httpx.post(ANTHROPIC_URL, headers=headers, json=body, timeout=self._timeout)
+
+    def _complete(self, prompt: str, system: str, temperature: Optional[float]) -> str:
+        body: dict[str, Any] = {"model": self.model, "max_tokens": self._max_tokens, "system": system,
+                                "messages": [{"role": "user", "content": prompt}]}
+        if temperature is not None:
+            body["temperature"] = temperature
+        last = ""
+        for attempt in range(1, self._max_attempts + 1):
+            try:
+                response = self._post(body)
+            except Exception as exc:  # network error, timeout
+                last = type(exc).__name__
+                if attempt < self._max_attempts:
+                    self.usage.retries += 1
+                    time.sleep(min(8.0, 1.5 * attempt))
+                    continue
+                raise LLMError(f"Claude request failed ({last}).") from None
+            status = response.status_code
+            if status == 200:
+                data = response.json()
+                usage = data.get("usage") or {}
+                self.usage.prompt_tokens += int(usage.get("input_tokens") or 0)
+                self.usage.output_tokens += int(usage.get("output_tokens") or 0)
+                text = "".join(part.get("text", "") for part in data.get("content", [])
+                               if part.get("type") == "text")
+                if not text.strip():
+                    raise LLMError("Claude returned an empty response.")
+                return text
+            detail = ""
+            try:
+                detail = str((response.json().get("error") or {}).get("message") or "")[:200]
+            except Exception:  # noqa: BLE001 - body is not JSON
+                pass
+            if status == 400 and "temperature" in detail.lower() and "temperature" in body:
+                body.pop("temperature")  # some models fix the sampling settings
+                continue
+            if status in (401, 403):
+                raise LLMUnavailable(f"Claude rejected the API key (HTTP {status}).")
+            if status in self.RETRY_STATUS and attempt < self._max_attempts:
+                self.usage.retries += 1
+                time.sleep(min(8.0, 1.5 * attempt))
+                last = f"HTTP {status}"
+                continue
+            raise LLMError(f"Claude request failed (HTTP {status}): {detail}")
+        raise LLMError(f"Claude request failed ({last}).")
+
+    def generate_json(self, prompt: str, schema: type[T], *, system: str,
+                      temperature: float = 0.2) -> T:
+        if not self.available():
+            raise LLMUnavailable("ANTHROPIC_API_KEY is not set")
+        started = time.perf_counter()
+        self.usage.calls += 1
+        try:
+            last: Optional[Exception] = None
+            for _ in range(2):  # one extra round trip when the text does not fit the schema
+                text = self._complete(schema_prompt(prompt, schema), system, temperature)
+                try:
+                    return schema.model_validate(parse_json_object(text))
+                except (ValueError, ValidationError) as exc:
+                    last = exc
+                    self.usage.retries += 1
+            raise LLMError(f"Claude output did not match {schema.__name__}: {str(last)[:200]}")
         except LLMError:
             self.usage.failures += 1
             raise
@@ -191,6 +310,32 @@ def get_llm() -> LLMService:
         return NullLLM("LLM_PROVIDER=off")
     if settings.llm_provider == "mock":
         return _shared.setdefault("mock", MockLLM())
+    if settings.llm_provider == "claude":
+        claude = _shared.setdefault("claude", ClaudeLLM())
+        return claude if claude.available() else NullLLM("ANTHROPIC_API_KEY is not set")
     if not settings.gemini_key_present:
         return NullLLM("GEMINI_API_KEY is not set")
     return _shared.setdefault("gemini", GeminiLLM())
+
+
+def build_llm(spec: str) -> LLMService:
+    """An LLM from a short spec, for evaluation runs that compare models side by side.
+
+    ``gemini`` / ``gemini:<model>`` (default model from settings), ``claude`` / ``claude:<model>``
+    (default ``CLAUDE_MODEL`` or :data:`DEFAULT_CLAUDE_MODEL`), ``mock``, ``off``. A provider without
+    its API key gives a :class:`NullLLM` whose reason says which key is missing.
+    """
+    provider, _, model = spec.strip().partition(":")
+    provider = provider.lower()
+    if provider == "gemini":
+        if not get_settings().gemini_key_present:
+            return NullLLM("GEMINI_API_KEY is not set")
+        return GeminiLLM(model=model or None)
+    if provider == "claude":
+        claude = ClaudeLLM(model=model or None)
+        return claude if claude.available() else NullLLM("ANTHROPIC_API_KEY is not set")
+    if provider == "mock":
+        return MockLLM()
+    if provider == "off":
+        return NullLLM("LLM switched off")
+    raise ValueError(f"Unknown LLM spec '{spec}' (use gemini, gemini:<model>, claude, claude:<model>)")

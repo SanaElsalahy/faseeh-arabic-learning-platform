@@ -507,7 +507,7 @@ class TestAssessment:
         state = Supervisor().get_state("x")
         correct = agent.assess(activity, "10 كم", None, None, state)
         assert correct.correct is True and correct.feedback == FEEDBACK_CORRECT
-        assert correct.explanation == CRITERION_KEYED
+        assert correct.explanation is None and CRITERION_KEYED in activity.assessment_criteria
         assert critic.review(correct, activity).decision == CriticDecision.approved
         wrong = agent.assess(activity, "", None, None, state)
         assert wrong.correct is False and wrong.correction == "10 كم"

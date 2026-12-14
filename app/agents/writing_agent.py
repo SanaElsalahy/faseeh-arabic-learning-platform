@@ -192,7 +192,8 @@ class WritingAgent(ContentSkillAgent):
     def _free_writing(self, activity: Activity, record: WritingRecord, answer: str | None,
                       note: str, context: Optional[dict[str, Any]]) -> AgentResult:
         minimum = scoring_minimum(record.min_words)
-        precheck = self.production_precheck(activity, answer, min_words=minimum, source_note=note)
+        precheck = self.production_precheck(activity, answer, min_words=minimum, source_note=note,
+                                            asked_words=record.min_words)
         if precheck is not None:
             return precheck
         return self.rubric_result(

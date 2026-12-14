@@ -267,6 +267,16 @@ def test_full_run_saves_scrubbed_reports(tmp_path, monkeypatch):
         assert secret not in path.read_text(encoding="utf-8")
     assert "[redacted]" in paths["json"].read_text(encoding="utf-8")  # the judge text that held it
     assert "## Model comparison" in paths["markdown"].read_text(encoding="utf-8")
+    import csv
+    with paths["latest_csv"].open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert list(rows[0]) == ai_eval.RESPONSE_COLUMNS
+    assert {r["section"] for r in rows} >= {"agent_quality", "model_comparison:good", "model_comparison:weak"}
+    assert all(r["judge"] == "mock-judge" and r["overall"] in {"2", "5"} for r in rows)
+    with paths["latest_summary_csv"].open(encoding="utf-8-sig", newline="") as handle:
+        summary = list(csv.DictReader(handle))
+    assert {r["kind"] for r in summary} == {"agent", "model"}
+    assert [r["name"] for r in summary if r["note"] == "WINNER"] == ["model-good"]
     runs = ai_eval.list_runs(tmp_path / "runs")
     assert len(runs) == 1 and runs[0]["overall"]["model_winner"] == "good"
 

@@ -89,6 +89,21 @@ def similar_word(a: str, b: str, threshold: float = 0.75) -> bool:
     return False
 
 
+_MARKS = "\u0610-\u061A\u064B-\u065F\u0670"  # Arabic diacritics stay attached to the word
+_EDGE_PUNCTUATION = re.compile(rf"^[^\w{_MARKS}]+|[^\w{_MARKS}]+$")
+
+
+def _display_words(reference: str, compared: list[str]) -> list[str]:
+    """The reference words as written (إلى, not the folded الي) for showing to the learner.
+
+    Falls back to the compared forms when the original cannot be lined up word for word."""
+    shown: list[str] = []
+    for chunk in (reference or "").split():
+        original = _EDGE_PUNCTUATION.sub("", chunk) or chunk
+        shown.extend([original] * len(tokenize(chunk, SPEECH_PROFILE)))
+    return shown if len(shown) == len(compared) else list(compared)
+
+
 def compare_transcripts(reference: str, hypothesis: str, *, lenient: bool = False) -> TranscriptComparison:
     """Word-level comparison. ``lenient=True`` (speaking tasks) counts a recognised word as the
     target word when it differs only in spelling details (see :func:`similar_word`)."""
@@ -115,11 +130,12 @@ def compare_transcripts(reference: str, hypothesis: str, *, lenient: bool = Fals
     cer = (c_subs + c_dels + c_ins) / len(ref_chars) if ref_chars else (0.0 if not hyp_chars else 1.0)
     remaining = list(hyp)
     missing = []
-    for word in ref:
+    shown = _display_words(reference, ref)
+    for index, word in enumerate(ref):
         if word in remaining:
             remaining.remove(word)
         else:
-            missing.append(word)
+            missing.append(shown[index])
     return TranscriptComparison(len(ref), len(hyp), subs, dels, inss, wer, cer, missing, remaining)
 
 

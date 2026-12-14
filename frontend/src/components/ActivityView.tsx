@@ -341,7 +341,7 @@ export function ResultCard({ response, activity, onNext }: { response: Submissio
     {typeof reveal.target_text === 'string' && <div className="result-detail"><span>{t('result.targetText')}</span><p lang="ar" dir="rtl">{reveal.target_text}</p></div>}
     {typeof reveal.transcript === 'string' && <div className="result-detail"><span>{t('result.recordingSays')}</span><p lang="ar" dir="rtl">{reveal.transcript}</p></div>}
     {typeof reveal.english_translation === 'string' && <div className="result-detail"><span>{t('result.translation')}</span><p dir="ltr" lang="en">{reveal.english_translation}</p></div>}
-    {typeof reveal.explanation === 'string' && <div className="result-detail"><span>{t('result.why')}</span><p dir="auto"><BidiText>{reveal.explanation}</BidiText></p></div>}
+    {typeof reveal.explanation === 'string' && !(message ?? '').includes(reveal.explanation) && <div className="result-detail"><span>{t('result.why')}</span><p dir="auto"><BidiText>{reveal.explanation}</BidiText></p></div>}
     {typeof reveal.meaning === 'string' && <div className="result-detail"><span>{t('result.meaning')}</span><p dir="auto">{reveal.meaning}</p></div>}
     {result && result.metrics && typeof result.metrics.wer === 'number' && <div className="result-detail"><span>{t('result.wordsRecognised')}</span><p>{t('result.wordsRecognisedValue', { n: Math.max(0, Math.round((1 - (result.metrics.wer as number)) * 100)) })}{Array.isArray(result.metrics.missing_words) && (result.metrics.missing_words as string[]).length > 0 && <> · {t('result.tryAgainWords')} <span lang="ar" dir="rtl">{(result.metrics.missing_words as string[]).join('، ')}</span></>}</p></div>}
     {pron && <div className="result-detail pronunciation-detail"><span>{t('result.pronunciation')}</span>

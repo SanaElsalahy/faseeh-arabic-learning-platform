@@ -15,8 +15,13 @@ python -m app.evaluation.ai_eval --no-compare                     # agents and s
 python -m app.evaluation.ai_eval --list                           # saved runs
 ```
 
-Results: `var/evaluations/ai_evaluation_<time>.json|.md` (every run) and
-`docs/reports/ai_evaluation_latest.json|.md` (the latest). API keys are scrubbed from both.
+Results: `var/evaluations/ai_evaluation_<time>.json|.md|.csv|_summary.csv` (every run) and
+`docs/reports/ai_evaluation_latest.json|.md|.csv` plus `ai_evaluation_latest_summary.csv` (the
+latest). The `.csv` file has one row per judged answer (agent, task, level, model, judge, the nine
+scores, problems found, response time); `_summary.csv` has one row per agent and per compared model.
+The CSVs are UTF-8 with a BOM so Excel shows the Arabic correctly. API keys are scrubbed from every
+file. The run prints whether `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` were found, and for this
+offline run only it gives Gemini longer limits (90 s per request) than the live app does.
 
 ## What it evaluates
 

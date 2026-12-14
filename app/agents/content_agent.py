@@ -17,18 +17,55 @@ from app.content.store import ContentStore, get_content_store
 from app.integrations.llm import LLMError, LLMService, get_llm
 from app.schemas.responses import Activity, ActivityType, AgentResult, ProficiencyLevel
 from app.services.answer_judge import activity_question, answer_mode, judge_meaning
-from app.services.arabic_text import arabic_ratio, matches_any, tokenize
+from app.services.arabic_text import arabic_ratio, contains_arabic, matches_any, tokenize
 from app.services.rubric import PASS_SCORE, RubricEvaluation, evaluate_with_rubric
 from app.services.shared_memory import LearnerState
 
 logger = logging.getLogger(__name__)
 
 FEEDBACK_CORRECT = "Correct. Well done!"
-FEEDBACK_INCORRECT = "Not quite. Review the correction and explanation, then try a similar item."
+FEEDBACK_INCORRECT = "Not quite."
 CRITERION_KEYED = ("Compared with the answer key after normalizing whitespace, punctuation, letter "
                    "case, Arabic diacritics, tatweel, and hamza-on-alef spelling. No fuzzy matching.")
 CRITERION_RUBRIC = "Assessed against the task rubric; the Critic reviews the assessment before it counts."
 SYNTHETIC_SOURCE = "synthetic demonstration catalog (no approved content for this level/type)"
+
+
+def _q(text: Any) -> str:
+    return f"“{str(text).strip()}”"
+
+
+def keyed_tutor_feedback(activity: Activity, answer: Optional[str], correct: Optional[bool], *,
+                         by_meaning: bool = False, reveal: Optional[dict[str, Any]] = None) -> Optional[str]:
+    """Learner-facing reason for an answer-key verdict, built only from approved item data.
+
+    Says what was wrong with *this* answer (not one of the options, a different word, nothing
+    given), the meaning of an Arabic answer when the item has one, and the item's own approved
+    explanation (grammar rules). Never describes the grading mechanism, never invents facts.
+    """
+    reveal = reveal or {}
+    key, given = activity.expected_answer, (answer or "").strip()
+    parts: list[str] = []
+    if correct:
+        if by_meaning:
+            parts.append(f"Your wording is different from {_q(key)}, but it means the same, so it counts.")
+    elif correct is False:
+        if not given:
+            parts.append(f"No answer was given. The answer is {_q(key)}.")
+        elif activity.choices and matches_any(given, list(activity.choices)) is None:
+            parts.append(f"{_q(given)} is not one of the options. Pick one of the answers shown; "
+                         f"the right one is {_q(key)}.")
+        elif activity.choices:
+            parts.append(f"You chose {_q(given)}, but the right answer is {_q(key)}.")
+        else:
+            parts.append(f"You wrote {_q(given)}; the expected answer is {_q(key)}.")
+    meaning = reveal.get("meaning")
+    if correct is not None and meaning and contains_arabic(key) and not contains_arabic(str(meaning)):
+        parts.append(f"{_q(key)} means {_q(meaning)}.")
+    explanation = reveal.get("explanation")
+    if correct is not None and isinstance(explanation, str) and explanation.strip():
+        parts.append(explanation.strip())
+    return " ".join(parts) or None
 
 
 def align_criterion(name: str, rubric: list[str]) -> str:
@@ -222,11 +259,20 @@ class ContentSkillAgent(SkillAgent):
         result.score = 1.0 if result.correct else 0.0
         result.measured = ["answer-key match"] + (["meaning (AI check)"] if "meaning_check" in result.metrics else [])
         result.reveal = {"reference_answer": activity.expected_answer, **(reveal or {})}
+        result.tutor_feedback = keyed_tutor_feedback(
+            activity, answer, result.correct, reveal=result.reveal,
+            by_meaning=bool(result.correct and not match and result.metrics.get("meaning_check")))
         return result
 
     def production_precheck(self, activity: Activity, text: str | None, *, min_words: int,
-                            source_note: str) -> Optional[AgentResult]:
-        """Deterministic gate before any rubric scoring: there must be enough Arabic to assess."""
+                            source_note: str, asked_words: Optional[int] = None) -> Optional[AgentResult]:
+        """Deterministic gate before any rubric scoring: there must be enough Arabic to assess.
+
+        ``min_words`` is the scoring gate (often lower than the task asks, so near-misses still get a
+        rubric); ``asked_words`` is the length the task itself asks for, which is what the learner is
+        told, so the message never contradicts the task prompt.
+        """
+        asked = max(asked_words or 0, min_words)
         words = len(tokenize(text))
         if not text or not text.strip():
             result = self._result(activity, False, text, f"No response was given. {source_note}", 0.95)
@@ -242,8 +288,15 @@ class ContentSkillAgent(SkillAgent):
             result.error_tags = ["too_short"]
         else:
             return None
+        result.tutor_feedback = {
+            "no_answer": "Nothing was submitted yet. Write your answer, then submit it.",
+            "not_arabic": "Please write your answer in Arabic letters, then submit it again.",
+            "too_short": (f"Your answer has {words} word{'s' if words != 1 else ''}; this task asks for at least "
+                          f"{asked}. Reread the task and answer every point it asks about, then submit again."),
+        }[result.error_tags[0]]
+        result.correction = None
         result.score = 0.0
-        result.metrics = {"words": words, "min_words": min_words}
+        result.metrics = {"words": words, "min_words": asked, "scoring_min_words": min_words}
         result.measured = ["task completion (length and script check)"]
         return result
 

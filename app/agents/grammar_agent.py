@@ -111,6 +111,5 @@ class GrammarAgent(ContentSkillAgent):
             reveal={"explanation": exercise.explanation, "rules": record.rules},
             tags_when_wrong=[f"grammar:{record.topic}"])
         result.weakness_tags = [] if result.correct else [record.topic]
-        result.tutor_feedback = exercise.explanation
         result.metrics = {"topic": record.topic}
         return result

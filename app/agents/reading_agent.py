@@ -26,7 +26,7 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field, ValidationError
 
 from app.services.answer_judge import activity_question, answer_mode, judge_meaning
-from app.agents.content_agent import ContentSkillAgent
+from app.agents.content_agent import ContentSkillAgent, keyed_tutor_feedback
 from app.content.models import ContentRecord, Question
 from app.content.models import ReadingRecord as ContentReadingRecord
 from app.data.reading_dataset import (
@@ -121,8 +121,8 @@ LEVEL_TASK_PREFERENCE: dict[str, tuple[str, ...]] = {
 }
 
 ACTIVITY_ID_PREFIX = "reading:"
-FEEDBACK_CORRECT = "Correct. Your answer matches the source answer key. Well done!"
-FEEDBACK_INCORRECT = "Not quite. Compare your answer with the source answer key, reread the text, and try again."
+FEEDBACK_CORRECT = "Correct. Well done!"
+FEEDBACK_INCORRECT = "Not quite. Reread the text and try again."
 CRITERION_KEYED = ("Compared with the source dataset answer key after normalizing whitespace, punctuation, "
                    "letter case, Arabic diacritics, tatweel, and hamza-on-alef spelling.")
 CRITERION_UNKEYED = ("The source dataset provides no answer key for this item; responses are saved for "
@@ -472,6 +472,7 @@ class ReadingAgent(ContentSkillAgent):
                                   f"{outcome.detail} Record {record.id} ({record.source}).", confidence)
             result.score, result.reveal = 1.0, reveal
             result.measured = ["answer-key match"]
+            result.tutor_feedback = keyed_tutor_feedback(activity, response, True, reveal=reveal)
             return result
         if outcome.status == "incorrect":
             result = self._result(activity, False, response,
@@ -479,6 +480,7 @@ class ReadingAgent(ContentSkillAgent):
             result.score, result.reveal = 0.0, reveal
             result.error_tags = ["no_answer"] if not response else ["reading_comprehension"]
             result.measured = ["answer-key match"]
+            result.tutor_feedback = keyed_tutor_feedback(activity, response, False, reveal=reveal)
             return result
         tags = {"no_answer_key": ["no_answer_key"], "partial": ["partial_answer"],
                 "review": ["review_needed"]}[outcome.status]
@@ -494,6 +496,8 @@ class ReadingAgent(ContentSkillAgent):
                 result.score, result.reveal = (1.0 if verdict.same_meaning else 0.0), reveal
                 result.metrics = {**result.metrics, "meaning_check": verdict.same_meaning}
                 result.measured = ["answer-key match", "meaning (AI check)"]
+                result.tutor_feedback = keyed_tutor_feedback(activity, response, verdict.same_meaning,
+                                                             by_meaning=verdict.same_meaning, reveal=reveal)
                 if not verdict.same_meaning:
                     result.error_tags = ["reading_comprehension"]
                 return result

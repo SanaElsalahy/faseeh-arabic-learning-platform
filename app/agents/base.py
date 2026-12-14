@@ -60,7 +60,7 @@ class SkillAgent(ABC):
             confidence=confidence,
             feedback=feedback,
             correction=None if correct or correct is None else activity.expected_answer,
-            explanation=activity.assessment_criteria[0] if activity.assessment_criteria else None,
+            explanation=None,  # how it was graded stays in evidence / assessment_criteria
             error_tags=[] if correct else ["answer_mismatch"],
             vocabulary_difficulties=[] if correct else list(activity.vocabulary),
             evidence=evidence,

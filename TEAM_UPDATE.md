@@ -1,3 +1,41 @@
+# Faseeh — team update (14 Dec 2026)
+
+Everything is on the `feature/reading-agent` branch.
+
+## What's new
+
+- **Clearer feedback.** Wrong answers now say why. For example: "«خطأ» is not one of the options…
+  the right one is «الكتاب»", followed by the grammar rule. Short writing gets "Your answer has 5
+  words; this task asks for at least 25". Speaking shows missing words as written («إلى», not «الي»).
+- **AI evaluation now exports spreadsheets.** Remaz's evaluation was run with real keys, judged by
+  both Claude and Gemini. After the feedback fix, mean quality went from 4.2 to 4.36 out of 5 and
+  answers rated "good" from 78 % to 87.5 %. All 13 parts of the system are working. Claude gives more
+  helpful feedback; Gemini is about 3 times faster, so the app keeps Gemini.
+  Results: `docs/reports/ai_evaluation_latest.md`, `.csv` and `_summary.csv`.
+- **Report pack.** `docs/report/` has every fact, number and reference for the capstone report,
+  plus instructions for a Claude Project. See `docs/report/README.md`.
+- **Tests:** all backend and frontend tests pass.
+
+## Steps for each of you (Remaz, Ethar, Arwa)
+
+1. Get the latest code:
+   ```powershell
+   git checkout feature/reading-agent
+   git pull
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+2. Run it as before (two terminals): `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`
+   and `cd frontend; npm run dev`, then open http://127.0.0.1:5173.
+3. Check it works: `$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q` (all should pass).
+4. Optional: run the AI evaluation yourself. Add your own `ANTHROPIC_API_KEY=` to your `.env`
+   (never commit it), then run `python -m app.evaluation.ai_eval`. It takes about 20 minutes and
+   costs a little API credit. To save money: `--judges claude` or `--models gemini --no-compare`.
+5. For the report: open `docs/report/README.md` and use the Claude Project it describes. Each of
+   you can check your own row in the work-distribution table in `docs/report/REPORT_FACTS.md`.
+
+---
+
 # Faseeh — team update (27 Nov 2026)
 
 Everything is on the `feature/reading-agent` branch.

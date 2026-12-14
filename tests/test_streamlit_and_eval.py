@@ -69,7 +69,7 @@ def test_streamlit_learners_do_not_see_developer_pages(monkeypatch):
 
     from streamlit.testing.v1 import AppTest
 
-    monkeypatch.delenv("FASEEH_DEVELOPER_MODE", raising=False)
+    monkeypatch.setenv("FASEEH_DEVELOPER_MODE", "false")  # .env cannot switch it back on
     script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
     app = AppTest.from_file(str(script), default_timeout=180)
     app.query_params["dev"] = "1"
@@ -84,10 +84,12 @@ def test_streamlit_learners_do_not_see_developer_pages(monkeypatch):
         raise AssertionError("developer page reachable without FASEEH_DEVELOPER_MODE")
 
 
-def test_streamlit_reading_practice_round_trip():
+def test_streamlit_reading_practice_round_trip(monkeypatch):
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("FASEEH_DEVELOPER_MODE", "false")  # learner view, even if a developer's .env turns it on
 
     script = Path(__file__).resolve().parents[1] / "app" / "demo" / "streamlit_app.py"
     app = AppTest.from_file(str(script), default_timeout=180)

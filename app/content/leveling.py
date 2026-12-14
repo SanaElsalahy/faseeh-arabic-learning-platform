@@ -24,7 +24,7 @@ from app.config import get_settings
 from app.content.models import CEFR_LEVELS
 from app.services.arabic_text import ARABIC_LETTER, COMPARISON_STRICT, tokenize
 
-# Team convention (docs/faseeh_pipeline scripts): BAREC 19-level scale -> CEFR band.
+# Team convention (scripts/data_pipeline scripts): BAREC 19-level scale -> CEFR band.
 BAREC_TO_CEFR = [(3, "A1"), (6, "A2"), (9, "B1"), (12, "B2"), (15, "C1"), (19, "C2")]
 # Team convention: sentence length in words -> band.
 LENGTH_STEPS = [(4, 0), (6, 1), (9, 2), (13, 3), (20, 4)]

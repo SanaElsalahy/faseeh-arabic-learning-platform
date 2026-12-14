@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-11-12T01:38:25+00:00",
+  "generated_at": "2026-12-14T12:29:14+00:00",
   "mode": "offline",
   "content": {
-    "total_records": 711,
+    "total_records": 885,
     "per_skill": {
-      "reading": 217,
-      "writing": 94,
-      "listening": 50,
-      "speaking": 128,
-      "vocabulary": 210,
-      "grammar": 12
+      "reading": 232,
+      "writing": 153,
+      "listening": 151,
+      "speaking": 143,
+      "vocabulary": 182,
+      "grammar": 24
     }
   },
   "sections": {
@@ -27,129 +27,120 @@
     "cefr_coverage": {
       "coverage": {
         "reading": {
-          "A1": 34,
-          "A2": 34,
-          "B1": 34,
-          "B2": 45,
-          "C1": 45,
-          "C2": 25
+          "A1": 37,
+          "A2": 46,
+          "B1": 56,
+          "B2": 49,
+          "C1": 35,
+          "C2": 9
         },
         "writing": {
-          "A1": 19,
-          "A2": 23,
-          "B1": 23,
-          "B2": 13,
-          "C1": 13,
-          "C2": 3
+          "A1": 23,
+          "A2": 42,
+          "B1": 52,
+          "B2": 20,
+          "C1": 9,
+          "C2": 7
         },
         "listening": {
-          "A1": 6,
-          "A2": 10,
-          "B1": 10,
-          "B2": 8,
-          "C1": 8,
-          "C2": 8
+          "A1": 18,
+          "A2": 30,
+          "B1": 48,
+          "B2": 19,
+          "C1": 16,
+          "C2": 20
         },
         "speaking": {
-          "A1": 23,
-          "A2": 27,
-          "B1": 27,
-          "B2": 17,
-          "C1": 17,
-          "C2": 17
+          "A1": 20,
+          "A2": 41,
+          "B1": 40,
+          "B2": 12,
+          "C1": 18,
+          "C2": 12
         },
         "vocabulary": {
-          "A1": 40,
-          "A2": 40,
-          "B1": 40,
-          "B2": 40,
-          "C1": 40,
-          "C2": 10
+          "A1": 38,
+          "A2": 36,
+          "B1": 35,
+          "B2": 34,
+          "C1": 31,
+          "C2": 8
         },
         "grammar": {
-          "A1": 2,
-          "A2": 2,
-          "B1": 2,
-          "B2": 2,
-          "C1": 2,
-          "C2": 2
+          "A1": 4,
+          "A2": 4,
+          "B1": 4,
+          "B2": 4,
+          "C1": 4,
+          "C2": 4
         }
       },
       "gaps": [],
       "level_basis": {
         "reading": {
-          "curriculum_design": 12,
-          "estimated": 205
+          "curriculum_design": 36,
+          "estimated": 196
         },
         "writing": {
-          "estimated": 76,
-          "curriculum_design": 18
+          "estimated": 124,
+          "curriculum_design": 29
         },
         "listening": {
-          "estimated": 26,
-          "source_readability": 24
+          "estimated": 151
         },
         "speaking": {
-          "source_readability": 90,
-          "estimated": 26,
-          "curriculum_design": 12
+          "source_readability": 80,
+          "estimated": 45,
+          "curriculum_design": 18
         },
         "vocabulary": {
-          "estimated": 210
+          "estimated": 182
         },
         "grammar": {
-          "curriculum_design": 12
+          "curriculum_design": 24
         }
       },
       "review_status": {
         "reading": {
-          "team_draft": 12,
-          "approved": 205
+          "team_draft": 36,
+          "approved": 196
         },
         "writing": {
-          "approved": 76,
-          "team_draft": 18
+          "approved": 124,
+          "team_draft": 29
         },
         "listening": {
-          "approved": 50
+          "approved": 151
         },
         "speaking": {
-          "approved": 116,
-          "team_draft": 12
+          "approved": 125,
+          "team_draft": 18
         },
         "vocabulary": {
-          "approved": 210
+          "approved": 182
         },
         "grammar": {
-          "team_draft": 12
+          "team_draft": 24
         }
       }
     },
     "assessment": {
-      "cases": 351,
+      "cases": 353,
       "critic_decisions": {
-        "approved": 332,
-        "requires_review": 19
+        "approved": 340,
+        "requires_review": 13
       },
       "mastery_policy_violations": 0,
       "per_skill": {
         "reading": {
           "cases": 59,
           "verdict_accuracy": 1.0,
-          "critic_approval_rate": 0.9153,
+          "critic_approval_rate": 0.9661,
           "errors": 0,
-          "latency_ms_median": 30.7,
-          "latency_ms_p95": 38.1
+          "latency_ms_median": 20.5,
+          "latency_ms_p95": 34.3
         },
         "listening": {
-          "cases": 54,
-          "verdict_accuracy": 1.0,
-          "critic_approval_rate": 1.0,
-          "errors": 0,
-          "latency_ms_median": 27.8,
-          "latency_ms_p95": 31.5
-        },
-        "speaking": {
           "cases": 54,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
@@ -157,38 +148,46 @@
           "latency_ms_median": 20.9,
           "latency_ms_p95": 29.5
         },
-        "writing": {
-          "cases": 45,
+        "speaking": {
+          "cases": 54,
           "verdict_accuracy": 1.0,
-          "critic_approval_rate": 0.6889,
+          "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 21.7,
-          "latency_ms_p95": 26.7
+          "latency_ms_median": 29.1,
+          "latency_ms_p95": 50.1
+        },
+        "writing": {
+          "cases": 52,
+          "verdict_accuracy": 1.0,
+          "critic_approval_rate": 0.7885,
+          "errors": 0,
+          "latency_ms_median": 23.0,
+          "latency_ms_p95": 35.7
         },
         "vocabulary": {
           "cases": 78,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 21.4,
-          "latency_ms_p95": 25.4
+          "latency_ms_median": 21.2,
+          "latency_ms_p95": 32.7
         },
         "grammar": {
-          "cases": 61,
+          "cases": 56,
           "verdict_accuracy": 1.0,
           "critic_approval_rate": 1.0,
           "errors": 0,
-          "latency_ms_median": 22.3,
-          "latency_ms_p95": 26.9
+          "latency_ms_median": 20.9,
+          "latency_ms_p95": 29.0
         }
       },
       "per_level": {
         "A1": {
-          "cases": 59,
+          "cases": 61,
           "verdict_accuracy": 1.0
         },
         "A2": {
-          "cases": 60,
+          "cases": 61,
           "verdict_accuracy": 1.0
         },
         "B1": {
@@ -196,21 +195,21 @@
           "verdict_accuracy": 1.0
         },
         "B2": {
-          "cases": 60,
+          "cases": 59,
           "verdict_accuracy": 1.0
         },
         "C1": {
-          "cases": 62,
+          "cases": 60,
           "verdict_accuracy": 1.0
         },
         "C2": {
-          "cases": 51,
+          "cases": 53,
           "verdict_accuracy": 1.0
         }
       }
     },
     "answer_leaks": {
-      "activities_checked": 1167,
+      "activities_checked": 1375,
       "leaks": 0
     },
     "critic_logic": {

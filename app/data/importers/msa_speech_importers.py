@@ -1,6 +1,6 @@
 """Human MSA recordings for listening (and dictation), approved in the November 2026 data review.
 
-Sources (see ``docs/data-review/README.md``):
+Sources (see ``docs/data/audio-source-review.md``):
 
 * ``asc``          Arabic Speech Corpus, one professional studio voice (CC BY 4.0)
 * ``iraqi_msa``    Iraqi TTS Corpus, MSA folder only, one studio voice (CC BY 4.0); its consecutive

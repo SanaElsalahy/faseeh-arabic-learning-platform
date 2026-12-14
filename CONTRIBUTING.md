@@ -1,25 +1,13 @@
 # Contributing to Faseeh
 
-Repository: <https://github.com/arwakb/arabic-ai-learning-platform> (private, owner `arwakb`).
-Collaborators with **write** access (verified 2026-11-12): `etharbalubaid`, `remazsabbagh1394-code`,
-`SanaElsalahy`; `arwakb` is admin. Write access lets you push branches and open pull requests.
-
-## Repository structure
-
-```
-app/                 backend: agents/, content/, data/ (importers + learning_content), database/,
-                     evaluation/, integrations/ (Gemini, LLM), placement/, schemas/, services/,
-                     speech/, demo/ (Streamlit), main.py (FastAPI)
-frontend/            React + TypeScript + Vite learner app
-tests/               pytest suite (offline)
-docs/                architecture, data, speech, testing, deployment, design/, reports/
-docs/faseeh_pipeline team data-pipeline scripts (data/ inside is git-ignored)
-```
+Repository: <https://github.com/arabic-ai-learning-platform/arabic-ai-learning-platform> (private).
+`main` is the submitted version: work on a branch and merge into `main` through a reviewed pull
+request. The repository layout is described in the [README](README.md#repository-layout).
 
 ## One-time setup (Windows PowerShell, VS Code)
 
 ```powershell
-git clone https://github.com/arwakb/arabic-ai-learning-platform.git
+git clone https://github.com/arabic-ai-learning-platform/arabic-ai-learning-platform.git
 cd arabic-ai-learning-platform
 code .
 py -3.12 -m venv .venv
@@ -83,4 +71,4 @@ delete someone else's branch. If you are unsure, ask in the team chat before mer
 
 ## Running and testing
 
-See [README.md](README.md) and [docs/agent-testing-guide.md](docs/agent-testing-guide.md).
+See [README.md](README.md) and [docs/evaluation/agent-testing-guide.md](docs/evaluation/agent-testing-guide.md).

@@ -82,7 +82,7 @@ def get_settings() -> Settings:
         content_dir=_path(os.getenv("CONTENT_DIR"), CONTENT_ROOT / "processed"),
         audio_dir=_path(os.getenv("CONTENT_AUDIO_DIR"), CONTENT_ROOT / "audio"),
         pipeline_processed_dir=_path(os.getenv("DATA_PROCESSED_DIR"),
-                                     PROJECT_ROOT / "docs/faseeh_pipeline/faseeh/data/processed"),
+                                     PROJECT_ROOT / "scripts/data_pipeline/data/processed"),
         include_draft_content=_flag("CONTENT_INCLUDE_DRAFTS", True),
         database_path=_path(os.getenv("LEARNER_DB_PATH"), PROJECT_ROOT / "var" / "faseeh_learners.sqlite3"),
         max_revisions=int(os.getenv("CRITIC_MAX_REVISIONS") or 2),

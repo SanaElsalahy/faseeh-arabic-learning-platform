@@ -235,7 +235,7 @@ class ReadingAgent(ContentSkillAgent):
     * **content mode** (default): serves the approved, licence-checked records in
       ``app/data/learning_content/processed/reading.jsonl`` through the shared content store;
     * **pipeline mode** (``dataset_path`` given): serves a raw ``reading.jsonl`` produced by the
-      team pipeline (``docs/faseeh_pipeline``), kept for local experiments and the manual CLI.
+      team pipeline (``scripts/data_pipeline``), kept for local experiments and the manual CLI.
 
     Lessons, answer evaluation and the Critic contract are identical in both modes.
     """

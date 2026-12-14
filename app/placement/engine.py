@@ -1,6 +1,6 @@
 """Adaptive placement test: four skills, per-skill CEFR estimates, documented scoring.
 
-Method (see ``docs/placement-test.md``):
+Method (see ``docs/architecture/placement-test.md``):
 
 * **Items** come from the approved content store: keyed reading and listening items, writing
   prompts (rubric-scored by the LLM) and speaking items (read-aloud scored by transcript word

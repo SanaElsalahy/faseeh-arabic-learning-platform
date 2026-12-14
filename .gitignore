@@ -9,7 +9,7 @@ htmlcov/
 .vscode/
 # Local pipeline data: raw downloads, full processed corpora and audio are NOT redistributed.
 # The curated, license-checked subset lives in app/data/learning_content/.
-docs/faseeh_pipeline/faseeh/data/
+scripts/data_pipeline/data/
 /data/
 *.crdownload
 # Local learner database and generated runtime files

@@ -5,7 +5,7 @@ Access control (Stage 2): every learner route requires a signed-in session and c
 that the placement session belongs to the caller (``placement_access``); content and speech routes
 require any signed-in session; ``/system/status`` and ``/dev/*`` require a verified developer
 session. ``/health`` stays public. Every state-changing request must carry ``X-Faseeh-Request: 1``
-from an allowed origin (``csrf_guard``). See docs/authentication.md.
+from an allowed origin (``csrf_guard``). See docs/architecture/authentication.md.
 """
 
 from __future__ import annotations

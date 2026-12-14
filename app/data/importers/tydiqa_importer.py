@@ -1,7 +1,7 @@
 """TyDi QA Arabic (Apache-2.0; Wikipedia passages): reading comprehension for B2-C2.
 
 Reads the team pipeline output ``passages_artydiqa.jsonl`` (produced by
-``docs/faseeh_pipeline/faseeh/scripts/convert_artydiqa.py``), which already holds one
+``scripts/data_pipeline/steps/convert_artydiqa.py``), which already holds one
 passage + question + answer span per record.
 """
 

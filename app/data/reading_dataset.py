@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SKILLS_DIR = Path("docs/faseeh_pipeline/faseeh/data/processed/skills")
+DEFAULT_SKILLS_DIR = Path("scripts/data_pipeline/data/processed/skills")
 READING_FILENAME = "reading.jsonl"
 
 CEFRLevel = Literal["A1", "A2", "B1", "B2", "C1", "C2"]

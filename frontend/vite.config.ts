@@ -9,7 +9,7 @@ declare const process: { env: Record<string, string | undefined> };
 // Stage 2's HttpOnly, SameSite=Lax session cookies need.
 const backend = process.env.FASEEH_BACKEND_URL || 'http://127.0.0.1:8000';
 // xfwd: the backend sees the public host in X-Forwarded-Host (used only with TRUST_PROXY_HEADERS=true),
-// so sign-in works when the app is shared through an HTTPS tunnel (docs/pilot-testing.md).
+// so sign-in works when the app is shared through an HTTPS tunnel (docs/guides/pilot-testing.md).
 const proxy = {
   '/api': { target: backend, changeOrigin: true, xfwd: true, rewrite: (path: string) => path.replace(/^\/api/, '') },
 };

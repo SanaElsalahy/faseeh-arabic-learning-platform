@@ -24,7 +24,7 @@ $python = Join-Path $root ".venv\Scripts\python.exe"
 
 if (-not $cloudflared) { Write-Host "cloudflared not found. Install it: winget install --id Cloudflare.cloudflared" -ForegroundColor Red; exit 1 }
 if (-not $npm) { Write-Host "npm not found. Install Node.js: winget install OpenJS.NodeJS.LTS" -ForegroundColor Red; exit 1 }
-if (-not (Test-Path $python)) { Write-Host "No .venv found. Run the setup in FASEEH_FINAL_HANDOVER.md first." -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $python)) { Write-Host "No .venv found. Run the setup in docs/guides/setup-and-troubleshooting.md first." -ForegroundColor Red; exit 1 }
 
 $busy = Get-NetTCPConnection -State Listen -LocalPort 8000, 4173 -ErrorAction SilentlyContinue
 if ($busy) {

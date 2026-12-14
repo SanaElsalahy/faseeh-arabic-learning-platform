@@ -48,8 +48,8 @@ npm run build      # TypeScript check + production build
 
 ## Status
 
-Accounts are not implemented yet (Stage 2): the sign-in forms report that accounts are
-unavailable, and learners continue under a name without a password. Server-generated text
-(exercise prompts, feedback) is English in both interface languages. Details:
-[`docs/stage-1-implementation.md`](../docs/stage-1-implementation.md),
-[`docs/stage-2-plan.md`](../docs/stage-2-plan.md).
+Learners sign in with a username and password; developers with their username and personal
+key. Server-generated text (exercise prompts, feedback) is English in both interface languages.
+Details: [`docs/project/stage-1-interface.md`](../docs/project/stage-1-interface.md),
+[`docs/project/stage-2-accounts-security.md`](../docs/project/stage-2-accounts-security.md),
+[`docs/architecture/authentication.md`](../docs/architecture/authentication.md).

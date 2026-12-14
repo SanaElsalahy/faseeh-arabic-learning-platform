@@ -2,136 +2,218 @@
 
 Faseeh teaches **Modern Standard Arabic** to English speakers through four skills — **Reading,
 Writing, Listening and Speaking** — with **Vocabulary** (inside Reading) and **Grammar** (inside
-Writing) as support skills, at CEFR
-levels **A1–C2**. A LangGraph **Supervisor** routes every request to a specialist agent; a
-**Critic** reviews every assessment before it is shown or allowed to change the learner's
-mastery; a **Progress agent** owns mastery, spaced repetition and recommendations. An adaptive
-**placement test** gives each learner a separate starting level per skill.
+Writing) as support skills, at CEFR levels **A1–C2**.
 
-> Status (2026-11-27): working prototype, audited. **Stage 1** (interface, English/Arabic,
-> Arabic-only answers), **Stage 2** (accounts, sessions, learner isolation, developer dashboard,
-> monitoring) and the **final audit** (meaning-based grading, faster Gemini, writing ladder in
-> placement, go-back in placement, easier A1/A2, dark mode, simpler Home) are done.
-> Read first: [FASEEH_FINAL_AUDIT_REPORT.md](FASEEH_FINAL_AUDIT_REPORT.md) ·
-> [FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md](FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md) ·
-> [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md) · [FASEEH_REMAINING_WORK.md](FASEEH_REMAINING_WORK.md).
+- A LangGraph **Supervisor** routes every request to a specialist agent.
+- A **Critic** reviews every assessment before it is shown or allowed to change the learner's mastery.
+- A **Progress agent** owns mastery, spaced repetition and recommendations.
+- An adaptive **placement test** gives each learner a separate starting level per skill.
+- An **AI evaluation suite** scores every agent with two independent AI judges (Claude and Gemini) and checks that each part of the system works.
+
+**Team:** Sana · Remaz Sabbagh · Ethar Balubaid · Arwa Bayaqoub — capstone project, December 2026.
+
+> **Status (14 Dec 2026): final submission.** `main` is the submitted version.
+> - Tests: 888 backend and 39 frontend, all passing.
+> - Latest AI evaluation: 13/13 parts of the system working, mean quality 4.36 / 5, 87.5 % of answers rated good ([results](docs/reports/ai_evaluation_latest.md)).
 >
-> Not claimed: prosody (stress/intonation) scoring, validated CEFR certification, a verified public
-> deployment. Pilot with real users: [docs/pilot-testing.md](docs/pilot-testing.md).
+> **Not claimed:**
+> - prosody (stress/intonation) scoring;
+> - certified CEFR levels (they are estimates);
+> - a verified public deployment;
+> - a study with real learners ([pilot guide](docs/guides/pilot-testing.md)).
+
+## Contents
+
+1. [What is in the box](#what-is-in-the-box)
+2. [How to run it](#how-to-run-it-windows-powershell)
+3. [Tests](#tests)
+4. [AI evaluation](#ai-evaluation)
+5. [Documentation](#documentation)
+6. [Repository layout](#repository-layout)
+7. [Licensing of content](#licensing-of-content)
 
 ## What is in the box
 
 | Part | Where | Notes |
 |---|---|---|
-| FastAPI backend | `app/main.py` | learner, placement, content, speech, system endpoints |
-| LangGraph Supervisor | `app/agents/graph.py`, `app/agents/supervisor.py` | select / submit flows, bounded Critic revision loop, per-session checkpoints |
-| Six skill agents | `app/agents/*_agent.py` | Reading, Writing, Listening, Speaking, Vocabulary, Grammar |
-| Critic, Progress agent | `app/services/critic.py`, `app/agents/progress_agent.py` | |
-| Placement test | `app/placement/engine.py` | adaptive staircase (reading, listening, speaking), writing ladder (word → sentence → paragraph), go back to any question, per-skill estimates with confidence |
-| Meaning check | `app/services/answer_judge.py` | short answers in other words / with typos judged by meaning (LLM), re-checked by the Critic |
-| Approved content (885 records) | `app/data/learning_content/` | unified schema, licence-gated importers, topic filter, Whisper clip checks, AI level review + learner calibration (`app/content/level_review.py`), manifests, quarantine |
-| Learner database | `app/database/repository.py` | SQLite with migrations; PostgreSQL-ready contract |
-| Gemini | `app/integrations/gemini_client.py`, `app/integrations/llm.py` | retries, model fallback, schema-validated output, mock for tests |
-| Speech | `app/speech/` | local faster-whisper STT, WER/CER; **pronunciation scoring** of read-aloud items with an Arabic phoneme model (`pronunciation.py`); listening uses human recordings only |
-| Arabic text & NLP | `app/services/arabic_text.py`, `app/services/arabic_nlp.py` | normalization profiles; CAMeL Tools morphology with fallback |
-| React frontend (learner product) | `frontend/` | sign-in, Home (level ring + four skills), Reading (+ Vocabulary tab), Writing (+ Grammar tab), Listening, Speaking, progress, learning guide, settings, placement test, developer dashboard; English/Arabic (LTR/RTL); light/dark mode |
-| Arabic-only answer check | `app/services/arabic_input.py`, `frontend/src/lib/arabicInput.ts` | server check before grading + browser input guard, shared test cases |
-| Accounts and access control | `app/auth/`, `app/api/auth_routes.py` | Argon2id, HttpOnly session cookies, CSRF/origin checks, persistent lockouts, ownership checks on every learner route |
-| Developer API | `app/api/dev_routes.py`, `app/database/dev_queries.py` | `/dev/*` behind a verified developer session; read-only learner data; audited account actions |
-| Monitoring | `app/services/monitoring.py` | `agent_events` (every Supervisor run) and `app_logs` (warnings, API errors) with retention |
-| Streamlit app (local tool) | `app/demo/streamlit_app.py`, `app/demo/app_pages/`, `app/demo/ui.py` | local only (127.0.0.1); developer pages only with `FASEEH_DEVELOPER_MODE=true` |
-| Evaluation | `app/evaluation/` | offline + live benchmarks, reports in `docs/reports/` |
+| FastAPI backend | `app/main.py`, `app/api/` | Learner, placement, content, speech, auth, developer and system endpoints; docs at `/docs` |
+| LangGraph Supervisor | `app/agents/graph.py`, `app/agents/supervisor.py` | Select and submit flows, bounded Critic revision loop (≤ 2), per-session checkpoints |
+| Six skill agents | `app/agents/*_agent.py` | Reading, Writing, Listening, Speaking, Vocabulary, Grammar on a shared base (`content_agent.py`) |
+| Critic, Progress agent | `app/services/critic.py`, `app/agents/progress_agent.py` | Grounding and consistency checks plus an LLM second opinion; BKT mastery, spaced review, recommendations |
+| Placement test | `app/placement/engine.py` | Adaptive staircase (reading, listening, speaking), writing ladder (word → sentence → paragraph), go back to any question, per-skill estimates with confidence |
+| Meaning check | `app/services/answer_judge.py` | Short answers in other words or with typos are judged by meaning (LLM) and re-checked by the Critic |
+| Approved content (885 records) | `app/data/learning_content/` | Licence-gated importers, topic filter, Whisper clip checks, AI level review, manifests, quarantine |
+| Speech | `app/speech/` | Local faster-whisper speech-to-text; **pronunciation scoring** of read-aloud items with an Arabic phoneme model; listening uses human recordings only |
+| Arabic text and NLP | `app/services/arabic_text.py`, `arabic_nlp.py`, `arabic_input.py` | Normalisation profiles, CAMeL Tools morphology, Arabic-only answer check |
+| LLMs | `app/integrations/gemini_client.py`, `llm.py` | Gemini with model fallback and schema-validated output; Claude client for evaluation; mock for tests |
+| Accounts and security | `app/auth/`, `app/api/auth_routes.py` | Argon2id, HttpOnly session cookies, CSRF/origin checks, lockouts, ownership checks on every learner route, personal developer keys |
+| Learner database | `app/database/` | SQLite with migrations (schema v4) and verified backups |
+| Monitoring and developer dashboard | `app/services/monitoring.py`, `app/api/dev_routes.py` | `agent_events` and `app_logs`; read-only developer views |
+| React frontend (learner product) | `frontend/` | Sign-in, Home, four skills, progress, placement test, settings, developer dashboard; English/Arabic (LTR/RTL); light/dark mode |
+| Streamlit app (local tool) | `app/demo/` | Local only (127.0.0.1); developer pages only with `FASEEH_DEVELOPER_MODE=true` |
+| Evaluation | `app/evaluation/` | Offline/live benchmarks and the AI evaluation suite (judge, model comparison, system checks) |
 
-## Quick start (Windows PowerShell, Python 3.12, Node 20.19+ or 22.12+)
+## How to run it (Windows PowerShell)
+
+**You need:**
+- Python 3.12 (`py -3.12`);
+- Node.js 20.19+ or 22.12+ (`winget install OpenJS.NodeJS.LTS`, then reopen VS Code so terminals see `npm`);
+- Git;
+- a Google Gemini API key from <https://aistudio.google.com/apikey>.
+
+### 1. First-time setup
 
 ```powershell
 git clone https://github.com/arabic-ai-learning-platform/arabic-ai-learning-platform.git
 cd arabic-ai-learning-platform
-git checkout feature/reading-agent
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 camel_data -i morphology-db-msa-r13          # optional: CAMeL MSA morphology (~40 MB)
-Copy-Item .env.example .env                   # then put your GEMINI_API_KEY in .env
+Copy-Item .env.example .env                   # then open .env and paste your GEMINI_API_KEY
+cd frontend; npm install; cd ..
 ```
 
-On first start the backend upgrades an existing learner database to schema v4, after writing a
-verified backup to `var\backups\` ([details](docs/authentication.md#8-database-schema-backup-and-restore)).
+**`.env` settings:**
 
-Terminal 1 — backend (creates `var\faseeh_learners.sqlite3` on first start):
+| Setting | Needed for | Required? |
+|---|---|---|
+| `GEMINI_API_KEY` | Grading free writing and speaking scenarios, meaning checks | Yes, for the AI features |
+| `ANTHROPIC_API_KEY` | The AI evaluation's Claude judge and comparison | Only for the evaluation |
+| `DEVELOPERS=name:<32+ character key>` | Signing in to the developer dashboard | Only for developers |
+
+Never commit `.env`; it is git-ignored.
+
+### 2. Start the app (two terminals)
 
 ```powershell
+# Terminal 1 - backend (creates var\faseeh_learners.sqlite3 on first start)
 .\.venv\Scripts\Activate.ps1
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
 
-Terminal 2 — frontend (calls the API at `/api`, forwarded to port 8000 by `vite.config.ts`):
-
-```powershell
+# Terminal 2 - frontend
 cd frontend
-npm install
-npm run dev                                   # http://127.0.0.1:5173
+npm run dev                                   # open http://127.0.0.1:5173
 ```
 
-Terminal 3 — local Streamlit tool (optional; developer pages need the environment variable):
+### 3. Use it
+
+**Learners:**
+- Open <http://127.0.0.1:5173>, choose **Create account**, then take the placement test or pick a level.
+- Each account has its own progress.
+
+**Developers:**
+- Add `DEVELOPERS=yourname:<32+ character key>` to `.env` and restart the backend.
+- Sign in on the **Developer** tab with your username and key.
+
+**First spoken answer:** the speech models download once (Whisper small and the phoneme model, about 1.3 GB in total).
+
+**Without a Gemini key:** everything runs except automatic scoring of free writing and speaking scenarios. Those are held for teacher review.
+
+**Optional:**
+- Local Streamlit tool: `$env:FASEEH_DEVELOPER_MODE="true"; streamlit run app/demo/streamlit_app.py` (<http://localhost:8501>).
+- Share with testers through a temporary public link: `powershell -ExecutionPolicy Bypass -File scripts\share.ps1` ([pilot guide](docs/guides/pilot-testing.md)). The link works while your laptop is on.
+
+## Tests
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-$env:FASEEH_DEVELOPER_MODE="true"; streamlit run app/demo/streamlit_app.py   # http://localhost:8501
+$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q   # 888 backend tests, offline, no keys needed
+cd frontend; npm test; npm run build; cd ..                # 39 frontend tests, type check, production build
+python -m app.evaluation.run --offline                     # deterministic benchmark -> docs/reports/
+python -m app.data.importers.cli validate                  # content schema, licences, audio integrity
 ```
 
-API docs: <http://127.0.0.1:8000/docs>. Without a Gemini key everything runs except rubric
-scoring of free writing / speaking scenarios, which is then held for teacher review.
-
-**Accounts.** Learners open <http://127.0.0.1:5173>, choose *Create account* and sign in with their
-username and password; each account has its own progress. **Developers** get a personal key: add
-`DEVELOPERS=name:<32+ character key>,name2:<key>` to `.env`, restart the backend, and sign in on the
-*Developer* tab with username + key (no password). Share with testers:
-`powershell -ExecutionPolicy Bypass -File scripts\share.ps1` ([docs/pilot-testing.md](docs/pilot-testing.md)).
-
-## Tests and benchmarks
+## AI evaluation
 
 ```powershell
-$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q   # full offline suite (847 tests, no keys, no network)
-python -m app.evaluation.run --offline        # deterministic benchmark -> docs/reports/
-python -m app.evaluation.run --live           # adds Gemini rubric + Whisper WER checks
-python -m app.data.importers.cli validate     # content schema / licence / audio integrity
-python -m pytest -q tests/test_auth.py tests/test_auth_isolation.py tests/test_migrations_stage2.py tests/test_monitoring.py
-cd frontend; npm test                         # browser-side Arabic validator (Node test runner)
-cd frontend; npm run build                    # TypeScript check + production build
+python -m app.evaluation.ai_eval        # needs GEMINI_API_KEY and ANTHROPIC_API_KEY; about 20 minutes
 ```
+
+**What it does:**
+- **Evaluator agent:** the run collects real answers from all 9 agents. Two AI judges, Claude Sonnet 5.5 and Gemini 3.5 Flash, score each answer from 1 to 5 on nine criteria:
+  - Privacy, Bias, Accuracy, Relevance, Helpfulness, Arabic quality, CEFR level alignment, Consistency, Overall.
+  - Each answer gets a rating (good / acceptable / poor) and a list of the problems found.
+- **Model comparison:** Gemini Flash and Claude get the same tasks and are judged identically.
+- **System checks:** it says whether each part of the system is Working, Partially working or Not working.
+
+**Latest results:**
+
+| Measure | Result |
+|---|---|
+| Parts of the system working | 13 / 13 |
+| Mean quality | 4.36 / 5 |
+| Answers rated good | 87.5 % |
+| Agent verdicts that matched the known answers | 32 / 32 |
+| Privacy | 4.9–5 for every agent |
+| Bias | 5 for every agent |
+
+- **Claude vs Gemini Flash:** Claude scored 4.08 and Gemini Flash 3.90. Both judges agreed Claude gives the more helpful feedback.
+- **Speed:** Gemini Flash answers about 3× faster, so the live app uses it.
+
+**Results files** (in `docs/reports/`):
+- `ai_evaluation_latest.md`: the readable report.
+- `ai_evaluation_latest_summary.csv`: one row per agent and per model.
+- `ai_evaluation_latest.csv`: every judged answer.
+- `ai_evaluation_latest.json`: raw data.
+
+How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md).
 
 ## Documentation
 
-| Topic | File |
+All documentation is in [docs/](docs/README.md), grouped by purpose:
+
+| Start here | File |
 |---|---|
-| Final audit: issues, fixes, tests, risks, comparison with similar apps | [FASEEH_FINAL_AUDIT_REPORT.md](FASEEH_FINAL_AUDIT_REPORT.md) |
-| Complete system documentation | [FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md](FASEEH_COMPLETE_SYSTEM_DOCUMENTATION.md) |
-| Handover: setup, run, test, troubleshooting, GitHub, deployment | [FASEEH_FINAL_HANDOVER.md](FASEEH_FINAL_HANDOVER.md) |
-| Remaining work | [FASEEH_REMAINING_WORK.md](FASEEH_REMAINING_WORK.md) |
-| Earlier implementation report (14 Nov 2026) | [FASEEH_FINAL_IMPLEMENTATION_REPORT.md](FASEEH_FINAL_IMPLEMENTATION_REPORT.md) |
-| Stage 1 (interface, bilingual UI, Arabic-only answers) | [docs/stage-1-implementation.md](docs/stage-1-implementation.md) |
-| Stage 2 (accounts, sessions, developer access, monitoring): what changed | [docs/stage-2-implementation.md](docs/stage-2-implementation.md) |
-| Accounts, sessions, developer access, backups: how it works and how to set it up | [docs/authentication.md](docs/authentication.md) |
-| Stage 2 plan (written before implementation) | [docs/stage-2-plan.md](docs/stage-2-plan.md) |
-| Team workflow, branches, commits | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Architecture | [docs/architecture.md](docs/architecture.md) |
-| MSA listening/writing data review (approved and imported 24 Nov 2026) | [docs/data-review/README.md](docs/data-review/README.md) |
-| Data architecture, sources, import guide | [docs/data-architecture.md](docs/data-architecture.md), [docs/data-sources.md](docs/data-sources.md), [docs/data-import-guide.md](docs/data-import-guide.md) |
-| Learner progress & placement | [docs/learner-progress.md](docs/learner-progress.md), [docs/placement-test.md](docs/placement-test.md) |
-| Speech | [docs/speech-architecture.md](docs/speech-architecture.md) |
-| Testing agents, benchmarks | [docs/agent-testing-guide.md](docs/agent-testing-guide.md), [docs/benchmarking.md](docs/benchmarking.md) |
-| Agent reports | [docs/reports/agents/](docs/reports/agents/) |
-| Deployment (Docker / Zeabur) | [docs/deployment.md](docs/deployment.md) |
-| Design artifacts (hi-fi wireframes, design system) | [docs/design/](docs/design/) |
+| What Faseeh is and how every part works | [docs/system-overview.md](docs/system-overview.md) |
+| Install, run, test, troubleshoot | [docs/guides/setup-and-troubleshooting.md](docs/guides/setup-and-troubleshooting.md) |
+| AI evaluation: judge, criteria, model comparison, system checks | [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md) and results in [docs/reports/](docs/reports/) |
+| Final audit: issues fixed, tests, security, comparison with similar apps | [docs/evaluation/final-audit-report.md](docs/evaluation/final-audit-report.md) |
+| Architecture: agents, placement, progress, speech, accounts | [docs/architecture/](docs/architecture/) |
+| Content: sources, licences, import | [docs/data/](docs/data/) |
+| Sharing with testers, deployment | [docs/guides/](docs/guides/) |
+| Development stages and remaining work | [docs/project/](docs/project/) |
+
+## Repository layout
+
+```
+app/                    Backend (Python, FastAPI)
+  main.py               API entry point
+  agents/               LangGraph Supervisor, six skill agents, Progress agent
+  services/             Critic, meaning check, rubric, Arabic text and NLP, monitoring
+  placement/            Adaptive placement test
+  speech/               Speech-to-text and pronunciation scoring
+  integrations/         Gemini and Claude clients
+  auth/  api/           Accounts, sessions, API routes
+  database/             SQLite repository and migrations
+  content/  data/       Content store, topic filter, level review, importers, approved content
+  evaluation/           Benchmarks and the AI evaluation suite
+  demo/                 Streamlit developer tool (local only)
+frontend/               Learner web app (React + TypeScript + Vite)
+tests/                  Backend test suite (pytest)
+docs/                   Documentation and evaluation results (index: docs/README.md)
+scripts/                Sharing script, end-to-end scenarios, data preparation (index: scripts/README.md)
+.env.example            Settings template (copy to .env)
+requirements.txt        Python dependencies (requirements-deploy.txt: server image)
+Dockerfile, zbpack.json Deployment files (Docker / Zeabur)
+```
 
 ## Licensing of content
 
-Learner-facing records come only from sources whose licence allows redistribution (Tatoeba
-CC BY 2.0 FR, BAREC CC BY-SA 4.0, Nahw.ai speech CC BY 4.0, Arabic Speech Corpus CC BY 4.0,
-Mozilla Common Voice CC0 (allow-listed speakers), TyDi QA Apache-2.0 / Wikipedia CC BY-SA,
-Wiktionary via Kaikki CC BY-SA 4.0) plus team-authored drafts. Religious, political and other
-sensitive topics are filtered out of all content. Every record carries its source,
-licence and attribution. Sources without a verifiable licence (ArabiaWikiReading) or with a
-non-commercial licence (UD Arabic-PADT) are quarantined and not committed. Details:
-[docs/data-sources.md](docs/data-sources.md).
+**Sources used for learner-facing records** (each licence allows redistribution):
+
+| Source | Licence |
+|---|---|
+| Tatoeba | CC BY 2.0 FR |
+| BAREC | CC BY-SA 4.0 |
+| Nahw.ai speech | CC BY 4.0 |
+| Arabic Speech Corpus | CC BY 4.0 |
+| Mozilla Common Voice (allow-listed speakers) | CC0 |
+| TyDi QA | Apache-2.0 / Wikipedia CC BY-SA |
+| Wiktionary via Kaikki | CC BY-SA 4.0 |
+| Team-authored drafts | — |
+
+- Religious, political and other sensitive topics are filtered out of all content.
+- Every record carries its source, licence and attribution.
+- Sources without a verifiable licence (ArabiaWikiReading) or with a non-commercial licence (UD Arabic-PADT) are quarantined and not committed.
+
+Details: [docs/data/data-sources.md](docs/data/data-sources.md).

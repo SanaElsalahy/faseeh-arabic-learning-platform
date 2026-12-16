@@ -136,16 +136,18 @@ python -m app.evaluation.ai_eval        # needs GEMINI_API_KEY and ANTHROPIC_API
 - **Model comparison:** Gemini Flash and Claude get the same tasks and are judged identically.
 - **System checks:** it says whether each part of the system is Working, Partially working or Not working.
 
-**Latest results:**
+**Results (14 Dec 2026):** the evaluation ran twice. Run 1 found that the learner feedback was too thin (Helpfulness was the weakest criterion for every skill agent). We fixed the feedback and ran it again.
 
-| Measure | Result |
-|---|---|
-| Parts of the system working | 13 / 13 |
-| Mean quality | 4.36 / 5 |
-| Answers rated good | 87.5 % |
-| Agent verdicts that matched the known answers | 32 / 32 |
-| Privacy | 4.9–5 for every agent |
-| Bias | 5 for every agent |
+| Measure | Run 1 (before fixes) | Run 2 (after fixes) |
+|---|---|---|
+| Parts of the system working | 13 / 13 | 13 / 13 |
+| Mean quality | 4.20 / 5 | 4.36 / 5 |
+| Answers rated good | 78 % (46 / 59) | 87.5 % (56 / 64) |
+| Agent verdicts that matched the known answers | 31 / 32 | 32 / 32 |
+| Privacy | 4.3–5 | 4.9–5 for every agent |
+| Bias | 5 for every agent | 5 for every agent |
+
+Helpfulness rose for Grammar (3.4 → 4.25), Speaking (3.14 → 3.75), Vocabulary (3.17 → 3.83) and Listening (3.17 → 3.67). Writing's low score in run 2 came from the "answer too short" case. That message was fixed after run 2 and has not been re-judged yet.
 
 - **Claude vs Gemini Flash:** Claude scored 4.08 and Gemini Flash 3.90. Both judges agreed Claude gives the more helpful feedback.
 - **Speed:** Gemini Flash answers about 3× faster, so the live app uses it.
@@ -155,6 +157,7 @@ python -m app.evaluation.ai_eval        # needs GEMINI_API_KEY and ANTHROPIC_API
 - `ai_evaluation_latest_summary.csv`: one row per agent and per model.
 - `ai_evaluation_latest.csv`: every judged answer.
 - `ai_evaluation_latest.json`: raw data.
+- `ai_evaluation_run1_before_fixes.md`, `.csv` and `_summary.csv`: the first run, kept for the before/after comparison.
 
 How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md).
 

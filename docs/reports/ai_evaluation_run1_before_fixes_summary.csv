@@ -1,0 +1,12 @@
+﻿kind,name,cases,judged,rating_good,rating_acceptable,rating_poor,privacy,bias,accuracy,relevance,helpfulness,arabic_quality,cefr_alignment,consistency,overall,objective_checks_passed,mean_latency_ms,note
+agent,reading,3,5,5,0,0,5,5,5,4.8,3.4,4.67,4.6,5,4.4,3/3,14.47,Helpfulness (3.4)
+agent,writing,6,10,7,2,1,5,5,4.2,4.5,3.3,4.38,4.4,4.1,4,5/6,1019.65,Helpfulness (3.3)
+agent,listening,3,6,5,1,0,5,5,4.83,4.33,3.17,5,4.17,4.83,4.17,3/3,11.5,Helpfulness (3.17)
+agent,speaking,4,7,4,3,0,4.29,5,4,4.14,3.14,4.29,4.14,3.86,4,4/4,466.12,Helpfulness (3.14)
+agent,vocabulary,3,6,5,1,0,5,5,4.5,4.67,3.17,4.83,4,4.83,4.17,3/3,16.0,Helpfulness (3.17)
+agent,grammar,4,5,2,3,0,5,5,4.2,4,3.4,4.4,4.2,4,3.6,3/3,375.2,Helpfulness (3.4)
+agent,critic,3,6,6,0,0,5,5,5,5,3.8,,4.75,4.83,4.83,3/3,,
+agent,progress,2,4,2,2,0,5,5,4,4.5,4,,3.75,4,4,2/2,,
+agent,supervisor,5,10,10,0,0,4.9,5,4.6,5,4.2,4.4,4.6,4.3,4.6,5/5,10.9,
+model,gemini-3.5-flash,12,23,17,3,3,5,4.96,4.13,4.35,3.29,4.6,4.27,4.17,3.96,10/11,1675.18,WINNER
+model,claude-sonnet-5-5,12,21,16,1,4,4.95,5,4.1,4.33,3.71,4.8,4.2,4.19,3.9,10/11,6009.75,

@@ -159,7 +159,9 @@ Helpfulness rose for Grammar (3.4 → 4.25), Speaking (3.14 → 3.75), Vocabular
 - `ai_evaluation_latest.json`: raw data.
 - `ai_evaluation_run1_before_fixes.md`, `.csv` and `_summary.csv`: the first run, kept for the before/after comparison.
 
-How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md).
+**How reliable are the judges?** The two judges agree on the rating 82.7 % of the time (κ = 0.41, moderate), and Gemini is the more lenient one (84 % of its scores are 5). This is why we report both judges and keep objective checks next to the AI scores. The next step is to check the judges against Arabic teachers.
+
+How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md). Scoring rubric, literature review and judge audit: [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md).
 
 ## Documentation
 
@@ -170,6 +172,7 @@ All documentation is in [docs/](docs/README.md), grouped by purpose:
 | What Faseeh is and how every part works | [docs/system-overview.md](docs/system-overview.md) |
 | Install, run, test, troubleshoot | [docs/guides/setup-and-troubleshooting.md](docs/guides/setup-and-troubleshooting.md) |
 | AI evaluation: judge, criteria, model comparison, system checks | [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md) and results in [docs/reports/](docs/reports/) |
+| Evaluator Agent: scoring rubric, literature review, presentation | [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md) |
 | Final audit: issues fixed, tests, security, comparison with similar apps | [docs/evaluation/final-audit-report.md](docs/evaluation/final-audit-report.md) |
 | Architecture: agents, placement, progress, speech, accounts | [docs/architecture/](docs/architecture/) |
 | Content: sources, licences, import | [docs/data/](docs/data/) |

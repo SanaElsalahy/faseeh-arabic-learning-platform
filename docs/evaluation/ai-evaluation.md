@@ -43,5 +43,8 @@ offline run only it gives Gemini longer limits (90 s per request) than the live 
   per-judge scores in the JSON before drawing conclusions.
 - **Prompt injection.** Learner text reaches the judge inside a data block with an instruction to
   treat it as data.
+- **Rubric and judge audit.** [evaluator-agent/](evaluator-agent/README.md) has a scoring rubric
+  that makes each criterion measurable, a literature review on LLM-as-a-judge reliability, and an
+  audit of how far the two judges agree (documentation only; nothing here changes the suite).
 - **Claude** is called through Anthropic's Messages API with `httpx` (no new dependency); the key is
   sent only in the request header.

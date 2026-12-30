@@ -3,8 +3,8 @@
 Two products:
 
 * ``lexicon_bands.tsv`` - word -> band, the lexical evidence behind every estimated level;
-* speaking ``read_aloud`` texts and TTS-voiced listening items for the upper levels, both
-  carrying the source readability label (``level_basis = source_readability``).
+* speaking ``read_aloud`` texts carrying the source readability label
+  (``level_basis = source_readability``).
 """
 
 from __future__ import annotations
@@ -26,9 +26,6 @@ LEXICON_EXCLUDED_SOURCES = {"Arabic Learner Corpus (ALC)", "chatGPT", "Subtitles
                             "Zayed Arabic-English Bilingual Undergraduate Corpus (ZAEBUC)"}
 MIN_WORD_OCCURRENCES = 3
 READ_ALOUD_PER_LEVEL = 15
-TTS_LISTENING_PER_LEVEL = 8
-# Listening uses human recordings only (Nahw.ai, FLEURS); synthetic-voice items are switched off.
-TTS_LISTENING_LEVELS: tuple[str, ...] = ()
 
 
 def build_lexicon(rows: Iterable[dict], out_path: Path) -> int:
@@ -110,22 +107,14 @@ class BarecImporter(BaseImporter):
             taken = 0
             used: list[dict] = []
             for row in pool:
-                if taken >= READ_ALOUD_PER_LEVEL + (TTS_LISTENING_PER_LEVEL
-                                                    if level in TTS_LISTENING_LEVELS else 0):
+                if taken >= READ_ALOUD_PER_LEVEL:
                     break
                 if not self.screen_arabic(row["text"], row["ID"], min_ratio=0.9):
                     continue
                 used.append(row)
                 taken += 1
-            for row in used[:READ_ALOUD_PER_LEVEL]:
+            for row in used:
                 yield self.accept(self._read_aloud(row, level))
-            if level in TTS_LISTENING_LEVELS:
-                tts_rows = used[READ_ALOUD_PER_LEVEL:]
-                for index, row in enumerate(tts_rows):
-                    distractors = [other["text"] for other in tts_rows if other is not row]
-                    distractors = stable_shuffle(distractors, str(row["ID"]))[:2]
-                    if len(distractors) == 2:
-                        yield self.accept(self._tts_listening(row, level, distractors))
 
     def _level_note(self, row: dict) -> str:
         return (f"BAREC readability level {row['Readability_Level']} of 19 (expert-annotated; "
@@ -139,15 +128,4 @@ class BarecImporter(BaseImporter):
                 "level_note": self._level_note(row), "content": row["text"],
                 "prompt": "Read the Arabic sentence aloud clearly.",
                 "language_objectives": ["accurate oral reading of written MSA"],
-                "source_id": str(row["ID"])}
-
-    def _tts_listening(self, row: dict, level: str, distractors: list[str]) -> dict:
-        choices = sorted([row["text"], *distractors])
-        return {**self.base_fields(), "id": f"listening:barec_{row['ID']}", "skill": "listening",
-                "task": "listen_and_choose", "level": level,
-                "level_basis": LevelBasis.source_readability.value,
-                "level_note": self._level_note(row), "content": row["text"],
-                "audio": "tts:browser", "audio_kind": "tts",
-                "questions": [{"question": "Which sentence did you hear?", "answer": row["text"],
-                               "choices": choices}],
                 "source_id": str(row["ID"])}

@@ -1,4 +1,4 @@
-"""Speech services (metrics, validation, providers, TTS) and the Arabic NLP service."""
+"""Speech services (metrics, validation, providers) and the Arabic NLP service."""
 
 import pytest
 
@@ -6,7 +6,6 @@ from app.services import arabic_nlp
 from app.speech.metrics import compare_transcripts, edit_operations, word_error_rate
 from app.speech.stt import (MockSTT, STTError, STTUnavailable, FasterWhisperSTT, detect_format, get_stt,
                             set_stt, stt_status, validate_audio)
-from app.speech.tts import BrowserTTS, TTSError, get_tts, tts_status
 
 WAV = b"RIFF" + b"\x00\x00\x00\x00" + b"WAVE" + b"\x00" * 2000
 
@@ -78,24 +77,6 @@ class TestSTT:
         assert OpenAISTT().available()[0] is False
         with pytest.raises(STTUnavailable):
             OpenAISTT().transcribe(WAV, "a.wav")
-
-
-class TestTTS:
-    def test_browser_synthesis_request(self):
-        request = BrowserTTS().synthesize("مرحبا بكم", rate=3.0)
-        assert request.provider == "browser" and request.mode == "client" and request.rate == 1.5
-        assert request.voice_hints[0] == "ar-SA" and request.fallback_notice
-        with pytest.raises(TTSError):
-            BrowserTTS().synthesize("hello only english")
-        with pytest.raises(TTSError):
-            BrowserTTS().synthesize("")
-        assert get_tts().name == "browser" and tts_status()["available"] is True
-
-    def test_unknown_provider(self, monkeypatch):
-        monkeypatch.setenv("TEXT_TO_SPEECH_PROVIDER", "cloud-x")
-        with pytest.raises(TTSError):
-            get_tts()
-        assert tts_status()["available"] is False
 
 
 class TestArabicNLP:

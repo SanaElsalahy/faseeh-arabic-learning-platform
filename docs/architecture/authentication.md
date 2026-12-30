@@ -1,8 +1,7 @@
 # Accounts, sessions and developer access
 
 This guide explains how sign-in works in Faseeh and how to set it up. It is written for team
-members who have not worked on the security code. For what changed in Stage 2 and the test
-results, see [stage-2-implementation.md](../project/stage-2-accounts-security.md).
+members who have not worked on the security code.
 
 ## The short version
 

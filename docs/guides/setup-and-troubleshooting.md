@@ -40,7 +40,6 @@ Edit `.env` yourself; never commit it or paste keys into chat or tickets.
 | `GEMINI_THINKING_LEVEL` | speed | default `low`; set empty to disable |
 | `DEVELOPERS` | developer sign-in | `DEVELOPERS=sana:<key>,remaz:<key>`: each developer signs in with their username + their own key (32+ characters, no password); accounts are created at start-up. Generate a key: `.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"` |
 | `DEVELOPER_KEY`, `DEVELOPER_USERNAMES` | older shared-key mode | still supported (needs password + developer role); prefer `DEVELOPERS` |
-| `FASEEH_DEVELOPER_MODE` | Streamlit developer pages | `true` shows them; note that one Streamlit test expects `false` |
 | `PRONUNCIATION_ENABLED` | read-aloud pronunciation feedback | default `true`; the phoneme model (~1.3 GB) downloads on the first spoken answer and needs ~1.3 GB RAM |
 | `LEARNER_DB_PATH` | database location | default `var/faseeh_learners.sqlite3` |
 
@@ -50,7 +49,7 @@ Created automatically on the first backend start (`var\faseeh_learners.sqlite3`)
 is upgraded to schema v4 after a verified backup is written to `var\backups\`. Manual backup:
 `python -m app.auth.admin backup`.
 
-## 5. Run the system (two terminals; a third for Streamlit)
+## 5. Run the system (two terminals)
 
 ```powershell
 # Terminal 1 — backend API (http://127.0.0.1:8000, docs at /docs)
@@ -60,10 +59,6 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 # Terminal 2 — learner app (http://127.0.0.1:5173)
 cd frontend
 npm run dev
-
-# Terminal 3 (optional) — local Streamlit tool (http://localhost:8501)
-.\.venv\Scripts\Activate.ps1
-streamlit run app/demo/streamlit_app.py
 ```
 
 Restart the backend after changing `.env` or re-importing content (content is loaded at start-up;
@@ -87,10 +82,10 @@ In the browser: create an account → take the placement test → open Reading �
 ## 7. Tests
 
 ```powershell
-$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q        # 888 tests, offline, ~3 min
+python -m pytest -q                                            # 880 tests, offline, ~4 min
 python -m app.data.importers.cli validate                      # content and audio integrity
 python -m app.evaluation.run --offline                         # benchmark -> docs/reports/
-cd frontend; npm test; npm run build                           # 36 tests + type check + build
+cd frontend; npm test; npm run build                           # 39 tests + type check + build
 ```
 
 ## 8. Content pipeline
@@ -119,7 +114,6 @@ Pilot with real users: `docs/guides/pilot-testing.md`. Raw caches live in
 | Port already in use | Another copy is running: stop it (Ctrl+C) or use `--port 8001` / `npm run dev -- --port 5174` |
 | Developer sign-in fails | Key shorter than 32 characters, username not listed, role not granted, or backend not restarted |
 | Microphone does not work | Browser permission; recording needs `localhost`/`127.0.0.1` or HTTPS |
-| One Streamlit test fails | `FASEEH_DEVELOPER_MODE=true` in `.env`; run tests with it set to `false` |
 
 ## 10. GitHub workflow
 
@@ -133,8 +127,7 @@ Pilot with real users: `docs/guides/pilot-testing.md`. Raw caches live in
 ## 11. Deployment
 
 Docker files exist: `Dockerfile` (backend), `frontend/Dockerfile` + `nginx.conf.template` (frontend
-with `/api` proxy) and `zbpack.json` (Zeabur). **Nothing has been deployed or verified in this
-audit.** Remaining steps (see `docs/guides/deployment.md`): build both images, set `GEMINI_API_KEY`,
+with `/api` proxy) and `zbpack.json` (Zeabur). **The app has not been deployed yet.** Remaining steps (see `docs/guides/deployment.md`): build both images, set `GEMINI_API_KEY`,
 `DEVELOPER_KEY`, `DEVELOPER_USERNAMES`, `ALLOWED_ORIGINS`, `TRUST_PROXY_HEADERS=true` and a
 persistent volume for `var/` in Zeabur, deploy, then run the checks in section 6 against the public
 URL. Whisper needs ~1 GB RAM on the backend.

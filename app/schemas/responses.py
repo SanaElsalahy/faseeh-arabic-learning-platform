@@ -56,8 +56,7 @@ class Activity(BaseModel):
     english: str | None = None          # hidden until answered: translation of the content
     transcript: str | None = None       # hidden until answered: listening transcript
     rubric: list[str] = Field(default_factory=list)
-    audio_kind: str | None = None       # "human_recording" | "tts"
-    tts_text: str | None = None         # text the client voices when audio_kind == "tts"
+    audio_kind: str | None = None       # "human_recording" for every recording
     review_status: str = "approved"     # "approved" | "team_draft"
     level_basis: str | None = None
     level_note: str | None = None

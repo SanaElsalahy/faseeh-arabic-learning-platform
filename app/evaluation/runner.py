@@ -26,7 +26,7 @@ from app.content.store import get_content_store
 from app.evaluation.cases import (NORMALIZATION_CASES, ROUTING_CASES, AssessmentCase,
                                   build_assessment_cases, build_leak_cases)
 from app.integrations.llm import LLMError, LLMUnavailable, MockLLM, get_llm
-from app.schemas.responses import HIDDEN_ACTIVITY_FIELDS, Skill
+from app.schemas.responses import Skill
 from app.services.arabic_text import comparison_text, matches_any
 from app.speech.metrics import compare_transcripts
 
@@ -153,7 +153,7 @@ def eval_leaks(report: Report, supervisor: Any) -> None:
     # Text shared by many activities (prompt templates, instructions, level notes, licences) is
     # boilerplate written before any item existed; a one-word gloss that happens to occur in it
     # ("meaning", "which") is not a leak. Only item-specific text is checked.
-    item_fields = ("prompt", "content", "tts_text", "audio_reference")
+    item_fields = ("prompt", "content", "audio_reference")
     frequency = Counter(getattr(a, f) for a in activities.values() for f in item_fields if getattr(a, f))
     leaks = 0
     for case in cases:

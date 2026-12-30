@@ -34,10 +34,10 @@ nine criteria, model comparison, system checks).
 ## 2. System architecture
 
 ```
- Learner's browser                                   Team member (local only)
- React app (frontend/, Vite)                         Streamlit tool (app/demo/)
-   │ HTTPS JSON + audio, HttpOnly session cookie       │ direct Python calls
-   ▼                                                   ▼
+ Learner's browser
+ React app (frontend/, Vite)
+   │ HTTPS JSON + audio, HttpOnly session cookie
+   ▼
  FastAPI backend (app/main.py) ── auth (app/auth) ── developer API (app/api/dev_routes.py)
    │
    ├─► Placement engine (app/placement/engine.py) ──┐  uses the same agents + Critic
@@ -89,8 +89,7 @@ verified backups). Accounts, sessions and monitoring live in the same database.
 
 The React app calls the API at `/api` (proxied to FastAPI in development, nginx in production) with
 an HttpOnly, SameSite=Lax session cookie and a CSRF header. Every `/learners/{id}` route checks that
-the learner belongs to the signed-in account. Streamlit imports the backend in-process and runs only
-on 127.0.0.1.
+the learner belongs to the signed-in account.
 
 ---
 
@@ -218,7 +217,7 @@ Processing: importers (`app/data/importers/`) clean text, estimate the level (wo
 + length, the harder of the two for Tatoeba), filter topics, check every recording against its
 transcript with Whisper, apply speaker allow-lists and write one validated JSONL file per skill
 with source, licence and attribution. Rejected records go to `quarantine/` with a reason.
-ArabiaWikiReading (unverified licence) and UD Arabic-PADT (non-commercial) are never written.
+ArabiaWikiReading (unverified licence) and UD Arabic-PADT (non-commercial) were rejected and are not included.
 Total: **885 records** + 54 word-writing items generated at runtime from vocabulary.
 
 **Level review.** Corpus levels are cross-checked by an independent AI rater
@@ -239,10 +238,10 @@ rubric coverage and score consistency, MSA-only text, grounded corrections (ever
 must be in the learner's text), an independent second opinion and confidence. Outcomes: approved,
 requires review, rejected (with an optional revision request). Only approved results change progress.
 
-**System quality.** 888 backend tests, 39 frontend tests, an AI evaluation with two independent judges
+**System quality.** 880 backend tests, 39 frontend tests, an AI evaluation with two independent judges
 ([evaluation/ai-evaluation.md](evaluation/ai-evaluation.md)), an offline benchmark
 (`python -m app.evaluation.run --offline`), a live benchmark with Gemini and Whisper, content
-validation, and end-to-end learner scenarios (see the audit report).
+validation, and end-to-end learner scenarios (`scripts/e2e/`).
 
 ---
 
@@ -266,9 +265,8 @@ validation, and end-to-end learner scenarios (see the audit report).
 | Backend | Python 3.12, FastAPI, Pydantic 2, LangGraph, SQLite, Argon2id |
 | AI | Google Gemini (google-genai), faster-whisper, CAMeL Tools |
 | Frontend | React 18 + TypeScript, Vite 6, plain CSS with theme variables, English/Arabic i18n |
-| Local tool | Streamlit (`app/demo/`) |
-| Tests | pytest, Node test runner, Playwright (manual screenshots in this audit) |
-| Deployment files | `Dockerfile`, `frontend/Dockerfile` + nginx, `zbpack.json` (Zeabur) — not deployed in this audit |
+| Tests | pytest, Node test runner |
+| Deployment files | `Dockerfile`, `frontend/Dockerfile` + nginx, `zbpack.json` (Zeabur) — not deployed yet |
 
 Status summary: **Complete** — accounts, placement, four skills, read-aloud pronunciation scoring,
 Critic, progress, recommendations, AI level review, bilingual and dark UI, monitoring.

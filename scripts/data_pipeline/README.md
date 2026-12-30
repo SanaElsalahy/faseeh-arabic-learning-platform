@@ -14,9 +14,8 @@ only to rebuild the content from the original datasets.
 | `convert_tatoeba.py` | Tatoeba English–Arabic sentence pairs |
 | `convert_artydiqa.py` | Arabic TyDi QA passages with questions |
 | `convert_kaikki.py` | Wiktionary (Kaikki) Arabic dictionary entries |
-| `convert_nahwai.py`, `convert_common_voice.py`, `convert_fleurs.py`, `convert_avp.py`, `add_covost_english.py` | Speech datasets (human recordings) |
-| `convert_arabictext.py`, `convert_team_prompts.py` | Team-written texts and writing prompts |
-| `convert_kelly.py`, `convert_padt.py`, `convert_wikireading.py` | Sources checked and **rejected** by the licence gate (kept so the rejection is reproducible) |
+| `convert_nahwai.py`, `convert_common_voice.py` | Speech datasets (human recordings) |
+| `convert_team_prompts.py` | Team-written writing prompts |
 | `build_skill_files.py` | Groups the converted records by skill and task |
 
 Downloaded and converted data go to `scripts/data_pipeline/data/` (git-ignored, ~1.6 GB). The

@@ -38,18 +38,16 @@ npm run build      # TypeScript check + production build
 | Path | Purpose |
 |---|---|
 | `src/App.tsx` | sign-in gate and page routing |
-| `src/components/AuthContext.tsx` | who is using the app (server session, or Stage 1 "no account" mode) |
+| `src/components/AuthContext.tsx` | who is using the app (server session, or "no account" mode) |
 | `src/pages/LoginPage.tsx` | learner / developer sign-in, sign-up, continue without an account |
 | `src/i18n/` | English and Arabic text (`en.ts`, `ar.ts`), `useI18n()`, RTL/LTR switching |
 | `src/lib/arabicInput.ts` | Arabic-only rules, formatting-marker parsing (mirrors `app/services/arabic_input.py`) |
 | `src/components/AnswerBox.tsx` | answer box with Arabic-only input and bold/list toolbar |
-| `src/pages/DevDashboardPage.tsx` | developer monitoring dashboard (reads `/dev/*`, Stage 2) |
+| `src/pages/DevDashboardPage.tsx` | developer monitoring dashboard (reads `/dev/*`) |
 | `src/services/api.ts` | API client, structured errors, auth and developer API contracts |
 
 ## Status
 
 Learners sign in with a username and password; developers with their username and personal
 key. Server-generated text (exercise prompts, feedback) is English in both interface languages.
-Details: [`docs/project/stage-1-interface.md`](../docs/project/stage-1-interface.md),
-[`docs/project/stage-2-accounts-security.md`](../docs/project/stage-2-accounts-security.md),
-[`docs/architecture/authentication.md`](../docs/architecture/authentication.md).
+Details: [`docs/architecture/authentication.md`](../docs/architecture/authentication.md).

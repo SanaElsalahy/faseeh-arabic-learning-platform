@@ -1,4 +1,4 @@
-# End-to-end learner scenarios (final audit)
+# End-to-end learner scenarios
 
 `e2e_scenarios.py` (A beginner, D listening, F returning learner, G failure handling, H placement
 retake) talks HTTP to a backend that uses a **throwaway database**, so no real accounts are created:

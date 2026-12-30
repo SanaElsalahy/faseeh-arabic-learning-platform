@@ -18,7 +18,6 @@ av>=15,<19
 camel-tools>=1.5,<2
 
 # Development dashboard and tests
-streamlit>=1.40,<2
 pytest>=8,<9
 
 # Content importers only (not needed to run the app): Hugging Face datasets

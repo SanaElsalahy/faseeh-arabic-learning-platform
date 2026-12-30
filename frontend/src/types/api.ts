@@ -72,8 +72,7 @@ export interface Activity {
   task: string | null;
   source: string | null;
   rubric: string[];
-  audio_kind: 'human_recording' | 'tts' | null;
-  tts_text: string | null;
+  audio_kind: 'human_recording' | null;
   review_status: 'approved' | 'team_draft';
   level_basis: string | null;
   level_note: string | null;
@@ -205,11 +204,6 @@ export interface PlacementView {
   revisiting?: { activity_id: string; answer: string | null; skipped: boolean };
 }
 
-export interface TtsRequest {
-  text: string; language: string; rate: number; provider: string; mode: string;
-  audio_url: string | null; fallback_notice: string; voice_hints: string[];
-}
-
 export interface VocabularySearchHit {
   id: string; word: string; lemma: string; english: string; glosses: string[]; part_of_speech: string;
   level: ProficiencyLevel; example: { arabic: string; english?: string } | null;
@@ -222,7 +216,7 @@ export interface SystemStatus {
   agents: Record<string, string>;
   content: { total_records: number; per_skill: Record<string, number>; coverage: Record<string, Record<string, number>>; coverage_gaps: string[] };
   database: Record<string, unknown>;
-  speech: { stt: { provider: string; available: boolean; detail: string }; tts: { provider: string; available: boolean; detail: string } };
+  speech: { stt: { provider: string; available: boolean; detail: string } };
   nlp: { backend: string; morphology_db: string | null };
 }
 

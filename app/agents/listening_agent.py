@@ -1,5 +1,4 @@
-"""Listening agent: approved audio. The curriculum uses human recordings only (Nahw.ai, FLEURS);
-browser TTS of approved text is still supported for records that ask for it.
+"""Listening agent: approved human recordings only (Arabic Speech Corpus, Nahw.ai, Common Voice).
 
 The transcript is hidden until the learner has answered; Whisper is not involved in listening
 (audio is played, not recognised). Answers are compared with the answer key deterministically.
@@ -29,7 +28,6 @@ class ListeningAgent(ContentSkillAgent):
     def build_activities(self, record: ContentRecord) -> list[Activity]:
         assert isinstance(record, ListeningRecord)
         activities = []
-        tts = record.audio.startswith("tts:")
         for number, question in enumerate(record.questions, start=1):
             suffix = f"#q{number}" if len(record.questions) > 1 else ""
             activities.append(Activity(
@@ -40,8 +38,8 @@ class ListeningAgent(ContentSkillAgent):
                 content="",  # the transcript is never shown before answering
                 choices=list(question.choices), expected_answer=question.answer,
                 accepted_answers=question.accepted_answers,
-                audio_reference=None if tts else f"/audio/{record.audio}",
-                audio_kind=record.audio_kind, tts_text=record.content if tts else None,
+                audio_reference=f"/audio/{record.audio}",
+                audio_kind=record.audio_kind,
                 transcript=record.content, english=record.english_translation,
                 assessment_criteria=[CRITERION_KEYED],
                 details={"duration_seconds": record.duration_seconds, "speaker": record.speaker,

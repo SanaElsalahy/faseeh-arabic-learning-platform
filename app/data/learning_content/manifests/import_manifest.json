@@ -227,24 +227,6 @@
       "notes": []
     },
     {
-      "importer": "kalila",
-      "source": "kalila",
-      "raw_available": true,
-      "raw_location": "LibriVox MP3 + Arabic Wikisource text (cached in data/raw_cache/kalila/)",
-      "records_read": 158,
-      "records_imported": 0,
-      "quarantined": {
-        "audio_transcript_mismatch": 4
-      },
-      "skipped": {
-        "transcript_not_matched": 152,
-        "topic_reviewed": 1,
-        "topic_politics": 1
-      },
-      "per_skill": {},
-      "notes": []
-    },
-    {
       "importer": "kaikki",
       "source": "kaikki",
       "raw_available": true,
@@ -282,38 +264,6 @@
         "reading": 36
       },
       "notes": []
-    },
-    {
-      "importer": "wikireading",
-      "source": "wikireading",
-      "raw_available": true,
-      "raw_location": "team pipeline output: passages_wikireading.jsonl",
-      "records_read": 42716,
-      "records_imported": 0,
-      "quarantined": {
-        "license_not_redistributable": 42716
-      },
-      "skipped": {},
-      "per_skill": {},
-      "notes": [
-        "all records rejected by the licence gate (UNVERIFIED); none written to processed/"
-      ]
-    },
-    {
-      "importer": "padt",
-      "source": "padt",
-      "raw_available": true,
-      "raw_location": "team pipeline output: sentences_padt.jsonl",
-      "records_read": 6075,
-      "records_imported": 0,
-      "quarantined": {
-        "license_not_redistributable": 6075
-      },
-      "skipped": {},
-      "per_skill": {},
-      "notes": [
-        "all records rejected by the licence gate (CC BY-NC-SA 3.0); none written to processed/"
-      ]
     }
   ]
 }

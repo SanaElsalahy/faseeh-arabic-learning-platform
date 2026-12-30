@@ -2,7 +2,7 @@
 
 The acoustic model is not loaded here (PRONUNCIATION_ENABLED=false in conftest); "heard" phonemes are
 built from the expected phonemes, so these tests check the logic, not the model. The model itself was
-validated on 30 human recordings (see docs/evaluation/final-audit-report.md).
+validated on 30 human recordings (see docs/architecture/speech.md).
 """
 
 import pytest

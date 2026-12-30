@@ -1,8 +1,8 @@
 """Supervisor: the single central controller, implemented on top of the LangGraph graph.
 
 It owns the shared learner memory, the six skill agents, the Critic, the Progress agent and the
-speech-to-text service, and exposes a small API used by FastAPI, the Streamlit dashboard, the
-CLI and the tests: :meth:`select_activity`, :meth:`handle_request`, :meth:`submit`,
+speech-to-text service, and exposes a small API used by FastAPI, the evaluation suite and the
+tests: :meth:`select_activity`, :meth:`handle_request`, :meth:`submit`,
 :meth:`lesson`, :meth:`recommendations`, :meth:`set_level`.
 """
 

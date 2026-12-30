@@ -2,7 +2,6 @@
 
 import io
 
-import pytest
 
 from app.integrations.llm import set_llm
 from app.speech.stt import MockSTT, set_stt
@@ -48,16 +47,13 @@ def test_free_text_request_routes_to_agent(client):
     assert asked["activity"] is None
 
 
-def test_listening_audio_served_and_tts_request(client):
+def test_listening_audio_served(client):
     activity = client.post("/learners/u/activities", json={"skill": "listening", "level": "A2"}).json()["activity"]
     assert activity["content"] == ""
     if activity["audio_reference"]:
         audio = client.get(activity["audio_reference"])
         assert audio.status_code == 200 and audio.headers["content-type"].startswith("audio")
     assert client.get("/audio/../../.env").status_code == 404
-    tts = client.get("/speech/tts", params={"text": "مرحبا بكم في فصيح"}).json()
-    assert tts["provider"] == "browser" and tts["language"] == "ar"
-    assert client.get("/speech/tts", params={"text": "english"}).status_code == 400
 
 
 def test_speech_transcribe_and_submit_audio(client):

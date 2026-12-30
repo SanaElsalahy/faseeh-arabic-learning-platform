@@ -2,7 +2,7 @@ import { createNdjsonReader } from '../lib/ndjson';
 import type {
   Activity, ActivityType, GrammarTopic, LearnerProfile, LearnerProgress, LearningRequestResponse, Lesson,
   PlacementReport, PlacementView, ProficiencyLevel, Recommendation, Skill, SubmissionResponse, SystemStatus,
-  TtsRequest, VocabularySearchHit,
+  VocabularySearchHit,
 } from '../types/api';
 
 /**
@@ -237,7 +237,6 @@ export const api = {
   },
   lesson: (activityId: string, useLlm = false) =>
     request<{ activity_id: string; lesson: Lesson | null }>(`/activities/${encodeURIComponent(activityId)}/lesson?use_llm=${useLlm}`),
-  tts: (text: string, rate = 0.9) => request<TtsRequest>(`/speech/tts?text=${encodeURIComponent(text)}&rate=${rate}`),
   transcribe: (blob: Blob, filename = 'recording.webm') => {
     const form = new FormData();
     form.append('file', blob, filename);

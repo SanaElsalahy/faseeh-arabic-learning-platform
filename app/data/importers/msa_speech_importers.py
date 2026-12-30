@@ -3,15 +3,13 @@
 Sources (see ``docs/data/audio-source-review.md``):
 
 * ``asc``          Arabic Speech Corpus, one professional studio voice (CC BY 4.0)
-* ``iraqi_msa``    Iraqi TTS Corpus, MSA folder only, one studio voice (CC BY 4.0); its consecutive
-                   sentences also become C2 listening passages
 * ``common_voice`` Mozilla Common Voice 18, only volunteers who passed the voice check (CC0)
 
 Every sentence passes the same gates: Arabic script and no dialect markers, no religious or
 political topic (:mod:`app.content.topic_filter`), real MSA spelling (:mod:`.spelling`, with the
 Arabic Speech Corpus's phonetic spellings repaired), approved speaker
 (``manifests/speaker_screening.json``), and a clip of 1.2–20 s. Levels come from Faseeh's
-estimator; C2 uses multi-sentence passages.
+estimator; C2 uses the corpus's long sentences.
 
 Raw data is read over HTTP once (``python -m app.data.importers.cli import --online``) and the
 transcripts and selected clips are cached in ``data/raw_cache/<source>/`` (not committed), so later
@@ -28,7 +26,7 @@ from typing import Any, Iterable, Optional
 from app.config import CONTENT_ROOT, PROJECT_ROOT
 from app.content.leveling import CEFR_LEVELS, arabic_tokens
 from app.content.models import ContentRecord, LevelBasis
-from app.content.topic_filter import sensitive_topic, tokens as topic_tokens
+from app.content.topic_filter import sensitive_topic
 from app.data.importers import audio_utils, clip_check
 from app.data.importers.base import BaseImporter, RawSourceUnavailable, stable_id, stable_shuffle
 from app.data.importers.spelling import check as check_spelling
@@ -221,20 +219,6 @@ class SpeechCorpusImporter(BaseImporter):
                 "rubric": ["Every word is written", "Spelling"]}
 
 
-LINKING_STARTS = ("كما", "وكما", "اضافه", "مما", "حيث", "الذي", "التي", "الذين", "ثم", "بل", "وذلك", "ومنها", "ومن")
-
-
-def continues(previous: str, sentence: str) -> bool:
-    """True when ``sentence`` reads as the continuation of ``previous`` (same article)."""
-    toks = topic_tokens(sentence)
-    if not toks:
-        return False
-    if toks[0] in LINKING_STARTS:
-        return True
-    content = lambda ws: {w[2:] if w.startswith("ال") else w for w in ws if len(w) >= 5}
-    return bool(content(topic_tokens(previous)) & content(toks))
-
-
 # ------------------------------------------------------------------ parquet helpers (online only)
 
 def _hf_parquet(dataset: str, splits: tuple[str, ...]) -> list[str]:
@@ -311,115 +295,6 @@ class ArabicSpeechCorpusImporter(SpeechCorpusImporter):
 
     def fetch_audio(self, rows):
         return _parquet_audio(rows)
-
-
-class IraqiMsaImporter(SpeechCorpusImporter):
-    name = source = "iraqi_msa"
-    speaker_note = "Native speaker reading Modern Standard Arabic (studio recording)"
-    listening_quota = {"A2": 8, "B1": 10, "B2": 12, "C1": 12}
-    ZIP_URL = "https://drive.usercontent.google.com/download?id=1iQ-ueye2pLFavy-2HWDEOhscD_wn_7ie&export=download&confirm=t"
-    ZIP_SIZE = 2217513883
-    FOLDER = "ar_hayder"
-    PASSAGES = 16
-    PASSAGE_SENTENCES = (3, 5)
-    PASSAGE_SECONDS = (22.0, 55.0)
-
-    def _zip(self):
-        import fsspec
-        import zipfile
-        handle = fsspec.filesystem("http", block_size=1024 * 1024).open(self.ZIP_URL, size=self.ZIP_SIZE)
-        return zipfile.ZipFile(handle)
-
-    def fetch_rows(self) -> list[dict[str, Any]]:
-        archive = self._zip()
-        rows = []
-        for order, line in enumerate(archive.read(f"{self.FOLDER}/metadata.txt").decode("utf-8").splitlines()):
-            parts = line.split("|")
-            if len(parts) >= 2 and parts[0].endswith(".wav"):
-                rows.append({"key": parts[0][:-4], "text": parts[1], "speaker": "all", "order": order,
-                             "source_id": parts[0]})
-        return rows
-
-    def fetch_audio(self, rows):
-        archive = self._zip()
-        names = set(archive.namelist())
-        out = {}
-        for row in rows:
-            for name in (f"{self.FOLDER}/audio_files/{row['key']}.wav", f"{self.FOLDER}/{row['key']}.wav"):
-                if name in names:
-                    out[row["key"]] = archive.read(name)
-                    break
-        return out
-
-    def collect(self) -> Iterable[Optional[ContentRecord]]:
-        yield from super().collect()
-        yield from self.passages()
-
-    def passages(self) -> Iterable[Optional[ContentRecord]]:
-        """C2: 3–5 consecutive sentences joined into one 22–55 s recording."""
-        rows = sorted(self.rows(), key=lambda r: r["order"])
-        usable = []
-        for row in rows:
-            text = self.clean(row["text"])
-            fixed, _, unknown = check_spelling(text)
-            ok = (len(arabic_tokens(text)) >= 4 and not sensitive_topic(text) and unknown == 0
-                  and self.ctx.estimator.estimate_sentence(fixed).known_ratio >= MIN_KNOWN_WORDS)
-            usable.append((row, fixed if ok else None))
-        groups, current = [], []
-        for row, fixed in usable:
-            if fixed is None or (current and not continues(current[-1][1], fixed)):
-                if len(current) >= self.PASSAGE_SENTENCES[0]:
-                    groups.append(current)
-                current = [] if fixed is None else [(row, fixed)]
-                continue
-            current.append((row, fixed))
-            if len(current) == self.PASSAGE_SENTENCES[1]:
-                groups.append(current)
-                current = []
-        if len(current) >= self.PASSAGE_SENTENCES[0]:
-            groups.append(current)
-        groups = stable_shuffle(groups, "iraqi_msa:passages")[: self.PASSAGES * 2]
-        all_sentences = [fixed for _, fixed in usable if fixed]
-        made = 0
-        for group in groups:
-            if made >= self.PASSAGES:
-                break
-            clips = self.audio([row for row, _ in group])
-            if any(row["key"] not in clips for row, _ in group):
-                continue
-            samples = [audio_utils.decode(clips[row["key"]], 24_000) for row, _ in group]
-            # Use as many sentences as fit the length window (at least three).
-            for count in range(len(group), self.PASSAGE_SENTENCES[0] - 1, -1):
-                joined = audio_utils.join(samples[:count], 24_000)
-                seconds = len(joined) / 24_000
-                if self.PASSAGE_SECONDS[0] <= seconds <= self.PASSAGE_SECONDS[1]:
-                    break
-            else:
-                continue
-            sentences = [fixed for _, fixed in group[:count]]
-            content = " ".join(sentences)
-            rid = stable_id("iraqi_msa_passage", content)
-            target = self.ctx.audio_root / self.source / f"{rid}.mp3"
-            audio_utils.encode_samples(joined, 24_000, target)
-            review = clip_check.check(f"listening:{rid}", target, content)
-            if review is not None and not review["ok"]:
-                target.unlink(missing_ok=True)
-                self.reject(rid, "audio_transcript_mismatch", f"wer {review['wer']}, length ratio {review['length_ratio']}")
-                continue
-            answer = stable_shuffle(sentences, rid)[0]
-            outside = [s for s in all_sentences if s not in sentences]
-            distractors = stable_shuffle(outside, rid)[:2]
-            made += 1
-            yield self.accept({
-                **self.base_fields(), "id": f"listening:{rid}", "skill": "listening", "task": "listen_and_answer",
-                "level": "C2", "level_basis": LevelBasis.estimated.value,
-                "level_note": f"passage of {count} consecutive news sentences, {seconds:.0f} s at natural speed "
-                              "(C2 by passage length; single sentences are levelled by the estimator)",
-                "content": content, "audio": f"{self.source}/{rid}.mp3", "duration_seconds": round(seconds, 2),
-                "speaker_note": self.speaker_note, "audio_kind": "human_recording",
-                "source_id": ",".join(row["source_id"] for row, _ in group[:count]),
-                "questions": [{"question": "Which of these sentences was in the recording?", "answer": answer,
-                               "choices": sorted([answer, *distractors])}]})
 
 
 class CommonVoiceImporter(SpeechCorpusImporter):

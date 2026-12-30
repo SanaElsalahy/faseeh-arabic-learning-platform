@@ -268,11 +268,8 @@
       "title": "Speaker Note"
     },
     "audio_kind": {
+      "const": "human_recording",
       "default": "human_recording",
-      "enum": [
-        "human_recording",
-        "tts"
-      ],
       "title": "Audio Kind",
       "type": "string"
     },

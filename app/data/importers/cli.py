@@ -30,9 +30,7 @@ from app.data.importers.base import (BaseImporter, ImportContext, RawSourceUnava
                                      load_sources, read_jsonl)
 from app.data.importers.kaikki_importer import KaikkiImporter
 from app.data.importers.nahwai_importer import NahwaiImporter
-from app.data.importers.kalila_importer import KalilaImporter
 from app.data.importers.msa_speech_importers import ArabicSpeechCorpusImporter, CommonVoiceImporter
-from app.data.importers.restricted_importers import PadtImporter, WikiReadingImporter
 from app.data.importers.tatoeba_importer import TatoebaImporter
 from app.data.importers.team_importer import TeamImporter
 from app.data.importers.tydiqa_importer import TydiqaImporter
@@ -40,10 +38,7 @@ from app.data.importers.tydiqa_importer import TydiqaImporter
 # Order matters: BAREC builds the lexicon that the estimator and the Kaikki importer need.
 IMPORTERS: list[type[BaseImporter]] = [BarecImporter, TatoebaImporter, TydiqaImporter,
                                        NahwaiImporter, ArabicSpeechCorpusImporter,
-                                       CommonVoiceImporter, KalilaImporter, KaikkiImporter, TeamImporter,
-                                       WikiReadingImporter, PadtImporter]
-# Earlier runs wrote FLEURS text here when it was kept out of the curriculum; removed on import.
-STALE_EXPERIMENTAL_FILE = Path("experimental") / "fleurs_accent_exposure.jsonl"
+                                       CommonVoiceImporter, KaikkiImporter, TeamImporter]
 AUDIO_SUFFIXES = (".wav", ".mp3")
 
 
@@ -128,12 +123,6 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
         path.write_text("".join(_dump(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
         files[path.name] = {"records": len(rows), "sha256": _sha256(path),
                             "per_level": dict(Counter(r.level for r in rows))}
-    stale = processed / STALE_EXPERIMENTAL_FILE
-    if stale.is_file():
-        stale.unlink()
-        if not any(stale.parent.iterdir()):
-            stale.parent.rmdir()
-
     quarantine_dir = content_root / "quarantine"
     quarantine_dir.mkdir(parents=True, exist_ok=True)
     for stale in quarantine_dir.glob("*.jsonl"):
@@ -145,7 +134,7 @@ def run_import(content_root: Path = CONTENT_ROOT, only: Optional[set[str]] = Non
 
     # Audio referenced by records must exist; unreferenced clips are removed from audio/.
     referenced = {getattr(r, "audio", None) or getattr(r, "reference_audio", None) for r in records}
-    referenced = {a for a in referenced if a and not a.startswith("tts:")}
+    referenced = {a for a in referenced if a}
     audio_root = content_root / "audio"
     removed = 0
     if audio_root.is_dir():
@@ -200,7 +189,7 @@ def validate(content_root: Path = CONTENT_ROOT) -> dict[str, Any]:
                 errors.append(f"{record.id}: licence {record.license!r} differs from sources.json")
             for attr in ("audio", "reference_audio"):
                 ref = getattr(record, attr, None)
-                if ref and not ref.startswith("tts:") and not (audio_root / ref).is_file():
+                if ref and not (audio_root / ref).is_file():
                     errors.append(f"{record.id}: audio file missing: {ref}")
             for question in [*getattr(record, "questions", []), *getattr(record, "exercises", [])]:
                 if question.choices and len(question.choices) < 2:

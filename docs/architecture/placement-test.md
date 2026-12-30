@@ -3,7 +3,7 @@
 Implementation: `app/placement/engine.py`. API: `POST /learners/{id}/placement/start`,
 `GET /placement/{session}`, `POST /placement/{session}/answer` (or `/answer-audio`),
 `POST /placement/{session}/finish`, `GET /learners/{id}/placement/latest`. UI: the frontend's
-*Placement test* page and the Streamlit *Placement test* page.
+*Placement test* page.
 
 ## Design
 

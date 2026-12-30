@@ -157,7 +157,7 @@ class ListeningRecord(ContentRecord):
     duration_seconds: Optional[float] = None
     speaker: Optional[str] = None                     # anonymised id only
     speaker_note: Optional[str] = None                # who reads it (e.g. accent), shown to learners
-    audio_kind: Literal["human_recording", "tts"] = "human_recording"
+    audio_kind: Literal["human_recording"] = "human_recording"
     questions: list[Question] = Field(min_length=1)
 
 

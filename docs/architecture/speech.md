@@ -1,6 +1,6 @@
 # Speech architecture
 
-Speech recognition (STT) and speech generation (TTS) are separate services. Azure is not used.
+Speech recognition (STT) and pronunciation scoring are separate services. Faseeh does not generate speech; Azure is not used.
 
 ## Speech-to-text (`app/speech/stt.py`)
 
@@ -44,23 +44,16 @@ of ≥ 5 words are fairer. Full rows: `docs/reports/benchmark_live.md`.
 A recognised word list says whether Whisper understood the learner — evidence of intelligibility,
 not a pronunciation score.
 
-## Text-to-speech (`app/speech/tts.py`)
+## No synthetic voices
 
-**Not used for learners (27 Nov 2026).** The team rejected synthetic voices (browser voices, the
-Iraqi TTS corpus, Azure neural voices, ElevenLabs): pronunciation must come from real people. The
-React app no longer offers "Hear the text", and no listening record uses TTS (`audio_kind` is
-`human_recording` for all 146 clips). The endpoint below remains for the developer health page.
-
-`TEXT_TO_SPEECH_PROVIDER=browser`: `GET /speech/tts?text=…&rate=…` validates Arabic text (≤ 1200
-chars), clamps rate to 0.5–1.5 and returns a synthesis request. The client (`frontend/src/components/Media.tsx`,
-Streamlit `tts_button`) picks an `ar-SA` / `ar-EG` / `ar` voice, speaks with play/stop, and shows a
-fallback notice when the device has no Arabic voice. The `TextToSpeech` interface allows a
-server-side provider returning `audio_url` later.
+The team rejected synthetic voices (browser voices, text-to-speech corpora, Azure neural voices,
+ElevenLabs): pronunciation must come from real people. Faseeh has no text-to-speech; every
+listening item is a human recording (`audio_kind` is `human_recording`).
 
 ## Listening
 
 Listening plays human recordings only: Nahw.ai volunteers, the Arabic Speech Corpus studio
-voice and voice-checked Common Voice speakers (FLEURS and the Iraqi corpus are retired), served
+voice and voice-checked Common Voice speakers, served
 with path-traversal protection. Every clip was checked against its transcript with Whisper
 (`manifests/clip_review.json`). Whisper is not used. The
 transcript and translation are hidden from the activity and returned only after the answer.

@@ -1,9 +1,9 @@
 # Architecture
 
 ```
- Browser (React, frontend/)           Streamlit dev dashboard (app/demo/)
-        │  HTTP/JSON, multipart audio            │ direct Python calls
-        ▼                                        ▼
+ Browser (React, frontend/)
+        │  HTTP/JSON, multipart audio
+        ▼
  FastAPI (app/main.py) ───────────────► Supervisor facade (app/agents/supervisor.py)
                                               │ invoke()
                                               ▼
@@ -81,7 +81,7 @@ budget, after which Gemini is treated as busy for 2 minutes and answers are held
 
 **Speech.** STT: `FasterWhisperSTT` (local, CPU, int8, model cached once per process), optional
 `OpenAISTT`, `MockSTT`. No synthetic voices are used for learners: listening plays
-human recordings only, and the browser text-to-speech button was removed from the React app.
+human recordings only.
 Listening never uses Whisper. See [speech-architecture.md](speech.md).
 
 ## Request walkthrough: submitting a spoken answer

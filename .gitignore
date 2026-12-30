@@ -16,7 +16,6 @@ scripts/data_pipeline/data/
 *.sqlite3
 *.db
 var/
-.streamlit/secrets.toml
 # Frontend build artifacts and local configuration
 frontend/node_modules/
 frontend/dist/

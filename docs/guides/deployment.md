@@ -6,13 +6,13 @@ Docker and were **not built on this machine** (Docker is not installed here).
 
 ## Local (development)
 
-See the README: `uvicorn app.main:app` (backend), `npm run dev` (frontend), `streamlit run …`.
+See the README: `uvicorn app.main:app` (backend), `npm run dev` (frontend).
 
 ## Containers
 
 | Image | File | Contents |
 |---|---|---|
-| Backend | `Dockerfile` (repo root) | Python 3.12-slim, ffmpeg, `requirements-deploy.txt` (no camel-tools/torch, no streamlit), uvicorn on `$PORT` (default 8000), volume `/data` for the SQLite DB and the Whisper model cache |
+| Backend | `Dockerfile` (repo root) | Python 3.12-slim, ffmpeg, `requirements-deploy.txt` (no camel-tools/torch), uvicorn on `$PORT` (default 8000), volume `/data` for the SQLite DB and the Whisper model cache |
 | Frontend | `frontend/Dockerfile` | Node 22 build → nginx serving `dist/` on `$PORT` (8080), SPA fallback |
 
 ```powershell
@@ -35,7 +35,7 @@ Based on Zeabur's documentation (Python guide, Dockerfile guide, prebuilt-servic
 | Frontend API URL | Vite variables are build-time | keep `VITE_API_BASE_URL=/api` (default); set runtime `BACKEND_URL` on the frontend service |
 | Persistence | services are stateless; add a **volume** (billed storage) | mount at `/data` (DB + `HF_HOME` model cache) |
 | Uploads | multipart through the HTTP port | audio ≤ 15 MB, never stored |
-| CORS | backend allows local Vite origins + `CORS_ORIGINS` (with credentials) | production uses the same-origin `/api` proxy (Stage 2 section below); set `CORS_ORIGINS=<frontend URL>` as well |
+| CORS | backend allows local Vite origins + `CORS_ORIGINS` (with credentials) | production uses the same-origin `/api` proxy (section below); set `CORS_ORIGINS=<frontend URL>` as well |
 | Resources | Whisper `small` int8 needs ~1 GB RAM and a CPU core per request (~3.5 s per 4 s clip) | choose a plan with ≥ 2 GB RAM, or set `WHISPER_MODEL=base` |
 | Secrets | server-side only; the frontend never sees the Gemini key | ✓ |
 
@@ -44,12 +44,12 @@ Based on Zeabur's documentation (Python guide, Dockerfile guide, prebuilt-servic
 1. Create a Zeabur project; add a service from the GitHub repo (backend, root directory `/`).
 2. Add a volume mounted at `/data`; set the environment variables above.
 3. Add a second service with root directory `frontend` and set `BACKEND_URL` to the backend's
-   private address (see the Stage 2 section below).
-4. Set the backend variables in the Stage 2 table below (`DEVELOPER_KEY`, `DEVELOPER_USERNAMES`,
+   private address (see the same-origin section below).
+4. Set the backend variables in the table below (`DEVELOPER_KEY`, `DEVELOPER_USERNAMES`,
    `TRUST_PROXY_HEADERS`, `CORS_ORIGINS`) and redeploy.
 5. Verify `/health`, `/system/status`, a placement start, and a speaking submission.
 
-## Stage 2: accounts and same-origin API (2026-11-27)
+## Accounts and same-origin API
 
 Sign-in uses HttpOnly cookies, so **the browser must reach the API on the same origin as the app**.
 The frontend image now does this itself: nginx serves the app and forwards `/api/...` to the
@@ -89,20 +89,14 @@ Cookies are `Secure` automatically on any host other than localhost, so the site
 over HTTPS (Zeabur domains are). To rotate the key, change `DEVELOPER_KEY` on the backend service
 and redeploy; all developer sessions end.
 
-**Streamlit is not deployed.** It is not in `requirements-deploy.txt` or either image, and it
-listens on 127.0.0.1 only. The learner product is the React app behind sign-in.
+The learner product is the React app behind sign-in.
 
 These settings were written from the project's existing Docker/nginx/Zeabur files. They were **not
 deployed or built on this machine** (Docker is not installed here).
 
-## Stage 1 notes (2026-11-26)
+## Notes
 
-- The frontend defaults to calling the API at `/api` on its own origin. When the frontend and
-  backend are separate Zeabur services, either build with `VITE_API_BASE_URL=<backend URL>` (works
-  for Stage 1, which has no cookies) or add an nginx `location /api/ { proxy_pass <backend>/; }`.
-  **Stage 2 sign-in cookies require the same-origin `/api` setup** (see
-  [authentication.md](../architecture/authentication.md)).
-- Streamlit is a local development tool and is not deployed (it is not in `requirements-deploy.txt`
-  and listens on 127.0.0.1 only).
-- `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` are reserved for Stage 2 and belong only in the
-  backend service's environment, never in frontend build variables.
+- The frontend calls the API at `/api` on its own origin. Sign-in cookies require this same-origin
+  `/api` setup (see [authentication.md](../architecture/authentication.md)).
+- `DEVELOPER_KEY` and `DEVELOPER_USERNAMES` belong only in the backend service's environment,
+  never in frontend build variables.

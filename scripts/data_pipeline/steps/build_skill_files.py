@@ -1,9 +1,8 @@
-"""Build the six final files the agents read from converted sources."""
+"""Build the skill files the reading agent's pipeline mode reads from converted sources."""
 
 import json
 import sys
 from collections import Counter
-from pathlib import Path
 
 from common import (CEFR_ORDER, stable_id, PROCESSED_DIR, SKILLS_DIR, normalize_for_compare, read_jsonl,
                     write_jsonl)
@@ -12,38 +11,28 @@ STAGING_DIR = PROCESSED_DIR.parent / "staging"
 
 RULES = {
     "reading": [
-        ("words_kelly.jsonl", "word_meaning", True, False),
         ("sentences_tatoeba.jsonl", "read_sentence", True, False),
         ("sentences_common_voice.jsonl", "read_sentence", True, False),
         ("sentences_barec.jsonl", "read_sentence", False, False),
-        ("passages_wikireading.jsonl", "comprehension", False, False),
         ("passages_artydiqa.jsonl", "comprehension", False, False),
-        ("passages_arabictext.jsonl", "read_passage", False, False),
     ],
     "writing": [
-        ("words_kelly.jsonl", "type_the_word", True, False),
         ("sentences_tatoeba.jsonl", "translate_to_arabic", True, False),
         ("sentences_common_voice.jsonl", "dictation", False, True),
         ("sentences_nahwai.jsonl", "dictation", False, True),
         ("sentences_barec.jsonl", "dictation", False, True),
-        ("sentences_padt.jsonl", "free_writing", False, False),
         ("prompts_team.jsonl", "free_writing", False, False),
     ],
     "listening": [
         ("sentences_common_voice.jsonl", "listen_and_understand", False, True),
         ("sentences_nahwai.jsonl", "listen_and_understand", False, True),
         ("sentences_barec.jsonl", "listen_and_understand", False, True),
-        ("passages_wikireading.jsonl", "listen_and_answer", False, True),
-        ("sentences_fleurs.jsonl", "listen_dialect_exposure", False, True),
     ],
     "speaking": [
         ("sentences_common_voice.jsonl", "repeat_after_audio", False, False),
         ("sentences_nahwai.jsonl", "repeat_after_audio", False, False),
         ("sentences_tatoeba.jsonl", "read_aloud", False, False),
         ("sentences_barec.jsonl", "read_aloud", False, False),
-    ],
-    "grammar": [
-        ("sentences_padt.jsonl", "grammar_example", False, False),
     ],
 }
 
@@ -73,7 +62,7 @@ def load(name):
 
 
 def build_skill(skill):
-    """Build dataset for reading, writing, listening, speaking, and grammar."""
+    """Build dataset for reading, writing, listening and speaking."""
     out = []
     for fname, task, needs_en, needs_audio in RULES[skill]:
         for rec in load(fname):
@@ -106,14 +95,14 @@ def build_skill(skill):
 
 
 def build_vocabulary():
-    """Merge KELLY + AVP + Kaikki by Arabic word, preserving morphology levels."""
+    """Merge Kaikki dictionary entries by Arabic word, preserving morphology levels."""
     freq = {}
     f = PROCESSED_DIR / "frequency_index.json"
     if f.exists():
         freq = json.loads(f.read_text(encoding="utf-8"))
         
     merged = {}
-    sources = ("words_kelly.jsonl", "words_avp.jsonl", "words_kaikki.jsonl", "kaikki_vocab.json")
+    sources = ("words_kaikki.jsonl", "kaikki_vocab.json")
     
     for fname in sources:
         for rec in load(fname):
@@ -161,7 +150,7 @@ def build_vocabulary():
 
 def main() -> int:
     print(f"{'file':<12}{'total':>7}   " + "  ".join(f"{l:>4}" for l in CEFR_ORDER))
-    for skill in ("reading", "writing", "listening", "speaking", "vocabulary", "grammar"):
+    for skill in ("reading", "writing", "listening", "speaking", "vocabulary"):
         records = build_vocabulary() if skill == "vocabulary" else build_skill(skill)
         write_jsonl(SKILLS_DIR / f"{skill}.jsonl", records)
         

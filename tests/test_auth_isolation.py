@@ -44,7 +44,7 @@ def test_unauthenticated_requests_are_refused(auth_client):
         assert auth_client.get(f"/learners/demo_student{suffix}").status_code == 401
     assert auth_client.post("/learners/demo_student/submit", json={"activity_id": "x", "answer": "y"}).status_code == 401
     assert auth_client.post("/learners/demo_student/placement/start").status_code == 401
-    for path in ("/grammar/topics", "/content/stats", "/vocabulary/search?q=book", "/speech/tts?text=hi",
+    for path in ("/grammar/topics", "/content/stats", "/vocabulary/search?q=book",
                  "/activities/x/lesson", "/nlp/analyze?text=hi", "/audio/x.mp3"):
         assert auth_client.get(path).status_code == 401, path
     assert auth_client.get("/system/status").status_code == 401

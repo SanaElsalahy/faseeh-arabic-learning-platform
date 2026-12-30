@@ -1,11 +1,12 @@
 # MSA listening and writing data review (November 2026)
 
-**Status:** approved by the team and imported (24 Nov 2026). Listening now uses only these human
-recordings (177 items, A1–C2); FLEURS is retired. Importers: `app/data/importers/msa_speech_importers.py`
-and `kalila_importer.py`; approved voices: `app/data/learning_content/manifests/speaker_screening.json`;
-topic filter for every source: `app/content/topic_filter.py`. Kalila wa Dimna currently contributes
-2 passages (3 of its 8 approved chapters are transcribed so far; re-run the import with `--online`
-to transcribe the rest).
+**Outcome:** listening uses only human recordings from three sources: the Arabic Speech Corpus,
+Nahw.ai and voice-checked Common Voice speakers (151 listening items and 69 dictation items,
+A1–C2). FLEURS is retired. Two sources approved in this review were dropped afterwards: the Iraqi
+corpus voice sounded synthetic in the team's listening check, and the Kalila wa Dimna recordings
+did not match the book text closely enough. Importer: `app/data/importers/msa_speech_importers.py`;
+approved voices: `app/data/learning_content/manifests/speaker_screening.json`; topic filter for
+every source: `app/content/topic_filter.py`.
 
 **Why:** the FLEURS clips now used for B1–C2 listening are MSA sentences read with an Egyptian
 accent. The team asked for recordings that are clearly MSA, have a clear and neutral voice, avoid
@@ -46,18 +47,18 @@ Topic filter: 11,650 sentences removed in total (Common Voice alone: 10,927 reli
 Dropped: **ClArTTS** (religious book), **FLEURS** (Egyptian accent on part of the clips),
 **Tabai al-Istibdad** (LibriVox political treatise).
 
-## Proposed level coverage
+## Final level coverage (listening items)
 
 | Level | Sources |
 |---|---|
-| A1 | Common Voice (passing speakers) + Nahw.ai. Volunteer voices only; no studio A1 material |
-| A2 | Iraqi MSA + Common Voice + Nahw.ai + Arabic Speech Corpus |
-| B1 | Iraqi MSA + Arabic Speech Corpus + Common Voice |
-| B2 | Arabic Speech Corpus + Iraqi MSA + Common Voice |
-| C1 | Arabic Speech Corpus + Iraqi MSA (long sentences, joined pairs) |
-| C2 | Joined Iraqi news passages (3–5 sentences, about 400) and/or Kalila wa Dimna |
+| A1 | Common Voice 13 + Nahw.ai 5 |
+| A2 | Nahw.ai 20 + Common Voice 10 |
+| B1 | Nahw.ai 20 + Arabic Speech Corpus 14 + Common Voice 14 |
+| B2 | Arabic Speech Corpus 16 + Common Voice 3 |
+| C1 | Arabic Speech Corpus 16 |
+| C2 | Arabic Speech Corpus 20 (long sentences, 16 s or more at natural speed) |
 
-Writing gets MSA dictation at every level from the same recordings.
+Writing uses the same recordings for dictation at A1–B2 (69 items).
 
 ## Saudi sources (تعليم الجاليات and institutes)
 
@@ -65,14 +66,14 @@ Writing gets MSA dictation at every level from the same recordings.
 Learner Corpus and the KSU speech databases all have relevant material, but none publishes a licence
 that allows reuse in Faseeh. Each needs a permission request or a paid licence. Details in round 1.
 
-## Decisions needed
+## Decisions made
 
-1. Approve the remaining sources after listening.
-2. C2: Kalila wa Dimna (classical fables), joined modern news passages, or both?
-3. Keep the pass marks (80% MSA, 75% clarity) or make them stricter?
+1. Approved after listening: Arabic Speech Corpus, Nahw.ai (4 speakers), Common Voice (22 speakers).
+2. C2: long single sentences from the Arabic Speech Corpus studio voice (not Kalila wa Dimna or joined passages).
+3. Pass marks kept at 80% MSA and 75% clarity.
 
 ## Files
 
 - `app/data/learning_content/manifests/speaker_screening.json`: approved voices and their scores
 - `app/data/learning_content/manifests/import_manifest.json`: what each import accepted and rejected
-- `app/data/importers/msa_speech_importers.py`: the importers that apply these decisions
+- `app/data/importers/msa_speech_importers.py`: the importer that applies these decisions

@@ -1,6 +1,6 @@
 # Slim runtime set for the container image (Dockerfile / Zeabur).
 # Leaves out camel-tools (pulls torch/transformers, several GB: the Arabic NLP service falls back
-# to the lexicon), streamlit (developer dashboard), datasets (importers) and pytest.
+# to the lexicon), datasets (importers) and pytest.
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 python-multipart>=0.0.9

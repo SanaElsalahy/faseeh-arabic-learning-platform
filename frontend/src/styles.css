@@ -2451,9 +2451,6 @@ button:disabled {
 .audio-player { display:flex; flex-direction:column; gap:.3rem; margin:.8rem 0 }
 .audio-player__label { font-size:.8rem; color:var(--muted); display:inline-flex; align-items:center; gap:.35rem }
 .audio-player audio { width:100%; max-width:480px }
-.tts-control { display:flex; align-items:center; gap:.6rem; margin:.5rem 0; flex-wrap:wrap }
-.tts-control__notice { color:var(--muted) }
-.tts-item { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; margin:.6rem 0; padding:.7rem .9rem; border-radius:12px; background:var(--sage-soft); font-size:.9rem }
 .recorder { display:flex; flex-direction:column; gap:.3rem }
 .recorder-row { display:flex; align-items:center; gap:.8rem; margin-bottom:.6rem }
 .recorder-row__or { color:var(--muted); font-size:.85rem }

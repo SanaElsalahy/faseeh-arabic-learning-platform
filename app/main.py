@@ -15,7 +15,6 @@ import contextvars
 import json
 import logging
 from contextlib import asynccontextmanager
-from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
@@ -44,7 +43,6 @@ from app.services.arabic_input import requires_arabic_answer, validate_arabic_an
 from app.speech import pronunciation
 from app.speech.recognition import transcript_listener
 from app.speech.stt import STTError, STTUnavailable, get_stt, preload_stt_in_background, stt_status
-from app.speech.tts import TTSError, get_tts, tts_status
 
 logger = logging.getLogger(__name__)
 
@@ -258,7 +256,7 @@ def system_status(_: Principal = Depends(require_developer)) -> dict[str, Any]:
                     "coverage": stats["coverage"], "coverage_gaps": stats["coverage_gaps"],
                     "load_issues": stats["load_issues"][:10]},
         "database": repo.summary() if repo is not None else {"backend": "memory"},
-        "speech": {"stt": stt_status(), "tts": tts_status()},
+        "speech": {"stt": stt_status()},
         "nlp": arabic_nlp.status(),
     }
 
@@ -495,13 +493,4 @@ async def transcribe(file: UploadFile = File(...), _: Principal = Depends(requir
     except STTUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except STTError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-
-@app.get("/speech/tts")
-def tts(text: str = Query(min_length=1, max_length=1500), rate: float = 0.9,
-        _: Principal = Depends(require_user)) -> dict:
-    try:
-        return get_tts().synthesize(text, rate=rate).as_dict()
-    except TTSError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

@@ -139,7 +139,7 @@ class TestListening:
         activity = next(a for a in sup.agents[Skill.listening].pool("A2"))
         public = activity.model_dump(exclude=HIDDEN_ACTIVITY_FIELDS)
         assert public["content"] == "" and "transcript" not in public
-        assert public["audio_reference"] or public["tts_text"]
+        assert public["audio_reference"]
         result = sup.agents[Skill.listening].assess(activity, activity.expected_answer, None, None, sup.get_state("l"))
         assert result.reveal["transcript"]
 
@@ -149,14 +149,14 @@ class TestListening:
             pool = list(sup.agents[Skill.listening].pool(level))
             assert pool, f"no listening items at {level}"
             for activity in pool:
-                assert activity.audio_kind == "human_recording" and not activity.tts_text
+                assert activity.audio_kind == "human_recording"
                 assert (get_settings().audio_dir / activity.audio_reference.removeprefix("/audio/")).is_file()
                 assert activity.details["speaker_note"]
 
     def test_listening_uses_only_approved_msa_sources(self, sup):
         """November 2026 data review: FLEURS (Egyptian accent) and the Iraqi corpus (synthetic-sounding
-        voice) are retired; the studio MSA voice covers A2–C2 (C2 = long sentences)."""
-        approved = {"nahwai", "asc", "iraqi_msa", "common_voice", "kalila"}
+        voice) are retired; the studio MSA voice covers B1–C2 (C2 = long sentences)."""
+        approved = {"nahwai", "asc", "common_voice"}
         sources_by_level = {}
         for level in CEFR_LEVELS:
             pool = list(sup.agents[Skill.listening].pool(level))
@@ -164,11 +164,10 @@ class TestListening:
             assert sources <= approved, f"{level}: unapproved sources {sources - approved}"
             sources_by_level[level] = sources
         for level in ("B1", "B2", "C1"):
-            assert sources_by_level[level] & {"asc", "iraqi_msa"}, f"no studio MSA voice at {level}"
+            assert "asc" in sources_by_level[level], f"no studio MSA voice at {level}"
         c2 = list(sup.agents[Skill.listening].pool("C2"))
         assert c2, "no C2 listening"
         assert all(a.source == "asc" and (a.details or {}).get("duration_seconds", 0) >= 16 for a in c2),             "C2 should be long studio recordings"
-        assert not any(a.source == "iraqi_msa" for lvl in CEFR_LEVELS for a in sup.agents[Skill.listening].pool(lvl)),             "the Iraqi corpus is retired"
 
     def test_listening_and_dictation_avoid_religion_and_politics(self, sup):
         from app.content.topic_filter import sensitive_topic

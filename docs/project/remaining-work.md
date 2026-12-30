@@ -18,7 +18,6 @@ Only work that is **not** done. Complexity: S (hours), M (1–2 days), L (a week
 | Teacher review of team drafts | 107 team items (grammar, scenarios, passages, prompts) are labelled drafts; they were reviewed by Gemini, not yet by a teacher | An Arabic teacher checks wording and vowels; mark approved | P1 | Teacher | M | Recommended |
 | Python dependency audit | Not run in this audit | `pip install pip-audit; pip-audit -r requirements.txt` and update flagged packages | P1 | — | S | Recommended |
 | Verified deployment | Evaluators may want a URL | Follow `docs/guides/setup-and-troubleshooting.md` §11 on Zeabur; record the URL and checks | P1 | Team authorisation, Zeabur account | M | Optional |
-| Remove dormant TTS code | No learner feature uses it | Delete `/speech/tts`, `app/speech/tts.py` usage in Streamlit, `TtsButton` | P2 | Teammates agree | S | Optional |
 | More C2 reading and writing | After the independent level review C2 has 9 reading and 7 writing items | Add team-written C2 texts and prompts | P2 | Teacher | M | Optional |
 | Mirror the level ring in Arabic | Cosmetic | Reverse arc direction under `dir="rtl"` | P2 | — | S | Optional |
 | Parallel rubric + second opinion | Free writing takes ~16 s | Start the second opinion while the rubric runs | P2 | — | M | Optional |

@@ -1,1 +1,1 @@
-"""Speech services: speech-to-text (Whisper), text-to-speech (browser), transcript metrics."""
+"""Speech services: speech-to-text (Whisper), pronunciation scoring, transcript metrics."""

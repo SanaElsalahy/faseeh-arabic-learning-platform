@@ -174,7 +174,7 @@
       "redistribution": "allowed",
       "status": "retired",
       "used_for": [],
-      "limitations": "Retired in November 2026: part of the recordings have an Egyptian accent. Replaced by the sources approved in docs/data-review."
+      "limitations": "Retired in November 2026: part of the recordings have an Egyptian accent. Replaced by the sources in docs/data/audio-source-review.md."
     },
     "wikireading": {
       "name": "ArabiaWikiReading",
@@ -379,7 +379,7 @@
       "name": "Iraqi Dialect TTS Corpus (MSA folder)",
       "url": "https://github.com/hayderkharrufa/iraqi-dialect-tts-corpus",
       "publisher": "Hayder Kharrufa, Adam Taha, Mohammed Baraq (2024), doi:10.5281/zenodo.11170567",
-      "purpose": "TTS corpus; only the MSA recordings (ar_hayder) are used",
+      "purpose": "TTS corpus; only the MSA recordings (ar_hayder) were reviewed",
       "languages": [
         "ar"
       ],
@@ -390,13 +390,13 @@
       "attribution": "Iraqi Dialect TTS Corpus, Kharrufa, Taha & Baraq (2024), CC BY 4.0",
       "download": "Google Drive link in the repository README",
       "used_for": [],
-      "limitations": "Retired 24 Nov 2026 after team review: the voice sounds synthetic and the pronunciation is not reliable enough for learners. The importer is kept but not run."
+      "limitations": "Retired 24 Nov 2026 after team review: the voice sounds synthetic and the pronunciation is not reliable enough for learners."
     },
     "kalila": {
       "cefr_labels": "None (levels estimated with Faseeh's estimator)",
       "translations": "None",
       "redistribution": "allowed",
-      "status": "imported",
+      "status": "retired",
       "name": "Kalila wa Dimna (LibriVox recording)",
       "url": "https://archive.org/details/kalilawadimna_2608_librivox",
       "publisher": "LibriVox volunteers; text: Ibn al-Muqaffa' (Arabic Wikisource)",
@@ -404,16 +404,14 @@
       "languages": [
         "ar"
       ],
-      "arabic_variety": "Classical Arabic prose read by volunteers; only the 8 chapters whose reader passed the voice check are used",
+      "arabic_variety": "Classical Arabic prose read by volunteers; 8 chapters passed the voice check",
       "formats": "MP3 chapters; transcripts taken from the Wikisource text after alignment",
       "license": "Public Domain",
       "license_evidence": "LibriVox public-domain dedication (Public Domain Mark 1.0); 8th-century text in the public domain",
       "attribution": "Kalila wa Dimna, Ibn al-Muqaffa', read by LibriVox volunteers (public domain); text from Arabic Wikisource",
       "download": "archive.org item kalilawadimna_2608_librivox",
-      "used_for": [
-        "listening (C2 passages)"
-      ],
-      "limitations": "Classical register. Passages are used only when at least 80% of the recognised words match the book; religious passages removed."
+      "used_for": [],
+      "limitations": "Retired: the recordings did not match the book text closely enough in the Whisper check (at least 80% of the recognised words must match), so no passage was imported."
     }
   }
 }

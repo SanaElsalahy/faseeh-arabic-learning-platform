@@ -34,7 +34,7 @@ Offline (full run, `--per-level 4`): normalization 12/12; routing skill/level/ta
 351 keyed cases with **0 mastery-policy violations**; Critic logic 5/5; revision loop passed.
 After correcting the case expectations (open translations and comprehension answers are *held for
 review* by design) and the leak check (boilerplate exclusion), the CI test
-`tests/test_streamlit_and_eval.py::test_offline_benchmark_runs_and_reports` requires verdict
+`tests/test_benchmark.py::test_offline_benchmark_runs_and_reports` requires verdict
 accuracy 1.0 per skill and 0 leaks, and passes.
 
 Live Whisper (`small`, CPU int8, 2026-11-12): 10 Nahw.ai clips, **mean WER 0.198, mean CER 0.055**,

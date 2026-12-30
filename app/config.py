@@ -48,7 +48,6 @@ class Settings:
     whisper_beam_size: int       # 5 = most accurate (default); 1 = greedy, faster, slightly less accurate
     whisper_cpu_threads: int     # 0 = choose from the machine's CPU count
     whisper_preload: bool        # load the model in the background when the app starts
-    tts_provider: str            # browser
     max_audio_bytes: int
     # Content
     content_dir: Path            # approved, committed JSONL (learner-facing)
@@ -77,7 +76,6 @@ def get_settings() -> Settings:
         whisper_beam_size=max(1, int(os.getenv("WHISPER_BEAM_SIZE") or 5)),
         whisper_cpu_threads=max(0, int(os.getenv("WHISPER_CPU_THREADS") or 0)),
         whisper_preload=_flag("WHISPER_PRELOAD", True),
-        tts_provider=(os.getenv("TEXT_TO_SPEECH_PROVIDER") or "browser").strip().lower(),
         max_audio_bytes=int(os.getenv("MAX_AUDIO_BYTES") or 15 * 1024 * 1024),
         content_dir=_path(os.getenv("CONTENT_DIR"), CONTENT_ROOT / "processed"),
         audio_dir=_path(os.getenv("CONTENT_AUDIO_DIR"), CONTENT_ROOT / "audio"),
@@ -102,7 +100,6 @@ def public_status() -> dict:
         "whisper_device": s.whisper_device,
         "whisper_compute_type": s.whisper_compute_type,
         "whisper_beam_size": s.whisper_beam_size,
-        "text_to_speech_provider": s.tts_provider,
         "content_dir": str(s.content_dir.relative_to(PROJECT_ROOT)
                            if s.content_dir.is_relative_to(PROJECT_ROOT) else s.content_dir),
         "include_draft_content": s.include_draft_content,

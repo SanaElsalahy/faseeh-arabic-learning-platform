@@ -12,8 +12,8 @@ Writing) as support skills, at CEFR levels **A1–C2**.
 
 **Team:** Sana · Remaz Sabbagh · Ethar Balubaid · Arwa Bayaqoub — capstone project, December 2026.
 
-> **Status (14 Dec 2026): final submission.** `main` is the submitted version.
-> - Tests: 888 backend and 39 frontend, all passing.
+> **Status (30 Dec 2026): final submission.** `main` is the submitted version.
+> - Tests: 880 backend and 39 frontend, all passing.
 > - Latest AI evaluation: 13/13 parts of the system working, mean quality 4.36 / 5, 87.5 % of answers rated good ([results](docs/reports/ai_evaluation_latest.md)).
 >
 > **Not claimed:**
@@ -50,7 +50,6 @@ Writing) as support skills, at CEFR levels **A1–C2**.
 | Learner database | `app/database/` | SQLite with migrations (schema v4) and verified backups |
 | Monitoring and developer dashboard | `app/services/monitoring.py`, `app/api/dev_routes.py` | `agent_events` and `app_logs`; read-only developer views |
 | React frontend (learner product) | `frontend/` | Sign-in, Home, four skills, progress, placement test, settings, developer dashboard; English/Arabic (LTR/RTL); light/dark mode |
-| Streamlit app (local tool) | `app/demo/` | Local only (127.0.0.1); developer pages only with `FASEEH_DEVELOPER_MODE=true` |
 | Evaluation | `app/evaluation/` | Offline/live benchmarks and the AI evaluation suite (judge, model comparison, system checks) |
 
 ## How to run it (Windows PowerShell)
@@ -111,13 +110,12 @@ npm run dev                                   # open http://127.0.0.1:5173
 **Without a Gemini key:** everything runs except automatic scoring of free writing and speaking scenarios. Those are held for teacher review.
 
 **Optional:**
-- Local Streamlit tool: `$env:FASEEH_DEVELOPER_MODE="true"; streamlit run app/demo/streamlit_app.py` (<http://localhost:8501>).
 - Share with testers through a temporary public link: `powershell -ExecutionPolicy Bypass -File scripts\share.ps1` ([pilot guide](docs/guides/pilot-testing.md)). The link works while your laptop is on.
 
 ## Tests
 
 ```powershell
-$env:FASEEH_DEVELOPER_MODE="false"; python -m pytest -q   # 888 backend tests, offline, no keys needed
+python -m pytest -q                                        # 880 backend tests, offline, no keys needed
 cd frontend; npm test; npm run build; cd ..                # 39 frontend tests, type check, production build
 python -m app.evaluation.run --offline                     # deterministic benchmark -> docs/reports/
 python -m app.data.importers.cli validate                  # content schema, licences, audio integrity
@@ -173,11 +171,10 @@ All documentation is in [docs/](docs/README.md), grouped by purpose:
 | Install, run, test, troubleshoot | [docs/guides/setup-and-troubleshooting.md](docs/guides/setup-and-troubleshooting.md) |
 | AI evaluation: judge, criteria, model comparison, system checks | [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md) and results in [docs/reports/](docs/reports/) |
 | Evaluator Agent: scoring rubric, literature review, presentation | [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md) |
-| Final audit: issues fixed, tests, security, comparison with similar apps | [docs/evaluation/final-audit-report.md](docs/evaluation/final-audit-report.md) |
 | Architecture: agents, placement, progress, speech, accounts | [docs/architecture/](docs/architecture/) |
 | Content: sources, licences, import | [docs/data/](docs/data/) |
 | Sharing with testers, deployment | [docs/guides/](docs/guides/) |
-| Development stages and remaining work | [docs/project/](docs/project/) |
+| Remaining work (Capstone II) | [docs/project/remaining-work.md](docs/project/remaining-work.md) |
 
 ## Repository layout
 
@@ -193,7 +190,6 @@ app/                    Backend (Python, FastAPI)
   database/             SQLite repository and migrations
   content/  data/       Content store, topic filter, level review, importers, approved content
   evaluation/           Benchmarks and the AI evaluation suite
-  demo/                 Streamlit developer tool (local only)
 frontend/               Learner web app (React + TypeScript + Vite)
 tests/                  Backend test suite (pytest)
 docs/                   Documentation and evaluation results (index: docs/README.md)
@@ -220,6 +216,6 @@ Dockerfile, zbpack.json Deployment files (Docker / Zeabur)
 
 - Religious, political and other sensitive topics are filtered out of all content.
 - Every record carries its source, licence and attribution.
-- Sources without a verifiable licence (ArabiaWikiReading) or with a non-commercial licence (UD Arabic-PADT) are quarantined and not committed.
+- Sources without a verifiable licence (ArabiaWikiReading) or with a non-commercial licence (UD Arabic-PADT) were reviewed and rejected; nothing from them is included.
 
 Details: [docs/data/data-sources.md](docs/data/data-sources.md).

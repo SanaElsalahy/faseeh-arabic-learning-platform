@@ -23,7 +23,7 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     report = run("live" if args.live else "offline", per_level=args.per_level)
-    default_dir = PROJECT_ROOT / "docs" / "reports"
+    default_dir = PROJECT_ROOT / "docs" / "results"
     save(report, args.json or default_dir / f"benchmark_{report.mode}.json",
          args.markdown or default_dir / f"benchmark_{report.mode}.md")
     if not args.quiet:

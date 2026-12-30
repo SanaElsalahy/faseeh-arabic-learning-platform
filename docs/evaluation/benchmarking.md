@@ -1,8 +1,8 @@
 # Benchmarking and evaluation
 
 ```powershell
-python -m app.evaluation.run --offline                 # writes docs/reports/benchmark_offline.{md,json}
-python -m app.evaluation.run --live                    # writes docs/reports/benchmark_live.{md,json}
+python -m app.evaluation.run --offline                 # writes docs/results/benchmark_offline.{md,json}
+python -m app.evaluation.run --live                    # writes docs/results/benchmark_live.{md,json}
 python -m app.evaluation.run --offline --per-level 8   # more cases
 ```
 

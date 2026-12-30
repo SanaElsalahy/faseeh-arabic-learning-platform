@@ -29,7 +29,7 @@ are decoded by PyAV's bundled FFmpeg.
 **mean WER 0.198, mean CER 0.055, real-time factor 1.74** (transcription takes ~1.7× the audio
 length on this CPU), 0 errors. Typical errors: «الصباحي» for «الصباح», «العصور» for «العصفور»,
 «أن لا» for «ألا». On short sentences one wrong word gives WER 0.33–0.50, so read-aloud targets
-of ≥ 5 words are fairer. Full rows: `docs/reports/benchmark_live.md`.
+of ≥ 5 words are fairer. Full rows: `docs/results/benchmark_live.md`, written by `python -m app.evaluation.run --live`.
 
 ## Speaking assessment (`app/agents/speaking_agent.py`)
 

@@ -14,7 +14,7 @@ Writing) as support skills, at CEFR levels **A1–C2**.
 
 > **Status (30 Dec 2026): final submission.** `main` is the submitted version.
 > - Tests: 880 backend and 39 frontend, all passing.
-> - Latest AI evaluation: 13/13 parts of the system working, mean quality 4.36 / 5, 87.5 % of answers rated good ([results](docs/reports/ai_evaluation_latest.md)).
+> - Latest AI evaluation: 13/13 parts of the system working, mean quality 4.36 / 5, 87.5 % of answers rated good ([results](docs/results/ai_evaluation_latest.md)).
 >
 > **Not claimed:**
 > - prosody (stress/intonation) scoring;
@@ -117,7 +117,7 @@ npm run dev                                   # open http://127.0.0.1:5173
 ```powershell
 python -m pytest -q                                        # 880 backend tests, offline, no keys needed
 cd frontend; npm test; npm run build; cd ..                # 39 frontend tests, type check, production build
-python -m app.evaluation.run --offline                     # deterministic benchmark -> docs/reports/
+python -m app.evaluation.run --offline                     # deterministic benchmark -> docs/results/
 python -m app.data.importers.cli validate                  # content schema, licences, audio integrity
 ```
 
@@ -150,7 +150,7 @@ Helpfulness rose for Grammar (3.4 → 4.25), Speaking (3.14 → 3.75), Vocabular
 - **Claude vs Gemini Flash:** Claude scored 4.08 and Gemini Flash 3.90. Both judges agreed Claude gives the more helpful feedback.
 - **Speed:** Gemini Flash answers about 3× faster, so the live app uses it.
 
-**Results files** (in `docs/reports/`):
+**Results files** (in `docs/results/`):
 - `ai_evaluation_latest.md`: the readable report.
 - `ai_evaluation_latest_summary.csv`: one row per agent and per model.
 - `ai_evaluation_latest.csv`: every judged answer.
@@ -159,7 +159,7 @@ Helpfulness rose for Grammar (3.4 → 4.25), Speaking (3.14 → 3.75), Vocabular
 
 **How reliable are the judges?** The two judges agree on the rating 82.7 % of the time (κ = 0.41, moderate), and Gemini is the more lenient one (84 % of its scores are 5). This is why we report both judges and keep objective checks next to the AI scores. The next step is to check the judges against Arabic teachers.
 
-How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md). Scoring rubric, literature review and judge audit: [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md).
+How it works: [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md). Scoring rubric and judge audit: [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md).
 
 ## Documentation
 
@@ -169,8 +169,8 @@ All documentation is in [docs/](docs/README.md), grouped by purpose:
 |---|---|
 | What Faseeh is and how every part works | [docs/system-overview.md](docs/system-overview.md) |
 | Install, run, test, troubleshoot | [docs/guides/setup-and-troubleshooting.md](docs/guides/setup-and-troubleshooting.md) |
-| AI evaluation: judge, criteria, model comparison, system checks | [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md) and results in [docs/reports/](docs/reports/) |
-| Evaluator Agent: scoring rubric, literature review, presentation | [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md) |
+| AI evaluation: judge, criteria, model comparison, system checks | [docs/evaluation/ai-evaluation.md](docs/evaluation/ai-evaluation.md) and results in [docs/results/](docs/results/) |
+| Evaluator Agent: scoring rubric and judge audit | [docs/evaluation/evaluator-agent/](docs/evaluation/evaluator-agent/README.md) |
 | Architecture: agents, placement, progress, speech, accounts | [docs/architecture/](docs/architecture/) |
 | Content: sources, licences, import | [docs/data/](docs/data/) |
 | Sharing with testers, deployment | [docs/guides/](docs/guides/) |

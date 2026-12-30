@@ -16,7 +16,7 @@ python -m app.evaluation.ai_eval --list                           # saved runs
 ```
 
 Results: `var/evaluations/ai_evaluation_<time>.json|.md|.csv|_summary.csv` (every run) and
-`docs/reports/ai_evaluation_latest.json|.md|.csv` plus `ai_evaluation_latest_summary.csv` (the
+`docs/results/ai_evaluation_latest.json|.md|.csv` plus `ai_evaluation_latest_summary.csv` (the
 latest). The `.csv` file has one row per judged answer (agent, task, level, model, judge, the nine
 scores, problems found, response time); `_summary.csv` has one row per agent and per compared model.
 The CSVs are UTF-8 with a BOM so Excel shows the Arabic correctly. API keys are scrubbed from every
@@ -44,7 +44,7 @@ offline run only it gives Gemini longer limits (90 s per request) than the live 
 - **Prompt injection.** Learner text reaches the judge inside a data block with an instruction to
   treat it as data.
 - **Rubric and judge audit.** [evaluator-agent/](evaluator-agent/README.md) has a scoring rubric
-  that makes each criterion measurable, a literature review on LLM-as-a-judge reliability, and an
-  audit of how far the two judges agree (documentation only; nothing here changes the suite).
+  that makes each criterion measurable and an audit of how far the two judges agree
+  (documentation only; nothing here changes the suite).
 - **Claude** is called through Anthropic's Messages API with `httpx` (no new dependency); the key is
   sent only in the request header.

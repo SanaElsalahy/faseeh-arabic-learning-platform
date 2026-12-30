@@ -15,7 +15,7 @@ What it does, in order:
 3. Model comparison: the same model-dependent cases run through the real agents with each model
    plugged in, judged with identical criteria; the winner and the reasons are reported.
 4. Everything is saved (JSON, Markdown and two CSV spreadsheets) under ``var/evaluations/`` with a
-   copy of the latest run in ``docs/reports/ai_evaluation_latest.*`` (``ai_evaluation_latest.csv``:
+   copy of the latest run in ``docs/results/ai_evaluation_latest.*`` (``ai_evaluation_latest.csv``:
    one row per judged answer; ``ai_evaluation_latest_summary.csv``: one row per agent and model).
 
 Scores are never made up: a section whose model or judge is unavailable is reported as skipped with
@@ -45,7 +45,7 @@ from app.integrations.llm import LLMService, build_llm
 AGENT_ORDER = list(AGENT_ROLES)
 LABELS = {key: label for key, label, _ in CRITERIA}
 RUNS_DIR = PROJECT_ROOT / "var" / "evaluations"
-LATEST_DIR = PROJECT_ROOT / "docs" / "reports"
+LATEST_DIR = PROJECT_ROOT / "docs" / "results"
 
 
 # ---------------------------------------------------------------------- judging

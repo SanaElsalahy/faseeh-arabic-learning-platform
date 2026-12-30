@@ -84,7 +84,7 @@ In the browser: create an account → take the placement test → open Reading �
 ```powershell
 python -m pytest -q                                            # 880 tests, offline, ~4 min
 python -m app.data.importers.cli validate                      # content and audio integrity
-python -m app.evaluation.run --offline                         # benchmark -> docs/reports/
+python -m app.evaluation.run --offline                         # benchmark -> docs/results/
 cd frontend; npm test; npm run build                           # 39 tests + type check + build
 ```
 
